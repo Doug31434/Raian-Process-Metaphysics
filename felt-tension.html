@@ -142,7 +142,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   <details open>
     <summary>What This Shows</summary>
     <p>This is my attempt to show, in moving form, what I've come to call the Fundamentum: <em>Felt Tension-Seeking-Resolution</em>. Three words, one movement. The stretch, the aim already inside the stretch, and the loosening it aims at. Everything else I'm trying to say about reality rests on it.</p>
-    <p>The model begins with a question (what is an archetype?), names the Fundamentum, and introduces mereology, a way of thinking about shape through part and whole. Then it shows the pattern three times in plain grayish white, gives an everyday example (the bow), and finally lets color in: <em>Infinity became aware.</em></p>
+    <p>The model begins with a question (what is an archetype?), names the Fundamentum, and introduces mereology, a way of thinking about shape through part and whole. Then it shows the pattern three times in plain grayish white, gives an everyday example (the bow), lets color in (<em>Infinity became aware</em>), and ends at ground level, where the whole movement shows itself as one toroidal flow.</p>
   </details>
   <details>
     <summary>The Archetype of All Archetypes</summary>
@@ -171,6 +171,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
     <p>Then comes the turning: the red streams no longer fade at the edge. They begin a slow turning there, always in the same sense, so the turn is asymmetrical, and they come back inward as yellow, toward the center, each along its own path. The red keeps flowing out, and the yellow never lies over it. The words for this scene are mine, built on Ra's: <em>Infinite Awareness discerns the concept of “finity”: A Singular Self</em>, and then, as the yellow streams toward the center, <em>Felt Tension within Pure Awareness pulls towards the concrete. “Inward” is discovered resulting in an eternal inward flow towards the Heart of Self.</em> Ra says, "The intelligent infinity discerned a concept… This concept was finity" (13.12). Above, the figure keeps growing without breaking open, and once the yellow is streaming inward a new seed forms, quietly, at the cone's point and grows its own small figure. Here the upper screen divides: on the left the whole Fundamentum, still growing, now with a figure nested within it; on the right the new arising up close, named: <em>The New Arising: Self-Awareness</em>.</p>
     <p>Then the coalescing: the yellow streams reach the heart, and there they begin to gather into a blue vortex: the view draws a little closer, the black heart widens slightly, and within it, the heartspace, the inflowing yellow becomes a vibrant blue sphere that fills the heart to its outer edge, dim at the rim and brightening toward the center, swirling inward as it coalesces toward a single bright point. Above, nothing starts over. The new arising gives birth in its turn, so the left side now holds three figures nested one within another, and the close-up on the right shows the middle one, its braided vortices named <em>Self-Awareness</em> and <em>No Experience</em>, with the words <em>Make the inner become the outer</em> above it, while the figure born at its cone's point is named <em>The New Arising: Creative Self-Expression</em>. In other words, each new arising carries the whole pattern and becomes the ground of the next. Ra names red, yellow and blue as the primary rays (41.25); my reading of blue as the outward expression of self-awareness is my own.</p>
     <p>The seventh scene stays with the coalescing and looks closer. The lower screen divides: on the left, the whole image as it was; on the right, the same moment magnified, as if leaning into the heartspace, so you can watch the blue swirl inward toward its bright center while the streams keep arriving from every side.</p>
+    <p>In the eighth scene the screen becomes one view again, and we come down to ground level. The sphere of streams reshapes itself into a torus: the red now pours out from the top and flows down around the sides to the equator, turns there, and comes back in beneath as yellow toward the separatrix, the bell at the base. And from the separatrix the blue begins to rise up the center. Its shape is the poloidal core from my model of the Great Pyramid (<em>Pyramid Technology Informed by the Ra Contact</em>), here in blue instead of gold: the funnel at the base, the turbulence, the gathering spiral, the bubble where the flow turns back on itself in loops around a still, bright center, the helices above, and finally the apex, where the flow pours outward again. In other words, the pyramid's flow is one more telling of the same heartbeat: outward, inward, coalescing (27.6). The fluid dynamics in that model is an analogy I find fruitful, not a claim of Ra's.</p>
   </details>
   <details>
     <summary>What Ra Says</summary>
@@ -584,7 +585,7 @@ window.addEventListener("error", function(e){
       const pulse = 0.5 + 0.5*Math.sin(2*Math.PI*(u*4 - now*0.22));
       const front = u <= rv ? Math.min(1, (rv - u)/0.03 + 0.2) : 0;
       const fizz = 1 - (1 - ramp(lt, 22, 24))*(u < 0.43 ? sm((u - 0.3)/0.12) : 1);   // in the first scene the red fades into blackness at the edge
-      let b = (0.38 + 0.62*pulse)*front*0.9*fizz;
+      let b = (0.38 + 0.62*pulse)*front*0.9*fizz*(1 - 0.5*torK);   // dimmer once the torus forms, so the column shows
       if (blueK > 0){                            // scene 8: the yellow turns blue as it nears the heart; the red softens at the center
         if (k === 2 && u > 0.78){ const m = blueK*sm((u - 0.78)/0.17); c = [c[0] + (0.2 - c[0])*m, c[1] + (0.45 - c[1])*m, c[2] + (1.0 - c[2])*m]; }
         if (k === 0 && u < 0.12) b *= 1 - 0.75*blueK*(1 - u/0.12);
@@ -626,7 +627,7 @@ window.addEventListener("error", function(e){
   const C_DIM = [0.12, 0.3, 0.95], C_BRIGHT = [0.6, 0.85, 1.0];
   let bvSpin = 0;
   function updateBlue(lt, now){
-    const k = ramp(lt, 0.3, 4);                    // the coalescing begins as the yellow reaches the heart
+    const k = ramp(lt, 0.3, 4)*(1 - torK);         // the coalescing begins as the yellow reaches the heart (and gives way in scene 8)
     bvSpin += (paused ? 0 : 0.016)*1.4;
     const R = HR*0.98;
     const pa = bvGeo.attributes.position.array, ca = bvGeo.attributes.color.array;
@@ -649,6 +650,790 @@ window.addEventListener("error", function(e){
     const pulse = 0.5 + 0.5*Math.sin(now*1.6);
     bvBall.scale.set(2*HR, 2*HR, 1); bvBall.material.opacity = 0.9*k;
     const cs = 0.16 + 0.04*pulse; bvCore.scale.set(cs, cs, 1); bvCore.material.opacity = k*ramp(lt, 2, 6);
+  }
+
+
+  // ---------- scene 8: the poloidal core, from the pyramid model (Doug, Dec 3, 7:39 a.m.) ----------
+  // The rising column of "Pyramid Technology Informed by the Ra Contact" (GitHub index.html: separatrix, turbulence,
+  // semi-spiral, the bubble and its reversed loops, wake, helices, apex), built by that model's own code and recolored blue.
+  function buildPoloidalCore(scene){
+    const refs = {};
+  const columnRadius = 1.0;
+  const columnBottom = -3.0;
+
+  const POLOIDAL_TO_PYRAMID_SCALE = 31.4815;
+  const PYRAMID_Y_OFFSET = -0.8941;
+
+  const separatrixBaseY = columnBottom - 0.5;
+  const separatrixTopY = columnBottom + 0.2;
+  const separatrixRimR = columnRadius * 1.85;
+  const separatrixThroatR = columnRadius * 0.9;
+
+  const zone2Base = columnBottom + 0.25;
+  const zone2Top = zone2Base + 1.50;
+  const zone2Radius = columnRadius;
+
+  const thresh2Base = zone2Top + 0.05;
+  const thresh2Top = thresh2Base + 1.354;
+
+  const bubbleCenterY = 0.754;
+  const bubbleHalfHeight = 0.55;
+  const bubbleHalfWidth = columnRadius * 0.82;
+  const lowerStagY = bubbleCenterY - bubbleHalfHeight;
+  const upperStagY = bubbleCenterY + bubbleHalfHeight;
+  const bubbleRingVerticalFactor = 0.455;
+
+  const threshold3Base = upperStagY + 0.05;
+  const threshold3Top = threshold3Base + 0.30;
+
+  const zone5Base = threshold3Top;
+  const zone5Top = zone5Base + 1.50;
+  const zone5Height = zone5Top - zone5Base;
+  const zone5BulgePeakY = 1.822;
+  const zone5BulgePeakR = 1.45;
+  const zone5BaseR = 1.00;
+  const zone5TopR = 0.85;
+
+  const kcYBottom = 1.647;
+  const kcYTop = 1.997;
+  const kcConvergeR = 0.82;
+
+  const zone5StrandRadiusAt = (sr, y) => {
+    let envelope;
+    if (y <= zone5Base) envelope = zone5BaseR;
+    else if (y >= zone5Top) envelope = zone5TopR;
+    else if (y <= zone5BulgePeakY) {
+      const t = (y - zone5Base) / (zone5BulgePeakY - zone5Base);
+      envelope = zone5BaseR + (zone5BulgePeakR - zone5BaseR) * t;
+    } else {
+      const t = (y - zone5BulgePeakY) / (zone5Top - zone5BulgePeakY);
+      envelope = zone5BulgePeakR + (zone5TopR - zone5BulgePeakR) * t;
+    }
+    const naturalR = sr * envelope;
+    let convergeFrac = 0;
+    if (y >= kcYBottom && y <= kcYTop) {
+      const kcMid = (kcYBottom + kcYTop) / 2;
+      const kcHalfSpan = (kcYTop - kcYBottom) / 2;
+      const d = Math.abs(y - kcMid) / kcHalfSpan;
+      convergeFrac = 0.5 * (1 + Math.cos(d * Math.PI));
+      convergeFrac *= 0.75;
+    }
+    return naturalR * (1 - convergeFrac) + kcConvergeR * convergeFrac;
+  };
+
+  const zone5RadiusAt = (y) => {
+    if (y <= zone5Base) return zone5BaseR * columnRadius;
+    if (y >= zone5Top) return zone5TopR * columnRadius;
+    if (y <= zone5BulgePeakY) {
+      const t = (y - zone5Base) / (zone5BulgePeakY - zone5Base);
+      return (zone5BaseR + (zone5BulgePeakR - zone5BaseR) * t) * columnRadius;
+    } else {
+      const t = (y - zone5BulgePeakY) / (zone5Top - zone5BulgePeakY);
+      return (zone5BulgePeakR + (zone5TopR - zone5BulgePeakR) * t) * columnRadius;
+    }
+  };
+
+  const t4Base = zone5Top;
+  const t4Top = t4Base + 1.0;
+  const t4Height = t4Top - t4Base;
+
+  const zone6Base = t4Top;
+  const zone6Top = zone6Base + 1.0;
+  const zone6Height = zone6Top - zone6Base;
+
+  const t5Base = zone6Top;
+  const t5Top = t5Base + 1.30;
+  const t5Height = t5Top - t5Base;
+
+  const zone7Base = t5Top;
+  const zone7Top = t5Top + 1.296;
+  const zone7Height = zone7Top - zone7Base;
+
+  const t6Base = zone7Top;
+  const t6Top = zone7Top + 0.75;
+  const t6Height = t6Top - t6Base;
+  const apexY = t6Top;
+
+  const zone8Base = t6Top;
+  const zone8Top = t6Top + 3.0;
+  const zone8Height = zone8Top - zone8Base;
+
+  // ====================================================================
+  // HELPERS
+  // ====================================================================
+  const makeTube = (points, color, emissive, tubeRadius = 0.019) => {
+    if (points.length < 2) return null;
+    const curve = new THREE.CatmullRomCurve3(points);
+    const geom = new THREE.TubeGeometry(curve, Math.max(16, points.length * 2), tubeRadius, 8, false);
+    const mat = new THREE.MeshStandardMaterial({
+      color, emissive: emissive !== undefined ? emissive : color,
+      emissiveIntensity: 0.35, roughness: 0.6, metalness: 0.1,
+    });
+    return new THREE.Mesh(geom, mat);
+  };
+
+  const makeTubeMat = (points, material, tubeRadius = 0.019) => {
+    if (points.length < 2) return null;
+    const curve = new THREE.CatmullRomCurve3(points);
+    const geom = new THREE.TubeGeometry(curve, Math.max(16, points.length * 2), tubeRadius, 8, false);
+    return new THREE.Mesh(geom, material);
+  };
+
+  const addArrow = (group, position, direction, color, size = 0.12) => {
+    const arrowGeom = new THREE.ConeGeometry(size * 0.45, size * 1.3, 6);
+    const arrowMat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.5, roughness: 0.5 });
+    const arrow = new THREE.Mesh(arrowGeom, arrowMat);
+    arrow.position.copy(position);
+    const up = new THREE.Vector3(0, 1, 0);
+    const d = direction.clone().normalize();
+    arrow.quaternion.copy(new THREE.Quaternion().setFromUnitVectors(up, d));
+    group.add(arrow);
+  };
+
+  const makeLabel = (text, leftEdgePosition, fontSize = 64, textColor = "#6b4a1a") => {
+    const measureCanvas = document.createElement("canvas");
+    const measureCtx = measureCanvas.getContext("2d");
+    measureCtx.font = `italic ${fontSize}px Georgia, serif`;
+    const textWidth = Math.ceil(measureCtx.measureText(text).width);
+    const padding = 20;
+    const canvasWidth = textWidth + padding * 2;
+    const canvasHeight = Math.ceil(fontSize * 1.4);
+    const canvas = document.createElement("canvas");
+    canvas.width = canvasWidth;
+    canvas.height = canvasHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.font = `italic ${fontSize}px Georgia, serif`;
+    ctx.fillStyle = textColor;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.needsUpdate = true;
+    const mat = new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true });
+    const sprite = new THREE.Sprite(mat);
+    const spriteHeight = 0.5;
+    const aspectRatio = canvasWidth / canvasHeight;
+    const spriteWidth = spriteHeight * aspectRatio;
+    sprite.scale.set(spriteWidth, spriteHeight, 1);
+    sprite.position.set(leftEdgePosition.x + spriteWidth / 2, leftEdgePosition.y, leftEdgePosition.z);
+    return sprite;
+  };
+
+  const hexToRgb = (h) => ({ r: (h >> 16) & 255, g: (h >> 8) & 255, b: h & 255 });
+  const rgbToHex = (r, g, b) => (Math.round(r) << 16) | (Math.round(g) << 8) | Math.round(b);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const lerpColor = (hexA, hexB, t) => {
+    const a = hexToRgb(hexA); const b = hexToRgb(hexB);
+    return rgbToHex(lerp(a.r, b.r, t), lerp(a.g, b.g, t), lerp(a.b, b.b, t));
+  };
+
+  // CENTRAL AXIS LINE
+  {
+    const axisGeom = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(0, separatrixBaseY - 0.5, 0),
+      new THREE.Vector3(0, zone7Top, 0),
+    ]);
+    const axisMat = new THREE.LineBasicMaterial({ color: 0x8a6a1e, transparent: true, opacity: 0.25 });
+    scene.add(new THREE.Line(axisGeom, axisMat));
+  }
+
+  // ====================================================================
+  // FORMATIVE FLOW MATERIAL REGISTRY
+  // ====================================================================
+  // The six "formative" flow architectures — poloidal sweep, toroidal
+  // procession, KC shear belt, QC compression ring, core-edge counter-
+  // currents, and convergence eddies (with sheath rings) — render in
+  // soft gold by default. When the user enables ovoidFlowLines, every
+  // material registered here flips to soft blue, signaling that these
+  // are the currents producing the bounded stillness pockets where the
+  // ovoid age-reversal zones form.
+  //
+  // FORMATIVE_GOLD matches the rest of the gold-family palette used in
+  // the broader configured field. FORMATIVE_BLUE matches the blue chakra
+  // hue (bringing the formative architecture into chromatic kinship with
+  // the blue ray when the contemplative frame is invoked).
+  //
+  // The toroidal procession also has paler outer rings (altitudes far
+  // from KC), the convergence eddies have arrow indicators, and the
+  // sheath rings have stagnation pocket markers — all of those follow
+  // the same color shift via this registry.
+  // ====================================================================
+  const FORMATIVE_GOLD = 0xb89030;        // soft warm gold
+  const FORMATIVE_GOLD_EM = 0x5a4818;
+  const FORMATIVE_BLUE = 0x2a48a8;        // matching the blue chakra
+  const FORMATIVE_BLUE_EM = 0x152470;
+
+  const formativeFlowMaterials = [];
+  const registerFormativeMaterial = (mat) => {
+    // Stash the gold values so we can flip back from blue cleanly.
+    mat.userData.goldColor = FORMATIVE_GOLD;
+    mat.userData.goldEmissive = FORMATIVE_GOLD_EM;
+    mat.userData.blueColor = FORMATIVE_BLUE;
+    mat.userData.blueEmissive = FORMATIVE_BLUE_EM;
+    formativeFlowMaterials.push(mat);
+    return mat;
+  };
+
+  // ZONE 1
+  const zone1Group = new THREE.Group();
+  refs.zone1 = zone1Group;
+  scene.add(zone1Group);
+
+  // THRESHOLD 1 - Separatrix Bell
+  const threshold1Group = new THREE.Group();
+  refs.threshold1 = threshold1Group;
+  scene.add(threshold1Group);
+  {
+    const nRings = 18; const nPhi = 40;
+    const vertices = []; const indices = [];
+    for (let j = 0; j <= nRings; j++) {
+      const t = j / nRings;
+      const y = separatrixBaseY + (separatrixTopY - separatrixBaseY) * t;
+      const r = separatrixRimR - (separatrixRimR - separatrixThroatR) * Math.pow(t, 0.55);
+      for (let i = 0; i <= nPhi; i++) {
+        const ph = (i / nPhi) * Math.PI * 2;
+        vertices.push(r * Math.cos(ph), y, r * Math.sin(ph));
+      }
+    }
+    for (let j = 0; j < nRings; j++) {
+      for (let i = 0; i < nPhi; i++) {
+        const a = j * (nPhi + 1) + i; const b = a + 1; const c = a + (nPhi + 1); const d = c + 1;
+        indices.push(a, b, d); indices.push(a, d, c);
+      }
+    }
+    const bellGeom = new THREE.BufferGeometry();
+    bellGeom.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+    bellGeom.setIndex(indices); bellGeom.computeVertexNormals();
+    const bellMat = new THREE.MeshStandardMaterial({
+      color: 0xb02030, emissive: 0x5a1018, emissiveIntensity: 0.45,
+      transparent: true, opacity: 0.38, side: THREE.DoubleSide, depthWrite: false,
+    });
+    threshold1Group.add(new THREE.Mesh(bellGeom, bellMat));
+    for (let i = 0; i < 12; i++) {
+      const ph = (i / 12) * Math.PI * 2;
+      const mpts = [];
+      for (let j = 0; j <= nRings; j++) {
+        const t = j / nRings;
+        const y = separatrixBaseY + (separatrixTopY - separatrixBaseY) * t;
+        const r = separatrixRimR - (separatrixRimR - separatrixThroatR) * Math.pow(t, 0.55);
+        mpts.push(new THREE.Vector3(r * Math.cos(ph), y, r * Math.sin(ph)));
+      }
+      const g = new THREE.BufferGeometry().setFromPoints(mpts);
+      threshold1Group.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0xd83040, transparent: true, opacity: 0.85 })));
+    }
+    [{ r: separatrixRimR, y: separatrixBaseY }, { r: separatrixThroatR, y: separatrixTopY }].forEach(({ r, y }) => {
+      const cpts = [];
+      for (let k = 0; k <= 64; k++) { const ph = (k / 64) * Math.PI * 2; cpts.push(new THREE.Vector3(r * Math.cos(ph), y, r * Math.sin(ph))); }
+      threshold1Group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cpts), new THREE.LineBasicMaterial({ color: 0xd83040, transparent: true, opacity: 0.95 })));
+    });
+    const nFunnel = 12;
+    for (let i = 0; i < nFunnel; i++) {
+      const phi0 = (i / nFunnel) * Math.PI * 2; const pts = []; const nPts = 28;
+      for (let k = 0; k < nPts; k++) {
+        const t = k / (nPts - 1);
+        const y = separatrixBaseY + (separatrixTopY - separatrixBaseY) * t;
+        const r = separatrixRimR - (separatrixRimR - separatrixThroatR) * Math.pow(t, 0.7);
+        pts.push(new THREE.Vector3(r * Math.cos(phi0 + t * 0.3), y, r * Math.sin(phi0 + t * 0.3)));
+      }
+      const tube = makeTube(pts, 0x785c18, 0x3d2a08, 0.018);
+      if (tube) threshold1Group.add(tube);
+      const mid = pts[Math.floor(nPts / 2)]; const next = pts[Math.floor(nPts / 2) + 1];
+      const d = next.clone().sub(mid);
+      if (d.length() > 1e-5) addArrow(threshold1Group, mid, d, 0x785c18, 0.11);
+    }
+  }
+
+  // BLACK MEMBRANE
+  const blackMembraneGroup = new THREE.Group();
+  refs.blackMembrane = blackMembraneGroup;
+  scene.add(blackMembraneGroup);
+  {
+    const membraneY = separatrixBaseY - 0.02;
+    const membraneOuterR = separatrixRimR * 1.05;
+    const nRings = 8; const nPhi = 48;
+    for (let ring = 0; ring < nRings; ring++) {
+      const rInner = (ring / nRings) * membraneOuterR;
+      const rOuter = ((ring + 1) / nRings) * membraneOuterR;
+      const t = ring / (nRings - 1);
+      const opacity = 0.52 * (1 - t * t) + 0.04;
+      const vertices = []; const indices = [];
+      for (let i = 0; i <= nPhi; i++) {
+        const ph = (i / nPhi) * Math.PI * 2;
+        vertices.push(rInner * Math.cos(ph), membraneY, rInner * Math.sin(ph));
+        vertices.push(rOuter * Math.cos(ph), membraneY, rOuter * Math.sin(ph));
+      }
+      for (let i = 0; i < nPhi; i++) {
+        const a = i * 2; const b = i * 2 + 1; const c = (i + 1) * 2; const d = (i + 1) * 2 + 1;
+        indices.push(a, b, d); indices.push(a, d, c);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+      g.setIndex(indices); g.computeVertexNormals();
+      blackMembraneGroup.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x0a0a12, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false })));
+    }
+    const rimPts = [];
+    for (let k = 0; k <= 96; k++) { const ph = (k / 96) * Math.PI * 2; rimPts.push(new THREE.Vector3(membraneOuterR * 0.98 * Math.cos(ph), membraneY, membraneOuterR * 0.98 * Math.sin(ph))); }
+    blackMembraneGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(rimPts), new THREE.LineBasicMaterial({ color: 0xc88030, transparent: true, opacity: 0.55 })));
+  }
+
+  // ZONE 2
+  const zone2Group = new THREE.Group();
+  refs.zone2 = zone2Group;
+  scene.add(zone2Group);
+  {
+    const z2Height = zone2Top - zone2Base;
+    const chaosTop = zone2Base + z2Height * 0.7;
+    const MAROON = hexToRgb(0x4a1420); const ORANGE = hexToRgb(0xd4682c); const ORANGE_YELLOW = hexToRgb(0xe0a028);
+    const gradientColor = (y) => {
+      let t = Math.max(0, Math.min(1, (y - zone2Base) / z2Height));
+      let r, g, b;
+      if (t < 0.5) { const tt = t / 0.5; r = lerp(MAROON.r, ORANGE.r, tt); g = lerp(MAROON.g, ORANGE.g, tt); b = lerp(MAROON.b, ORANGE.b, tt); }
+      else { const tt = (t - 0.5) / 0.5; r = lerp(ORANGE.r, ORANGE_YELLOW.r, tt); g = lerp(ORANGE.g, ORANGE_YELLOW.g, tt); b = lerp(ORANGE.b, ORANGE_YELLOW.b, tt); }
+      const jitter = 0.08;
+      r = Math.max(0, Math.min(255, r * (1 + (Math.random() - 0.5) * jitter)));
+      g = Math.max(0, Math.min(255, g * (1 + (Math.random() - 0.5) * jitter)));
+      b = Math.max(0, Math.min(255, b * (1 + (Math.random() - 0.5) * jitter)));
+      return rgbToHex(r, g, b);
+    };
+    const clampRadial = (pt, maxR) => { const r = Math.sqrt(pt.x * pt.x + pt.z * pt.z); if (r > maxR) { const s = maxR / r; pt.x *= s; pt.z *= s; } return pt; };
+    const maxR = zone2Radius * 0.95;
+    for (let i = 0; i < 22; i++) {
+      const pts = []; const nPts = 20 + Math.floor(Math.random() * 8);
+      const startPhi = Math.random() * Math.PI * 2; const startR = Math.random() * maxR * 0.85;
+      const startY = zone2Base + Math.random() * (chaosTop - zone2Base);
+      const dirPhi = Math.random() * Math.PI * 2; const length = 0.3 + Math.random() * 0.5;
+      for (let k = 0; k < nPts; k++) {
+        const t = k / (nPts - 1); const jitter = 0.08 * Math.sin(t * Math.PI * 3 + i);
+        const px = startR * Math.cos(startPhi) + Math.cos(dirPhi) * length * t + jitter * Math.cos(dirPhi + Math.PI / 2);
+        const pz = startR * Math.sin(startPhi) + Math.sin(dirPhi) * length * t + jitter * Math.sin(dirPhi + Math.PI / 2);
+        const py = startY + (Math.random() - 0.5) * 0.15 + t * (Math.random() - 0.5) * 0.2;
+        pts.push(clampRadial(new THREE.Vector3(px, py, pz), maxR));
+      }
+      const meanY = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+      const tube = makeTube(pts, gradientColor(meanY), gradientColor(meanY), 0.012);
+      if (tube) zone2Group.add(tube);
+    }
+    for (let i = 0; i < 26; i++) {
+      const startR = Math.random() * maxR * 0.9; const startPhi = Math.random() * Math.PI * 2;
+      const startY = zone2Base + Math.random() * (chaosTop - zone2Base);
+      const len1 = 0.15 + Math.random() * 0.2; const len2 = 0.15 + Math.random() * 0.2;
+      const a1 = Math.random() * Math.PI * 2; const a2 = a1 + (Math.random() - 0.5) * Math.PI * 1.2;
+      const p0 = new THREE.Vector3(startR * Math.cos(startPhi), startY, startR * Math.sin(startPhi));
+      const p1 = new THREE.Vector3(p0.x + Math.cos(a1) * len1, p0.y + (Math.random() - 0.5) * 0.1, p0.z + Math.sin(a1) * len1);
+      const p2 = new THREE.Vector3(p1.x + Math.cos(a2) * len2, p1.y + (Math.random() - 0.5) * 0.1, p1.z + Math.sin(a2) * len2);
+      [p0, p1, p2].forEach(p => clampRadial(p, maxR));
+      const meanY = (p0.y + p1.y + p2.y) / 3;
+      const tube = makeTube([p0, p1, p2], gradientColor(meanY), gradientColor(meanY), 0.011);
+      if (tube) zone2Group.add(tube);
+    }
+    for (let i = 0; i < 40; i++) {
+      const startR = Math.random() * maxR * 0.9; const startPhi = Math.random() * Math.PI * 2;
+      const startY = zone2Base + Math.random() * (chaosTop - zone2Base);
+      const a = Math.random() * Math.PI * 2; const len = 0.08 + Math.random() * 0.12;
+      const p0 = new THREE.Vector3(startR * Math.cos(startPhi), startY, startR * Math.sin(startPhi));
+      const p1 = new THREE.Vector3(p0.x + Math.cos(a) * len, p0.y + (Math.random() - 0.5) * 0.08, p0.z + Math.sin(a) * len);
+      clampRadial(p0, maxR); clampRadial(p1, maxR);
+      const tube = makeTube([p0, p1], gradientColor((p0.y + p1.y) / 2), gradientColor((p0.y + p1.y) / 2), 0.01);
+      if (tube) zone2Group.add(tube);
+    }
+    for (let i = 0; i < 55; i++) {
+      const startR = Math.random() * maxR * 0.9; const startPhi = Math.random() * Math.PI * 2;
+      const startY = zone2Base + Math.random() * (chaosTop - zone2Base);
+      const a = Math.random() * Math.PI * 2; const len = 0.03 + Math.random() * 0.05;
+      const p0 = new THREE.Vector3(startR * Math.cos(startPhi), startY, startR * Math.sin(startPhi));
+      const p1 = new THREE.Vector3(p0.x + Math.cos(a) * len, p0.y, p0.z + Math.sin(a) * len);
+      clampRadial(p0, maxR); clampRadial(p1, maxR);
+      const tube = makeTube([p0, p1], gradientColor(p0.y), gradientColor(p0.y), 0.008);
+      if (tube) zone2Group.add(tube);
+    }
+    for (let i = 0; i < 10; i++) {
+      const r = Math.random() * maxR * 0.85; const ph = Math.random() * Math.PI * 2;
+      const y = zone2Base + Math.random() * (chaosTop - zone2Base);
+      const center = new THREE.Vector3(r * Math.cos(ph), y, r * Math.sin(ph));
+      const nBurst = 8; const burstPts = [];
+      for (let k = 0; k < nBurst; k++) {
+        const a = (k / nBurst) * Math.PI * 2 + Math.random() * 0.3; const L = 0.09 + Math.random() * 0.07;
+        burstPts.push(center.x, center.y, center.z, center.x + Math.cos(a) * L, center.y + (Math.random() - 0.5) * 0.08, center.z + Math.sin(a) * L);
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(burstPts, 3));
+      zone2Group.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: gradientColor(center.y), transparent: true, opacity: 0.75 })));
+    }
+    for (let i = 0; i < 12; i++) {
+      const startR = zone2Radius * (0.3 + Math.random() * 0.55); const startPhi = Math.random() * Math.PI * 2;
+      const startY = chaosTop + Math.random() * (zone2Top - chaosTop) * 0.7;
+      const ccw = Math.random() < 0.8 ? 1 : -1; const turns = 0.15 + Math.random() * 0.25;
+      const dYArc = 0.1 + Math.random() * 0.15; const pts = []; const nPts = 20;
+      for (let k = 0; k < nPts; k++) {
+        const t = k / (nPts - 1); const phi = startPhi + ccw * turns * Math.PI * 2 * t;
+        const r = startR * (1 - t * 0.1);
+        pts.push(clampRadial(new THREE.Vector3(r * Math.cos(phi), startY + t * dYArc, r * Math.sin(phi)), maxR));
+      }
+      const meanY = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+      const tube = makeTube(pts, gradientColor(meanY), gradientColor(meanY), 0.014);
+      if (tube) zone2Group.add(tube);
+    }
+    for (let i = 0; i < 14; i++) {
+      const startR = Math.random() * maxR * 0.85; const startPhi = Math.random() * Math.PI * 2;
+      const startY = chaosTop + Math.random() * (zone2Top - chaosTop);
+      const a = Math.random() * Math.PI * 2; const len = 0.12 + Math.random() * 0.16;
+      const pts = []; const nPts = 8;
+      for (let k = 0; k < nPts; k++) {
+        const t = k / (nPts - 1);
+        pts.push(clampRadial(new THREE.Vector3(startR * Math.cos(startPhi) + Math.cos(a) * len * t, startY + (Math.random() - 0.5) * 0.02 + t * 0.04, startR * Math.sin(startPhi) + Math.sin(a) * len * t), maxR));
+      }
+      const meanY = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+      const tube = makeTube(pts, gradientColor(meanY), gradientColor(meanY), 0.011);
+      if (tube) zone2Group.add(tube);
+    }
+    for (let i = 0; i < 18; i++) {
+      const startR = Math.random() * maxR * 0.85; const startPhi = Math.random() * Math.PI * 2;
+      const startY = chaosTop + Math.random() * (zone2Top - chaosTop);
+      const a = Math.random() * Math.PI * 2; const len = 0.04 + Math.random() * 0.05;
+      const p0 = new THREE.Vector3(startR * Math.cos(startPhi), startY, startR * Math.sin(startPhi));
+      const p1 = new THREE.Vector3(p0.x + Math.cos(a) * len, p0.y, p0.z + Math.sin(a) * len);
+      clampRadial(p0, maxR); clampRadial(p1, maxR);
+      const tube = makeTube([p0, p1], gradientColor(p0.y), gradientColor(p0.y), 0.008);
+      if (tube) zone2Group.add(tube);
+    }
+  }
+
+  // ZONE 3 / THRESHOLD 2
+  const threshold2Group = new THREE.Group();
+  refs.threshold2 = threshold2Group;
+  scene.add(threshold2Group);
+  {
+    const DY_COLOR = 0xb8a018; const DY_EM = 0x6e5808; const DY_CORE = 0xd8c048; const DY_CORE_EM = 0x8a6810;
+    const nThreads = 5; const base = thresh2Base; const top = thresh2Top; const h = top - base;
+    const loosePitchTurns = 0.5; const tighteningTurns = 2.2;
+    const rBase = columnRadius * 0.92; const rPinch = columnRadius * 0.18;
+    const rCradleRim = bubbleHalfWidth * 0.62; const yPinch = base + h * 0.85; const yCradleRim = lowerStagY - 0.01;
+    const phiAt = (t) => {
+      if (t <= 0.65) return (t / 0.65) * loosePitchTurns * Math.PI * 2;
+      else if (t <= 0.85) { const u = (t - 0.65) / 0.20; return loosePitchTurns * Math.PI * 2 + tighteningTurns * Math.PI * 2 * Math.pow(u, 1.6); }
+      else return (loosePitchTurns + tighteningTurns) * Math.PI * 2;
+    };
+    const rAt = (t) => {
+      if (t <= 0.65) { const u = t / 0.65; return rBase - (rBase - rPinch * 2.2) * Math.pow(u, 1.4); }
+      else if (t <= 0.85) { const u = (t - 0.65) / 0.20; const rEnter = rBase - (rBase - rPinch * 2.2) * Math.pow(1, 1.4); return rEnter + (rPinch - rEnter) * Math.pow(u, 1.3); }
+      else { const u = (t - 0.85) / 0.15; const arc = 0.5 * (1 - Math.cos(u * Math.PI)); return rPinch + (rCradleRim - rPinch) * arc; }
+    };
+    const yAt = (t) => {
+      if (t <= 0.85) return base + (yPinch - base) * (t / 0.85);
+      else { const u = (t - 0.85) / 0.15; return yPinch + (yCradleRim - yPinch) * Math.pow(u, 0.7); }
+    };
+    for (let i = 0; i < nThreads; i++) {
+      const phi0 = (i / nThreads) * Math.PI * 2; const pts = []; const nPts = 120;
+      for (let k = 0; k < nPts; k++) { const t = k / (nPts - 1); pts.push(new THREE.Vector3(rAt(t) * Math.cos(phi0 + phiAt(t)), yAt(t), rAt(t) * Math.sin(phi0 + phiAt(t)))); }
+      const tube = makeTube(pts, DY_COLOR, DY_EM, 0.040);
+      if (tube) threshold2Group.add(tube);
+      [0.10, 0.30, 0.50, 0.70, 0.82, 0.93].forEach((tA) => {
+        const idx = Math.floor(tA * (nPts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nPts - 1)];
+        const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(threshold2Group, pos, d, DY_COLOR, 0.13);
+      });
+    }
+    { const corePts = []; const nCore = 40;
+      for (let k = 0; k < nCore; k++) { const t = 0.35 + (0.92 - 0.35) * (k / (nCore - 1)); corePts.push(new THREE.Vector3(0, yAt(t), 0)); }
+      const coreTube = makeTube(corePts, DY_CORE, DY_CORE_EM, 0.018);
+      if (coreTube) threshold2Group.add(coreTube);
+    }
+    { const ringGeom = new THREE.TorusGeometry(rCradleRim, 0.018, 8, 48);
+      const ring = new THREE.Mesh(ringGeom, new THREE.MeshStandardMaterial({ color: DY_CORE, emissive: DY_CORE_EM, emissiveIntensity: 0.35, metalness: 0.2, roughness: 0.55 }));
+      ring.rotation.x = Math.PI / 2; ring.position.set(0, yCradleRim, 0); threshold2Group.add(ring);
+    }
+  }
+
+  // LOWER SHEATH
+  const lowerSheathGroup = new THREE.Group();
+  refs.lowerSheath = lowerSheathGroup;
+  scene.add(lowerSheathGroup);
+  {
+    const SHEATH_COLOR = 0xa8822c; const SHEATH_EM = 0x5a4018;
+    const sheathBottomY = separatrixBaseY; const sheathTopY = lowerStagY;
+    const sheathHeight = sheathTopY - sheathBottomY; const sheathR = separatrixThroatR;
+    for (let j = 0; j <= 4; j++) {
+      const y = sheathBottomY + sheathHeight * (j / 4); const ringPts = [];
+      for (let k = 0; k <= 48; k++) { const ph = (k / 48) * Math.PI * 2; ringPts.push(new THREE.Vector3(sheathR * Math.cos(ph), y, sheathR * Math.sin(ph))); }
+      lowerSheathGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), new THREE.LineBasicMaterial({ color: SHEATH_COLOR, transparent: true, opacity: 0.35 })));
+    }
+    const nStreams = 6; const streamTurns = 0.5;
+    for (let i = 0; i < nStreams; i++) {
+      const phaseOffset = (i / nStreams) * Math.PI * 2; const pts = []; const nPts = 50;
+      for (let k = 0; k < nPts; k++) { const t = k / (nPts - 1); pts.push(new THREE.Vector3(sheathR * Math.cos(phaseOffset + streamTurns * Math.PI * 2 * t), sheathBottomY + t * sheathHeight, sheathR * Math.sin(phaseOffset + streamTurns * Math.PI * 2 * t))); }
+      if (pts.length >= 2) {
+        const curve = new THREE.CatmullRomCurve3(pts);
+        lowerSheathGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(16, pts.length * 2), 0.014, 8, false), new THREE.MeshStandardMaterial({ color: SHEATH_COLOR, emissive: SHEATH_EM, emissiveIntensity: 0.3, roughness: 0.6, metalness: 0.1, transparent: true, opacity: 0.55 })));
+      }
+      [0.25, 0.55, 0.85].forEach((tA) => { const idx = Math.floor(tA * (nPts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nPts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(lowerSheathGroup, pos, d, SHEATH_COLOR, 0.09); });
+    }
+  }
+
+  // ZONE 4
+  const zone4Group = new THREE.Group();
+  refs.zone4 = zone4Group;
+  scene.add(zone4Group);
+  {
+    const GOLD = 0x785c18; const GOLD_EM = 0x3d2a08; const GREEN = 0x3a8a4a; const GREEN_EM = 0x1e4a24; const GREEN_ARROW = 0x4caa5e;
+    const makeTubeTransparent = (points, color, emissive, tubeRadius, opacity) => {
+      if (points.length < 2) return null;
+      const curve = new THREE.CatmullRomCurve3(points);
+      const geom = new THREE.TubeGeometry(curve, Math.max(16, points.length * 2), tubeRadius, 8, false);
+      const mat = new THREE.MeshStandardMaterial({ color, emissive: emissive !== undefined ? emissive : color, emissiveIntensity: 0.35, roughness: 0.6, metalness: 0.1, transparent: true, opacity, depthWrite: false });
+      return new THREE.Mesh(geom, mat);
+    };
+    const nMacro = 16;
+    for (let i = 0; i < nMacro; i++) {
+      const phi = (i / nMacro) * Math.PI * 2; const pts = []; const nPts = 40;
+      const bottomY = thresh2Top; const topYMacro = upperStagY + 0.05;
+      for (let k = 0; k < nPts; k++) {
+        const t = k / (nPts - 1); const y = bottomY + (topYMacro - bottomY) * t;
+        const dy = y - bubbleCenterY; const bubbleR = bubbleHalfWidth * Math.sqrt(Math.max(0, 1 - (dy / bubbleHalfHeight) ** 2));
+        const r = Math.abs(dy) < bubbleHalfHeight ? Math.max(bubbleR + 0.03, columnRadius * 0.2) : columnRadius * 0.8;
+        pts.push(new THREE.Vector3(r * Math.cos(phi + t * 0.5), y, r * Math.sin(phi + t * 0.5)));
+      }
+      const tube = makeTubeTransparent(pts, GOLD, GOLD_EM, 0.02, 0.55);
+      if (tube) zone4Group.add(tube);
+      [0.2, 0.45, 0.68, 0.88].forEach((tA) => { const idx = Math.floor(tA * (nPts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nPts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(zone4Group, pos, d, GOLD, 0.12); });
+    }
+    const nMicro = 12;
+    for (let i = 0; i < nMicro; i++) {
+      const phi = (i / nMicro) * Math.PI * 2; const pts = []; const nPts = 60;
+      for (let k = 0; k < nPts; k++) {
+        const t = k / (nPts - 1); const loopAngle = t * Math.PI * 2;
+        const ringCenterR = bubbleHalfWidth * 0.55; const ringRadial = bubbleHalfWidth * 0.50; const ringVertical = bubbleHalfHeight * bubbleRingVerticalFactor;
+        pts.push(new THREE.Vector3((ringCenterR + ringRadial * Math.cos(loopAngle + Math.PI)) * Math.cos(phi), bubbleCenterY + ringVertical * Math.sin(loopAngle + Math.PI), (ringCenterR + ringRadial * Math.cos(loopAngle + Math.PI)) * Math.sin(phi)));
+      }
+      const tube = makeTubeTransparent(pts, GREEN, GREEN_EM, 0.016, 0.55);
+      if (tube) zone4Group.add(tube);
+      [0.1, 0.35, 0.6, 0.85].forEach((tA) => { const idx = Math.floor(tA * (nPts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nPts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(zone4Group, pos, d, GREEN_ARROW, 0.09); });
+    }
+    const stagGeom = new THREE.SphereGeometry(0.06, 24, 16);
+    const stagMat = new THREE.MeshStandardMaterial({ color: 0xfff0c0, emissive: 0xffd87a, emissiveIntensity: 0.8, roughness: 0.3 });
+    const lowerStag = new THREE.Mesh(stagGeom, stagMat); lowerStag.position.set(0, lowerStagY, 0); zone4Group.add(lowerStag);
+    const upperStag = new THREE.Mesh(stagGeom, stagMat); upperStag.position.set(0, upperStagY, 0); zone4Group.add(upperStag);
+    { const coreGeom = new THREE.SphereGeometry(0.075, 24, 18);
+      const core = new THREE.Mesh(coreGeom, new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.4, roughness: 0.2 }));
+      core.position.set(0, bubbleCenterY, 0); zone4Group.add(core);
+      const halo = new THREE.Mesh(new THREE.SphereGeometry(0.18, 24, 18), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff8e0, emissiveIntensity: 0.7, transparent: true, opacity: 0.30, depthWrite: false }));
+      halo.position.set(0, bubbleCenterY, 0); zone4Group.add(halo);
+    }
+    [lowerStagY, upperStagY].forEach((y) => {
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.08, 0.16, 32), new THREE.MeshBasicMaterial({ color: 0xffd87a, transparent: true, opacity: 0.45, side: THREE.DoubleSide }));
+      ring.rotation.x = Math.PI / 2; ring.position.set(0, y, 0); zone4Group.add(ring);
+    });
+    const envGroup = new THREE.Group(); refs.bubbleEnvelope = envGroup;
+    { const nRings = 24; const nPhi = 36; const vertices = []; const indices = [];
+      for (let j = 0; j <= nRings; j++) { const t = j / nRings; const yLocal = -1 + 2 * t; const y = bubbleCenterY + yLocal * bubbleHalfHeight; const r = bubbleHalfWidth * Math.sqrt(Math.max(0, 1 - yLocal * yLocal)); for (let i = 0; i <= nPhi; i++) { const ph = (i / nPhi) * Math.PI * 2; vertices.push(r * Math.cos(ph), y, r * Math.sin(ph)); } }
+      for (let j = 0; j < nRings; j++) { for (let i = 0; i < nPhi; i++) { const a = j * (nPhi + 1) + i; const b = a + 1; const c = a + (nPhi + 1); const d = c + 1; indices.push(a, b, d); indices.push(a, d, c); } }
+      const envGeom = new THREE.BufferGeometry(); envGeom.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3)); envGeom.setIndex(indices); envGeom.computeVertexNormals();
+      envGroup.add(new THREE.Mesh(envGeom, new THREE.MeshStandardMaterial({ color: 0xa8822c, transparent: true, opacity: 0.10, side: THREE.DoubleSide, depthWrite: false })));
+    }
+    scene.add(envGroup);
+  }
+
+  // MERKABA
+  const merkabaGroup = new THREE.Group(); refs.merkaba = merkabaGroup; scene.add(merkabaGroup);
+  { const tetHeight = 1.05; const tetBaseR = 0.78; const halfH = tetHeight / 2;
+    const makeTet = (apex, baseY, baseR, color, emissive) => {
+      const tet = new THREE.Group(); const v0 = apex;
+      const v1 = new THREE.Vector3(baseR, baseY, 0); const v2 = new THREE.Vector3(-baseR * 0.5, baseY, baseR * 0.866); const v3 = new THREE.Vector3(-baseR * 0.5, baseY, -baseR * 0.866);
+      [[v0,v1],[v0,v2],[v0,v3],[v1,v2],[v2,v3],[v3,v1]].forEach(([a,b]) => {
+        const len = a.distanceTo(b); const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, len, 8), new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity: 0.3, roughness: 0.5 }));
+        const mid = a.clone().add(b).multiplyScalar(0.5); mesh.position.copy(mid); mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), b.clone().sub(a).normalize()); tet.add(mesh);
+      });
+      [v0,v1,v2,v3].forEach(v => { const sph = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity: 0.4, roughness: 0.5 })); sph.position.copy(v); tet.add(sph); });
+      return tet;
+    };
+    merkabaGroup.add(makeTet(new THREE.Vector3(0, bubbleCenterY + halfH, 0), bubbleCenterY - halfH, tetBaseR, 0x1a0f02, 0x1a0f02));
+    merkabaGroup.add(makeTet(new THREE.Vector3(0, bubbleCenterY - halfH, 0), bubbleCenterY + halfH, tetBaseR, 0x062e14, 0x062e14));
+  }
+
+  // THRESHOLD 3
+  const threshold3Group = new THREE.Group(); refs.threshold3 = threshold3Group; scene.add(threshold3Group);
+  {
+    threshold3Group.add(new THREE.Mesh(new THREE.CylinderGeometry(columnRadius * 0.14, columnRadius * 0.20, threshold3Top - threshold3Base, 24, 1, true), new THREE.MeshStandardMaterial({ color: 0x3d2a08, transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false })));
+    const c = new THREE.Mesh(); c.position.set(0, (threshold3Base + threshold3Top) / 2, 0); threshold3Group.children[0].position.copy(c.position);
+    const nT3 = 12;
+    for (let i = 0; i < nT3; i++) {
+      const phi0 = (i / nT3) * Math.PI * 2; const baseR = columnRadius * (0.35 + 0.45 * (i % 2 === 0 ? 1 : 0.7)); const pts = []; const nPts = 40;
+      for (let k = 0; k < nPts; k++) { const t = k / (nPts - 1); const y = threshold3Base + (threshold3Top - threshold3Base) * t; const wobbleAmp = 0.04 + 0.08 * t; const wobblePhi = Math.sin(t * Math.PI * 2.5 + phi0 * 0.5) * wobbleAmp; const topKickR = t > 0.75 ? (t - 0.75) * 0.15 : 0; const phi = phi0 + wobblePhi; const r = baseR + topKickR * Math.cos(phi0 * 2); const rWobble = 0.02 * Math.sin(t * Math.PI * 3 + phi0); pts.push(new THREE.Vector3(Math.max(0.1, r + rWobble) * Math.cos(phi), y, Math.max(0.1, r + rWobble) * Math.sin(phi))); }
+      let color = 0x785c18; let em = 0x3d2a08;
+      if (i % 4 === 0) { color = 0x8a552e; em = 0x4a2d14; } else if (i % 4 === 2) { color = 0x6a4a68; em = 0x3a2638; }
+      const tube = makeTube(pts, color, em, 0.015); if (tube) threshold3Group.add(tube);
+      [0.3, 0.6, 0.9].forEach((tA) => { const idx = Math.floor(tA * (nPts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nPts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(threshold3Group, pos, d, color, 0.10); });
+    }
+    for (let i = 0; i < 4; i++) { const phi0 = (i / 4) * Math.PI * 2; const r = columnRadius * 0.12; const pts = []; const yStart = threshold3Base + (threshold3Top - threshold3Base) * 0.15; const yEnd = threshold3Base + (threshold3Top - threshold3Base) * 0.80; for (let k = 0; k < 20; k++) { const t = k / 19; pts.push(new THREE.Vector3(r * Math.cos(phi0), yStart + (yEnd - yStart) * t, r * Math.sin(phi0))); } const tube = makeTube(pts, 0x5a4a18, 0x2e2008, 0.011); if (tube) threshold3Group.add(tube); const mid = pts[10]; const next = pts[11]; const d = next.clone().sub(mid); if (d.length() > 1e-5) addArrow(threshold3Group, mid, d, 0x5a4a18, 0.07); }
+  }
+
+  // ZONE 5
+  const zone5Group = new THREE.Group(); refs.zone5 = zone5Group; scene.add(zone5Group);
+  const N_STRANDS = 24; const spectrum = [];
+  const hslToHex = (h, s, l) => { const c = (1 - Math.abs(2 * l - 1)) * s; const hp = h * 6; const x = c * (1 - Math.abs((hp % 2) - 1)); let r1 = 0, g1 = 0, b1 = 0; if (hp < 1) { r1 = c; g1 = x; } else if (hp < 2) { r1 = x; g1 = c; } else if (hp < 3) { g1 = c; b1 = x; } else if (hp < 4) { g1 = x; b1 = c; } else if (hp < 5) { r1 = x; b1 = c; } else { r1 = c; b1 = x; } const m = l - c / 2; return (Math.round((r1 + m) * 255) << 16) | (Math.round((g1 + m) * 255) << 8) | Math.round((b1 + m) * 255); };
+  const hueAt = (i) => { if (i < 4) return (i / 4) * 0.17; if (i < 7) return 0.17 + ((i - 4) / 3) * 0.16; if (i < 19) return 0.50 + ((i - 7) / 12) * 0.20; return 0.70 + ((i - 19) / 5) * 0.13; };
+  for (let s = 0; s < N_STRANDS; s++) { const hue = hueAt(s); const isBlueBand = hue >= 0.50 && hue <= 0.72; spectrum.push({ color: hslToHex(hue, isBlueBand ? 0.95 : 0.82, isBlueBand ? 0.55 : 0.48), em: hslToHex(hue, isBlueBand ? 0.95 : 0.82, 0.24) }); }
+  const innerR = columnRadius * 0.25; const outerR = columnRadius * 0.65; const strandTurns = 1.0; const phiStep = (Math.PI * 2) / N_STRANDS;
+  const strandEndState = [];
+  { const nStrandPts = 90; const strandTubeRadius = 0.011;
+    for (let s = 0; s < N_STRANDS; s++) { const { color, em } = spectrum[s]; const sr = innerR + (outerR - innerR) * (s / (N_STRANDS - 1)); const phi0 = s * phiStep; const pts = [];
+      for (let k = 0; k < nStrandPts; k++) { const t = k / (nStrandPts - 1); const y = zone5Base + t * zone5Height; const phi = phi0 + strandTurns * Math.PI * 2 * t; const r = zone5StrandRadiusAt(sr, y); pts.push(new THREE.Vector3(r * Math.cos(phi), y, r * Math.sin(phi))); }
+      const tube = makeTube(pts, color, em, strandTubeRadius); if (tube) zone5Group.add(tube);
+      { const idx = Math.floor(0.55 * (nStrandPts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nStrandPts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(zone5Group, pos, d, color, 0.08); }
+      strandEndState.push({ endPhi: phi0 + strandTurns * Math.PI * 2, radius: sr * zone5TopR, color, em });
+    }
+    const nAmbient = 6; const ambientR = columnRadius * 0.78; const AMBIENT_COLOR = 0x4a6ae0; const AMBIENT_EM = 0x2848a8; const ambientEndStates = [];
+    for (let i = 0; i < nAmbient; i++) { const phaseOffset = (i / nAmbient) * Math.PI * 2; const pts = []; const nPts = 50;
+      for (let k = 0; k < nPts; k++) { const t = k / (nPts - 1); const y = zone5Base + t * zone5Height; const phi = phaseOffset + strandTurns * Math.PI * 2 * t; const r = zone5StrandRadiusAt(ambientR, y); pts.push(new THREE.Vector3(r * Math.cos(phi), y, r * Math.sin(phi))); }
+      if (pts.length >= 2) { const curve = new THREE.CatmullRomCurve3(pts); zone5Group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(16, pts.length * 2), 0.014, 8, false), new THREE.MeshStandardMaterial({ color: AMBIENT_COLOR, emissive: AMBIENT_EM, emissiveIntensity: 0.3, roughness: 0.6, metalness: 0.1, transparent: true, opacity: 0.55 }))); }
+      [0.25, 0.55, 0.85].forEach((tA) => { const idx = Math.floor(tA * (nPts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nPts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(zone5Group, pos, d, AMBIENT_COLOR, 0.09); });
+      ambientEndStates.push({ endPhi: phaseOffset + strandTurns * Math.PI * 2, radius: ambientR * zone5TopR });
+    }
+    strandEndState._ambient = ambientEndStates; strandEndState._ambientColor = AMBIENT_COLOR; strandEndState._ambientEm = AMBIENT_EM;
+  }
+
+  // THRESHOLD 4
+  const threshold4Group = new THREE.Group(); refs.threshold4 = threshold4Group; scene.add(threshold4Group);
+  { const ringR = columnRadius * 0.82;
+    [t4Base, t4Top].forEach((y) => { const ringPts = []; for (let k = 0; k <= 64; k++) { const ph = (k / 64) * Math.PI * 2; ringPts.push(new THREE.Vector3(ringR * Math.cos(ph), y, ringR * Math.sin(ph))); } threshold4Group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), new THREE.LineBasicMaterial({ color: 0x9a7a4a, transparent: true, opacity: 0.55 }))); });
+    const MID_GRAY = 0x7a7a7a; const nT4Pts = 60; const baseTubeRadius = 0.011;
+    const fadingStrandIndices = new Set(); for (let s = 0; s < strandEndState.length; s += 3) fadingStrandIndices.add(s);
+    for (let s = 0; s < strandEndState.length; s++) { const { endPhi, radius, color, em } = strandEndState[s]; const pts = []; const nominalPitchRate = strandTurns * Math.PI * 2 / zone5Height; let phi = endPhi; let prevY = t4Base;
+      for (let k = 0; k < nT4Pts; k++) { const tLocal = k / (nT4Pts - 1); const y = t4Base + t4Height * tLocal; const pitchFactor = 1.0 - tLocal * 0.7; if (k > 0) { phi += nominalPitchRate * pitchFactor * (y - prevY); } const rWobble = 0.08 * Math.sin(tLocal * Math.PI * 5 + s * 1.3) + 0.05 * Math.sin(tLocal * Math.PI * 11 + s * 2.7); pts.push(new THREE.Vector3(Math.max(0.1, radius + rWobble) * Math.cos(phi), y, Math.max(0.1, radius + rWobble) * Math.sin(phi))); prevY = y; }
+      const splitIdx = Math.floor(nT4Pts * 0.55);
+      const lowerTube = makeTube(pts.slice(0, splitIdx + 1), lerpColor(color, MID_GRAY, 0.22), lerpColor(em, MID_GRAY, 0.22), baseTubeRadius); if (lowerTube) threshold4Group.add(lowerTube);
+      const upperRadius = fadingStrandIndices.has(s) ? baseTubeRadius * 0.45 : baseTubeRadius * 0.85;
+      const upperTube = makeTube(pts.slice(splitIdx), lerpColor(color, MID_GRAY, 0.55), lerpColor(em, MID_GRAY, 0.55), upperRadius); if (upperTube) { if (fadingStrandIndices.has(s)) { upperTube.material.transparent = true; upperTube.material.opacity = 0.55; } threshold4Group.add(upperTube); }
+      const arrowTs = fadingStrandIndices.has(s) ? [0.2, 0.5] : [0.2, 0.5, 0.8];
+      arrowTs.forEach((tA) => { const idx = Math.floor(tA * (nT4Pts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nT4Pts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(threshold4Group, pos, d, lerpColor(color, MID_GRAY, tA < 0.55 ? 0.22 : 0.55), 0.11); });
+    }
+    const ambientEndStates = strandEndState._ambient; const AMBIENT_COLOR = strandEndState._ambientColor; const AMBIENT_EM = strandEndState._ambientEm;
+    for (let i = 0; i < ambientEndStates.length; i++) { const { endPhi, radius } = ambientEndStates[i]; const pts = []; const nPts = 40; const nominalPitchRate = strandTurns * Math.PI * 2 / zone5Height; let phi = endPhi; let prevY = t4Base;
+      for (let k = 0; k < nPts; k++) { const tLocal = k / (nPts - 1); const y = t4Base + t4Height * tLocal; if (k > 0) { phi += nominalPitchRate * (1.0 - tLocal * 0.7) * (y - prevY); } const rWobble = 0.03 * Math.sin(tLocal * Math.PI * 6 + i * 1.7) + 0.02 * Math.sin(tLocal * Math.PI * 13 + i * 3.1); pts.push(new THREE.Vector3(Math.max(0.1, radius + rWobble) * Math.cos(phi), y, Math.max(0.1, radius + rWobble) * Math.sin(phi))); prevY = y; }
+      if (pts.length >= 2) { const curve = new THREE.CatmullRomCurve3(pts); const fadedColor = lerpColor(AMBIENT_COLOR, MID_GRAY, 0.35); const fadedEm = lerpColor(AMBIENT_EM, MID_GRAY, 0.35); threshold4Group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(16, pts.length * 2), 0.014, 8, false), new THREE.MeshStandardMaterial({ color: fadedColor, emissive: fadedEm, emissiveIntensity: 0.3, roughness: 0.6, metalness: 0.1, transparent: true, opacity: 0.40 }))); }
+      [0.35, 0.75].forEach((tA) => { const idx = Math.floor(tA * (nPts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nPts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(threshold4Group, pos, d, lerpColor(AMBIENT_COLOR, MID_GRAY, 0.35), 0.08); });
+    }
+  }
+
+  // ZONE 6
+  const zone6Group = new THREE.Group(); refs.zone6 = zone6Group; scene.add(zone6Group);
+  { const zone5Turns = 1.5;
+    const zone5Palette = [{ color: 0xc0261e, em: 0x5a0f0c }, { color: 0xd4342e, em: 0x6a1a14 }, { color: 0xe04438, em: 0x7a1e18 }];
+    const zone5Radii = [0.35, 0.42, 0.50]; const zone5PhaseSeeds = [0.0, 2.094, 4.189]; const nZ5Pts = 100; const strandTubeRadius = 0.022;
+    for (let s = 0; s < 3; s++) { const { color, em } = zone5Palette[s]; const sr = columnRadius * zone5Radii[s]; const phi0 = zone5PhaseSeeds[s]; const pts = [];
+      for (let k = 0; k < nZ5Pts; k++) { const t = k / (nZ5Pts - 1); pts.push(new THREE.Vector3(sr * Math.cos(phi0 + zone5Turns * Math.PI * 2 * t), zone6Base + t * zone6Height, sr * Math.sin(phi0 + zone5Turns * Math.PI * 2 * t))); }
+      const tube = makeTube(pts, color, em, strandTubeRadius); if (tube) zone6Group.add(tube);
+      [0.15, 0.40, 0.65, 0.88].forEach((tA) => { const idx = Math.floor(tA * (nZ5Pts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nZ5Pts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(zone6Group, pos, d, color, 0.13); });
+    }
+    const AMBIENT_COLOR = 0x1a3a8c; const AMBIENT_EM = 0x0a1a4a; const nAmbient = 6; const ambientR = columnRadius * 0.78;
+    for (let i = 0; i < nAmbient; i++) { const phaseOffset = (i / nAmbient) * Math.PI * 2; const pts = []; const nPts = 60;
+      for (let k = 0; k < nPts; k++) { const t = k / (nPts - 1); pts.push(new THREE.Vector3(ambientR * Math.cos(phaseOffset + zone5Turns * Math.PI * 2 * t), zone6Base + t * zone6Height, ambientR * Math.sin(phaseOffset + zone5Turns * Math.PI * 2 * t))); }
+      if (pts.length >= 2) { const curve = new THREE.CatmullRomCurve3(pts); zone6Group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(16, pts.length * 2), 0.014, 8, false), new THREE.MeshStandardMaterial({ color: AMBIENT_COLOR, emissive: AMBIENT_EM, emissiveIntensity: 0.3, roughness: 0.6, metalness: 0.1, transparent: true, opacity: 0.55 }))); }
+      [0.25, 0.55, 0.85].forEach((tA) => { const idx = Math.floor(tA * (nPts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nPts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(zone6Group, pos, d, AMBIENT_COLOR, 0.09); });
+    }
+  }
+
+  // THRESHOLD 5
+  const threshold5Group = new THREE.Group(); refs.threshold5 = threshold5Group; scene.add(threshold5Group);
+  { const t5Palette = [0x8a2e28, 0x9a4a3a, 0x6a5a48, 0x5a5448, 0x4a4a4a, 0x6a3a4a, 0x5a4668];
+    const t5Pick = () => t5Palette[Math.floor(Math.random() * t5Palette.length)];
+    const clampR = (pt, maxR) => { const r = Math.sqrt(pt.x * pt.x + pt.z * pt.z); if (r > maxR) { const s = maxR / r; pt.x *= s; pt.z *= s; } return pt; };
+    const maxR = columnRadius * 0.90;
+    for (let i = 0; i < 55; i++) { const startR = Math.random() * maxR * 0.85; const startPhi = Math.random() * Math.PI * 2; const startY = t5Base + Math.random() * t5Height; const len1 = 0.10 + Math.random() * 0.14; const len2 = 0.10 + Math.random() * 0.14; const a1 = Math.random() * Math.PI * 2; const a2 = a1 + (Math.random() - 0.5) * Math.PI * 1.3; const p0 = new THREE.Vector3(startR * Math.cos(startPhi), startY, startR * Math.sin(startPhi)); const p1 = new THREE.Vector3(p0.x + Math.cos(a1) * len1, p0.y + (Math.random() - 0.5) * 0.08, p0.z + Math.sin(a1) * len1); const p2 = new THREE.Vector3(p1.x + Math.cos(a2) * len2, p1.y + (Math.random() - 0.5) * 0.08, p1.z + Math.sin(a2) * len2); [p0,p1,p2].forEach(p => clampR(p, maxR)); const tube = makeTube([p0,p1,p2], t5Pick(), t5Pick(), 0.010); if (tube) threshold5Group.add(tube); }
+    for (let i = 0; i < 85; i++) { const startR = Math.random() * maxR * 0.9; const startPhi = Math.random() * Math.PI * 2; const startY = t5Base + Math.random() * t5Height; const a = Math.random() * Math.PI * 2; const len = 0.06 + Math.random() * 0.10; const p0 = new THREE.Vector3(startR * Math.cos(startPhi), startY, startR * Math.sin(startPhi)); const p1 = new THREE.Vector3(p0.x + Math.cos(a) * len, p0.y + (Math.random() - 0.5) * 0.06, p0.z + Math.sin(a) * len); clampR(p0, maxR); clampR(p1, maxR); const tube = makeTube([p0,p1], t5Pick(), t5Pick(), 0.009); if (tube) threshold5Group.add(tube); }
+    for (let i = 0; i < 120; i++) { const startR = Math.random() * maxR * 0.9; const startPhi = Math.random() * Math.PI * 2; const startY = t5Base + Math.random() * t5Height; const a = Math.random() * Math.PI * 2; const len = 0.03 + Math.random() * 0.04; const p0 = new THREE.Vector3(startR * Math.cos(startPhi), startY, startR * Math.sin(startPhi)); const p1 = new THREE.Vector3(p0.x + Math.cos(a) * len, p0.y, p0.z + Math.sin(a) * len); clampR(p0, maxR); clampR(p1, maxR); const tube = makeTube([p0,p1], t5Pick(), t5Pick(), 0.007); if (tube) threshold5Group.add(tube); }
+    for (let i = 0; i < 35; i++) { const cR = Math.random() * maxR * 0.75; const cPhi = Math.random() * Math.PI * 2; const cY = t5Base + Math.random() * t5Height; const center = new THREE.Vector3(cR * Math.cos(cPhi), cY, cR * Math.sin(cPhi)); const eddyRadius = 0.04 + Math.random() * 0.07; const loopFrac = 0.5 + Math.random() * 0.45; const tiltPhi = Math.random() * Math.PI * 2; const tiltTheta = Math.random() * Math.PI; const axis = new THREE.Vector3(Math.sin(tiltTheta) * Math.cos(tiltPhi), Math.cos(tiltTheta), Math.sin(tiltTheta) * Math.sin(tiltPhi)); const ref = Math.abs(axis.y) < 0.9 ? new THREE.Vector3(0,1,0) : new THREE.Vector3(1,0,0); const u = new THREE.Vector3().crossVectors(axis, ref).normalize(); const v = new THREE.Vector3().crossVectors(axis, u).normalize(); const nPts = 16; const loopPts = []; for (let k = 0; k <= nPts; k++) { const ang = (k / nPts) * loopFrac * Math.PI * 2; loopPts.push(clampR(center.clone().add(u.clone().multiplyScalar(eddyRadius * Math.cos(ang))).add(v.clone().multiplyScalar(eddyRadius * Math.sin(ang))), maxR)); } const tube = makeTube(loopPts, t5Pick(), t5Pick(), 0.008); if (tube) threshold5Group.add(tube); }
+    for (let i = 0; i < 16; i++) { const r = Math.random() * maxR * 0.80; const ph = Math.random() * Math.PI * 2; const y = t5Base + Math.random() * t5Height; const center = new THREE.Vector3(r * Math.cos(ph), y, r * Math.sin(ph)); const nBurst = 7; const burstPts = []; for (let k = 0; k < nBurst; k++) { const a = (k / nBurst) * Math.PI * 2 + Math.random() * 0.3; const L = 0.07 + Math.random() * 0.05; burstPts.push(center.x, center.y, center.z, center.x + Math.cos(a) * L, center.y + (Math.random() - 0.5) * 0.06, center.z + Math.sin(a) * L); } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(burstPts, 3)); threshold5Group.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: t5Pick(), transparent: true, opacity: 0.7 }))); }
+  }
+
+  // MBSCT DOORWAY
+  const mbsctGroup = new THREE.Group(); refs.mbsct = mbsctGroup; scene.add(mbsctGroup);
+  { const t5Mid = (t5Base + t5Top) / 2; const portalHalfHeight = 0.50; const portalHalfWidth = 0.34; const PORTAL_GOLD = 0xb89030; const PORTAL_INDIGO = 0x6a4a9c; const PORTAL_VIOLET = 0x9c6ad4;
+    const buildArchPts = (sideSign) => { const pts = []; for (let k = 0; k <= 36; k++) { const tt = k / 36; const angle = -Math.PI / 2 + tt * Math.PI; pts.push(new THREE.Vector3(sideSign * portalHalfWidth * Math.cos(angle), t5Mid + portalHalfHeight * Math.sin(angle), 0)); } return pts; };
+    [+1, -1].forEach((sign) => { const pts = buildArchPts(sign); const curve = new THREE.CatmullRomCurve3(pts); mbsctGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 72, 0.022, 10, false), new THREE.MeshStandardMaterial({ color: PORTAL_GOLD, emissive: PORTAL_INDIGO, emissiveIntensity: 0.55, roughness: 0.4, metalness: 0.25 }))); });
+    [+1, -1].forEach((sign) => { const pts = []; for (let k = 0; k <= 36; k++) { const tt = k / 36; const angle = -Math.PI / 2 + tt * Math.PI; pts.push(new THREE.Vector3(0, t5Mid + portalHalfHeight * Math.sin(angle), sign * portalHalfWidth * Math.cos(angle))); } const curve = new THREE.CatmullRomCurve3(pts); mbsctGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 72, 0.022, 10, false), new THREE.MeshStandardMaterial({ color: PORTAL_GOLD, emissive: PORTAL_VIOLET, emissiveIntensity: 0.45, roughness: 0.4, metalness: 0.25 }))); });
+    const pinchGeom = new THREE.SphereGeometry(0.05, 20, 14); const pinchMat = new THREE.MeshStandardMaterial({ color: 0xfff0c0, emissive: 0xc8a050, emissiveIntensity: 1.1, roughness: 0.3 });
+    [t5Mid - portalHalfHeight, t5Mid + portalHalfHeight].forEach((py) => { const m = new THREE.Mesh(pinchGeom, pinchMat); m.position.set(0, py, 0); mbsctGroup.add(m); });
+    [0, Math.PI / 2].forEach((rotY) => { const ellipseShape = new THREE.Shape(); for (let k = 0; k <= 64; k++) { const a = (k / 64) * Math.PI * 2; const x = portalHalfWidth * Math.cos(a); const y = portalHalfHeight * Math.sin(a); if (k === 0) ellipseShape.moveTo(x, y); else ellipseShape.lineTo(x, y); } const dGeom = new THREE.ShapeGeometry(ellipseShape); const disk = new THREE.Mesh(dGeom, new THREE.MeshStandardMaterial({ color: 0xc0a0e8, emissive: 0x6a4a9c, emissiveIntensity: 0.35, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false })); disk.position.set(0, t5Mid, 0); disk.rotation.y = rotY; mbsctGroup.add(disk); });
+  }
+
+  // ZONE 7
+  const zone7Group = new THREE.Group(); refs.zone7 = zone7Group; scene.add(zone7Group);
+  { const INDIGO = 0x8844a8; const INDIGO_EM = 0x4a1e6a; const INDIGO_LINE = 0xa868c8;
+    const baseR = columnRadius * 0.78; const topR = columnRadius * 0.32;
+    const radiusAt = (y) => baseR + (topR - baseR) * ((y - zone7Base) / zone7Height);
+    { const nRings = 5; for (let j = 0; j < nRings; j++) { const t = j / (nRings - 1); const y = zone7Base + t * zone7Height; const r = radiusAt(y); const ringPts = []; for (let k = 0; k <= 48; k++) { const ph = (k / 48) * Math.PI * 2; ringPts.push(new THREE.Vector3(r * Math.cos(ph), y, r * Math.sin(ph))); } zone7Group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), new THREE.LineBasicMaterial({ color: INDIGO_LINE, transparent: true, opacity: 0.35 + 0.25 * t }))); } }
+    { const nMeridians = 8; for (let i = 0; i < nMeridians; i++) { const phi = (i / nMeridians) * Math.PI * 2; const mpts = []; const nMpts = 20; for (let k = 0; k < nMpts; k++) { const t = k / (nMpts - 1); const y = zone7Base + t * zone7Height; const r = radiusAt(y); mpts.push(new THREE.Vector3(r * Math.cos(phi), y, r * Math.sin(phi))); } zone7Group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(mpts), new THREE.LineBasicMaterial({ color: INDIGO_LINE, transparent: true, opacity: 0.30 }))); } }
+    const residualTurns = 0.2; const nInterior = 9;
+    for (let i = 0; i < nInterior; i++) { const phi0 = (i / nInterior) * Math.PI * 2; const startRadiusFactor = 0.25 + 0.50 * (i / (nInterior - 1)); const pts = []; const nPts = 30; for (let k = 0; k < nPts; k++) { const t = k / (nPts - 1); const y = zone7Base + t * zone7Height; const r = radiusAt(y) * startRadiusFactor; pts.push(new THREE.Vector3(r * Math.cos(phi0 + residualTurns * Math.PI * 2 * t), y, r * Math.sin(phi0 + residualTurns * Math.PI * 2 * t))); } const tube = makeTube(pts, INDIGO, INDIGO_EM, 0.017); if (tube) zone7Group.add(tube); [0.2, 0.55, 0.85].forEach((tA) => { const idx = Math.floor(tA * (nPts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nPts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(zone7Group, pos, d, INDIGO, 0.10); }); }
+    { const nAmbient = 6; for (let i = 0; i < nAmbient; i++) { const phaseOffset = (i / nAmbient) * Math.PI * 2; const pts = []; const nPts = 30; for (let k = 0; k < nPts; k++) { const t = k / (nPts - 1); const y = zone7Base + t * zone7Height; const r = radiusAt(y); pts.push(new THREE.Vector3(r * Math.cos(phaseOffset + 0.2 * Math.PI * 2 * t), y, r * Math.sin(phaseOffset + 0.2 * Math.PI * 2 * t))); } const tube = makeTube(pts, INDIGO, INDIGO_EM, 0.014); if (tube) zone7Group.add(tube); [0.3, 0.7].forEach((tA) => { const idx = Math.floor(tA * (nPts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nPts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(zone7Group, pos, d, INDIGO, 0.09); }); } }
+    { const RED_RAY = 0xd4342e; const RED_RAY_EM = 0x6a1a14; const RED_RAY_BRIGHT = 0xe04438;
+      const N_STRANDS7 = 16; const strandPalette = [{ color: 0xc0261e, em: 0x5a0f0c }, { color: 0xd4342e, em: 0x6a1a14 }, { color: 0xe04438, em: 0x7a1e18 }, { color: 0x9a1a18, em: 0x4a0a08 }, { color: 0xea5048, em: 0x8a2820 }];
+      const totalTurns = 2.5; const bundleRfactor = 0.20; const strandTubeR = 0.028; const nStrandPts = 80;
+      for (let s = 0; s < N_STRANDS7; s++) { const { color, em } = strandPalette[s % strandPalette.length]; const phaseOffset = (s / N_STRANDS7) * Math.PI * 2; const pts = []; for (let k = 0; k < nStrandPts; k++) { const t = k / (nStrandPts - 1); const y = zone7Base + t * zone7Height; const colR = radiusAt(y); const r = colR * bundleRfactor; pts.push(new THREE.Vector3(r * Math.cos(phaseOffset + totalTurns * Math.PI * 2 * t), y, r * Math.sin(phaseOffset + totalTurns * Math.PI * 2 * t))); } const curve = new THREE.CatmullRomCurve3(pts); zone7Group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, nStrandPts * 2, strandTubeR, 10, false), new THREE.MeshStandardMaterial({ color, emissive: em, emissiveIntensity: 0.40, roughness: 0.6, metalness: 0.1 }))); [0.30, 0.75].forEach((tA) => { const idx = Math.floor(tA * (nStrandPts - 1)); const pos = pts[idx]; const next = pts[Math.min(idx + 1, nStrandPts - 1)]; const d = next.clone().sub(pos); if (d.length() > 1e-5) addArrow(zone7Group, pos.clone(), d, color, 0.08); }); }
+      { const emit = new THREE.Mesh(new THREE.SphereGeometry(0.10, 18, 12), new THREE.MeshStandardMaterial({ color: RED_RAY_BRIGHT, emissive: RED_RAY, emissiveIntensity: 0.65, transparent: true, opacity: 0.85, roughness: 0.35 })); emit.position.set(0, zone7Base + 0.04, 0); zone7Group.add(emit); }
+    }
+    { const terminalR = topR * 0.7; const ringPts = []; for (let k = 0; k <= 32; k++) { const ph = (k / 32) * Math.PI * 2; ringPts.push(new THREE.Vector3(terminalR * Math.cos(ph), zone7Top, terminalR * Math.sin(ph))); } zone7Group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), new THREE.LineBasicMaterial({ color: INDIGO_LINE, transparent: true, opacity: 0.45 }))); }
+  }
+
+  // THRESHOLD 6
+  const threshold6Group = new THREE.Group(); refs.threshold6 = threshold6Group; scene.add(threshold6Group);
+  { const baseRdark = columnRadius * 0.28; const topRdark = columnRadius * 0.40; const nLayers = 22;
+    const jitter = (i) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+    for (let layer = 0; layer < nLayers; layer++) { const t = layer / (nLayers - 1); const y = t6Base + t * t6Height; const rOuter = baseRdark + (topRdark - baseRdark) * t; const opacity = 0.10 + 0.18 * Math.sin(t * Math.PI) + (jitter(layer) - 0.5) * 0.06;
+      { const coreR = rOuter * 0.55; const seg = 32; const verts = [0, 0, 0]; for (let k = 0; k <= seg; k++) { const ph = (k / seg) * Math.PI * 2; verts.push(coreR * Math.cos(ph), 0, coreR * Math.sin(ph)); } const idx = []; for (let k = 0; k < seg; k++) idx.push(0, k + 1, k + 2); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3)); g.setIndex(idx); g.computeVertexNormals(); const disk = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x080510, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false })); disk.position.set(0, y, 0); threshold6Group.add(disk); }
+      { const haloR = rOuter * 1.05; const seg = 32; const verts = [0, 0, 0]; for (let k = 0; k <= seg; k++) { const ph = (k / seg) * Math.PI * 2; verts.push(haloR * Math.cos(ph), 0, haloR * Math.sin(ph)); } const idx = []; for (let k = 0; k < seg; k++) idx.push(0, k + 1, k + 2); const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3)); g.setIndex(idx); g.computeVertexNormals(); const disk = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x0a0614, transparent: true, opacity: opacity * 0.35, side: THREE.DoubleSide, depthWrite: false })); disk.position.set(0, y, 0); threshold6Group.add(disk); }
+    }
+    // (Dark blob spheres formerly scattered through the silence band
+    // have been removed — the stack of dark disks alone carries the
+    // band's character without speckling.)
+    { const apexMarker = new THREE.Mesh(new THREE.SphereGeometry(0.05, 24, 16), new THREE.MeshStandardMaterial({ color: 0xd8a850, emissive: 0x8a5a18, emissiveIntensity: 0.55, roughness: 0.4 })); apexMarker.position.set(0, apexY, 0); threshold6Group.add(apexMarker); }
+    { const baseRingR = columnRadius * 0.36; const ringPtsBase = []; for (let k = 0; k <= 48; k++) { const ph = (k / 48) * Math.PI * 2; ringPtsBase.push(new THREE.Vector3(baseRingR * Math.cos(ph), t6Base, baseRingR * Math.sin(ph))); } threshold6Group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPtsBase), new THREE.LineBasicMaterial({ color: 0x8844a8, transparent: true, opacity: 0.30 }))); const topRingR = columnRadius * 0.20; const ringPtsTop = []; for (let k = 0; k <= 48; k++) { const ph = (k / 48) * Math.PI * 2; ringPtsTop.push(new THREE.Vector3(topRingR * Math.cos(ph), t6Top, topRingR * Math.sin(ph))); } threshold6Group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPtsTop), new THREE.LineBasicMaterial({ color: 0xc8862c, transparent: true, opacity: 0.30 }))); }
+  }
+
+  // ZONE 8
+  const zone8Group = new THREE.Group(); refs.zone8 = zone8Group; scene.add(zone8Group);
+  { const jetBaseY = apexY; const jetTopY = 20.0; const jetHeight = jetTopY - jetBaseY;
+    const jetProfile = (t) => { if (t < 0.04) { const s = t / 0.04; return 0.08 + (0.18 - 0.08) * Math.sqrt(s); } if (t < 0.95) { const s = (t - 0.04) / (0.95 - 0.04); return 0.18 + (0.78 - 0.18) * Math.sqrt(s); } return 0.78 * (1 - (t - 0.95) / 0.05); };
+    const buildJetMesh = (profileScale, color, emissive, emissiveIntensity, opacity, nRings, nPhi) => { const vertices = []; const indices = []; for (let j = 0; j <= nRings; j++) { const t = j / nRings; const y = jetBaseY + jetHeight * t; const r = jetProfile(t) * profileScale; for (let i = 0; i <= nPhi; i++) { const ph = (i / nPhi) * Math.PI * 2; vertices.push(r * Math.cos(ph), y, r * Math.sin(ph)); } } for (let j = 0; j < nRings; j++) { for (let i = 0; i < nPhi; i++) { const a = j * (nPhi + 1) + i; const b = a + 1; const c = a + (nPhi + 1); const d = c + 1; indices.push(a, b, d); indices.push(a, d, c); } } const geom = new THREE.BufferGeometry(); geom.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3)); geom.setIndex(indices); geom.computeVertexNormals(); return new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false })); };
+    zone8Group.add(buildJetMesh(1.6, 0xa04848, 0x6a2828, 0.55, 0.16, 60, 32));
+    zone8Group.add(buildJetMesh(1.0, 0x7a5a1c, 0x4a3812, 0.85, 0.42, 60, 36));
+    { const nRibbons = 3; const ribbonTurns = 1.5; const nPts = 120; const ribbonTubeRadius = 0.095; for (let rib = 0; rib < nRibbons; rib++) { const phaseOffset = (rib / nRibbons) * Math.PI * 2; const pts = []; for (let k = 0; k < nPts; k++) { const t = k / (nPts - 1); const y = jetBaseY + jetHeight * t; const r = jetProfile(t) * 1.02; pts.push(new THREE.Vector3(r * Math.cos(phaseOffset + ribbonTurns * Math.PI * 2 * t), y, r * Math.sin(phaseOffset + ribbonTurns * Math.PI * 2 * t))); } if (pts.length >= 2) { const curve = new THREE.CatmullRomCurve3(pts); zone8Group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, nPts * 2, ribbonTubeRadius, 10, false), new THREE.MeshStandardMaterial({ color: 0xb8862c, emissive: 0x6a4a14, emissiveIntensity: 1.2, transparent: true, opacity: 0.78, side: THREE.DoubleSide, depthWrite: false }))); } } }
+    { const nFilaments = 6; const filTurns = 2.1; const nPts = 80; for (let f = 0; f < nFilaments; f++) { const phaseOffset = (f / nFilaments) * Math.PI * 2 + (f * 0.23); const pts = []; for (let k = 0; k < nPts; k++) { const t = k / (nPts - 1); const y = jetBaseY + jetHeight * t; const wobble = 1 + 0.12 * Math.sin(t * Math.PI * 4 + f); const r = jetProfile(t) * 0.70 * wobble; pts.push(new THREE.Vector3(r * Math.cos(phaseOffset + filTurns * Math.PI * 2 * t), y, r * Math.sin(phaseOffset + filTurns * Math.PI * 2 * t))); } if (pts.length >= 2) { const curve = new THREE.CatmullRomCurve3(pts); zone8Group.add(new THREE.Mesh(new THREE.TubeGeometry(curve, nPts * 2, 0.022, 8, false), new THREE.MeshStandardMaterial({ color: 0x5a1818, emissive: 0x2a0a0a, emissiveIntensity: 0.95, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }))); } } }
+    { const axisR = 0.06; const nRings = 30; const nPhi = 16; const vertices = []; const indices = []; for (let j = 0; j <= nRings; j++) { const t = j / nRings; const y = jetBaseY + jetHeight * t; const r = t < 0.95 ? axisR : axisR * (1 - (t - 0.95) / 0.05); for (let i = 0; i <= nPhi; i++) { const ph = (i / nPhi) * Math.PI * 2; vertices.push(r * Math.cos(ph), y, r * Math.sin(ph)); } } for (let j = 0; j < nRings; j++) { for (let i = 0; i < nPhi; i++) { const a = j * (nPhi + 1) + i; const b = a + 1; const c = a + (nPhi + 1); const d = c + 1; indices.push(a, b, d); indices.push(a, d, c); } } const axisGeom = new THREE.BufferGeometry(); axisGeom.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3)); axisGeom.setIndex(indices); axisGeom.computeVertexNormals(); zone8Group.add(new THREE.Mesh(axisGeom, new THREE.MeshStandardMaterial({ color: 0xf0e0a8, emissive: 0xc8a050, emissiveIntensity: 1.5, transparent: true, opacity: 0.78, side: THREE.DoubleSide, depthWrite: false }))); }
+    { const emitter = new THREE.Mesh(new THREE.SphereGeometry(0.12, 20, 14), new THREE.MeshStandardMaterial({ color: 0xfff4d8, emissive: 0xf0c060, emissiveIntensity: 1.5, roughness: 0.2 })); emitter.position.set(0, jetBaseY, 0); zone8Group.add(emitter); }
+  }
+
+    return refs;
+  }
+  const coreG = new THREE.Group(); awG.add(coreG); coreG.visible = false;
+  const coreRefs = buildPoloidalCore(coreG);
+  ["zone8", "merkaba", "mbsct"].forEach(k=> { if (coreRefs[k]) coreRefs[k].visible = false; });   // no jet above the apex: the red pours out there
+  const CORE_S = 0.5; coreG.scale.set(0.62, CORE_S, 0.62); coreG.position.y = -2.5*CORE_S;               // separatrix at y = -3, apex at y = +3
+  const coreClip = new THREE.Plane(new THREE.Vector3(0, -1, 0), -10);                              // keeps what lies below the rising cut
+  renderer.localClippingEnabled = true;
+  { const tmp = new THREE.Color(), hsl = {};
+    coreG.traverse(o=>{ const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      ms.forEach(m=>{ if (m.userData.blued) return; m.userData.blued = true;
+        if (m.color){ m.color.getHSL(hsl); const L = hsl.l; m.color.setHSL(0.6 + 0.03*(L - 0.5), 0.75, 0.32 + 0.45*L); }
+        if (m.emissive){ m.emissive.getHSL(hsl); m.emissive.setHSL(0.61, 0.85, 0.16 + 0.4*hsl.l); if (m.emissiveIntensity !== undefined) m.emissiveIntensity = Math.max(0.6, m.emissiveIntensity*1.4); }
+        m.clippingPlanes = [coreClip]; m.transparent = true; m.depthWrite = false; m.userData.baseOp = m.opacity; }); }); }
+  // the torus shape the streams take in scene 8: each stream follows one meridian, from the apex outward and down to
+  // the equator (red), turning there, and inward beneath to the separatrix (yellow)
+  const TOR_R = 3.3, TOR_H = 3.0;
+  const stPos0 = stPos.slice(), stPosT = new Float32Array(stPos.length);
+  { let v = 0;
+    for (let ri=0; ri<rays.length; ri++){ const d0 = rays[ri].pts[0], phi = Math.atan2(d0.z, d0.x) + 0.02*ri;
+      for (let k=0;k<NP-1;k++) for (const e of [k, k+1]){ const u = rays[ri].us[e];
+        const th = u < 0.42 ? (u/0.42)*Math.PI/2 : u < 0.56 ? Math.PI/2 + ((u - 0.42)/0.14)*0.12*Math.PI : 0.62*Math.PI + ((u - 0.56)/0.44)*0.38*Math.PI;
+        const r = 0.12 + TOR_R*Math.sin(th), y = TOR_H*Math.cos(th);
+        stPosT[v*3] = r*Math.cos(phi); stPosT[v*3+1] = y; stPosT[v*3+2] = r*Math.sin(phi); v++; } } }
+  let torK = 0, torKset = -1;
+  function updateTorus(lt){                        // lt: seconds into scene 8, or -1 elsewhere
+    torK = lt < 0 ? 0 : ramp(lt, 2, 9);
+    if (Math.abs(torK - torKset) > 1e-4){ torKset = torK;
+      for (let i=0;i<stPos.length;i++) stPos[i] = stPos0[i] + (stPosT[i] - stPos0[i])*torK;
+      stGeo.attributes.position.needsUpdate = true; }
+    coreG.visible = lt > 7;
+    if (coreG.visible){ const rise = ramp(lt, 8, 26); coreClip.constant = -TOR_H - 0.2 + rise*(2*TOR_H + 0.6); }   // the blue climbs from the separatrix to the apex
   }
 
   // ---------- scene 6: the Fundamentum behind the scenes (upper panel) ----------
@@ -771,7 +1556,8 @@ window.addEventListener("error", function(e){
     { name:"The pattern",           t0:78,  t1:98  },
     { name:"The bow",               t0:98,  t1:126 },
     { name:"Infinity Becomes Aware: Outward, Inward, Coalescing", t0:126, t1:190 },
-    { name:"The Coalescing, Magnified", t0:190, t1:1e9 }
+    { name:"The Coalescing, Magnified", t0:190, t1:215 },
+    { name:"Seen from the Ground: The Toroidal Flow", t0:215, t1:1e9 }
   ];
   const CARDS = [
     ["c-arch", 1, 8], ["c-ety", 9, 20.5], ["c-what", 21.5, 29.5],
@@ -824,7 +1610,9 @@ window.addEventListener("error", function(e){
     if (s >= 5){ updateAware(aT, now); awG.rotation.y = now*0.025; updateTop(aT, topW/Math.max(1,topH)); }
     blueK = s >= 7 ? ramp(T - 170, 0.3, 5) : 0;
     { const hs = 1 + 0.3*(s >= 7 ? ramp(T - 170, 0.5, 7) : 0); heart.scale.setScalar(hs); bvG.scale.setScalar(hs); }   // the heartspace widens to hold the blue
-    bvG.visible = s >= 7; if (s >= 7) updateBlue(T - 170, now);
+    updateTorus(sceneAt(T) >= 7 ? T - 215 : -1);
+    bvG.visible = s >= 7 && torK < 0.98; if (bvG.visible) updateBlue(T - 170, now);
+    if (torK > 0){ heart.scale.multiplyScalar(1 - torK); bvG.scale.multiplyScalar(1 - 0.6*torK); }   // the heart and its blue sphere give way to the rising column
     splitOn += ((s >= 5 ? 1 : 0) - splitOn)*0.05;
     document.getElementById("divider").style.opacity = splitOn;
     document.getElementById("paneltitle").style.opacity = splitOn*0.9;
@@ -874,7 +1662,7 @@ window.addEventListener("error", function(e){
     const mainH = Hd - splitPx;
     // scene 7 (Doug, Dec 2, 7:28 p.m.): the lower screen splits in two: the whole image on the left, and on the right
     // the same scene magnified, looking into the blue coalescence in the heart. On a phone the two are stacked instead.
-    lrK += ((sceneAt(T) >= 6 ? 1 : 0) - lrK)*0.04; if (lrK < 0.002) lrK = 0;
+    lrK += ((sceneAt(T) === 6 ? 1 : 0) - lrK)*0.04; if (lrK < (sceneAt(T) === 6 ? 0.002 : 0.03)) lrK = 0;   // scene 8 returns to one view
     const narrowS = Wd < 640;
     let mw = Wd, mh = mainH, my = 0, zw = 0, zh = 0;
     if (lrK > 0){ mw = Math.round(Wd*(1 - 0.5*lrK)); zw = Wd - mw; zh = mainH; }
@@ -885,7 +1673,7 @@ window.addEventListener("error", function(e){
     const el = s >= 5 ? 0.0 : 0.12;
     // on a narrow screen in the turning, the sphere eases smaller and to the left to make room for the words beside it
     narrowShift += (((s === 6 && Wd < 640) ? 1 : 0) - narrowShift)*0.05;
-    heartZoom += ((s >= 7 ? 1 : 0) - heartZoom)*0.025;   // scene 8 draws closer to the heartspace
+    heartZoom += ((s >= 7 && sceneAt(T) < 7 ? 1 : 0) - heartZoom)*0.025;   // scene 8 draws closer to the heartspace
     const Dn = D*(1 + 0.45*narrowShift)*(1 - 0.12*heartZoom*(Wd < 640 ? 0.4 : 1)), ox = 2.55*narrowShift;
     camM.position.set(ox, Dn*Math.sin(el), Dn*Math.cos(el)); camM.lookAt(ox, 0, 0);
     renderer.setViewport(0, my, mw, mh); renderer.setScissor(0, my, mw, mh);
