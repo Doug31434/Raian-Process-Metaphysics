@@ -76,6 +76,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 .lbl.big{font-size:clamp(15px,2vw,22px);}
 /* split screen divider and panel title */
 #divider{position:fixed;left:0;right:0;top:var(--split);height:1px;background:linear-gradient(90deg,transparent,rgba(216,166,72,.5),transparent);opacity:0;z-index:2;pointer-events:none;}
+#divider2{position:fixed;background:rgba(216,166,72,.45);opacity:0;z-index:2;pointer-events:none;}
 #paneltitle{position:fixed;left:14px;top:calc(12px + env(safe-area-inset-top,0px));font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:0;z-index:2;pointer-events:none;}
 @media (max-width:640px){
   :root{--split:36%;}
@@ -91,6 +92,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 
 <div id="stage"></div>
 <div id="divider"></div>
+<div id="divider2"></div>
 <div id="paneltitle">The Fundamentum, behind the scenes</div>
 <div id="labels"></div>
 
@@ -154,6 +156,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
     <p>Above, in the smaller panel, is the Fundamentum at work behind the scenes, drawn as the same figure. Everything there begins as a seed vortex. As the red streams out below, three vortices grow out of it at one pace. The two braided ones, stretching left and right, are named <em>Infinite Awareness</em> and <em>No Understanding</em>; the third, the cone, coils down and toward you: the hidden, reconciling force. Above the center, level, run its words: <em>Seeking a Touchstone</em>.</p>
     <p>Then comes the turning: the red streams no longer fade at the edge. They begin a slow turning there, always in the same sense, so the turn is asymmetrical, and they come back inward as yellow, toward the center, each along its own path. The red keeps flowing out, and the yellow never lies over it. The words for this scene are mine, built on Ra's: <em>Infinite Awareness discerns the concept of “finity”: A Singular Self</em>, and then, as the yellow streams toward the center, <em>Felt Tension within Pure Awareness pulls towards the concrete. “Inward” is discovered resulting in an eternal inward flow towards the Heart of Self.</em> Ra says, "The intelligent infinity discerned a concept… This concept was finity" (13.12). Above, the figure keeps growing without breaking open, and once the yellow is streaming inward a new seed forms, quietly, at the cone's point and grows its own small figure, named: <em>The New Arising: Self-Awareness</em>.</p>
     <p>Then the coalescing: the yellow streams reach the heart, and there they begin to gather into a blue vortex: the view draws a little closer, the black heart widens slightly, and within it, the heartspace, the inflowing yellow becomes a vibrant blue sphere that fills the heart to its outer edge, dim at the rim and brightening toward the center, swirling inward as it coalesces toward a single bright point. Above, the Fundamentum begins a new round from a single point: a new figure grows from its seed, its braided vortices named <em>Self-Awareness</em> and <em>No Experience</em>, with the words <em>Make the inner become the outer</em> above the center, and the small figure born at the cone's point is named <em>The New Arising: Creative Self-Expression</em>. Ra names red, yellow and blue as the primary rays (41.25); my reading of blue as the outward expression of self-awareness is my own.</p>
+    <p>The seventh scene stays with the coalescing and looks closer. The lower screen divides: on the left, the whole image as it was; on the right, the same moment magnified, as if leaning into the heartspace, so you can watch the blue swirl inward toward its bright center while the streams keep arriving from every side. (On a phone, the whole image sits above and the magnified view below.)</p>
   </details>
   <details>
     <summary>What Ra Says</summary>
@@ -217,6 +220,7 @@ window.addEventListener("error", function(e){
   // ---------- scenes and cameras ----------
   const main = new THREE.Scene(), top = new THREE.Scene();
   const camM = new THREE.PerspectiveCamera(42, 1, 0.05, 600), camT = new THREE.PerspectiveCamera(70, 1, 0.05, 100);
+  const camZ = new THREE.PerspectiveCamera(42, 1, 0.05, 600);   // scene 7: the magnified view into the heartspace
   camT.position.set(0, 0, 9); camT.lookAt(0,0,0);
   main.add(new THREE.AmbientLight(0xffffff, 0.5));
   const dl = new THREE.DirectionalLight(0xffffff, 0.7); dl.position.set(5,6,8); main.add(dl);
@@ -686,7 +690,8 @@ window.addEventListener("error", function(e){
     { name:"Mereology",             t0:52,  t1:78  },
     { name:"The pattern",           t0:78,  t1:98  },
     { name:"The bow",               t0:98,  t1:126 },
-    { name:"Infinity Becomes Aware: Outward, Inward, Coalescing", t0:126, t1:1e9 }
+    { name:"Infinity Becomes Aware: Outward, Inward, Coalescing", t0:126, t1:190 },
+    { name:"The Coalescing, Magnified", t0:190, t1:1e9 }
   ];
   const CARDS = [
     ["c-arch", 1, 8], ["c-ety", 9, 20.5], ["c-what", 21.5, 29.5],
@@ -766,7 +771,7 @@ window.addEventListener("error", function(e){
   function resize(){ Wd = stage.clientWidth; Hd = stage.clientHeight; renderer.setSize(Wd, Hd, false); }
   window.addEventListener("resize", resize); resize();
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let last = performance.now(), clock = 0, narrowShift = 0, heartZoom = 0;
+  let last = performance.now(), clock = 0, narrowShift = 0, heartZoom = 0, lrK = 0;
   function frame(nowMs){
     const dt = Math.min(0.05, Math.max(0, (nowMs - last)/1000)); last = nowMs;
     const T0 = T;
@@ -783,7 +788,14 @@ window.addEventListener("error", function(e){
     renderer.setScissorTest(true);
     renderer.setViewport(0, 0, Wd, Hd); renderer.setScissor(0, 0, Wd, Hd); renderer.clear();
     const mainH = Hd - splitPx;
-    camM.aspect = Wd/Math.max(1, mainH); camM.updateProjectionMatrix();
+    // scene 7 (Doug, Dec 2, 7:28 p.m.): the lower screen splits in two: the whole image on the left, and on the right
+    // the same scene magnified, looking into the blue coalescence in the heart. On a phone the two are stacked instead.
+    lrK += ((sceneAt(T) >= 6 ? 1 : 0) - lrK)*0.04; if (lrK < 0.002) lrK = 0;
+    const narrowS = Wd < 640;
+    let mw = Wd, mh = mainH, my = 0, zw = 0, zh = 0;
+    if (lrK > 0){ if (!narrowS){ mw = Math.round(Wd*(1 - 0.5*lrK)); zw = Wd - mw; zh = mainH; }
+                  else { zh = Math.round(mainH*0.5*lrK); zw = Wd; mh = mainH - zh; my = zh; } }
+    camM.aspect = mw/Math.max(1, mh); camM.updateProjectionMatrix();
     const s = phaseAt(T);
     const D = 12.5*(camM.aspect < 1 ? Math.min(1.9, 1/Math.sqrt(camM.aspect))*(s >= 5 ? 1.18 : 1) : (s >= 5 ? 1.1 : 1));
     const el = s >= 5 ? 0.0 : 0.12;
@@ -792,8 +804,21 @@ window.addEventListener("error", function(e){
     heartZoom += ((s >= 7 ? 1 : 0) - heartZoom)*0.025;   // scene 8 draws closer to the heartspace
     const Dn = D*(1 + 0.45*narrowShift)*(1 - 0.12*heartZoom*(Wd < 640 ? 0.4 : 1)), ox = 2.55*narrowShift;
     camM.position.set(ox, Dn*Math.sin(el), Dn*Math.cos(el)); camM.lookAt(ox, 0, 0);
-    renderer.setViewport(0, 0, Wd, mainH); renderer.setScissor(0, 0, Wd, mainH);
+    renderer.setViewport(0, my, mw, mh); renderer.setScissor(0, my, mw, mh);
     renderer.render(main, camM);
+    const d2 = document.getElementById("divider2");
+    if (zw > 2 && zh > 2){
+      camZ.aspect = zw/zh; camZ.updateProjectionMatrix();
+      const zd = 2.6*(camZ.aspect < 1 ? 1.25 : 1);
+      const zy = narrowS ? -0.45 : 0;              // on a phone, raise the heart above the controls
+      camZ.position.set(0, zy, zd); camZ.lookAt(0, zy, 0);
+      const zx = narrowS ? 0 : mw;
+      renderer.setViewport(zx, 0, zw, zh); renderer.setScissor(zx, 0, zw, zh);
+      renderer.clearDepth(); renderer.render(main, camZ);
+      if (!narrowS){ d2.style.left = mw + "px"; d2.style.top = splitPx + "px"; d2.style.width = "1px"; d2.style.height = mainH + "px"; }
+      else { d2.style.left = "0px"; d2.style.top = (splitPx + mh) + "px"; d2.style.width = Wd + "px"; d2.style.height = "1px"; }
+      d2.style.opacity = lrK;
+    } else d2.style.opacity = 0;
     if (splitPx > 2){
       camT.aspect = Wd/splitPx; camT.updateProjectionMatrix();
       camT.position.set(0, 0, (9*(camT.aspect < 2.2 ? 2.2/camT.aspect : 1)*0.55 + 3.5)*0.465);
