@@ -171,7 +171,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
     <p>Then comes the turning: the red streams no longer fade at the edge. They begin a slow turning there, always in the same sense, so the turn is asymmetrical, and they come back inward as yellow, toward the center, each along its own path. The red keeps flowing out, and the yellow never lies over it. The words for this scene are mine, built on Ra's: <em>Infinite Awareness discerns the concept of “finity”: A Singular Self</em>, and then, as the yellow streams toward the center, <em>Felt Tension within Pure Awareness pulls towards the concrete. “Inward” is discovered resulting in an eternal inward flow towards the Heart of Self.</em> Ra says, "The intelligent infinity discerned a concept… This concept was finity" (13.12). Above, the figure keeps growing without breaking open, and once the yellow is streaming inward a new seed forms, quietly, at the cone's point and grows its own small figure. Here the upper screen divides: on the left the whole Fundamentum, still growing, now with a figure nested within it; on the right the new arising up close, named: <em>The New Arising: Self-Awareness</em>.</p>
     <p>Then the coalescing: the yellow streams reach the heart, and there they begin to gather into a blue vortex: the view draws a little closer, the black heart widens slightly, and within it, the heartspace, the inflowing yellow becomes a vibrant blue sphere that fills the heart to its outer edge, dim at the rim and brightening toward the center, swirling inward as it coalesces toward a single bright point. Above, nothing starts over. The new arising gives birth in its turn, so the left side now holds three figures nested one within another, and the close-up on the right shows the middle one, its braided vortices named <em>Self-Awareness</em> and <em>No Experience</em>, with the words <em>Make the inner become the outer</em> above it, while the figure born at its cone's point is named <em>The New Arising: Creative Self-Expression</em>. In other words, each new arising carries the whole pattern and becomes the ground of the next. Ra names red, yellow and blue as the primary rays (41.25); my reading of blue as the outward expression of self-awareness is my own.</p>
     <p>The seventh scene stays with the coalescing and looks closer. The lower screen divides: on the left, the whole image as it was; on the right, the same moment magnified, as if leaning into the heartspace, so you can watch the blue swirl inward toward its bright center while the streams keep arriving from every side.</p>
-    <p>In the eighth scene the screen becomes one view again, and we come down to ground level. The sphere of streams reshapes itself into a flowing toroidal field, the same oval I use in my pyramid models: the red now pours out from the top and flows down around the sides to the equator, turning around the field as it goes, and comes back in beneath as yellow toward the separatrix, the bell at the base. The equator, where red turns to yellow, sits at the height of the King's Chamber. The blue center doesn't vanish; it settles down to the base and flattens into the swirl at the separatrix that begins the upward flow. Within the yellow instreamings the flow swirls in toward the separatrix, and at the north pole, within the red outstreamings, a red vortex spirals outward, turning the other way: the one mirrors the other. And from the separatrix the blue begins to rise up the center. Its movement is the rising flow from my model of the Great Pyramid (<em>The Rising Flow in the Pyramid</em>), here in blue: the streams drawn in beneath and churning, finding their center in a gathering spiral, turning back on themselves in a small cell at the Queen's Chamber, rising as a clean corkscrew, breaking down, building again as a narrowing spiral, passing through the turbulence of Position 2, and quieting in the cone that closes on the apex, the field's own north pole, where the flow pours outward again. In other words, the pyramid's flow is one more telling of the same heartbeat: outward, inward, coalescing (27.6). The fluid dynamics in that model is an analogy I find fruitful, not a claim of Ra's.</p>
+    <p>In the eighth scene the screen becomes one view again, and we come down to ground level. The sphere of streams reshapes itself into a flowing toroidal field, the same oval I use in my pyramid models: the red now pours out from the top and flows down around the sides to the equator, turning around the field as it goes, and comes back in beneath as yellow toward the separatrix, the bell at the base. The equator, where red turns to yellow, sits at the height of the King's Chamber. The blue center doesn't vanish; it settles down to the base and flattens into the swirl at the separatrix that begins the upward flow. Within the yellow instreamings the flow swirls in toward the separatrix, and at the north pole, within the red outstreamings, a red vortex spirals outward, turning the other way: the one mirrors the other. And from the separatrix the blue begins to rise up the center. Its movement is the rising flow from my model of the Great Pyramid (<em>The Rising Flow in the Pyramid</em>), here in blue: the streams drawn in beneath and churning, finding their center in a gathering spiral, turning back on themselves at the Queen's Chamber (I've drawn that zone a little taller here, so you can watch an inner counterflow writhe inside it, circling the opposite way from the field around it, up its walls and down its center), rising as a clean corkscrew, breaking down, building again as a narrowing spiral, passing through the turbulence of Position 2, and quieting in the cone that closes on the apex, the field's own north pole, where the flow pours outward again. In other words, the pyramid's flow is one more telling of the same heartbeat: outward, inward, coalescing (27.6). The fluid dynamics in that model is an analogy I find fruitful, not a claim of Ra's.</p>
   </details>
   <details>
     <summary>What Ra Says</summary>
@@ -1423,6 +1423,10 @@ window.addEventListener("error", function(e){
   // Queen's Chamber, the corkscrew, breakdown, the building spiral, Position 2, the quiet cone to the apex), run by that
   // model's own code, in blue. Built on first entry to scene 8, so the page loads as quickly as before.
   let RF = null;
+  // (Doug, Dec 3, 8:42 a.m.) Zone 4, the bubble at the Queen's Chamber, is drawn taller: only its height grows, and every
+  // zone above it rides up by the same amount; the flow is computed in the pyramid model's own heights, then stretched
+  const Z4_LO = 0.204, Z4_HI = 1.304, Z4_K = 1.6, Z4_D = (Z4_HI - Z4_LO)*(Z4_K - 1);
+  const stretchY = y=> y <= Z4_LO ? y : y < Z4_HI ? Z4_LO + (y - Z4_LO)*Z4_K : y + Z4_D;
   function buildRisingFlow(system, camera){
     const hslB = {};
   const GOLD = 0xd8a648, GOLD_LIGHT = 0xf1cf7e, GOLD_DARK = 0x9a6f22, GOLD_MID = 0xc98f3a;
@@ -1551,7 +1555,7 @@ window.addEventListener("error", function(e){
       if (t < 0.85) return lerp(1.05, 0.14, smooth((t-0.65)/0.20)); // swirl pressure brakes it
       return 0.10;                                            // creeping toward the lower stillpoint
     }
-    if (y < Y.stagHi){ const r = Math.max(0.15, onionWorld(y)); return 0.30*clamp(0.55/r, 0.6, 2.0)*(1 + 0.35*asym(p)); }
+    if (y < Y.stagHi){ const r = Math.max(0.15, onionWorld(y)); return (0.30/Z4_K)*clamp(0.55/r, 0.6, 2.0)*(1 + 0.35*asym(p)); }
     if (y < Y.wake) return lerp(0.42, 0.6, (y - Y.stagHi)/(Y.wake - Y.stagHi)) * (0.6 + 0.4*clamp(p.r/0.8, 0, 1)); // centerline deficit
     if (y < Y.z5) return 0.6;
     if (y < Y.t4) return 0.5;
@@ -1643,7 +1647,7 @@ window.addEventListener("error", function(e){
     p.redEnd = (p.k24 % 8) <= 1;
     p.braid = false; p.bj = Math.floor(p.s1*3) % 3; // the inner braid: three plaited strands // the red end of the spectrum: red and red-orange
     p.filament = p.s3 < 0.4;
-    p.captures = p.rho < 0.12; // most of the flow now takes the outer path over Zone 4
+    p.captures = p.rho < 0.24; // most of the flow now takes the outer path over Zone 4
     P.push(p);
   }
   const hist = new Float32Array(N*LMAX*3), histC = new Float32Array(N*LMAX*3), histK = new Uint8Array(N*LMAX);
@@ -1690,8 +1694,13 @@ window.addEventListener("error", function(e){
       oy = 0.5*amp*Math.sin(2.5*t + s*1.7 + 6.1*y);
     }
     if (p.mode === 0){ const L = releaseLean(p.y); ox += L*Math.cos(KC_DIR); oz += L*Math.sin(KC_DIR); }
-    p.x = p.r*Math.cos(p.phi) + ox; p.yy = p.y + oy; p.z = p.r*Math.sin(p.phi) + oz;
-    p.a = colorAt(p, p.y, col); col.getHSL(hslB); col.setHSL(0.6 - 0.05*Math.sin(hslB.h*TAU), 0.82, 0.42 + 0.3*hslB.l); p.cr = col.r; p.cg = col.g; p.cb = col.b;   // in blue
+    if (p.mode === 1){ // the counterflow writhes: its loops coil and buckle as they turn against the rising column
+      const w = 0.09*Math.sin(3*p.theta + p.seed) + 0.05*Math.sin(5.3*p.theta - 1.7*t + p.seed*2.1);
+      ox += w*Math.cos(p.phi + 1.3*p.theta); oz += w*Math.sin(p.phi + 1.3*p.theta); oy += 0.06*Math.sin(4*p.theta + p.seed*1.3);
+    }
+    p.x = p.r*Math.cos(p.phi) + ox; p.yy = stretchY(p.y + oy); p.z = p.r*Math.sin(p.phi) + oz;
+    p.a = colorAt(p, p.y, col); col.getHSL(hslB); col.setHSL(0.6 - 0.05*Math.sin(hslB.h*TAU), 0.82, 0.42 + 0.3*hslB.l);
+    if (p.mode === 1){ col.setHSL(0.53, 0.75, 0.70); p.a = 0.95; }   // the counterflow in a paler, icier blue so its reversed turning reads p.cr = col.r; p.cg = col.g; p.cb = col.b;   // in blue
     p.cls = p.mode === 1 ? 1 : p.mode === 2 ? 3 : p.y >= Y.apex ? 2 : (p.y > Y.stagLo + 0.02 && p.y < Y.stagHi) ? 4 : 0; // 4: the outer flow wrapping the bubble, not drawn
   }
   function pushHist(i, p){
@@ -1721,7 +1730,7 @@ window.addEventListener("error", function(e){
       p.r += (zi.r - p.r)*Math.min(1, (zi.rRate || 6)*dt);
       // capture into the reversed cell at the lower stillpoint
       if (p.captures && y0 < 0.17 && p.y >= 0.17){
-        p.mode = 1; p.theta = 0; p.thetaEnd = Math.PI + TAU*(p.s3 < 0.5 ? 1 : 2);
+        p.mode = 1; p.theta = 0; p.thetaEnd = Math.PI + TAU*(p.s3 < 0.5 ? 2 : 3);
       } else if (p.y >= Y.jtop){
         p.mode = 2; p.retS = 0; p.retK = 0.45 + 0.55*p.rho; p.rStart = p.r;
       }
@@ -1772,7 +1781,7 @@ window.addEventListener("error", function(e){
   heads.frustumCulled = false; system.add(heads);
   const show = [true, true, false, false, true];   // no jet above the apex, no outer return: the red and yellow carry that
 
-  const QCW = new THREE.Vector3(0, BUB_C, 0), camP = new THREE.Vector3(), dN = new THREE.Vector3();
+  const QCW = new THREE.Vector3(0, stretchY(BUB_C), 0), camP = new THREE.Vector3(), dN = new THREE.Vector3();
   let camL = 1;
   function qcWindow(x, y, z){ // 1 = draw, 0 = hidden; a cone from the eye to the chamber, about 0.33 wide at the chamber
     const vx = x - camP.x, vy = y - camP.y, vz = z - camP.z;
@@ -1788,17 +1797,17 @@ window.addEventListener("error", function(e){
       const p = P[i];
       const hv = show[p.cls] ? 1 : 0;
       headPos[i*3] = p.x; headPos[i*3+1] = p.yy; headPos[i*3+2] = p.z;
-      const hw = p.cls === 4 ? qcWindow(p.x, p.yy, p.z) : 1;
+      const hw = p.cls === 4 ? 0.4*qcWindow(p.x, p.yy, p.z) : 1;   // the outer sheet over the bubble dims so the counterflow inside reads
       headCol[i*3] = p.cr*p.a*hv*hw; headCol[i*3+1] = p.cg*p.a*hv*hw; headCol[i*3+2] = p.cb*p.a*hv*hw;
       // segment from the head back to the newest sample, then sample to sample
-      const tv = p.cls === 1 ? 0 : hv; // the reversed cell shows as moving points only, no trails
+      const tv = hv; // the reversed cell now draws trails too, so its writhing counterflow shows (Dec 3, 8:42 a.m.)
       let px = p.x, py = p.yy, pz = p.z, pr = p.cr*p.a*tv*hw, pg = p.cg*p.a*tv*hw, pb = p.cb*p.a*tv*hw;
       for (let n = 0; n < L - 1; n++){
         const j = i*LMAX + ((p.head - n + LMAX) % LMAX);
-        const vis = (show[histK[j]] && histK[j] !== 1 && !(n === 0 && tv === 0)) ? 1 : 0;
+        const vis = (show[histK[j]] && !(n === 0 && tv === 0)) ? 1 : 0;
         const f = base*(1 - n/(L-1));
         const f2 = base*(1 - (n+1)/(L-1));
-        const qx = hist[j*3], qy = hist[j*3+1], qz = hist[j*3+2], qw = histK[j] === 4 ? qcWindow(qx, qy, qz) : 1;
+        const qx = hist[j*3], qy = hist[j*3+1], qz = hist[j*3+2], qw = histK[j] === 4 ? 0.4*qcWindow(qx, qy, qz) : 1;
         segPos[v*3] = px; segPos[v*3+1] = py; segPos[v*3+2] = pz;
         segCol[v*3] = pr*f*vis; segCol[v*3+1] = pg*f*vis; segCol[v*3+2] = pb*f*vis; v++;
         segPos[v*3] = qx; segPos[v*3+1] = qy; segPos[v*3+2] = qz;
@@ -1814,7 +1823,7 @@ window.addEventListener("error", function(e){
     return { trails, heads, update:dt=> updaters.forEach(f=> f(dt)) };
   }
   const rfG = new THREE.Group(); awG.add(rfG); rfG.visible = false;
-  rfG.scale.setScalar(0.5); rfG.position.y = -1.822*0.5;          // one scale with the oval field; the King's Chamber at y = 0, the apex at the field's north apex
+  rfG.scale.setScalar(0.5); rfG.position.y = -(1.822 + Z4_D)*0.5;          // one scale with the oval field; the King's Chamber at y = 0, the apex at the field's north apex
 
   // the north pole (Doug, Dec 3, 8:23 a.m.): a red vortex spiraling outward from the apex, turning the opposite way,
   // mirroring the inflow that swirls into the separatrix below; it stays inside the red outstreamings
@@ -1829,7 +1838,7 @@ window.addEventListener("error", function(e){
   let northT = 0;
   function northAt(i, s, out){ const S = northSeed[i], r = 0.25 + 2.15*s;            // the column's own units: apex at y 8.5
     const ph = S.p0 - 1.65*Math.log(r/0.25);                                                // as it widens it turns the other way from the inflow below
-    out[0] = r*Math.cos(ph); out[1] = 8.45 - 0.35*s; out[2] = r*Math.sin(ph); }   // just inside the field's north apex
+    out[0] = r*Math.cos(ph); out[1] = 8.45 + Z4_D - 0.35*s; out[2] = r*Math.sin(ph); }   // just inside the field's north apex
   const nTmp = [0,0,0];
   function updateNorth(dt, op){
     northT += dt; let v = 0;
@@ -1849,7 +1858,7 @@ window.addEventListener("error", function(e){
   // half-width 11.72 in column units), its top at the apex (8.5) and its bottom just below the separatrix (-4.0);
   // so the equator, where the red turns to yellow, lies at the King's Chamber, and the column's top meets the field's north apex
   const COL_S = 0.5, KC_COL = 1.822;                          // one scale for column and field; the King's Chamber at world y = 0
-  const TOR_R = 11.72*COL_S, TOR_HT = (8.5 - KC_COL)*COL_S, TOR_HB = (KC_COL + 4.0)*COL_S, TOR_TW = 1.1, TOR_H = TOR_HT;
+  const TOR_R = 11.72*COL_S, TOR_HT = (8.5 - KC_COL)*COL_S, TOR_HB = (KC_COL + Z4_D + 4.0)*COL_S, TOR_TW = 1.1, TOR_H = TOR_HT;
   const stPos0 = stPos.slice(), stPosT = new Float32Array(stPos.length);
   { let v = 0;
     for (let ri=0; ri<rays.length; ri++){ const d0 = rays[ri].pts[0], phi = Math.atan2(d0.z, d0.x) + 0.02*ri;
@@ -2050,7 +2059,7 @@ window.addEventListener("error", function(e){
     updateTorus(sceneAt(T) >= 7 ? T - 215 : -1);
     bvG.visible = s >= 7; if (bvG.visible) updateBlue(T - 170, now);
     if (torK > 0){ heart.scale.multiplyScalar(1 - torK); bvG.scale.multiplyScalar(1 + 1.2*torK); }
-    bvG.position.y = -2.75*torK;                   // the blue center moves down and becomes the swirl at the separatrix that begins the upward flow   // the heart and its blue sphere give way to the rising column
+    bvG.position.y = -(3.66 + KC_COL + Z4_D)*COL_S*torK;                   // the blue center moves down and becomes the swirl at the separatrix that begins the upward flow   // the heart and its blue sphere give way to the rising column
     splitOn += ((s >= 5 ? 1 : 0) - splitOn)*0.05;
     document.getElementById("divider").style.opacity = splitOn;
     document.getElementById("paneltitle").style.opacity = splitOn*0.9;
