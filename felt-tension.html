@@ -12,7 +12,7 @@
   --f-display:"Marcellus","Cinzel","Trajan Pro",Georgia,serif;
   --f-body:"Alegreya Sans","Gill Sans","Segoe UI",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
-  --split:34%;
+  --split:27%;
   color-scheme:dark;
 }
 html,body{height:100%;margin:0;}
@@ -88,7 +88,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 #divider2{position:fixed;background:rgba(216,166,72,.45);opacity:0;z-index:2;pointer-events:none;}
 #paneltitle{position:fixed;left:14px;top:calc(12px + env(safe-area-inset-top,0px));font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:0;z-index:2;pointer-events:none;}
 @media (max-width:640px){
-  :root{--split:36%;}
+  :root{--split:30%;}
   .playbar{gap:6px;padding:5px 8px;width:calc(100% - 24px);box-sizing:border-box;}
   .playbar .scene{flex-basis:100%;}
   .cap{bottom:calc(104px + env(safe-area-inset-bottom,0px));width:92vw;}
@@ -171,7 +171,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
     <p>Then comes the turning: the red streams no longer fade at the edge. They begin a slow turning there, always in the same sense, so the turn is asymmetrical, and they come back inward as yellow, toward the center, each along its own path. The red keeps flowing out, and the yellow never lies over it. The words for this scene are mine, built on Ra's: <em>Infinite Awareness discerns the concept of “finity”: A Singular Self</em>, and then, as the yellow streams toward the center, <em>Felt Tension within Pure Awareness pulls towards the concrete. “Inward” is discovered resulting in an eternal inward flow towards the Heart of Self.</em> Ra says, "The intelligent infinity discerned a concept… This concept was finity" (13.12). Above, the figure keeps growing without breaking open, and once the yellow is streaming inward a new seed forms, quietly, at the cone's point and grows its own small figure. Here the upper screen divides: on the left the whole Fundamentum, still growing, now with a figure nested within it; on the right the new arising up close, named: <em>The New Arising: Self-Awareness</em>.</p>
     <p>Then the coalescing: the yellow streams reach the heart, and there they begin to gather into a blue vortex: the view draws a little closer, the black heart widens slightly, and within it, the heartspace, the inflowing yellow becomes a vibrant blue sphere that fills the heart to its outer edge, dim at the rim and brightening toward the center, swirling inward as it coalesces toward a single bright point. Above, nothing starts over. The new arising gives birth in its turn, so the left side now holds three figures nested one within another, and the close-up on the right shows the middle one, its braided vortices named <em>Self-Awareness</em> and <em>No Experience</em>, with the words <em>Make the inner become the outer</em> above it, while the figure born at its cone's point is named <em>The New Arising: Creative Self-Expression</em>. In other words, each new arising carries the whole pattern and becomes the ground of the next. Ra names red, yellow and blue as the primary rays (41.25); my reading of blue as the outward expression of self-awareness is my own.</p>
     <p>The seventh scene stays with the coalescing and looks closer. The lower screen divides: on the left, the whole image as it was; on the right, the same moment magnified, as if leaning into the heartspace, so you can watch the blue swirl inward toward its bright center while the streams keep arriving from every side.</p>
-    <p>In the eighth scene the screen becomes one view again, and we come down to ground level. The sphere of streams reshapes itself into a flowing toroidal field: the red now pours out from the top and flows down around the sides to the equator, turning around the field as it goes, and comes back in beneath as yellow toward the separatrix, the bell at the base. The blue center doesn't vanish; it settles down to the base, just above the separatrix. Within the yellow instreamings the flow swirls in toward the separatrix, and at the north pole, within the red outstreamings, a red vortex spirals outward, turning the other way: the one mirrors the other. And from the separatrix the blue begins to rise up the center. Its movement is the rising flow from my model of the Great Pyramid (<em>The Rising Flow in the Pyramid</em>), here in blue: the streams drawn in beneath and churning, finding their center in a gathering spiral, turning back on themselves in a small cell at the Queen's Chamber, rising as a clean corkscrew, breaking down, building again as a narrowing spiral, passing through the turbulence of Position 2, and quieting in the cone that closes on the apex, where the flow pours outward again. In other words, the pyramid's flow is one more telling of the same heartbeat: outward, inward, coalescing (27.6). The fluid dynamics in that model is an analogy I find fruitful, not a claim of Ra's.</p>
+    <p>In the eighth scene the screen becomes one view again, and we come down to ground level. The sphere of streams reshapes itself into a flowing toroidal field, the same oval I use in my pyramid models: the red now pours out from the top and flows down around the sides to the equator, turning around the field as it goes, and comes back in beneath as yellow toward the separatrix, the bell at the base. The equator, where red turns to yellow, sits at the height of the King's Chamber. The blue center doesn't vanish; it settles down to the base and flattens into the swirl at the separatrix that begins the upward flow. Within the yellow instreamings the flow swirls in toward the separatrix, and at the north pole, within the red outstreamings, a red vortex spirals outward, turning the other way: the one mirrors the other. And from the separatrix the blue begins to rise up the center. Its movement is the rising flow from my model of the Great Pyramid (<em>The Rising Flow in the Pyramid</em>), here in blue: the streams drawn in beneath and churning, finding their center in a gathering spiral, turning back on themselves in a small cell at the Queen's Chamber, rising as a clean corkscrew, breaking down, building again as a narrowing spiral, passing through the turbulence of Position 2, and quieting in the cone that closes on the apex, the field's own north pole, where the flow pours outward again. In other words, the pyramid's flow is one more telling of the same heartbeat: outward, inward, coalescing (27.6). The fluid dynamics in that model is an analogy I find fruitful, not a claim of Ra's.</p>
   </details>
   <details>
     <summary>What Ra Says</summary>
@@ -603,7 +603,7 @@ window.addEventListener("error", function(e){
   // within the heart (the heartspace), the inflowing yellow coalesces into a vibrant blue sphere:
   // it fills the black sphere to its outer edge, dim at the rim and brightening to the center, and swirls inward
   const bvG = new THREE.Group(); main.add(bvG); bvG.visible = false;
-  const BAX = new THREE.Vector3(0.22, 0.38, 0.9).normalize();            // the swirl's axis, leaning toward the viewer
+  const BAX = new THREE.Vector3(0.22, 0.38, 0.9).normalize(), BAX0 = BAX.clone(), UPV = new THREE.Vector3(0, 1, 0), ZV = new THREE.Vector3(0, 0, 1);            // the swirl's axis, leaning toward the viewer
   const BP1 = new THREE.Vector3().crossVectors(BAX, new THREE.Vector3(0,1,0)).normalize();
   const BP2 = new THREE.Vector3().crossVectors(BAX, BP1).normalize();
   const HR = 0.55;                                                       // the heart's radius (before scaling)
@@ -630,12 +630,13 @@ window.addEventListener("error", function(e){
     const k = ramp(lt, 0.3, 4);         // the coalescing begins as the yellow reaches the heart (and gives way in scene 8)
     bvSpin += (paused ? 0 : 0.016)*1.4;
     const R = HR*0.98;
+    { BAX.copy(BAX0).lerp(UPV, torK).normalize(); BP1.crossVectors(BAX, ZV).normalize(); BP2.crossVectors(BAX, BP1).normalize(); }   // the swirl's axis turns upright at the base
     const pa = bvGeo.attributes.position.array, ca = bvGeo.attributes.color.array;
     for (let i=0;i<NBV;i++){
       const S = bvSeed[i], ph = (S.ph + now*0.06*S.sp) % 1;
       const q = Math.pow(1 - ph, 0.75), r = R*q, inn = 1 - q;               // from the rim inward to the center
       const st = 0.75 + 0.25*Math.sqrt(1 - S.ct*S.ct), a = S.arm + (S.ang - Math.PI)*0.07 + bvSpin*(1 + 3*inn) + inn*5.5;   // three spiral arms, faster near the center
-      const zx = r*S.ct*0.3;                                                 // a flattened sphere, swirling about its axis
+      const zx = r*S.ct*0.3*(1 - 0.85*torK);                            // flattening into a swirl as it settles at the base                                                 // a flattened sphere, swirling about its axis
       pa[i*3]   = BP1.x*Math.cos(a)*r*st + BP2.x*Math.sin(a)*r*st + BAX.x*zx;
       pa[i*3+1] = BP1.y*Math.cos(a)*r*st + BP2.y*Math.sin(a)*r*st + BAX.y*zx;
       pa[i*3+2] = BP1.z*Math.cos(a)*r*st + BP2.z*Math.sin(a)*r*st + BAX.z*zx;
@@ -648,7 +649,7 @@ window.addEventListener("error", function(e){
         p[i*3] = BP1.x*Math.cos(a)*r + BP2.x*Math.sin(a)*r; p[i*3+1] = BP1.y*Math.cos(a)*r + BP2.y*Math.sin(a)*r; p[i*3+2] = BP1.z*Math.cos(a)*r + BP2.z*Math.sin(a)*r; }
       l.geometry.attributes.position.needsUpdate = true; l.material.opacity = 0.55*k; l.visible = k > 0.01; });
     const pulse = 0.5 + 0.5*Math.sin(now*1.6);
-    bvBall.scale.set(2*HR, 2*HR, 1); bvBall.material.opacity = 0.9*k;
+    bvBall.scale.set(2*HR, 2*HR*(1 - 0.72*torK), 1); bvBall.material.opacity = 0.9*k*(1 - 0.35*torK);
     const cs = 0.16 + 0.04*pulse; bvCore.scale.set(cs, cs, 1); bvCore.material.opacity = k*ramp(lt, 2, 6);
   }
 
@@ -1813,7 +1814,7 @@ window.addEventListener("error", function(e){
     return { trails, heads, update:dt=> updaters.forEach(f=> f(dt)) };
   }
   const rfG = new THREE.Group(); awG.add(rfG); rfG.visible = false;
-  rfG.scale.set(0.62, CORE_S, 0.62); rfG.position.y = -2.5*CORE_S;   // the same place as the column: separatrix at -3, apex at +3
+  rfG.scale.setScalar(0.5); rfG.position.y = -1.822*0.5;          // one scale with the oval field; the King's Chamber at y = 0, the apex at the field's north apex
 
   // the north pole (Doug, Dec 3, 8:23 a.m.): a red vortex spiraling outward from the apex, turning the opposite way,
   // mirroring the inflow that swirls into the separatrix below; it stays inside the red outstreamings
@@ -1828,7 +1829,7 @@ window.addEventListener("error", function(e){
   let northT = 0;
   function northAt(i, s, out){ const S = northSeed[i], r = 0.25 + 2.15*s;            // the column's own units: apex at y 8.5
     const ph = S.p0 - 1.65*Math.log(r/0.25);                                                // as it widens it turns the other way from the inflow below
-    out[0] = r*Math.cos(ph); out[1] = 8.5 + 0.2*s; out[2] = r*Math.sin(ph); }
+    out[0] = r*Math.cos(ph); out[1] = 8.45 - 0.35*s; out[2] = r*Math.sin(ph); }   // just inside the field's north apex
   const nTmp = [0,0,0];
   function updateNorth(dt, op){
     northT += dt; let v = 0;
@@ -1844,13 +1845,17 @@ window.addEventListener("error", function(e){
   }
   // the torus shape the streams take in scene 8: each stream follows one meridian, from the apex outward and down to
   // the equator (red), turning there, and inward beneath to the separatrix (yellow)
-  const TOR_R = 3.3, TOR_H = 3.0, TOR_HT = 3.4, TOR_HB = 3.5, TOR_TW = 1.1;   // poles extended to hold the two vortices; TOR_TW: the toroidal turn along each line
+  // (Doug, Dec 3, 8:34 a.m.) the outer field is the oval of the pyramid models (FIELD: centered at the King's Chamber, yc 1.822,
+  // half-width 11.72 in column units), its top at the apex (8.5) and its bottom just below the separatrix (-4.0);
+  // so the equator, where the red turns to yellow, lies at the King's Chamber, and the column's top meets the field's north apex
+  const COL_S = 0.5, KC_COL = 1.822;                          // one scale for column and field; the King's Chamber at world y = 0
+  const TOR_R = 11.72*COL_S, TOR_HT = (8.5 - KC_COL)*COL_S, TOR_HB = (KC_COL + 4.0)*COL_S, TOR_TW = 1.1, TOR_H = TOR_HT;
   const stPos0 = stPos.slice(), stPosT = new Float32Array(stPos.length);
   { let v = 0;
     for (let ri=0; ri<rays.length; ri++){ const d0 = rays[ri].pts[0], phi = Math.atan2(d0.z, d0.x) + 0.02*ri;
       for (let k=0;k<NP-1;k++) for (const e of [k, k+1]){ const u = rays[ri].us[e];
         const th = u < 0.42 ? (u/0.42)*Math.PI/2 : u < 0.56 ? Math.PI/2 + ((u - 0.42)/0.14)*0.12*Math.PI : 0.62*Math.PI + ((u - 0.56)/0.44)*0.38*Math.PI;
-        const r = 0.12 + TOR_R*Math.sin(th), y = (th < Math.PI/2 ? TOR_HT : TOR_HB)*Math.cos(th), ph = phi + TOR_TW*Math.sin(th)*u;   // over, around and under: a flowing toroidal field
+        const r = 0.06 + TOR_R*Math.sin(th), y = (th < Math.PI/2 ? TOR_HT : TOR_HB)*Math.cos(th), ph = phi + TOR_TW*Math.sin(th)*u;   // over, around and under: a flowing toroidal field
         stPosT[v*3] = r*Math.cos(ph); stPosT[v*3+1] = y; stPosT[v*3+2] = r*Math.sin(ph); v++; } } }
   let torK = 0, torKset = -1;
   function updateTorus(lt){                        // lt: seconds into scene 8, or -1 elsewhere
@@ -1862,7 +1867,7 @@ window.addEventListener("error", function(e){
     rfG.visible = lt > 7;
     if (rfG.visible){
       if (!RF){ RF = buildRisingFlow(rfG, camM); [RF.trails.material, RF.heads.material].forEach(m=> m.clippingPlanes = [coreClip]); }
-      const rise = ramp(lt, 8, 26); coreClip.constant = -TOR_H - 0.2 + rise*(2*TOR_H + 0.6);   // the blue climbs from the separatrix to the apex
+      const rise = ramp(lt, 8, 26); coreClip.constant = -TOR_HB - 0.1 + rise*(TOR_HB + TOR_HT + 1.4);   // the blue climbs from the separatrix to the apex
       RF.update(paused ? 0 : 0.016);
       updateNorth(paused ? 0 : 0.016, ramp(lt, 8, 11));
     }
@@ -2044,8 +2049,8 @@ window.addEventListener("error", function(e){
     { const hs = 1 + 0.3*(s >= 7 ? ramp(T - 170, 0.5, 7) : 0); heart.scale.setScalar(hs); bvG.scale.setScalar(hs); }   // the heartspace widens to hold the blue
     updateTorus(sceneAt(T) >= 7 ? T - 215 : -1);
     bvG.visible = s >= 7; if (bvG.visible) updateBlue(T - 170, now);
-    if (torK > 0){ heart.scale.multiplyScalar(1 - torK); bvG.scale.multiplyScalar(1 - 0.45*torK); }
-    bvG.position.y = -2.7*torK;                    // the blue center does not vanish: it moves down to the base, just above the separatrix   // the heart and its blue sphere give way to the rising column
+    if (torK > 0){ heart.scale.multiplyScalar(1 - torK); bvG.scale.multiplyScalar(1 + 1.2*torK); }
+    bvG.position.y = -2.75*torK;                   // the blue center moves down and becomes the swirl at the separatrix that begins the upward flow   // the heart and its blue sphere give way to the rising column
     splitOn += ((s >= 5 ? 1 : 0) - splitOn)*0.05;
     document.getElementById("divider").style.opacity = splitOn;
     document.getElementById("paneltitle").style.opacity = splitOn*0.9;
@@ -2103,12 +2108,14 @@ window.addEventListener("error", function(e){
     const s = phaseAt(T);
     let D = 12.5*(camM.aspect < 1 ? Math.min(1.9, 1/Math.sqrt(camM.aspect))*(s >= 5 ? 1.18 : 1) : (s >= 5 ? 1.1 : 1));
     if (lrK > 0 && camM.aspect < 1) D = Math.max(D, 4.4/(0.384*camM.aspect));   // a narrow half still holds the whole sphere
+    if (torK > 0){ const fit = Math.max(TOR_R*1.12/(0.384*camM.aspect), (TOR_HT + TOR_HB)*0.7/0.384); D += (fit - D)*torK; }   // the wide oval field fits the view
     const el = s >= 5 ? 0.0 : 0.12;
     // on a narrow screen in the turning, the sphere eases smaller and to the left to make room for the words beside it
     narrowShift += (((s === 6 && Wd < 640) ? 1 : 0) - narrowShift)*0.05;
     heartZoom += ((s >= 7 && sceneAt(T) < 7 ? 1 : 0) - heartZoom)*0.025;   // scene 8 draws closer to the heartspace
     const Dn = D*(1 + 0.45*narrowShift)*(1 - 0.12*heartZoom*(Wd < 640 ? 0.4 : 1)), ox = 2.55*narrowShift;
-    camM.position.set(ox, Dn*Math.sin(el), Dn*Math.cos(el)); camM.lookAt(ox, 0, 0);
+    const oyT = -0.22*torK;                        // scene 8: the view lowers a little so the oval clears the controls
+    camM.position.set(ox, oyT + Dn*Math.sin(el), Dn*Math.cos(el)); camM.lookAt(ox, oyT, 0);
     renderer.setViewport(0, my, mw, mh); renderer.setScissor(0, my, mw, mh);
     renderer.render(main, camM);
     const d2 = document.getElementById("divider2");
