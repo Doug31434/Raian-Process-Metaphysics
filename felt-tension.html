@@ -154,8 +154,8 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   </details>
   <details>
     <summary>The Pattern</summary>
-    <p>Everything begins as a seed: a small vortex, a sphere of swirling movement. Out of it, three vortices grow at one pace. Two stretch away from each other, left and right (or up and down, or in and out), each a braided double helix: the two opposing forces. The third is the hidden, reconciling force. Between the two helices a space opens, and that space becomes the third: the wide rim of a cone vortex, which coils tighter and tighter as it comes forward, down and toward you.</p>
-    <p>In other words, the third doesn't stand off to the side as a third party. It arises in the very space the two open between them, the womb, and it gathers the tension of both into one point. When the tension is full, a new seed forms at that point and grows its own three vortices: the new arising, carrying the whole pattern. It always includes the two forces that began it, and goes beyond them. So the spiral moves on, and the cycle begins again.</p>
+    <p>Everything begins as a seed: a small vortex, a sphere of swirling movement, hollow at first and then filling. Out of it three vortices grow, in order. First two stretch away from each other, left and right (or up and down, or in and out), each a braided double helix: the two opposing forces. The third is the hidden, reconciling force. Between the two helices a space opens, and that space becomes the third: the wide rim of a cone vortex, which coils tighter and tighter as it comes forward, down and toward you.</p>
+    <p>In other words, the third doesn't stand off to the side as a third party. It arises in the very space the two open between them, the womb, and it gathers the tension of both into one point. The cone's point forms last of all; it is the singularity. Only then is there a new arising: the point is itself a new seed, which begins the whole process again, hollow, filling, stretching, coiling to its own point: the new arising, carrying the whole pattern. It always includes the two forces that began it, and goes beyond them. So the spiral moves on, and the cycle begins again.</p>
     <p>The three pictures play side by side, all at once, so you can see one pattern in three directions. They are grayish white on purpose. Color comes later, with awareness.</p>
   </details>
   <details>
@@ -243,7 +243,7 @@ window.addEventListener("error", function(e){
     const n = 2200, p = new Float32Array(n*3);
     for (let i=0;i<n;i++){ const u = Math.random()*2-1, th = Math.random()*Math.PI*2, s = Math.sqrt(1-u*u), r = 200; p[i*3]=r*s*Math.cos(th); p[i*3+1]=r*u; p[i*3+2]=r*s*Math.sin(th); }
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p,3));
-    main.add(new THREE.Points(g, new THREE.PointsMaterial({ color:0xc9c4b8, size:0.9, sizeAttenuation:false, transparent:true, opacity:0.5, depthWrite:false })));
+    // no stars (Doug, Dec 2, 8:11 p.m.): the background stays a plain deep dark
   }
 
   // ---------- building blocks ----------
@@ -352,7 +352,8 @@ window.addEventListener("error", function(e){
   const CONE_DIR = new THREE.Vector3(0.45, -0.5, 0.74).normalize();
   const CP1 = new THREE.Vector3(1, 0, 0), CP2 = new THREE.Vector3(0, 1, 0);
   let GAP = 0;                                        // the half-width of the space between the helices: the rim's radius
-  const CONE_LEN = 1.15, SEED_R = 0.3, TWISTS = 4.5, COILS = 8, NL = 160;
+  const CONE_LEN = 0.8,   // shorter (Doug, Dec 2, 8:11 p.m.): as wide at the rim, less reach
+        SEED_R = 0.3, TWISTS = 4.5, COILS = 8, NL = 160;
   function armPoint(l, u, ang, r, out){
     if (l === 1){ const a = u*CONE_LEN, c = Math.cos(ang)*r, d = Math.sin(ang)*r;
       return out.set(CONE_DIR.x*a + CP1.x*c + CP2.x*d, CONE_DIR.y*a + CP1.y*c + CP2.y*d, CONE_DIR.z*a + CP1.z*c + CP2.z*d); }
@@ -367,7 +368,7 @@ window.addEventListener("error", function(e){
     geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(N*3), 3));
     for (let i=0;i<N;i++){ const b = Math.floor(i/nPer);                 // two blocks each for the side arms, two for the cone, one for the seed
       const lobe = b < 2 ? 0 : b < 4 ? 2 : b < 6 ? 1 : 3, half = b % 2;
-      K.seeds.push({ lobe, half, u:lobe === 3 ? Math.random()*2 - 1 : Math.random(), ang:Math.random()*Math.PI*2, j:0.85 + 0.15*Math.random() }); }
+      K.seeds.push({ lobe, half, u:lobe === 3 ? Math.random()*2 - 1 : Math.random(), ang:Math.random()*Math.PI*2, j:0.85 + 0.15*Math.random(), vol:Math.cbrt(Math.random()) }); }
     const m = ptsMat(0xffffff, size, 0.95); m.vertexColors = true;
     K.pts = new THREE.Points(geo, m); K.pts.frustumCulled = false; K.geo = geo; K.g.add(K.pts);
     for (const [l, h] of [[0,0],[0,1],[2,0],[2,1],[1,0],[3,0]]){ const ln = makeLine(NL, colors[Math.min(l, 2)], 0.7); ln.userData = { l, h }; K.lines.push(ln); K.g.add(ln); }
@@ -375,16 +376,19 @@ window.addEventListener("error", function(e){
   }
   const kP = new THREE.Vector3();
   // grow: 0..1 (the three vortices at one pace, out of the seed); R0: their width; op: opacity; dt: time step
-  function updateKnot(K, grow, R0, op, dt){
+  // st (optional), the order of growth (Doug, Dec 2, 8:11 p.m.): the seed begins hollow and fills (st.fill), the helices
+  // stretch out (st.arm), and the cone grows from its rim to its point last of all (st.cone): the point is the singularity
+  function updateKnot(K, grow, R0, op, dt, st){
     K.spin += dt*(2.2 + 2*grow);
-    const pa = K.geo.attributes.position.array, ca = K.geo.attributes.color.array, g = Math.max(0.002, grow);
+    const pa = K.geo.attributes.position.array, ca = K.geo.attributes.color.array, g = Math.max(0.002, st ? st.arm : grow);
+    const gc = st ? Math.max(0.002, st.cone) : g, fill = st ? st.fill : 1;
     const Rh = 0.6*R0, Rc = 2.9*R0, sR = SEED_R*(1 - 0.25*grow), sOp = 1 - 0.2*grow;
     GAP = Rc;                                          // the space between the helices is the rim
     for (let i=0;i<K.seeds.length;i++){ const S = K.seeds[i]; let br;
       if (S.lobe === 3){                                                 // the seed: a swirling sphere
-        armPoint(3, S.u, S.ang + K.spin*1.6 + S.u*4, sR*S.j, kP); br = op*sOp*(0.55 + 0.45*(1 - Math.abs(S.u)));
+        armPoint(3, S.u, S.ang + K.spin*1.6 + S.u*4, sR*S.j*(1 - fill*(1 - S.vol)), kP); br = op*sOp*(0.55 + 0.45*(1 - Math.abs(S.u)))*(0.65 + 0.35*fill);   // hollow, then filling
       } else if (S.lobe === 1){                                          // the cone: wide at the center, coiling tighter toward its point
-        const u = S.u*g; armPoint(1, u, S.u*COILS*2*Math.PI - K.spin*1.5 + S.half*0.25, Rc*(1 - 0.9*S.u)*S.j, kP); br = op*(0.55 + 0.45*S.u);
+        const u = S.u*gc; armPoint(1, u, S.u*COILS*2*Math.PI - K.spin*1.5 + S.half*0.25, Rc*(1 - 0.9*S.u)*S.j, kP); br = op*(0.55 + 0.45*S.u);
       } else {                                                           // the side arms: braided double helices flowing outward
         const u = S.u*g; armPoint(S.lobe, u, S.half*Math.PI + S.u*TWISTS*2*Math.PI*g - K.spin, Rh*S.j, kP); br = op*(0.45 + 0.4*(1 - S.u));
       }
@@ -397,11 +401,14 @@ window.addEventListener("error", function(e){
     for (const ln of K.lines){ const { l, h } = ln.userData, p = ln.geometry.attributes.position.array;
       for (let i=0;i<NL;i++){ const v = i/(NL-1);
         if (l === 3) armPoint(3, 2*v - 1, v*6*2*Math.PI + K.spin*1.6, sR, kP);
-        else if (l === 1) armPoint(1, v*g, v*COILS*2*Math.PI - K.spin*1.5, Rc*(1 - 0.9*v), kP);
+        else if (l === 1) armPoint(1, v*gc, v*COILS*2*Math.PI - K.spin*1.5, Rc*(1 - 0.9*v), kP);
         else armPoint(l, v*g, h*Math.PI + v*TWISTS*2*Math.PI*g - K.spin, Rh, kP);
         p[i*3] = kP.x; p[i*3+1] = kP.y; p[i*3+2] = kP.z; }
       ln.geometry.attributes.position.needsUpdate = true; ln.material.opacity = (l === 3 ? 0.5*sOp : 0.6)*op; ln.visible = op > 0.01; }
   }
+  // grow a figure in order from p = 0 (a hollow seed) to p = 1 (the cone's point reached: the singularity, the new arising)
+  const stageOf = p=> ({ fill:ramp(p, 0.03, 0.3), arm:ramp(p, 0.18, 0.62), cone:ramp(p, 0.34, 1) });
+  function growFig(K, p, op, dt, w0, w1){ const st = stageOf(p); updateKnot(K, st.arm, (w0 + w1*st.arm)*vS, op, dt, st); }
   const knotTip = (l, out)=> l === 1 ? out.copy(CONE_DIR).multiplyScalar(CONE_LEN) : out.set(l === 0 ? 1.34 : -1.34, 0, 0);
   const vS = 0.31;                                    // the vortices' width in figure units
 
@@ -439,16 +446,14 @@ window.addEventListener("error", function(e){
     // lt runs 0..18 for one picture
     const dt = paused ? 0 : 0.016;
     const appear = ramp(lt, 0, 1.2);
-    const grow = ramp(lt, 1.5, 9.5);                 // tension rising: the three vortices grow together
-    const R0 = (0.08 + 0.3*grow)*vS;
     const fadeOld = 1 - 0.75*ramp(lt, 14.8, 17.8);
-    updateKnot(S.knot, 0.03 + 0.97*grow, R0, appear*fadeOld, dt);
+    growFig(S.knot, cl((lt - 0.5)/9.8), appear*fadeOld, dt, 0.08, 0.3);   // hollow seed, filling; helices; the cone's point last (at 10.3)
     // the birth at the cone's point
     const fk = lt > 9.8 ? Math.exp(-Math.pow((lt - 10.3)/0.45, 2)) : 0;
     S.flash.material.opacity = 0.7*fk; const fs = 0.3 + 0.9*fk; S.flash.scale.set(fs, fs, 1);
     const cg = ramp(lt, 10.3, 14.5), cs = KS*(0.32 + 0.18*ramp(lt, 14.8, 17.8));
     S.child.g.scale.setScalar(cs);
-    updateKnot(S.child, 0.03 + 0.97*cg, (0.08 + 0.3*cg)*vS, lt > 10 ? ramp(lt, 10, 10.8) : 0, dt);
+    growFig(S.child, cl((lt - 10.3)/5.5), lt > 10 ? ramp(lt, 10, 10.8) : 0, dt, 0.08, 0.3);
     if (S.labels){ const p = knotTip(1, new THREE.Vector3()).multiplyScalar(KS*0.5); LBL.hidden.pos.copy(p).add(V(0.55, 0, 0)); LBL.hidden.group = S.inner; LBL.hidden.op = envl(lt, 3, 10, 1);
       LBL.arising.pos.copy(S.tip).add(V(0.6, 0, 0)); LBL.arising.group = S.inner; LBL.arising.op = envl(lt, 12.5, 17.6, 0.8); }
   }
@@ -691,13 +696,11 @@ window.addEventListener("error", function(e){
     topKnot.g.scale.setScalar(TS); topKnot.g.position.set(Wd < 640 ? -0.2 : -0.15 - 0.25*splitT, Wd < 640 ? 0.2 : 0.2 + 0.55*splitT, 0);   // on desktop, raised so the nested figures fit below
     topKnot.g.rotation.set(0.1, 0, 0);
     topChild.g.quaternion.copy(topKnot.g.quaternion).invert();         // each newborn faces us
-    updateKnot(topKnot, 0.02 + 0.98*g0, (0.06 + 0.3*g0)*vS, k, dt);
+    growFig(topKnot, cl((lt - 1)/29), k, dt, 0.06, 0.3);         // hollow seed, filling; helices; the cone's point reached at aT 30: the singularity
     // the new arising (Self-Awareness): born at the cone's point as the yellow streams inward, and growing on
-    const cg = ramp(lt, 30, 40);
-    updateKnot(topChild, 0.03 + 0.97*cg, (0.06 + 0.3*cg)*vS, k*ramp(lt, 30, 30.8), dt);
+    growFig(topChild, cl((lt - 30.5)/25.5), k*ramp(lt, 30, 30.8), dt, 0.06, 0.3);   // the singularity is a new seed, and the process begins again
     // in the coalescing, it gives birth in turn (Creative Self-Expression)
-    const gg = ramp(lt, 46, 56);
-    updateKnot(topGrand, 0.03 + 0.97*gg, (0.06 + 0.3*gg)*vS, k*ramp(lt, 46, 46.8), dt);
+    growFig(topGrand, cl((lt - 56.5)/24), k*ramp(lt, 56, 56.8), dt, 0.06, 0.3);       // its own singularity at aT 56: the next new arising
     splitT = ramp(lt, 30, 33.5);
     // the left: the Fundamentum's own words stay with the first figure
     const narrowL = aspect < 1.2;
@@ -707,12 +710,12 @@ window.addEventListener("error", function(e){
     if (narrowL){ LBL.infa.pos.copy(tL).multiplyScalar(0.72).add(V(0, -0.3, 0)); LBL.nound.pos.copy(tR).multiplyScalar(0.72).add(V(0, -0.3, 0));   // on a phone, beneath the arms
       LBL.infa.el.style.transform = LBL.nound.el.style.transform = "translate(-50%,0)"; LBL.infa.el.style.textAlign = LBL.nound.el.style.textAlign = "center"; }
     else { LBL.infa.pos.copy(tL).add(V(-0.32, 0, 0)); LBL.nound.pos.copy(tR).add(V(0.32, 0, 0)); LBL.infa.el.style.transform = LBL.nound.el.style.transform = ""; LBL.infa.el.style.textAlign = LBL.nound.el.style.textAlign = ""; }
-    LBL.infa.op = k*ramp(lt, 4, 6.5); LBL.nound.op = k*ramp(lt, 4, 6.5);
+    LBL.infa.op = k*ramp(lt, 8, 10.5); LBL.nound.op = k*ramp(lt, 8, 10.5);
     LBL.seek.rot = undefined; LBL.seek.el.style.transform = "translate(-50%,-50%)"; LBL.seek.el.style.textAlign = "center";
-    LBL.seek.pos.set(0, aspect < 2 ? 0.5 : 0.55, 0); LBL.seek.op = k*ramp(lt, 4, 6.5);
+    LBL.seek.pos.set(0, aspect < 2 ? 0.5 : 0.55, 0); LBL.seek.op = k*ramp(lt, 12, 14.5);
     // the right: the new arising up close
     LBL.selfa.group = topChild.g; LBL.selfa.view = "topR"; LBL.selfa.el.style.textAlign = "center"; LBL.selfa.el.style.transform = "translate(-50%,-50%)";
-    LBL.selfa.pos.set(0, 0.8, 0); LBL.selfa.op = ramp(lt, 33, 35)*(1 - ramp(lt, 44, 45.5));
+    LBL.selfa.pos.set(0, 0.8, 0); LBL.selfa.op = ramp(lt, 30.5, 32)*(1 - ramp(lt, 46, 47.5));
     LBL.cA.group = LBL.cB.group = LBL.cSeek.group = LBL.gArise.group = topChild.g;
     const narrowR = Wd < 640;
     topText(LBL.cA, narrowR ? "Self-<br>Awareness" : "Self-Awareness"); topText(LBL.cB, narrowR ? "No<br>Experience" : "No Experience");
@@ -722,10 +725,10 @@ window.addEventListener("error", function(e){
     else { LBL.cA.pos.copy(tL).add(V(-0.25, 0, 0)); LBL.cB.pos.copy(tR).add(V(0.25, 0, 0)); LBL.cA.el.style.transform = LBL.cB.el.style.transform = ""; LBL.cA.el.style.textAlign = LBL.cB.el.style.textAlign = "";
       LBL.gArise.pos.copy(knotTip(1, new THREE.Vector3())).add(V(0.22, 0, 0)); LBL.gArise.el.style.transform = ""; LBL.gArise.el.style.textAlign = "left"; }
     LBL.cSeek.pos.set(0, 0.78, 0);
-    const c3 = ramp(lt, 45.5, 47.5); LBL.cA.op = LBL.cB.op = LBL.cSeek.op = c3; LBL.gArise.op = ramp(lt, 54, 56);
+    const c3 = ramp(lt, 47, 49); LBL.cA.op = LBL.cB.op = LBL.cSeek.op = c3; LBL.gArise.op = ramp(lt, 56, 58);
     // the close-up camera: framing the new arising, and in the coalescing drifting toward the next one as it grows
     topChild.g.getWorldPosition(wpC); topGrand.g.getWorldPosition(wpG);
-    camRT.copy(wpC).lerp(wpG, 0.45*ramp(lt, 46, 58));
+    camRT.copy(wpC).lerp(wpG, 0.45*ramp(lt, 56, 72));
     const sz = TS*NEST, asp = camR.aspect || 1;
     const dist = Math.max((asp < 1 ? 1.75 : 2.5)*sz/(0.466*asp), 1.6*sz/0.466);
     camR.position.set(camRT.x, camRT.y, camRT.z + dist); camR.lookAt(camRT);
