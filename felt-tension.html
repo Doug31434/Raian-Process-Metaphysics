@@ -40,6 +40,13 @@ button[aria-expanded="true"]{border-color:var(--gold);color:var(--gold);}
 body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important;}
 /* text cards */
 #cards{position:fixed;inset:0;pointer-events:none;z-index:3;}
+/* scene 2: TENSION, then A TENSION which is felt, A TENSION which seeks resolution, then the full name */
+#c-tsr{position:absolute;left:0;right:0;top:40%;height:0;}
+#c-tsr span{position:absolute;top:0;white-space:nowrap;opacity:0;transform-origin:50% 50%;}
+#c-tsr .core{left:50%;font-family:var(--f-display);font-weight:700;letter-spacing:.08em;font-size:clamp(38px,7vw,78px);color:var(--ring);transform:translate(-50%,-50%);}
+#c-tsr .pre,#c-tsr .post{font-family:var(--f-display);font-size:clamp(20px,3vw,34px);color:var(--text);transform:translateY(-50%);}
+#c-tsr .post{font-style:italic;}
+#c-tsr .full{left:50%;font-family:var(--f-display);font-size:clamp(26px,4.4vw,48px);color:var(--gold);transform:translate(-50%,-50%);text-align:center;}
 .card{position:absolute;left:50%;transform:translateX(-50%);width:min(760px,88vw);text-align:center;opacity:0;margin:0;}
 .q{font-family:var(--f-display);font-weight:400;font-size:clamp(25px,4.2vw,44px);line-height:1.18;text-wrap:balance;top:42%;}
 .title-card .fterm{display:block;font-size:1.45em;line-height:1.1;margin-bottom:.25em;}
@@ -110,7 +117,8 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
     <p class="gl">The first stamp, from which every copy is struck.</p>
   </div>
   <p class="card q" id="c-what">What if there were one archetype beneath all archetypes?</p>
-  <p class="card title-card" id="c-fund"><span class="fterm">The <u>Fundamentum</u>:</span><span class="fname">Felt Tension-Seeking-Resolution</span></p>
+  <p class="card title-card" id="c-fund"><span class="fterm">The <u>Fundamentum</u>:</span></p>
+  <div id="c-tsr" aria-hidden="true"><span class="pre">A</span><span class="core">TENSION</span><span class="post"></span><span class="full">Felt Tension-Seeking-Resolution</span></div>
   <p class="card body-card" id="c-def">Three forces: two explicit and one hidden. The stretch already holds its aim (Latin <em>tendere</em>, “to stretch, to aim toward”). It fills a plenum, never a void. And it seeks its resolution (<em>resolvere</em>, “to loosen”), which becomes the ground of the next tension.</p>
   <p class="card top-text" id="c-mer1"><span class="w">mereology</span>from the Greek <em>meros</em>, “part”: the study of how parts belong to wholes</p>
   <p class="card cap" id="c-mer2">Here shape is understood through part-whole relationships, not through normal geometry.</p>
@@ -320,13 +328,11 @@ window.addEventListener("error", function(e){
     setArrow(a1, new THREE.Vector3(-0.24,0,0), new THREE.Vector3(-1,0,0), 0.9);
     setArrow(a2, new THREE.Vector3(0.24,0,0), new THREE.Vector3(1,0,0), 0.9);
     g.add(a1, a2);
-    const n = 70, l1 = makeLine(n, PALE, 0.8), l2 = makeLine(n, PALE2, 0.8);
-    const p1 = l1.geometry.attributes.position.array, p2 = l2.geometry.attributes.position.array;
-    for (let i=0;i<n;i++){ const u = i/(n-1), a = u*Math.PI*3, r = 0.28*(1-0.4*u), y = 0.22 + 1.1*u;
-      p1[i*3] = r*Math.cos(a); p1[i*3+1] = y; p1[i*3+2] = r*Math.sin(a);
-      p2[i*3] = r*Math.cos(a+Math.PI); p2[i*3+1] = y; p2[i*3+2] = r*Math.sin(a+Math.PI); }
-    g.add(l1, l2);
-    const s2 = makeSphere(PALE, 0.85); s2.scale.set(0.12,0.12,0.12); s2.position.y = 1.38; g.add(s2);
+    // one spiral (Doug, Dec 2, 8:01 p.m.): a single strand making one turn as it rises, the new arising sitting on top of it
+    const sp = []; for (let i=0;i<60;i++){ const u = i/59, a = u*Math.PI*2 + Math.PI/2, r = 0.4*(1 - 0.85*u); sp.push(new THREE.Vector3(r*Math.cos(a), 0.22 + 1.05*u, r*Math.sin(a))); }
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp), 120, 0.03, 8, false), new THREE.MeshBasicMaterial({ color:PALE, transparent:true, opacity:0.9 }));
+    g.add(tube);
+    const s2 = makeSphere(PALE, 0.85); s2.scale.set(0.12,0.12,0.12); s2.position.copy(sp[59]).add(new THREE.Vector3(0, 0.11, 0)); g.add(s2);
     return g;
   }
   const merG = new THREE.Group(); main.add(merG);
@@ -725,6 +731,35 @@ window.addEventListener("error", function(e){
     camR.position.set(camRT.x, camRT.y, camRT.z + dist); camR.lookAt(camRT);
   }
 
+  // ---------- scene 2: the Fundamentum, word by word (Doug, Dec 2, 8:01 p.m.) ----------
+  // "The Fundamentum:" fades a little, shrinks and rises; TENSION appears in the center and grows, then eases back;
+  // "A … which is felt" gathers around it and fades; "A … which seeks resolution" gathers and fades; then the full name.
+  const fundEl = document.getElementById("c-fund"), tsrEl = document.getElementById("c-tsr");
+  const tPre = tsrEl.querySelector(".pre"), tCore = tsrEl.querySelector(".core"), tPost = tsrEl.querySelector(".post"), tFull = tsrEl.querySelector(".full");
+  function updateFund(lt){                         // lt: seconds into scene 2 on its own (slowed) clock; -1 when elsewhere
+    if (lt < 0){ fundEl.style.opacity = 0; [tPre, tCore, tPost, tFull].forEach(e=> e.style.opacity = 0); return; }
+    const up = ramp(lt, 2.2, 3.6);
+    fundEl.style.opacity = envl(lt, 0.6, 21.8, 0.8)*(1 - 0.3*up);
+    fundEl.style.top = (30 - 19*up) + "%"; fundEl.style.transform = "translateX(-50%) scale(" + (1 - 0.3*up).toFixed(3) + ")"; fundEl.style.transformOrigin = "50% 0";
+    // TENSION: appears and grows, then eases back a little; stays until the full name takes its place
+    const grow = ramp(lt, 3.6, 5.6), settle = ramp(lt, 5.8, 7);
+    tCore.style.transform = "translate(-50%,-50%) scale(" + (0.55 + 0.65*grow - 0.25*settle).toFixed(3) + ")";
+    tCore.style.opacity = ramp(lt, 3.6, 4.6)*(1 - 0.12*settle)*(1 - ramp(lt, 15, 16));
+    // the words around it
+    const felt = envl(lt, 7.2, 10.6, 0.7), seeks = envl(lt, 11.0, 14.6, 0.7);
+    const post = lt < 10.8 ? "which is felt" : "which seeks resolution";
+    if (tPost.textContent !== post) tPost.textContent = post;
+    const narrow = window.innerWidth < 640;
+    const cw = tCore.getBoundingClientRect().width || 200, mid = window.innerWidth/2;
+    tPre.style.left = (mid - cw/2 - 14 - tPre.offsetWidth) + "px";
+    if (narrow){ tPost.style.left = mid + "px"; tPost.style.transform = "translate(-50%, 1.4em)"; }      // on a phone, beneath
+    else { tPost.style.left = (mid + cw/2 + 14) + "px"; tPost.style.transform = "translateY(-50%)"; }
+    tPre.style.opacity = tPost.style.opacity = Math.max(felt, seeks);
+    // the full name
+    tFull.style.opacity = ramp(lt, 15.6, 16.8)*envl(lt, 15, 21.8, 0.6);
+    tFull.style.transform = "translate(-50%,-50%) scale(" + (0.9 + 0.1*ramp(lt, 15.6, 17)).toFixed(3) + ")";
+  }
+
   // ---------- timeline ----------
   const SCENES = [
     { name:"What is an archetype?", t0:0,   t1:30  },
@@ -737,7 +772,7 @@ window.addEventListener("error", function(e){
   ];
   const CARDS = [
     ["c-arch", 1, 8], ["c-ety", 9, 20.5], ["c-what", 21.5, 29.5],
-    ["c-fund", 31, 51.5], ["c-def", 36, 51.5],
+    ["c-def", 47.6, 51.8],
     ["c-mer1", 53, 77.5], ["c-mer2", 55, 64.5], ["c-mer3", 66, 77.5],
     ["c-ex", 78.5, 84],
     ["c-bow", 98.5, 121.5], ["c-ibaw", 128.5, 148.6], ["c-disc", 149.4, 169.6], ["c-turn", 157.5, 169.6]
@@ -765,6 +800,7 @@ window.addEventListener("error", function(e){
     const sn = "Scene " + (s0 + 1); if (sceneNum.textContent !== sn) sceneNum.textContent = sn;
     // cards
     cardEls.forEach(c=> c[0].style.opacity = envl(T, c[1], c[2]));
+    updateFund(s0 === 1 ? T - 30 : -1);
     // captions
     let cap = "", co = 0;
     if (s === 3){ for (const c of EXCAPS){ if (lt >= c[0] && lt < c[1]){ cap = c[2]; co = envl(lt, c[0], c[1], 0.8); } } }
@@ -818,7 +854,7 @@ window.addEventListener("error", function(e){
   function frame(nowMs){
     const dt = Math.min(0.05, Math.max(0, (nowMs - last)/1000)); last = nowMs;
     const T0 = T;
-    if (!paused){ T += dt; clock += dt*(reduce ? 0.5 : 1); }
+    if (!paused){ T += dt*(sceneAt(T) === 1 ? 0.42 : 1); clock += dt*(reduce ? 0.5 : 1); }   // scene 2's clock runs slower, so its words can be read
     // a scene marked hold waits at its end while playing on; only Next (or Back) moves past it
     holding = false;
     for (const sc of SCENES){ if (!sc.hold) continue; const end = sc.t1 - 0.02;
