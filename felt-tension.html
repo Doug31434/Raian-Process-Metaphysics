@@ -329,7 +329,7 @@ window.addEventListener("error", function(e){
     setArrow(a2, new THREE.Vector3(0.24,0,0), new THREE.Vector3(1,0,0), 0.9);
     g.add(a1, a2);
     // one spiral (Doug, Dec 2, 8:01 p.m.): a single strand making one turn as it rises, the new arising sitting on top of it
-    const sp = []; for (let i=0;i<60;i++){ const u = i/59, a = u*Math.PI*2 + Math.PI/2, r = 0.4*(1 - 0.85*u); sp.push(new THREE.Vector3(r*Math.cos(a), 0.22 + 1.05*u, r*Math.sin(a))); }
+    const sp = []; for (let i=0;i<60;i++){ const u = i/59, a = u*Math.PI*2 + Math.PI/2, r = 0.2*(1 - 0.75*u); sp.push(new THREE.Vector3(r*Math.cos(a), 0.22 + 0.62*u, r*Math.sin(a))); }   // a tighter coil (Doug, Dec 2, 9:39 p.m.)
     const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp), 120, 0.03, 8, false), new THREE.MeshBasicMaterial({ color:PALE, transparent:true, opacity:0.9 }));
     g.add(tube);
     const s2 = makeSphere(PALE, 0.85); s2.scale.set(0.12,0.12,0.12); s2.position.copy(sp[59]).add(new THREE.Vector3(0, 0.11, 0)); g.add(s2);
