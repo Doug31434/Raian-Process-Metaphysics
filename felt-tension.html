@@ -76,6 +76,8 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 .lbl.big{font-size:clamp(15px,2vw,22px);}
 /* split screen divider and panel title */
 #divider{position:fixed;left:0;right:0;top:var(--split);height:1px;background:linear-gradient(90deg,transparent,rgba(216,166,72,.5),transparent);opacity:0;z-index:2;pointer-events:none;}
+#divider3{position:fixed;top:0;width:1px;background:rgba(216,166,72,.45);opacity:0;z-index:2;pointer-events:none;}
+#paneltitle2{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:0;z-index:2;pointer-events:none;}
 #divider2{position:fixed;background:rgba(216,166,72,.45);opacity:0;z-index:2;pointer-events:none;}
 #paneltitle{position:fixed;left:14px;top:calc(12px + env(safe-area-inset-top,0px));font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:0;z-index:2;pointer-events:none;}
 @media (max-width:640px){
@@ -84,6 +86,8 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   .playbar .scene{flex-basis:100%;}
   .cap{bottom:calc(104px + env(safe-area-inset-bottom,0px));width:92vw;}
   #paneltitle{top:calc(52px + env(safe-area-inset-top,0px));}
+  #paneltitle2{top:calc(52px + env(safe-area-inset-top,0px));font-size:9px;}
+  .lbl.tp,.lbl.seek{font-size:11px;}
   .ura{max-width:40vw;}
   .ura .w{font-size:12px;}
   #scene-num{bottom:calc(88px + env(safe-area-inset-bottom,0px));}
@@ -93,6 +97,8 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 <div id="stage"></div>
 <div id="divider"></div>
 <div id="divider2"></div>
+<div id="divider3"></div>
+<div id="paneltitle2">The new arising, up close</div>
 <div id="paneltitle">The Fundamentum, behind the scenes</div>
 <div id="labels"></div>
 
@@ -154,8 +160,8 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
     <p>The black sphere is the heart, the same color as the space around it, so you sense it more than see it. From it, red streams out in every direction at once: awareness, the first of the primary activities. Ra's words are "Infinity became aware" (13.6); I put them in the present, <em>Infinity Becomes Aware</em>, because I don't think of it as over and done. The red keeps flowing out, and where it reaches a hidden outer edge it fades into the dark.</p>
     <p>This last scene is one unfolding in three movements, each arising out of the one before: first the red, outward; then the yellow, inward; then the blue, coalescing. Together they make one complex. Ra describes the rhythm of reality as "the vast and silent all beating outward, outward, focusing outward and inward until the focuses are complete… inward, inward, inward until all is coalesced" (27.6), and names red, yellow and blue as the primary rays (41.25). Pairing the three colors with the three movements is my own step.</p>
     <p>Above, in the smaller panel, is the Fundamentum at work behind the scenes, drawn as the same figure. Everything there begins as a seed vortex. As the red streams out below, three vortices grow out of it at one pace. The two braided ones, stretching left and right, are named <em>Infinite Awareness</em> and <em>No Understanding</em>; the third, the cone, coils down and toward you: the hidden, reconciling force. Above the center, level, run its words: <em>Seeking a Touchstone</em>.</p>
-    <p>Then comes the turning: the red streams no longer fade at the edge. They begin a slow turning there, always in the same sense, so the turn is asymmetrical, and they come back inward as yellow, toward the center, each along its own path. The red keeps flowing out, and the yellow never lies over it. The words for this scene are mine, built on Ra's: <em>Infinite Awareness discerns the concept of “finity”: A Singular Self</em>, and then, as the yellow streams toward the center, <em>Felt Tension within Pure Awareness pulls towards the concrete. “Inward” is discovered resulting in an eternal inward flow towards the Heart of Self.</em> Ra says, "The intelligent infinity discerned a concept… This concept was finity" (13.12). Above, the figure keeps growing without breaking open, and once the yellow is streaming inward a new seed forms, quietly, at the cone's point and grows its own small figure, named: <em>The New Arising: Self-Awareness</em>.</p>
-    <p>Then the coalescing: the yellow streams reach the heart, and there they begin to gather into a blue vortex: the view draws a little closer, the black heart widens slightly, and within it, the heartspace, the inflowing yellow becomes a vibrant blue sphere that fills the heart to its outer edge, dim at the rim and brightening toward the center, swirling inward as it coalesces toward a single bright point. Above, the Fundamentum begins a new round from a single point: a new figure grows from its seed, its braided vortices named <em>Self-Awareness</em> and <em>No Experience</em>, with the words <em>Make the inner become the outer</em> above the center, and the small figure born at the cone's point is named <em>The New Arising: Creative Self-Expression</em>. Ra names red, yellow and blue as the primary rays (41.25); my reading of blue as the outward expression of self-awareness is my own.</p>
+    <p>Then comes the turning: the red streams no longer fade at the edge. They begin a slow turning there, always in the same sense, so the turn is asymmetrical, and they come back inward as yellow, toward the center, each along its own path. The red keeps flowing out, and the yellow never lies over it. The words for this scene are mine, built on Ra's: <em>Infinite Awareness discerns the concept of “finity”: A Singular Self</em>, and then, as the yellow streams toward the center, <em>Felt Tension within Pure Awareness pulls towards the concrete. “Inward” is discovered resulting in an eternal inward flow towards the Heart of Self.</em> Ra says, "The intelligent infinity discerned a concept… This concept was finity" (13.12). Above, the figure keeps growing without breaking open, and once the yellow is streaming inward a new seed forms, quietly, at the cone's point and grows its own small figure. Here the upper screen divides: on the left the whole Fundamentum, still growing, now with a figure nested within it; on the right the new arising up close, named: <em>The New Arising: Self-Awareness</em>.</p>
+    <p>Then the coalescing: the yellow streams reach the heart, and there they begin to gather into a blue vortex: the view draws a little closer, the black heart widens slightly, and within it, the heartspace, the inflowing yellow becomes a vibrant blue sphere that fills the heart to its outer edge, dim at the rim and brightening toward the center, swirling inward as it coalesces toward a single bright point. Above, nothing starts over. The new arising gives birth in its turn, so the left side now holds three figures nested one within another, and the close-up on the right shows the middle one, its braided vortices named <em>Self-Awareness</em> and <em>No Experience</em>, with the words <em>Make the inner become the outer</em> above it, while the figure born at its cone's point is named <em>The New Arising: Creative Self-Expression</em>. In other words, each new arising carries the whole pattern and becomes the ground of the next. Ra names red, yellow and blue as the primary rays (41.25); my reading of blue as the outward expression of self-awareness is my own.</p>
     <p>The seventh scene stays with the coalescing and looks closer. The lower screen divides: on the left, the whole image as it was; on the right, the same moment magnified, as if leaning into the heartspace, so you can watch the blue swirl inward toward its bright center while the streams keep arriving from every side. (On a phone, the whole image sits above and the magnified view below.)</p>
   </details>
   <details>
@@ -282,6 +288,10 @@ window.addEventListener("error", function(e){
   label("nound", "No Understanding", "gold r"); LBL.nound.view = "top";
   label("selfa", "", "r"); LBL.selfa.el.innerHTML = "The New Arising:<br>Self-Awareness"; LBL.selfa.el.style.lineHeight = "1.2"; LBL.selfa.el.style.transform = "translate(0.15em,-0.55em)"; LBL.selfa.view = "top";
   label("seek", "", "seek"); LBL.seek.el.innerHTML = "Seeking a<br>Touchstone"; LBL.seek.view = "top";
+  label("cA", "Self-Awareness", "gold l tp"); LBL.cA.view = "topR";
+  label("cB", "No Experience", "gold r tp"); LBL.cB.view = "topR";
+  label("cSeek", "", "seek"); LBL.cSeek.el.innerHTML = "Make the inner<br>become the outer"; LBL.cSeek.view = "topR"; LBL.cSeek.el.style.textAlign = "center";
+  label("gArise", "", "r"); LBL.gArise.el.innerHTML = "The New Arising:<br>Creative Self-Expression"; LBL.gArise.el.style.lineHeight = "1.2"; LBL.gArise.view = "topR";
   label("hidden", "the hidden third", "");
   label("arising", "the new arising", "gold");
   label("tsr", "Tension", "gold big");
@@ -290,10 +300,11 @@ window.addEventListener("error", function(e){
   function placeLabels(W, H, splitPx){
     for (const k in LBL){ const L = LBL[k];
       if (L.op <= 0.01){ L.el.style.opacity = 0; continue; }
-      const cam = L.view === "top" ? camT : camM;
+      const cam = L.view === "top" ? camT : L.view === "topR" ? camR : camM;
       pv.copy(L.pos); if (L.group) L.group.localToWorld(pv); pv.project(cam);
       let x = (pv.x*0.5+0.5), y = (-pv.y*0.5+0.5);
-      if (L.view === "top"){ x = x*W; y = y*splitPx; }
+      if (L.view === "top"){ x = x*topW; y = y*topH; }
+      else if (L.view === "topR"){ if (RR.w < 2 || RR.h < 2){ L.el.style.opacity = 0; continue; } x = RR.x + x*RR.w; y = RR.y + y*RR.h; }
       else if (splitOn > 0.01){ x = x*W; y = splitPx + y*(H - splitPx); }
       else { x = x*W; y = y*H; }
       L.el.style.left = x + "px"; L.el.style.top = y + "px"; L.el.style.opacity = L.op;
@@ -650,37 +661,61 @@ window.addEventListener("error", function(e){
   const VP2 = new THREE.Vector3().crossVectors(VD, VP1).normalize();
   let fSpin = 0;
   const BURSTS = [];                 // no bursts (Doug, Dec 2): the vortex grows on without breaking open           // the turn at the edge, and the start of the yellow                 // the moments below where a new development begins
-  const TOPTEXT = [
+  const TOPTEXT_OLD = [
     { a:"Infinite Awareness", b:"No Understanding", seek:"Seeking a<br>Touchstone", arise:"The New Arising:<br>Self-Awareness" },
     { a:"Self-Awareness", b:"No Experience", seek:"Make the inner<br>become the outer", arise:"The New Arising:<br>Creative Self-Expression" }
   ];
   let topMode = -1;
-  function updateTop(lt, aspect, mode){
-    mode = mode || 0;
-    if (mode !== topMode){ const tx = TOPTEXT[mode]; topMode = mode;
-      LBL.infa.el.textContent = tx.a; LBL.nound.el.textContent = tx.b; LBL.seek.el.innerHTML = tx.seek; LBL.selfa.el.innerHTML = tx.arise; }
-    // the earlier arrows and single vortex rest; the figure (seed, two braided vortices and the cone) carries the Fundamentum here
+  // (Doug, Dec 2, 7:41 p.m.) The upper panel never starts over. The first figure keeps growing; when its new arising is
+  // born at the cone's point, the upper screen divides: on the left the whole Fundamentum, growing on as the figures nest
+  // one within another; on the right the new arising up close. In the coalescing (blue) the new figure gives birth in turn:
+  // three nested figures on the left, and on the right the new arising as Creative Self-Expression.
+  const topGrand = makeKnot(200, 0.012, [PALE, 0xffffff, PALE]); topChild.g.add(topGrand.g);   // the next new arising, at the child's cone point
+  topGrand.g.position.copy(knotTip(1, new THREE.Vector3())); topGrand.g.scale.setScalar(0.3);
+  const camR = new THREE.PerspectiveCamera(50, 1, 0.01, 100);
+  let splitT = 0;                                   // 0..1: how far the upper screen has divided
+  const wpC = new THREE.Vector3(), wpG = new THREE.Vector3(), camRT = new THREE.Vector3();
+  function topText(L, html){ if (L.el.innerHTML !== html) L.el.innerHTML = html; }
+  function updateTop(lt, aspect){
     [fA, fB, fVort, fGlow, fFlash, fBurst, ...fHel].forEach(o=> o.visible = false);
-    const k = ramp(lt, 0, 1.5);
-    const g0 = sm(cl((lt - 2)/10));             // from the singularity, both lobes and the rising strand grow together
-    const TS = aspect < 2 ? 1.3 : 1.85;        // smaller on a phone, so the side labels stay in view
+    const k = ramp(lt, 0, 1.5), dt = paused ? 0 : 0.016;
+    const g0 = sm(cl((lt - 2)/10));                                     // from the singularity, the three vortices grow together
+    const TS = (aspect < 2 || Wd < 640) ? 1.2 : 1.85;   // smaller on a phone, so the nested figures and labels fit
     topKnot.g.scale.setScalar(TS); topKnot.g.position.set(aspect < 2 ? -0.2 : -0.15, 0.2, 0);
-    topKnot.g.rotation.set(0.1, 0, 0);           // the cone already comes down, right and toward us
-    topChild.g.quaternion.copy(topKnot.g.quaternion).invert();   // the newborn faces us
-    const dt = paused ? 0 : 0.016;
+    topKnot.g.rotation.set(0.1, 0, 0);
+    topChild.g.quaternion.copy(topKnot.g.quaternion).invert();         // each newborn faces us
     updateKnot(topKnot, 0.02 + 0.98*g0, (0.06 + 0.3*g0)*vS, k, dt);
-    // the new arising: a new seed at the cone's point, growing its own small figure, without bursting
-    const bt = mode ? 12.5 : 30, cg = ramp(lt, bt, bt + 4);
-    updateKnot(topChild, 0.03 + 0.97*cg, (0.06 + 0.3*cg)*vS, k*ramp(lt, bt, bt + 0.8), dt);
-    const tL = knotTip(2, new THREE.Vector3()), tR = knotTip(0, new THREE.Vector3()), tD = knotTip(1, new THREE.Vector3());
-    [LBL.infa, LBL.nound, LBL.selfa, LBL.seek].forEach(L=> L.group = topKnot.g);
-    LBL.infa.pos.copy(tL).add(V(-0.32, 0, 0)); LBL.infa.op = k*ramp(lt, 4, 6.5);
-    LBL.nound.pos.copy(tR).add(V(0.32, 0, 0)); LBL.nound.op = k*ramp(lt, 4, 6.5);
-    LBL.selfa.pos.copy(tD).add(V(0.5, 0, 0)); LBL.selfa.el.style.textAlign = "left";       // beside the new figure at the strand's end
-    LBL.selfa.op = k*(mode ? ramp(lt, 14, 16) : ramp(lt, 31.5, 33.5));
-    // the reconciling force's words: level, above the center
+    // the new arising (Self-Awareness): born at the cone's point as the yellow streams inward, and growing on
+    const cg = ramp(lt, 30, 40);
+    updateKnot(topChild, 0.03 + 0.97*cg, (0.06 + 0.3*cg)*vS, k*ramp(lt, 30, 30.8), dt);
+    // in the coalescing, it gives birth in turn (Creative Self-Expression)
+    const gg = ramp(lt, 46, 56);
+    updateKnot(topGrand, 0.03 + 0.97*gg, (0.06 + 0.3*gg)*vS, k*ramp(lt, 46, 46.8), dt);
+    splitT = ramp(lt, 30, 33.5);
+    // the left: the Fundamentum's own words stay with the first figure
+    const narrowL = aspect < 1.2;
+    topText(LBL.infa, narrowL ? "Infinite<br>Awareness" : "Infinite Awareness"); topText(LBL.nound, narrowL ? "No<br>Understanding" : "No Understanding");
+    const tL = knotTip(2, new THREE.Vector3()), tR = knotTip(0, new THREE.Vector3());
+    [LBL.infa, LBL.nound, LBL.seek].forEach(L=> L.group = topKnot.g);
+    if (narrowL){ LBL.infa.pos.copy(tL).multiplyScalar(0.6).add(V(0, -0.42, 0)); LBL.nound.pos.copy(tR).multiplyScalar(0.6).add(V(0, -0.42, 0));   // on a phone, beneath the arms
+      LBL.infa.el.style.transform = LBL.nound.el.style.transform = "translate(-50%,0)"; LBL.infa.el.style.textAlign = LBL.nound.el.style.textAlign = "center"; }
+    else { LBL.infa.pos.copy(tL).add(V(-0.32, 0, 0)); LBL.nound.pos.copy(tR).add(V(0.32, 0, 0)); LBL.infa.el.style.transform = LBL.nound.el.style.transform = ""; LBL.infa.el.style.textAlign = LBL.nound.el.style.textAlign = ""; }
+    LBL.infa.op = k*ramp(lt, 4, 6.5); LBL.nound.op = k*ramp(lt, 4, 6.5);
     LBL.seek.rot = undefined; LBL.seek.el.style.transform = "translate(-50%,-50%)"; LBL.seek.el.style.textAlign = "center";
     LBL.seek.pos.set(0, aspect < 2 ? 0.5 : 0.55, 0); LBL.seek.op = k*ramp(lt, 4, 6.5);
+    // the right: the new arising up close
+    LBL.selfa.group = topChild.g; LBL.selfa.view = "topR"; LBL.selfa.el.style.textAlign = "center"; LBL.selfa.el.style.transform = "translate(-50%,-50%)";
+    LBL.selfa.pos.set(0, 0.8, 0); LBL.selfa.op = ramp(lt, 33, 35)*(1 - ramp(lt, 44, 45.5));
+    LBL.cA.group = LBL.cB.group = LBL.cSeek.group = LBL.gArise.group = topChild.g;
+    LBL.cA.pos.copy(tL).add(V(-0.25, 0, 0)); LBL.cB.pos.copy(tR).add(V(0.25, 0, 0));
+    LBL.cSeek.pos.set(0, 0.78, 0); LBL.gArise.pos.copy(knotTip(1, new THREE.Vector3())).add(V(0.22, 0, 0));
+    const c3 = ramp(lt, 45.5, 47.5); LBL.cA.op = LBL.cB.op = LBL.cSeek.op = c3; LBL.gArise.op = ramp(lt, 54, 56);
+    // the close-up camera: framing the new arising, and in the coalescing drifting toward the next one as it grows
+    topChild.g.getWorldPosition(wpC); topGrand.g.getWorldPosition(wpG);
+    camRT.copy(wpC).lerp(wpG, 0.45*ramp(lt, 46, 58));
+    const sz = TS*0.3, asp = camR.aspect || 1;
+    const dist = Math.max((asp < 1 ? 3.3 : 2.5)*sz/(0.466*asp), 1.6*sz/0.466);
+    camR.position.set(camRT.x, camRT.y, camRT.z + dist); camR.lookAt(camRT);
   }
 
   // ---------- timeline ----------
@@ -740,7 +775,7 @@ window.addEventListener("error", function(e){
     }
     if (s === 3){ layoutSets(now); SETS.forEach((S, k)=> updateExample(S, k, lt)); }
     if (s === 4){ updateBow(lt, paused ? 0 : 0.016); bowG.rotation.y = Math.sin(now*0.12)*0.25; }
-    if (s >= 5){ updateAware(aT, now); awG.rotation.y = now*0.025; if (s >= 7) updateTop(T - 170, Wd/Math.max(1,splitPx), 1); else updateTop(aT, Wd/Math.max(1,splitPx), 0); }
+    if (s >= 5){ updateAware(aT, now); awG.rotation.y = now*0.025; updateTop(aT, topW/Math.max(1,topH)); }
     blueK = s >= 7 ? ramp(T - 170, 0.3, 5) : 0;
     { const hs = 1 + 0.3*(s >= 7 ? ramp(T - 170, 0.5, 7) : 0); heart.scale.setScalar(hs); bvG.scale.setScalar(hs); }   // the heartspace widens to hold the blue
     bvG.visible = s >= 7; if (s >= 7) updateBlue(T - 170, now);
@@ -771,7 +806,8 @@ window.addEventListener("error", function(e){
   function resize(){ Wd = stage.clientWidth; Hd = stage.clientHeight; renderer.setSize(Wd, Hd, false); }
   window.addEventListener("resize", resize); resize();
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let last = performance.now(), clock = 0, narrowShift = 0, heartZoom = 0, lrK = 0;
+  let last = performance.now(), clock = 0, narrowShift = 0, heartZoom = 0, lrK = 0, topW = 1, topH = 1;
+  const RR = { x:0, y:0, w:0, h:0 };
   function frame(nowMs){
     const dt = Math.min(0.05, Math.max(0, (nowMs - last)/1000)); last = nowMs;
     const T0 = T;
@@ -784,6 +820,9 @@ window.addEventListener("error", function(e){
     document.getElementById("btn-next").classList.toggle("wait", holding);
     const splitFrac = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--split")) / 100 || 0.34;
     splitPx = Math.round(Hd*splitFrac*splitOn);
+    { const st = sceneAt(T) >= 5 ? splitT : 0;          // the upper screen divides: side by side, or stacked on a phone
+      if (Wd < 640){ topW = Wd; topH = Math.round(splitPx*(1 - 0.5*st)); RR.x = 0; RR.y = topH; RR.w = Wd; RR.h = splitPx - topH; }
+      else { topW = Math.round(Wd*(1 - 0.5*st)); topH = splitPx; RR.x = topW; RR.y = 0; RR.w = Wd - topW; RR.h = splitPx; } }
     update(clock);
     renderer.setScissorTest(true);
     renderer.setViewport(0, 0, Wd, Hd); renderer.setScissor(0, 0, Wd, Hd); renderer.clear();
@@ -820,10 +859,25 @@ window.addEventListener("error", function(e){
       d2.style.opacity = lrK;
     } else d2.style.opacity = 0;
     if (splitPx > 2){
-      camT.aspect = Wd/splitPx; camT.updateProjectionMatrix();
-      camT.position.set(0, 0, (9*(camT.aspect < 2.2 ? 2.2/camT.aspect : 1)*0.55 + 3.5)*0.465);
-      renderer.setViewport(0, mainH, Wd, splitPx); renderer.setScissor(0, mainH, Wd, splitPx);
+      camT.aspect = topW/Math.max(1, topH); camT.updateProjectionMatrix();
+      { const tz = (9*(camT.aspect < 2.2 ? 2.2/camT.aspect : 1)*0.55 + 3.5)*0.465;
+        const ty = Wd < 640 ? 0.22*tz*0.7*splitT : 0;    // on a phone, once stacked, lower the figure clear of the buttons
+        camT.position.set(0, ty, tz); camT.lookAt(0, ty, 0); }
+      renderer.setViewport(0, Hd - topH, topW, topH); renderer.setScissor(0, Hd - topH, topW, topH);
       renderer.clearDepth(); renderer.render(top, camT);
+      const d3 = document.getElementById("divider3"), pt2 = document.getElementById("paneltitle2");
+      if (RR.w > 2 && RR.h > 2){
+        camR.aspect = RR.w/RR.h; camR.updateProjectionMatrix();
+        const gy = Hd - RR.y - RR.h;
+        renderer.setViewport(RR.x, gy, RR.w, RR.h); renderer.setScissor(RR.x, gy, RR.w, RR.h);
+        topKnot.pts.visible = false; topKnot.lines.forEach(l=> l.userData.v = l.visible, topKnot.lines.forEach(l=> l.visible = false));   // the close-up shows only the new arising
+        renderer.clearDepth(); renderer.render(top, camR);
+        topKnot.pts.visible = true; topKnot.lines.forEach(l=> l.visible = l.userData.v);
+        if (Wd < 640){ d3.style.left = "0px"; d3.style.top = RR.y + "px"; d3.style.width = Wd + "px"; d3.style.height = "1px"; pt2.style.left = "14px"; pt2.style.top = (RR.y + 6) + "px"; }
+        else { d3.style.left = RR.x + "px"; d3.style.top = "0px"; d3.style.width = "1px"; d3.style.height = splitPx + "px"; pt2.style.left = (RR.x + 14) + "px"; pt2.style.top = ""; }
+        d3.style.opacity = splitT*splitOn; pt2.style.opacity = 0.9*splitT*splitOn;
+      } else { d3.style.opacity = 0; pt2.style.opacity = 0; }
+      document.getElementById("paneltitle").style.maxWidth = (topW - 28) + "px";
     }
     renderer.setScissorTest(false);
     placeLabels(Wd, Hd, splitPx);
