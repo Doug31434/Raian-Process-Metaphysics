@@ -171,7 +171,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
     <p>Then comes the turning: the red streams no longer fade at the edge. They begin a slow turning there, always in the same sense, so the turn is asymmetrical, and they come back inward as yellow, toward the center, each along its own path. The red keeps flowing out, and the yellow never lies over it. The words for this scene are mine, built on Ra's: <em>Infinite Awareness discerns the concept of “finity”: A Singular Self</em>, and then, as the yellow streams toward the center, <em>Felt Tension within Pure Awareness pulls towards the concrete. “Inward” is discovered resulting in an eternal inward flow towards the Heart of Self.</em> Ra says, "The intelligent infinity discerned a concept… This concept was finity" (13.12). Above, the figure keeps growing without breaking open, and once the yellow is streaming inward a new seed forms, quietly, at the cone's point and grows its own small figure. Here the upper screen divides: on the left the whole Fundamentum, still growing, now with a figure nested within it; on the right the new arising up close, named: <em>The New Arising: Self-Awareness</em>.</p>
     <p>Then the coalescing: the yellow streams reach the heart, and there they begin to gather into a blue vortex: the view draws a little closer, the black heart widens slightly, and within it, the heartspace, the inflowing yellow becomes a vibrant blue sphere that fills the heart to its outer edge, dim at the rim and brightening toward the center, swirling inward as it coalesces toward a single bright point. Above, nothing starts over. The new arising gives birth in its turn, so the left side now holds three figures nested one within another, and the close-up on the right shows the middle one, its braided vortices named <em>Self-Awareness</em> and <em>No Experience</em>, with the words <em>Make the inner become the outer</em> above it, while the figure born at its cone's point is named <em>The New Arising: Creative Self-Expression</em>. In other words, each new arising carries the whole pattern and becomes the ground of the next. Ra names red, yellow and blue as the primary rays (41.25); my reading of blue as the outward expression of self-awareness is my own.</p>
     <p>The seventh scene stays with the coalescing and looks closer. The lower screen divides: on the left, the whole image as it was; on the right, the same moment magnified, as if leaning into the heartspace, so you can watch the blue swirl inward toward its bright center while the streams keep arriving from every side.</p>
-    <p>In the eighth scene the screen becomes one view again, and we come down to ground level. The sphere of streams reshapes itself into a torus: the red now pours out from the top and flows down around the sides to the equator, turns there, and comes back in beneath as yellow toward the separatrix, the bell at the base. And from the separatrix the blue begins to rise up the center. Its shape is the poloidal core from my model of the Great Pyramid (<em>Pyramid Technology Informed by the Ra Contact</em>), here in blue instead of gold: the funnel at the base, the turbulence, the gathering spiral, the bubble where the flow turns back on itself in loops around a still, bright center, the helices above, and finally the apex, where the flow pours outward again. In other words, the pyramid's flow is one more telling of the same heartbeat: outward, inward, coalescing (27.6). The fluid dynamics in that model is an analogy I find fruitful, not a claim of Ra's.</p>
+    <p>In the eighth scene the screen becomes one view again, and we come down to ground level. The sphere of streams reshapes itself into a torus: the red now pours out from the top and flows down around the sides to the equator, turns there, and comes back in beneath as yellow toward the separatrix, the bell at the base. And from the separatrix the blue begins to rise up the center. Its movement is the rising flow from my model of the Great Pyramid (<em>The Rising Flow in the Pyramid</em>), here in blue: the streams drawn in beneath and churning, finding their center in a gathering spiral, turning back on themselves in a small cell at the Queen's Chamber, rising as a clean corkscrew, breaking down, building again as a narrowing spiral, passing through the turbulence of Position 2, and quieting in the cone that closes on the apex, where the flow pours outward again. In other words, the pyramid's flow is one more telling of the same heartbeat: outward, inward, coalescing (27.6). The fluid dynamics in that model is an analogy I find fruitful, not a claim of Ra's.</p>
   </details>
   <details>
     <summary>What Ra Says</summary>
@@ -1416,6 +1416,404 @@ window.addEventListener("error", function(e){
         if (m.color){ m.color.getHSL(hsl); const L = hsl.l; m.color.setHSL(0.6 + 0.03*(L - 0.5), 0.75, 0.32 + 0.45*L); }
         if (m.emissive){ m.emissive.getHSL(hsl); m.emissive.setHSL(0.61, 0.85, 0.16 + 0.4*hsl.l); if (m.emissiveIntensity !== undefined) m.emissiveIntensity = Math.max(0.6, m.emissiveIntensity*1.4); }
         m.clippingPlanes = [coreClip]; m.transparent = true; m.depthWrite = false; m.userData.baseOp = m.opacity; }); }); }
+
+  // ---------- scene 8: the poloidal energy streaming, from "The Rising Flow in the Pyramid" (Doug, Dec 3, 8:15 a.m.) ----------
+  // The moving particle flow of GitHub rising-flow.html (chaos gathering into order, the counter-turning cell at the
+  // Queen's Chamber, the corkscrew, breakdown, the building spiral, Position 2, the quiet cone to the apex), run by that
+  // model's own code, in blue. Built on first entry to scene 8, so the page loads as quickly as before.
+  let RF = null;
+  function buildRisingFlow(system, camera){
+    const hslB = {};
+  const GOLD = 0xd8a648, GOLD_LIGHT = 0xf1cf7e, GOLD_DARK = 0x9a6f22, GOLD_MID = 0xc98f3a;
+  const SHOW_ARROWS = false;
+
+  // ---------- helpers ----------
+  const refs = {}, labels = [], updaters = [];
+  function reg(key, obj){ refs[key] = obj; system.add(obj); return obj; }
+  function az(r, a, y){ return new THREE.Vector3(r*Math.cos(a), y, -r*Math.sin(a)); } // CCW from above
+  function dotTexture(){
+    const c = document.createElement("canvas"); c.width = c.height = 64;
+    const g = c.getContext("2d"); const grd = g.createRadialGradient(32,32,0,32,32,32);
+    grd.addColorStop(0,"rgba(255,255,255,1)"); grd.addColorStop(0.35,"rgba(255,255,255,0.7)"); grd.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle = grd; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
+  }
+  const DOT = dotTexture();
+  function lineFrom(points, color, opacity){
+    const geo = new THREE.BufferGeometry().setFromPoints(points);
+    return new THREE.Line(geo, new THREE.LineBasicMaterial({ color, transparent:true, opacity, depthWrite:false }));
+  }
+  function makeLabel(text, color, height){
+    const c = document.createElement("canvas"); const g = c.getContext("2d"); const fs = 44;
+    g.font = `500 ${fs}px "Alegreya Sans", system-ui, sans-serif`;
+    const w = Math.ceil(g.measureText(text).width) + 28; c.width = w; c.height = 64;
+    g.font = `500 ${fs}px "Alegreya Sans", system-ui, sans-serif`;
+    g.fillStyle = "rgba(7,8,12,0.55)"; g.fillRect(0,6,w,52);
+    g.fillStyle = color; g.textBaseline = "middle"; g.fillText(text, 14, 33);
+    const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map:tex, transparent:true, depthTest:false, depthWrite:false }));
+    const h = 0.11 + 0.22*(height || 0.32); s.scale.set(h*w/64, h, 1); s.renderOrder = 20;
+    labels.push(s); return s;
+  }
+  function addLabel(group, text, pos, color, h){ const l = makeLabel(text, color, h); l.position.copy(pos); group.add(l); return l; }
+  const clamp = (x,a,b)=> Math.max(a, Math.min(b, x));
+  const lerp = (a,b,t)=> a + (b-a)*t;
+  const smooth = t=> t*t*(3-2*t);
+  const TAU = Math.PI*2;
+  const wrapPi = a=> a - TAU*Math.floor((a + Math.PI)/TAU);
+
+  // ---------- geometry of the column (world units; 1 unit = column radius = 31.48 cubits) ----------
+  const Y = { sep0:-3.5, sep1:-2.8, z2:-1.2, stagLo:0.204, stagHi:1.304, wake:1.654, z5:3.154, t4:4.154, z6:5.154, t5:6.454, z7:8.0, apex:8.5, jtop:12.5 };
+  const BUB_C = 0.754, BUB_HH = 0.55, BUB_HW = 0.82;
+  const Z3_A = Y.z2 + 0.65*(Y.stagLo - Y.z2), Z3_B = Y.z2 + 0.85*(Y.stagLo - Y.z2);
+  const KC_Y = 1.822;
+  const FIELD = { yc:1.822, aTop:6.178, aBot:5.422, b:11.72 };
+
+  function bubbleHull(y){ const u = (y - BUB_C)/BUB_HH; return u*u >= 1 ? 0 : BUB_HW*Math.sqrt(1 - u*u); }
+  function bellR(y){ const t = clamp((y - Y.sep0)/(Y.sep1 - Y.sep0), 0, 1); return 1.85 - 0.95*Math.pow(t, 0.55); }
+  function semiR(y){
+    const t = clamp((y - Y.z2)/(Y.stagLo - Y.z2), 0, 1);
+    if (t < 0.65) return 0.92 - 0.52*t/0.65;
+    if (t < 0.85) return 0.40 - 0.22*(t-0.65)/0.20;
+    const u = (t-0.85)/0.15; return 0.18 + 0.33*(1 - Math.cos(Math.PI*u))/2;
+  }
+  function env5(y){ // the King's Chamber envelope, exactly as in the July model (zone5StrandRadiusAt without the strand factor)
+    if (y <= Y.wake) return 1.00; if (y >= Y.z5) return 0.85;
+    if (y <= KC_Y) return 1.00 + 0.45*(y - Y.wake)/(KC_Y - Y.wake);
+    return 1.45 - 0.60*(y - KC_Y)/(Y.z5 - KC_Y);
+  }
+  function z5R(sr, y){ // strand radius with the 75% pull toward 0.82 through the King's Chamber band
+    const nat = sr*env5(y); let c = 0;
+    if (y >= 1.647 && y <= 1.997){ const d = Math.abs(y - 1.822)/0.175; c = 0.75*0.5*(1 + Math.cos(d*Math.PI)); }
+    return nat*(1 - c) + 0.82*c;
+  }
+  // the spectrum, red through violet, repeated three times around the column (every 120°), so that wherever
+  // the King's Chamber sits, one whole spectrum passes through it
+  const Z5_HUE = i=> ((i % 8)/7)*0.80;
+  const srOf = p=> 0.25 + 0.40*p.k24/23;
+  // Zone 6, two layers (59.9): the red end spiraled once again, inside; the large spiral, every color, outside
+  // Threshold 4 gathers the whole spectrum through a waist; Zone 6 rebuilds it as one ordered red spiral:
+  // two nested, evenly spaced rings of twelve strands, all winding in step
+  const WAIST_Y = (Y.z5 + Y.t4)/2;
+  const waistR = p=> 0.16 + 0.05*(p.k24 % 2);
+  const z6R = p=> (p.k24 % 2) ? 0.44 : 0.30;
+  // Zone 6 as a funnel: the radius narrows to 45% as it rises; spin conserved means turns per height grow as 1/r^2
+  const FUN_A = 0.55, funnel = t=> 1 - FUN_A*t, funTwist = t=> (1/(1 - FUN_A*t) - 1)/FUN_A;
+  // the first wave of the spectrum leans toward the King's Chamber: on the chamber's side, at the chamber's level,
+  // the spiral swells out through the room to its back (south) wall, 30 cubits off the axis; the far side is unchanged
+  const KC_DIR = -Math.PI/2, KC_BACK = 30/31.4815 + 0.02;
+  function kcReach(r, y, phi){
+    if (y < 1.58 || y > 2.08) return r;
+    const band = 0.5*(1 + Math.cos(Math.PI*(y - 1.83)/0.25));
+    const w = Math.pow(Math.max(0, Math.cos(wrapPi(phi - KC_DIR))), 2.2);
+    const tgt = KC_BACK - releaseLean(y); return lerp(r, Math.max(r, tgt), band*w);
+  }
+  // Zone 7 closes like the bottom of a funnel: an oval profile, rounded at its shoulders, tapering to a point
+  // just under the stone apex (y = 8.0) and kept inside the pyramid's faces
+  const PT_Y = 8.0, OV_H = PT_Y - Y.t5;
+  const z7Oval = u=> 0.78*Math.pow(Math.max(0, Math.cos(Math.PI/2*clamp(u, 0, 1))), 0.9);
+  const stoneHalf = y=> 0.786*(8.0 - y);
+  function coneR(y){ return Math.max(0.02, Math.min(z7Oval((y - Y.t5)/OV_H), 0.8*stoneHalf(y))); }
+  // Zone 8 picks up the same angle, mirrored: the jet opens out of the point as Zone 7 closed into it, then spreads
+  function jetR(y){ const d = y - Y.apex; if (d < OV_H) return Math.max(0.02, z7Oval(1 - d/OV_H)); return 0.78 + 0.32*Math.sqrt(clamp((d - OV_H)/(Y.jtop - Y.apex - OV_H), 0, 1)); }
+
+  // ---------- swirl: cumulative turns of the flow frame along the column ----------
+  // The flow's own rotation, integrated up the column. Turn counts match the July model;
+  // most of the semi-spiral's winding happens in the pinch, where axial speed collapses.
+  const TW = [
+    [Y.sep0, Y.sep1, 0.05], [Y.sep1, Y.z2, 0.40], [Y.z2, Z3_A, 0.50], [Z3_A, Z3_B, 2.20, 1.6], [Z3_B, Y.stagLo, 0.0],
+    [Y.stagLo, Y.stagHi, 0.50], [Y.stagHi, Y.wake, 0.30], [Y.wake, Y.z5, 1.00], [Y.z5, Y.t4, 0.30],
+    [Y.t4, Y.z6, 1.50], [Y.z6, Y.t5, 0.40], [Y.t5, Y.z7, 0.20], [Y.z7, Y.apex, 0.10], [Y.apex, Y.jtop, 1.50]
+  ];
+  const PHI_Y0 = -3.6, PHI_DY = 0.004, PHI_N = Math.ceil((13.0 - PHI_Y0)/PHI_DY) + 1;
+  const PHI = new Float32Array(PHI_N);
+  (function(){
+    let acc = 0, prevY = PHI_Y0;
+    function turnsTo(y){ let s = 0; for (const [a,b,n,e] of TW){ if (y <= a) break; const u = clamp((y-a)/(b-a),0,1); s += n*(e ? Math.pow(u, e) : u); } return s*TAU; }
+    for (let i = 0; i < PHI_N; i++) PHI[i] = turnsTo(PHI_Y0 + i*PHI_DY);
+  })();
+  function phiAt(y){ const f = (y - PHI_Y0)/PHI_DY; const i = clamp(Math.floor(f), 0, PHI_N-2); const t = clamp(f - i, 0, 1); return PHI[i] + (PHI[i+1]-PHI[i])*t; }
+  function extraTwist(p, y){ // the red core bundle in Zone 7 and the inner jet filaments wind faster
+    let e = 0;
+    if (y > Y.t4) e += TAU*0.75*funTwist(clamp((y - Y.t4)/(Y.z6 - Y.t4), 0, 1));
+    if (p.filament && y > Y.apex) e += 0.6*TAU*clamp((y - Y.apex)/(Y.jtop - Y.apex), 0, 1);
+    return e;
+  }
+  function frameAt(p, y){ return phiAt(y) + extraTwist(p, y); }
+
+  // ---------- axial speed (world units per second at speed 1) ----------
+  function vyAt(y, p){
+    if (y < Y.sep1) return 0.9;
+    if (y < Y.z2) return 0.7;
+    if (y < Y.stagLo){
+      const t = (y - Y.z2)/(Y.stagLo - Y.z2);
+      if (t < 0.65) return 0.75 + 0.30*t/0.65;               // contraction accelerates the flow
+      if (t < 0.85) return lerp(1.05, 0.14, smooth((t-0.65)/0.20)); // swirl pressure brakes it
+      return 0.10;                                            // creeping toward the lower stillpoint
+    }
+    if (y < Y.stagHi){ const r = Math.max(0.15, onionWorld(y)); return 0.30*clamp(0.55/r, 0.6, 2.0)*(1 + 0.35*asym(p)); }
+    if (y < Y.wake) return lerp(0.42, 0.6, (y - Y.stagHi)/(Y.wake - Y.stagHi)) * (0.6 + 0.4*clamp(p.r/0.8, 0, 1)); // centerline deficit
+    if (y < Y.z5) return 0.6;
+    if (y < Y.t4) return 0.5;
+    if (y < Y.z6) return 0.6/funnel((y - Y.t4)/(Y.z6 - Y.t4)); // narrower, faster
+    if (y < Y.t5) return 0.45;
+    if (y < Y.z7) return lerp(0.6, 1.6, (y - Y.t5)/(Y.z7 - Y.t5)); // relaminarizing cone speeds the flow
+    if (y < Y.apex) return 1.3;
+    return 1.4 - 0.75*Math.sqrt(clamp((y - Y.apex)/(Y.jtop - Y.apex), 0, 1)); // jet slows as it entrains and widens
+  }
+
+  // ---------- per-zone structure: target radius, strands, pull strength, turbulence ----------
+  const Z6R = [0.35, 0.42, 0.50];
+  // the Zone 4 membrane surface (same profile as the imported onion, closed at the north pole), in world units
+  const ON_PROF = [[-1.60,0.10],[-1.34,0.105],[-1.17,0.16],[-1.03,0.36],[-0.86,0.62],[-0.62,0.84],[-0.32,0.97],[0.0,1.0]];
+  function onionWorld(y){
+    const l = y - BUB_C, OH = BUB_HH*1.3, RM = BUB_HW + 0.05;
+    return RM*Math.sqrt(Math.max(0, 1 - (l/BUB_HH)*(l/BUB_HH))); // closed on both stillpoints, no root
+    const u = l/OH; if (u <= ON_PROF[0][0]) return RM*ON_PROF[0][1];
+    for (let k = 0; k < ON_PROF.length - 1; k++) if (u <= ON_PROF[k+1][0]){ const t = (u - ON_PROF[k][0])/(ON_PROF[k+1][0] - ON_PROF[k][0]); return RM*lerp(ON_PROF[k][1], ON_PROF[k+1][1], smooth(t)); }
+    return RM;
+  }
+  // m = 1 asymmetry: the outer flow runs faster and fuller on the King's Chamber side, so it reaches the pole unevenly;
+  // that unevenness is what tips the column into the helix above (the precessing core of spiral breakdown)
+  const asym = (p)=> Math.cos(wrapPi(p.phi - KC_DIR));
+  // the gathering place at the top of Zone 4: not a point, a collar about a quarter of the equator's diameter
+  const THROAT = (p)=> 0.15 + 0.11*p.rho;
+  // the release: just above the collar the whole bundle swings toward the King's Chamber (the m = 1 displacement of
+  // spiral breakdown), so the first wave out heads for the chamber, then the column recentres into the spectrum
+  function releaseLean(y){
+    if (y <= Y.stagHi || y >= 2.2) return 0;
+    if (y < 1.74) return 0.40*smooth((y - Y.stagHi)/(1.74 - Y.stagHi));
+    return 0.40*(1 - smooth((y - 1.74)/(2.2 - 1.74)));
+  }
+  function zoneInfo(p, y){
+    // returns {r, n (strands), k (assigned strand or -1 for nearest), pull, diff, amp}
+    const o = { r:0, n:0, k:-1, pull:0, diff:0, amp:0.01 };
+    const sq = Math.sqrt(p.rho);
+    if (y < Y.sep1){ o.r = bellR(y)*(0.35 + 0.65*sq); o.amp = 0.03; o.diff = 0.3; }
+    else if (y < Y.z2){ const t = (y - Y.sep1)/(Y.z2 - Y.sep1); o.r = 0.95*(0.12 + 0.88*sq); o.amp = 0.44*(1 - 0.6*t); o.diff = 1.9*(1 - 0.6*t); }
+    else if (y < Y.stagLo){ const t = (y - Y.z2)/(Y.stagLo - Y.z2); o.r = semiR(y)*(0.25 + 0.75*sq); o.n = 5; o.pull = t < 0.15 ? 1.2 : 3.0; o.amp = t < 0.65 ? 0.12*Math.pow(1 - t/0.65, 2) : 0.004; }
+    else if (y < Y.stagHi){ const on = onionWorld(y), g = on/(BUB_HW + 0.05), sheet = (0.03 + 0.30*p.rho)*g; const k = smooth(clamp((y - Y.stagLo)/0.30, 0, 1)); const throat = y > BUB_C ? THROAT(p) : 0.10 + 0.25*p.rho; o.r = lerp(0.51*(0.25 + 0.75*sq), Math.max(throat, on + sheet + 0.07*asym(p)*g), k); o.n = 24; o.k = p.k24; o.pull = 1.4*k; o.amp = 0.006; o.rRate = 5; }
+    else if (y < Y.wake){ const t = (y - Y.stagHi)/(Y.wake - Y.stagHi); o.r = lerp(THROAT(p), z5R(srOf(p), Y.wake), smooth(t)) + 0.08*asym(p)*t; o.n = 24; o.k = p.k24; o.pull = 1.2*t; o.diff = 0.12*(1 - t); o.amp = 0.012; o.rRate = 9; }
+    else if (y < Y.z5){ o.r = kcReach(z5R(srOf(p), y), y, p.phi); o.n = 24; o.k = p.k24; o.pull = 4.0; o.amp = 0.004; o.rRate = 14; }
+    else if (y < Y.t4){ const t = (y - Y.z5)/(Y.t4 - Y.z5), w = 0.10*Math.sin(6*y + p.s1*9)*Math.sin(Math.PI*t), f = smooth(clamp((t - 0.7)/0.3, 0, 1)); o.r = lerp(srOf(p)*0.85*(1 + w), z6R(p), f); o.n = 24; o.k = p.k24; o.pull = lerp(1.2*(1 - t), 3.0, f); o.diff = 0.40*Math.sin(Math.PI*Math.min(1, t/0.85)); o.amp = 0.02 + 0.07*Math.sin(Math.PI*t)*(1 - f); o.rRate = 8; }
+    else if (y < Y.z6){ o.r = z6R(p)*funnel((y - Y.t4)/(Y.z6 - Y.t4)); o.n = 24; o.k = p.k24; o.pull = 4.0; o.amp = 0.002; o.rRate = 12; }
+    else if (y < Y.t5){ const t = (y - Y.z6)/(Y.t5 - Y.z6); o.r = 0.9*Math.sqrt(p.rho); o.diff = 1.1; o.amp = 0.05 + 0.26*Math.sqrt(Math.sin(Math.PI*t)); }
+    else if (y < Y.z7){ const t = (y - Y.t5)/(Y.z7 - Y.t5); const c = coneR(y); o.r = c*(0.25 + 0.75*Math.sqrt(p.rho)); o.n = 12; o.pull = 3.0*smooth(Math.min(1, t/0.35)); o.amp = 0.06*Math.pow(Math.max(0, 1 - t/0.35), 2); o.rRate = 14; } // relaminarized: smooth, mostly upward, faint residual spin
+    else if (y < Y.apex){ o.r = coneR(y)*(0.25 + 0.75*Math.sqrt(p.rho)); o.n = 12; o.pull = 3; o.amp = 0.002; o.rRate = 14; }
+    else { const rj = jetR(y); if (p.filament){ o.r = rj*0.45; o.n = 6; } else { o.r = rj*(0.85 + 0.15*p.rho); o.n = 3; } o.pull = 3; o.amp = 0.01; }
+    return o;
+  }
+
+  // ---------- colors along the column ----------
+  const col = new THREE.Color(), colB = new THREE.Color(), GREY = new THREE.Color(0x8a8a92);
+  const PLUMS = [0xa04858, 0x8a8a96, 0x8a5aa0, 0x7a3a48];
+  function colorAt(p, y, out){
+    if (p.mode === 1){ out.setHex(0x7cf0a0); return 1; }
+    if (p.mode === 2){ out.setHex(0xb48a3c); return 0; }
+    if (p.mode === 3){ out.setHex(0xe24040); return 0.75; }
+    if (y < Y.sep1){ out.setHex(0xd03040); return 0.9; }
+    if (y < Y.z2){ const t = (y - Y.sep1)/(Y.z2 - Y.sep1); if (t < 0.5) out.setHex(0xc83838).lerp(colB.setHex(0xe87020), t*2); else out.setHex(0xe87020).lerp(colB.setHex(0xf0a828), (t-0.5)*2); return 0.95; }
+    if (y < Y.stagLo){ const t = (y - Y.z2)/(Y.stagLo - Y.z2); out.setHex(0xe8c828); if (t > 0.88) out.lerp(colB.setHex(0xc8e040), (t - 0.88)/0.12); return 1; }
+    if (y < Y.stagHi){ const u = (y - BUB_C)/(BUB_HH*1.3); if (u < 0) out.setHex(0xc8e040).lerp(colB.setHex(0x34d264), clamp((u + 0.77)/0.77, 0, 1)); else out.setHex(0x34d264).lerp(colB.setHex(0x3a9ce8), clamp(u/0.77, 0, 1)); return 0.62; }
+    if (y < Y.wake){ const t = (y - Y.stagHi)/(Y.wake - Y.stagHi); out.setHex(0x3a9ce8).lerp(colB.setHSL(Z5_HUE(p.k24), 0.92, 0.57), smooth(t)); return lerp(0.62, 1, t); }
+    if (y < Y.z5){ out.setHSL(Z5_HUE(p.k24), 0.92, 0.57); return 1; }
+    if (y < Y.t4){ const t = (y - Y.z5)/(Y.t4 - Y.z5), f = smooth(clamp((t - 0.7)/0.3, 0, 1)); out.setHSL(Z5_HUE(p.k24), 0.92, 0.57).lerp(GREY, smooth(Math.min(1, t/0.7))*0.85).lerp(colB.setHex((p.k24 % 2) ? 0xff2a14 : 0xff4a1c), f); return lerp(lerp(1, 0.55, Math.min(1, t/0.7)), 0.85, f)*(p.k24 % 3 === 0 && f < 0.5 ? 0.6 : 1); }
+    if (y < Y.z6){ out.setHex((p.k24 % 2) ? 0xff2a14 : 0xff4a1c); return 0.85; }
+    if (y < Y.t5){ out.setHex(PLUMS[p.k3 + (p.s2 < 0.5 ? 0 : 1)]); return 0.8; }
+    if (y < Y.z7){ const t = (y - Y.t5)/(Y.z7 - Y.t5); out.setHex(0x9a5cd8).lerp(colB.setHex(0xc8b0f0), 0.35*t); return lerp(0.8, 0.55, t); }
+    if (y < Y.apex){ const t = (y - Y.z7)/(Y.apex - Y.z7); out.setHex(0x2a2440); return 0.10*(1 - smooth(clamp(t/0.25, 0, 1))) + 0.02; } // the dark gap before ignition
+    if (p.filament){ out.setHex(0xc0402a); return 0.95; }
+    { const u = clamp((y - Y.apex)/0.9, 0, 1); out.setHex(0x6aa8ff).lerp(colB.setHex(GOLD_LIGHT), smooth(u)); return lerp(1.3, 1, u); } // blue at the base of the flame, then gold
+  }
+
+  // ---------- particles ----------
+  const N = 820, LMAX = 160, L_SHORT = 44, L_LONG = 158;
+  let L = L_SHORT;
+  const SAMPLE = 0.05; // seconds of flow time between trail samples
+  const P = [];
+  function rnd(seed){ let s = seed >>> 0; return ()=>{ s = (s*1664525 + 1013904223) >>> 0; return s/4294967296; }; }
+  const R = rnd(20261121);
+  for (let i = 0; i < N; i++){
+    const p = { mode:0, y:0, r:1, phi:R()*TAU, rho:R(), s1:R(), s2:R(), s3:R(), seed:R()*100,
+      theta:0, thetaEnd:0, retS:0, retK:1, rStart:0.5, head:0, acc:0, nextBubble:true,
+      x:0, yy:0, z:0, cr:1, cg:1, cb:1, a:1, cls:0 };
+    p.k24 = Math.floor(p.rho*24) % 24;
+    p.k3 = Math.floor(p.s1*3) % 3;
+    p.bundle = p.s2 > 0.72;
+    p.redEnd = (p.k24 % 8) <= 1;
+    p.braid = false; p.bj = Math.floor(p.s1*3) % 3; // the inner braid: three plaited strands // the red end of the spectrum: red and red-orange
+    p.filament = p.s3 < 0.4;
+    p.captures = p.rho < 0.12; // most of the flow now takes the outer path over Zone 4
+    P.push(p);
+  }
+  const hist = new Float32Array(N*LMAX*3), histC = new Float32Array(N*LMAX*3), histK = new Uint8Array(N*LMAX);
+
+  // ---------- the reversed cell at the Queen's Chamber ----------
+  // Loop parameter θ: 0 at the lower stillpoint, π/2 up the outside, π at the upper stillpoint, 3π/2 down the axis.
+  function cellPos(theta, mu, out){
+    const th = ((theta % TAU) + TAU) % TAU;
+    let rb, yb;
+    if (th < Math.PI){ rb = 0.80*Math.sin(th); yb = BUB_C - 0.52*Math.cos(th); }
+    else { rb = 0.05*Math.sin(th - Math.PI); yb = BUB_C + 0.52*Math.cos(th - Math.PI); }
+    const ri = 0.45 + 0.12*Math.sin(th), yi = BUB_C - 0.16*Math.cos(th);
+    out.r = lerp(rb, ri, mu); out.y = lerp(yb, yi, mu);
+  }
+  const tmp = { r:0, y:0 };
+
+  // ---------- the return circuit ----------
+  function shellPt(alpha, k){
+    const ky = 0.7 + 0.3*k; const c = Math.cos(alpha);
+    return { r: k*FIELD.b*Math.sin(alpha), y: FIELD.yc + (c >= 0 ? FIELD.aTop : FIELD.aBot)*ky*c };
+  }
+  function bez(a, b, c, t){ const u = 1-t; return u*u*a + 2*u*t*b + t*t*c; }
+  function retPos(p, s, out){
+    const k = p.retK, A0 = 0.24*Math.PI, A1 = 0.90*Math.PI;
+    if (s < 0.18){
+      const t = s/0.18, e = shellPt(A0, k);
+      out.r = bez(p.rStart, p.rStart + 2.4*k, e.r, t); out.y = bez(Y.jtop, Y.jtop + 1.6, e.y, t);
+    } else if (s < 0.84){
+      const e = shellPt(lerp(A0, A1, (s - 0.18)/0.66), k); out.r = e.r; out.y = e.y;
+    } else {
+      const t = (s - 0.84)/0.16, e = shellPt(A1, k);
+      out.r = bez(e.r, 2.4 + 0.6*k, 1.85, t); out.y = bez(e.y, -4.5, Y.sep0, t);
+    }
+  }
+
+  function placeHead(p, t){
+    const zi = p.mode === 0 ? zoneInfo(p, p.y) : null;
+    let ox = 0, oy = 0, oz = 0;
+    const amp = zi ? zi.amp : (p.mode === 3 ? 0.02 : 0.004);
+    if (amp > 0.005){
+      const s = p.seed, y = p.y;
+      ox = amp*(Math.sin(1.7*t + s*1.3 + 3.1*y) + 0.6*Math.sin(2.9*t + s*0.7 - 5.3*y))/1.6;
+      oz = amp*(Math.sin(2.1*t + s*2.1 - 2.7*y) + 0.6*Math.sin(3.7*t + s*1.1 + 4.4*y))/1.6;
+      oy = 0.5*amp*Math.sin(2.5*t + s*1.7 + 6.1*y);
+    }
+    if (p.mode === 0){ const L = releaseLean(p.y); ox += L*Math.cos(KC_DIR); oz += L*Math.sin(KC_DIR); }
+    p.x = p.r*Math.cos(p.phi) + ox; p.yy = p.y + oy; p.z = p.r*Math.sin(p.phi) + oz;
+    p.a = colorAt(p, p.y, col); col.getHSL(hslB); col.setHSL(0.6 - 0.05*Math.sin(hslB.h*TAU), 0.82, 0.42 + 0.3*hslB.l); p.cr = col.r; p.cg = col.g; p.cb = col.b;   // in blue
+    p.cls = p.mode === 1 ? 1 : p.mode === 2 ? 3 : p.y >= Y.apex ? 2 : (p.y > Y.stagLo + 0.02 && p.y < Y.stagHi) ? 4 : 0; // 4: the outer flow wrapping the bubble, not drawn
+  }
+  function pushHist(i, p){
+    p.head = (p.head + 1) % LMAX;
+    const j = i*LMAX + p.head;
+    hist[j*3] = p.x; hist[j*3+1] = p.yy; hist[j*3+2] = p.z;
+    histC[j*3] = p.cr*p.a; histC[j*3+1] = p.cg*p.a; histC[j*3+2] = p.cb*p.a;
+    histK[j] = p.cls;
+  }
+  function fillHist(i, p){ for (let n = 0; n < LMAX; n++) pushHist(i, p); }
+
+  let simT = 0;
+  function stepParticle(i, p, dt){
+    if (p.mode === 0){
+      const y0 = p.y, f0 = frameAt(p, y0);
+      p.y += vyAt(y0, p)*dt;
+      // spin: the flow frame's rotation carried up the column
+      p.phi += frameAt(p, p.y) - f0;
+      const zi = zoneInfo(p, p.y);
+      // mode selection: organized zones pull particles toward a few preferred angles
+      if (zi.pull > 0 && zi.n > 0){
+        const rel = p.phi - frameAt(p, p.y), sp = TAU/zi.n;
+        const target = zi.k >= 0 ? zi.k*sp : Math.round(rel/sp)*sp;
+        p.phi += wrapPi(target - rel)*Math.min(1, zi.pull*dt);
+      }
+      if (zi.diff > 0) p.phi += zi.diff*Math.sqrt(dt)*(R() - 0.5)*2.4;
+      p.r += (zi.r - p.r)*Math.min(1, (zi.rRate || 6)*dt);
+      // capture into the reversed cell at the lower stillpoint
+      if (p.captures && y0 < 0.17 && p.y >= 0.17){
+        p.mode = 1; p.theta = 0; p.thetaEnd = Math.PI + TAU*(p.s3 < 0.5 ? 1 : 2);
+      } else if (p.y >= Y.jtop){
+        p.mode = 2; p.retS = 0; p.retK = 0.45 + 0.55*p.rho; p.rStart = p.r;
+      }
+    } else if (p.mode === 1){
+      p.theta += 0.95*dt;
+      const prog = clamp(p.theta/p.thetaEnd, 0, 1);
+      cellPos(p.theta, 0.85*Math.sin(Math.PI*prog), tmp);
+      p.r = tmp.r; p.y = tmp.y;
+      p.phi += dt*0.32/(p.r*p.r + 0.07); // swirl keeps its sense inside the cell
+      if (p.theta >= p.thetaEnd){ p.mode = 0; p.y = Y.stagHi + 0.005; }
+    } else if (p.mode === 2){
+      p.retS += dt/9;
+      p.phi += dt*(Math.PI/9); // toroidal procession: half a turn per sweep
+      retPos(p, Math.min(1, p.retS), tmp); p.r = tmp.r; p.y = tmp.y;
+      if (p.retS >= 1){ p.mode = 3; p.r = 3.6 + 1.0*p.rho; p.y = -3.66; placeHead(p, simT); fillHist(i, p); return; }
+    } else {
+      // Zone 1: radial convergence; inflow and swirl both rise as the radius shrinks
+      p.r -= dt*0.85*1.85/p.r;
+      p.phi += dt*2.6/(p.r*p.r);
+      p.y = lerp(Y.sep0, -3.66, clamp((p.r - 1.85)/2.75, 0, 1));
+      if (p.r <= 1.85){ p.mode = 0; p.r = 1.85; p.y = Y.sep0; }
+    }
+    placeHead(p, simT);
+    p.acc += dt;
+    if (p.acc >= SAMPLE){ p.acc -= SAMPLE; if (p.acc > SAMPLE) p.acc = 0; pushHist(i, p); }
+  }
+
+  // seed along the circuit, then let the flow run so trails and the cell fill in
+  P.forEach((p, i)=>{
+    if (R() < 0.68){ p.mode = 0; p.y = lerp(Y.sep0, Y.jtop, R()); p.r = zoneInfo(p, p.y).r; p.phi = frameAt(p, p.y) + R()*TAU; }
+    else { p.mode = 2; p.retK = 0.45 + 0.55*p.rho; p.rStart = 0.5; p.retS = R(); retPos(p, p.retS, tmp); p.r = tmp.r; p.y = tmp.y; }
+    placeHead(p, 0); fillHist(i, p);
+  });
+  for (let w = 0; w < 500; w++){ simT += 0.05; for (let i = 0; i < N; i++) stepParticle(i, P[i], 0.05); }
+
+  // ---------- trail and head geometry ----------
+  const segPos = new Float32Array(N*LMAX*2*3), segCol = new Float32Array(N*LMAX*2*3);
+  const segGeo = new THREE.BufferGeometry();
+  segGeo.setAttribute("position", new THREE.BufferAttribute(segPos, 3).setUsage(THREE.DynamicDrawUsage));
+  segGeo.setAttribute("color", new THREE.BufferAttribute(segCol, 3).setUsage(THREE.DynamicDrawUsage));
+  const trails = new THREE.LineSegments(segGeo, new THREE.LineBasicMaterial({ vertexColors:true, transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false }));
+  trails.frustumCulled = false; system.add(trails);
+  const headPos = new Float32Array(N*3), headCol = new Float32Array(N*3);
+  const headGeo = new THREE.BufferGeometry();
+  headGeo.setAttribute("position", new THREE.BufferAttribute(headPos, 3).setUsage(THREE.DynamicDrawUsage));
+  headGeo.setAttribute("color", new THREE.BufferAttribute(headCol, 3).setUsage(THREE.DynamicDrawUsage));
+  const heads = new THREE.Points(headGeo, new THREE.PointsMaterial({ size:0.11, map:DOT, vertexColors:true, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true }));
+  heads.frustumCulled = false; system.add(heads);
+  const show = [true, true, false, false, true];   // no jet above the apex, no outer return: the red and yellow carry that
+
+  const QCW = new THREE.Vector3(0, BUB_C, 0), camP = new THREE.Vector3(), dN = new THREE.Vector3();
+  let camL = 1;
+  function qcWindow(x, y, z){ // 1 = draw, 0 = hidden; a cone from the eye to the chamber, about 0.33 wide at the chamber
+    const vx = x - camP.x, vy = y - camP.y, vz = z - camP.z;
+    const t = vx*dN.x + vy*dN.y + vz*dN.z; if (t <= 0 || t > camL - 0.05) return 1;
+    const perp = Math.sqrt(Math.max(0, vx*vx + vy*vy + vz*vz - t*t)), rw = 0.33*t/camL;
+    return perp >= rw*1.7 ? 1 : perp <= rw ? 0 : (perp - rw)/(rw*0.7);
+  }
+  function writeGeometry(){
+    camP.copy(camera.position); system.worldToLocal(camP); dN.copy(QCW).sub(camP); camL = dN.length(); dN.multiplyScalar(1/camL);
+    let v = 0;
+    const longMode = L === L_LONG, base = longMode ? 0.55 : 0.85;
+    for (let i = 0; i < N; i++){
+      const p = P[i];
+      const hv = show[p.cls] ? 1 : 0;
+      headPos[i*3] = p.x; headPos[i*3+1] = p.yy; headPos[i*3+2] = p.z;
+      const hw = p.cls === 4 ? qcWindow(p.x, p.yy, p.z) : 1;
+      headCol[i*3] = p.cr*p.a*hv*hw; headCol[i*3+1] = p.cg*p.a*hv*hw; headCol[i*3+2] = p.cb*p.a*hv*hw;
+      // segment from the head back to the newest sample, then sample to sample
+      const tv = p.cls === 1 ? 0 : hv; // the reversed cell shows as moving points only, no trails
+      let px = p.x, py = p.yy, pz = p.z, pr = p.cr*p.a*tv*hw, pg = p.cg*p.a*tv*hw, pb = p.cb*p.a*tv*hw;
+      for (let n = 0; n < L - 1; n++){
+        const j = i*LMAX + ((p.head - n + LMAX) % LMAX);
+        const vis = (show[histK[j]] && histK[j] !== 1 && !(n === 0 && tv === 0)) ? 1 : 0;
+        const f = base*(1 - n/(L-1));
+        const f2 = base*(1 - (n+1)/(L-1));
+        const qx = hist[j*3], qy = hist[j*3+1], qz = hist[j*3+2], qw = histK[j] === 4 ? qcWindow(qx, qy, qz) : 1;
+        segPos[v*3] = px; segPos[v*3+1] = py; segPos[v*3+2] = pz;
+        segCol[v*3] = pr*f*vis; segCol[v*3+1] = pg*f*vis; segCol[v*3+2] = pb*f*vis; v++;
+        segPos[v*3] = qx; segPos[v*3+1] = qy; segPos[v*3+2] = qz;
+        segCol[v*3] = histC[j*3]*f2*vis*qw; segCol[v*3+1] = histC[j*3+1]*f2*vis*qw; segCol[v*3+2] = histC[j*3+2]*f2*vis*qw; v++;
+        px = qx; py = qy; pz = qz; pr = histC[j*3]*qw; pg = histC[j*3+1]*qw; pb = histC[j*3+2]*qw;
+      }
+    }
+    segGeo.setDrawRange(0, v);
+    segGeo.attributes.position.needsUpdate = true; segGeo.attributes.color.needsUpdate = true;
+    headGeo.attributes.position.needsUpdate = true; headGeo.attributes.color.needsUpdate = true;
+  }
+  updaters.push(dt=>{ if (dt > 0){ simT += dt; for (let i = 0; i < N; i++) stepParticle(i, P[i], dt); } writeGeometry(); });
+    return { trails, heads, update:dt=> updaters.forEach(f=> f(dt)) };
+  }
+  const rfG = new THREE.Group(); awG.add(rfG); rfG.visible = false;
+  rfG.scale.set(0.62, CORE_S, 0.62); rfG.position.y = -2.5*CORE_S;   // the same place as the column: separatrix at -3, apex at +3
   // the torus shape the streams take in scene 8: each stream follows one meridian, from the apex outward and down to
   // the equator (red), turning there, and inward beneath to the separatrix (yellow)
   const TOR_R = 3.3, TOR_H = 3.0;
@@ -1432,8 +1830,13 @@ window.addEventListener("error", function(e){
     if (Math.abs(torK - torKset) > 1e-4){ torKset = torK;
       for (let i=0;i<stPos.length;i++) stPos[i] = stPos0[i] + (stPosT[i] - stPos0[i])*torK;
       stGeo.attributes.position.needsUpdate = true; }
-    coreG.visible = lt > 7;
-    if (coreG.visible){ const rise = ramp(lt, 8, 26); coreClip.constant = -TOR_H - 0.2 + rise*(2*TOR_H + 0.6); }   // the blue climbs from the separatrix to the apex
+    coreG.visible = false;                         // the static column gives way to the streaming flow (Dec 3, 8:15 a.m.)
+    rfG.visible = lt > 7;
+    if (rfG.visible){
+      if (!RF){ RF = buildRisingFlow(rfG, camM); [RF.trails.material, RF.heads.material].forEach(m=> m.clippingPlanes = [coreClip]); }
+      const rise = ramp(lt, 8, 26); coreClip.constant = -TOR_H - 0.2 + rise*(2*TOR_H + 0.6);   // the blue climbs from the separatrix to the apex
+      RF.update(paused ? 0 : 0.016);
+    }
   }
 
   // ---------- scene 6: the Fundamentum behind the scenes (upper panel) ----------
