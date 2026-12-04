@@ -56,11 +56,19 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 .title-card{font-family:var(--f-display);font-size:clamp(28px,4.6vw,50px);color:var(--gold);top:30%;line-height:1.15;text-wrap:balance;}
 .body-card{font-size:clamp(16px,2vw,20px);line-height:1.5;top:52%;color:var(--text);text-wrap:pretty;}
 .body-card em,.q em{color:var(--ring);}
+.bullets{text-align:left;top:40%;}
+.bullets ul,.law ul{margin:0;padding-left:1.2em;}
+.bullets li,.law li{margin:.5em 0;opacity:0;}
+.law{text-align:left;top:9%;font-size:clamp(15px,1.9vw,19px);line-height:1.5;width:min(720px,88vw);}
+.law .lh{font-family:var(--f-display);font-size:clamp(26px,4vw,42px);color:var(--gold);text-align:center;margin:0 0 .5em;opacity:0;}
+.law b{font-weight:500;color:var(--ring);}
+.law .src{color:var(--muted);font-style:italic;white-space:nowrap;}
 .ety .w{font-family:var(--f-display);font-size:clamp(32px,5vw,50px);color:var(--gold);margin:0 0 .3em;}
 .ety{top:30%;font-size:clamp(16px,2vw,20px);line-height:1.5;}
 .ety p{margin:.35em 0;}
 .gl{color:var(--muted);font-style:italic;}
 .top-text{top:7%;font-size:clamp(16px,2vw,20px);line-height:1.45;}
+.mer-intro{top:5%;width:min(820px,90vw);}
 .top-text .w{font-family:var(--f-display);font-size:clamp(24px,3.4vw,36px);color:var(--gold);display:block;margin-bottom:.15em;}
 .cap{top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));font-style:italic;color:var(--pale);font-size:clamp(15px,1.8vw,18px);line-height:1.45;}
 .cap .cite{font-style:normal;}
@@ -88,12 +96,16 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 #divider3{position:fixed;top:0;width:1px;background:rgba(216,166,72,.45);opacity:0;z-index:2;pointer-events:none;}
 #paneltitle2{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:0;z-index:2;pointer-events:none;}
 #divider2{position:fixed;background:rgba(216,166,72,.45);opacity:0;z-index:2;pointer-events:none;}
-#paneltitle{position:fixed;left:14px;top:calc(12px + env(safe-area-inset-top,0px));font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:0;z-index:2;pointer-events:none;}
+#paneltitle .ptsub{display:block;margin-top:5px;font-family:var(--f-body);font-style:italic;font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--text);opacity:.85;}
+#paneltitle{position:fixed;left:0;text-align:center;box-sizing:border-box;padding:0 14px;top:calc(12px + env(safe-area-inset-top,0px));font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:0;z-index:2;pointer-events:none;}
 @media (max-width:640px){
   :root{--split:30%;}
   .playbar{gap:6px;padding:5px 8px;width:calc(100% - 24px);box-sizing:border-box;}
   .playbar .scene{flex-basis:100%;}
   .playbar button{padding:6px 8px;font-size:13px;}
+  .mer-intro{top:6%;font-size:14.5px;line-height:1.38;}
+  .law{top:7%;font-size:14.5px;line-height:1.42;}
+  .bullets{font-size:15.5px;}
   .cap{bottom:calc(104px + env(safe-area-inset-bottom,0px));width:92vw;}
   #paneltitle{top:calc(52px + env(safe-area-inset-top,0px));}
   #paneltitle2{top:calc(52px + env(safe-area-inset-top,0px));font-size:9px;}
@@ -109,7 +121,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 <div id="divider2"></div>
 <div id="divider3"></div>
 <div id="paneltitle2">The new arising, up close</div>
-<div id="paneltitle">The Fundamentum, behind the scenes</div>
+<div id="paneltitle">The Fundamentum eternally at play<span class="ptsub">A metaphysical view behind the scenes of each new becoming</span></div>
 <div id="labels"></div>
 
 <div id="cards" aria-live="polite">
@@ -122,8 +134,23 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   <p class="card q" id="c-what">What if there were one archetype beneath all archetypes?</p>
   <p class="card title-card" id="c-fund"><span class="fterm"><u>The Fundamentum</u></span></p>
   <div id="c-tsr" aria-hidden="true"><span class="pre">A</span><span class="core">TENSION</span><span class="post"></span><span class="full">Felt Tension-Seeking-Resolution</span></div>
-  <p class="card body-card" id="c-def">Three forces: two explicit and one hidden. The stretch already holds its aim (Latin <em>tendere</em>, “to stretch, to aim toward”). It fills a plenum, never a void. And it seeks its resolution (<em>resolvere</em>, “to loosen”), which becomes the ground of the next tension.</p>
-  <p class="card top-text" id="c-mer1"><span class="w">mereology</span>from the Greek <em>meros</em>, “part”: the study of how parts belong to wholes</p>
+  <div class="card body-card bullets" id="c-def">
+    <ul>
+      <li>Any tension is made up of at minimum three forces: two explicit contrasting forces and one hidden force.</li>
+      <li><em>Tension</em> comes from the Latin <em>tendere</em>, which means two things simultaneously: “to stretch” and “to aim toward.” This means that “stretching” has purpose, even if that purpose is hidden.</li>
+      <li>A tension will always potentiate its resolution.</li>
+      <li>This threefold dynamic (two forces which “stretch” and one force which desires the resolution) is called the <em>Law of Three</em>!</li>
+    </ul>
+  </div>
+  <div class="card law" id="c-law">
+    <p class="lh">The Three Forces</p>
+    <ul>
+      <li><b>Affirming (First Force):</b> The initiating, pushing, or active energy that starts movement or agitation in a situation.</li>
+      <li><b>Denying (Second Force):</b> The resisting, passive, or push-back energy that meets the first force. Resistance isn't an “enemy” to eliminate, but a necessary part of reality that gives structure and prevents runaway motion.</li>
+      <li><b>Reconciling (Third Force):</b> A mediating, neutralizing, or connecting energy that bridges the first two forces so they don't stay stuck in a deadlock. It isn't a simple compromise or “synthesis” of the first two; it's an independent third strand, often spotted or “midwifed” through contemplative presence. <span class="src">(Cynthia Bourgeault)</span></li>
+    </ul>
+  </div>
+  <p class="card top-text mer-intro" id="c-mer1">Felt Tension-Seeking-Resolution as the Law of Three does not have one “geometric” shape, but it has a <em>kind</em> of form measured not in distance or orientation but rather in relationality between parts and wholes. The study of how parts belong to wholes is called <em>mereology</em>. How might we visualize this kind of form?</p>
   <p class="card cap" id="c-mer2">Here shape is understood through part-whole relationships, not through normal geometry.</p>
   <p class="card cap" id="c-mer3">Every part carries the pattern of the whole: “any portion, no matter how small… contains, as in an holographic picture, the One Creator” <span class="cite">(The Ra Contact, 13.13)</span></p>
   <p class="card top-text" id="c-ex">One pattern, three ways at once</p>
@@ -146,7 +173,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   <details open>
     <summary>What This Shows</summary>
     <p>This is my attempt to show, in moving form, what I've come to call the Fundamentum: <em>Felt Tension-Seeking-Resolution</em>. Three words, one movement. The stretch, the aim already inside the stretch, and the loosening it aims at. Everything else I'm trying to say about reality rests on it.</p>
-    <p>The model begins with a question (what is an archetype?), names the Fundamentum, and introduces mereology, a way of thinking about shape through part and whole. Then it shows the pattern three times in plain grayish white, gives an everyday example (the bow), lets color in (<em>Infinity became aware</em>), and ends at ground level, where the whole movement shows itself as one toroidal flow.</p>
+    <p>The model begins with a question (what is an archetype?), names the Fundamentum, describes the Law of Three (its three forces: affirming, denying and reconciling), and introduces mereology, a way of thinking about shape through part and whole. Then it shows the pattern three times in plain grayish white, gives an everyday example (the bow), lets color in (<em>Infinity became aware</em>), and ends at ground level, where the whole movement shows itself as one toroidal flow.</p>
   </details>
   <details>
     <summary>The Archetype of All Archetypes</summary>
@@ -154,7 +181,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   </details>
   <details>
     <summary>Mereology</summary>
-    <p><em>Mereology</em> (from the Greek <em>meros</em>, "part") is the study of how parts belong to wholes. I use it because the shape I'm after isn't a matter of measuring angles and distances, the way Euclid taught us. It's a matter of belonging: every part carries the pattern of the whole. In the model, one figure divides into many smaller figures, and each of them is the same figure.</p>
+    <p><em>Mereology</em> (from the Greek <em>meros</em>, "part") is the study of how parts belong to wholes. I use it because the shape I'm after isn't a matter of measuring angles and distances, the way Euclid taught us. It's a matter of belonging: every part carries the pattern of the whole. In the model I let the pattern itself show this: the same figure three ways at once, and each new arising born from it carrying the whole.</p>
   </details>
   <details>
     <summary>The Pattern</summary>
@@ -325,7 +352,13 @@ window.addEventListener("error", function(e){
   label("cSeek", "", "seek"); LBL.cSeek.el.innerHTML = "Make the inner<br>become the outer"; LBL.cSeek.view = "topR"; LBL.cSeek.el.style.textAlign = "center";
   label("gArise", "", "r tp"); LBL.gArise.el.innerHTML = "The New Arising:<br>Creative Self-Expression"; LBL.gArise.el.style.lineHeight = "1.2"; LBL.gArise.view = "topR";
   label("hidden", "the hidden third", "");
+  // (Doug, Dec 4, 3:26 p.m.) the middle figure names its three forces, each beside the part it names
+  label("aff", "Affirming Force", "gold r");
+  label("den", "Denying Force", "gold r");
+  label("rec", "", "r"); LBL.rec.el.innerHTML = "Reconciling Force<br><i>(a hidden pregnant<br>potential that builds)</i>"; LBL.rec.el.style.lineHeight = "1.25";
+  label("beget", "each focus begets a new focusing", "gold"); LBL.beget.el.style.fontStyle = "italic";
   label("arising", "the new arising", "gold");
+  [LBL.beget, LBL.arising].forEach(L=>{ L.el.style.background = "rgba(7,8,12,.72)"; L.el.style.padding = "1px 6px"; L.el.style.borderRadius = "3px"; });
   label("tsr", "Tension", "gold big");
   label("focus", "The focus of the next arising is fully potentiated.", "gold r wrap");
   const pv = new THREE.Vector3();
@@ -406,7 +439,9 @@ window.addEventListener("error", function(e){
   // the braid flares a little, then closes to a point at its far end
   const arrowTip = u=> u < 0.76 ? 1 : u < 0.83 ? 1 + 0.9*(u - 0.76)/0.07 : 1.9*Math.max(0, 1 - (u - 0.83)/0.17);
   function updateKnot(K, grow, R0, op, dt, st){
-    K.spin += dt*(2.2 + 2*grow);
+    // (Doug, Dec 4, 3:31 p.m.) in scene 4 the seed stays still until the arms begin to unwind
+    const go = K.calm && st ? Math.min(1, st.arm*25) : 1;
+    K.spin += dt*(2.2 + 2*grow)*go;
     const pa = K.geo.attributes.position.array, ca = K.geo.attributes.color.array, g = Math.max(0.002, st ? st.arm : grow);
     const gc = st ? Math.max(0.002, st.cone) : g, fill = st ? st.fill : 1;
     const Rh = 0.6*R0, Rc = 2.9*R0, sR = SEED_R*(1 - 0.25*grow), sOp = 1 - 0.2*grow;
@@ -447,7 +482,7 @@ window.addEventListener("error", function(e){
   function makeSet(kind){
     const S = { outer:new THREE.Group(), inner:new THREE.Group(), knot:makeKnot(260, 0.05, [PALE, 0xffffff, PALE2]),
                 child:makeKnot(110, 0.035, [PALE, 0xffffff, PALE2]), flash:makeFlash(0xffffff) };
-    S.knot.g.scale.setScalar(KS); S.child.g.scale.setScalar(KS*0.32);
+    S.knot.g.scale.setScalar(KS); S.child.g.scale.setScalar(KS*0.32); S.knot.calm = S.child.calm = true;
     S.inner.add(S.knot.g, S.child.g, S.flash); S.outer.add(S.inner); exG.add(S.outer);
     S.inner.rotation.order = "YXZ";
     if (kind === 0){ S.inner.rotation.set(-0.08, 0, 0); }              // left/right; the cone comes down, right and toward us
@@ -476,15 +511,30 @@ window.addEventListener("error", function(e){
     const fadeOld = 1 - 0.75*ramp(lt, 14.8, 17.8);
     growFig(S.knot, cl((lt - 0.5)/9.8), appear*fadeOld, dt, 0.08, 0.3);   // hollow seed, filling; helices; the cone's point last (at 10.3)
     // the birth at the cone's point
-    const fk = lt > 9.8 ? Math.exp(-Math.pow((lt - 10.3)/0.45, 2)) : 0;
-    S.flash.material.opacity = 0.7*fk; const fs = 0.3 + 0.9*fk; S.flash.scale.set(fs, fs, 1);
+    // (Doug, Dec 4, 3:37 p.m.) a bright flash at the cone's point: the focus complete, the end and a new beginning
+    const fk = lt > 9.6 ? Math.exp(-Math.pow((lt - 10.3)/(lt < 10.3 ? 0.25 : 0.5), 2)) : 0;
+    S.flash.material.opacity = Math.min(1, 1.5*fk); const fs = 0.15 + 1.25*fk; S.flash.scale.set(fs, fs, 1);
     const cg = ramp(lt, 10.3, 14.5), cs = KS*(0.32 + 0.18*ramp(lt, 14.8, 17.8));
     S.child.g.scale.setScalar(cs);
     growFig(S.child, cl((lt - 10.3)/5.5), lt > 10 ? ramp(lt, 10, 10.8) : 0, dt, 0.08, 0.3);
-    if (S.labels){ const p = knotTip(1, new THREE.Vector3()).multiplyScalar(KS*0.5); S.inner.updateMatrixWorld(true);
-      const wide = camM.aspect >= 0.9, dx = wide ? 1.05 : 1.35;
-      S.inner.localToWorld(LBL.hidden.pos.copy(p)); LBL.hidden.pos.x += dx; LBL.hidden.group = null; LBL.hidden.op = envl(lt, 3, 10, 1);
-      S.inner.localToWorld(LBL.arising.pos.copy(S.tip)); LBL.arising.pos.x += dx; LBL.arising.group = null; LBL.arising.op = envl(lt, 12.5, 17.6, 0.8); }
+    if (S.labels){ S.inner.updateMatrixWorld(true);
+      const st = stageOf(cl((lt - 0.5)/9.8)), R0 = (0.08 + 0.3*st.arm)*vS, tipX = (Math.max(0.34, 2.9*R0 + Math.max(0.002, st.arm)) + 0.08)*KS;
+      const sc = S.outer.scale.x;
+      // (Dec 4, 3:31 p.m.) each name centered on its own arrow, just past its tip: Affirming above the upper arm,
+      // Denying below the lower; they appear only once the unwinding begins (arm growth starts at pattern time 2.26)
+      S.inner.localToWorld(LBL.aff.pos.set(tipX, 0, 0)); LBL.aff.group = null; LBL.aff.el.style.transform = "translate(-50%,-100%)";
+      S.inner.localToWorld(LBL.den.pos.set(-tipX, 0, 0)); LBL.den.group = null; LBL.den.el.style.transform = "translate(-50%,0)";
+      LBL.aff.op = LBL.den.op = ramp(lt, 2.26, 2.9)*(1 - ramp(lt, 14.8, 15.6));
+      // half a second after the arms begin to stretch (arm growth starts at lt 2.26): the reconciling force, beside the center
+      S.inner.localToWorld(LBL.rec.pos.set(0, 0, 0)); LBL.rec.pos.x += 0.5*sc; LBL.rec.group = null;
+      LBL.rec.op = ramp(lt, 2.76, 3.4)*(1 - ramp(lt, 9.5, 10.1));   // gone before the flash, so the new arising has its place
+      S.child.g.updateMatrixWorld(true);
+      const cst = stageOf(cl((lt - 10.3)/5.5)), cR0 = (0.08 + 0.3*cst.arm)*vS;
+      const cTip = Math.max(0.42, 2.9*cR0 + Math.max(0.002, cst.arm)) + 0.12, cLow = Math.max(0.42, 2.9*cR0) + 0.1;
+      S.child.g.localToWorld(LBL.arising.pos.set(cTip, 0, 0)); LBL.arising.group = null; LBL.arising.el.style.transform = "translate(0,-50%)";
+      LBL.arising.op = ramp(lt, 10.4, 10.9)*(1 - ramp(lt, 16.9, 17.6));
+      S.child.g.localToWorld(LBL.beget.pos.set(0, -cLow, 0)); LBL.beget.group = null; LBL.beget.el.style.transform = "translate(-50%,0)";
+      LBL.beget.op = ramp(lt, 12.3, 13.0)*(1 - ramp(lt, 16.9, 17.6)); }
   }
   // ---------- scene 5: the bow ----------
   // from a single point, two sharpened lines grow apart; the line divides into bow and string;
@@ -1988,7 +2038,7 @@ window.addEventListener("error", function(e){
   const topGrand = makeKnot(220, 0.022, [PALE, 0xffffff, PALE]); topChild.g.add(topGrand.g);   // the next new arising, at the child's cone point
   topGrand.g.position.copy(knotTip(1, new THREE.Vector3())); topGrand.g.scale.setScalar(NEST);
   const camR = new THREE.PerspectiveCamera(50, 1, 0.01, 100);
-  let splitT = 0;                                   // 0..1: how far the upper screen has divided
+  let splitT = 0, topLT = -1;                                   // 0..1: how far the upper screen has divided
   const wpC = new THREE.Vector3(), wpG = new THREE.Vector3(), camRT = new THREE.Vector3();
   function topText(L, html){ if (L.el.innerHTML !== html) L.el.innerHTML = html; }
   function updateTop(lt, aspect){
@@ -1996,10 +2046,13 @@ window.addEventListener("error", function(e){
     const k = ramp(lt, 0, 1.5), dt = paused ? 0 : 0.016;
     const g0 = sm(cl((lt - 2)/10));                                     // from the singularity, the three vortices grow together
     const TS = Wd < 640 ? 1.2 + 1.3*splitT : (aspect < 2 ? 1.3 : 1.85 - 0.5*splitT);   // on a phone the figure fills its half once the screen divides
-    topKnot.g.scale.setScalar(TS); topKnot.g.position.set(Wd < 640 ? -0.2 : -0.15 - 0.25*splitT, Wd < 640 ? 0.2 : 0.2 + 0.55*splitT, 0);   // on desktop, raised so the nested figures fit below
+    topKnot.g.scale.setScalar(TS); topKnot.g.position.set(Wd < 640 ? -0.2 : -0.15 - 0.25*splitT, Wd < 640 ? -0.18 + 0.18*splitT : -0.34 + 0.19*splitT, 0);   // (Dec 4) a little lower, clear of the title and its subtitle   // on desktop, raised so the nested figures fit below
     topKnot.g.rotation.set(0.1, 0, 0);
     topChild.g.quaternion.copy(topKnot.g.quaternion).invert();         // each newborn faces us
-    growFig(topKnot, cl((lt - 1)/29), k, dt, 0.06, 0.3);         // hollow seed, filling; helices; the cone's point reached at aT 30: the singularity
+    // (Doug, Dec 4, 3:58 p.m.) the figure begins to unfold the moment the red begins below (aT 2): the seed forms in the
+    // first two seconds, the arms start at 2, and the cone's point is still reached at 30
+    const pT = lt < 2 ? 0.18*cl(lt/2) : 0.18 + 0.82*cl((lt - 2)/28);
+    growFig(topKnot, pT, k, dt, 0.06, 0.3);         // hollow seed, filling; helices; the cone's point reached at aT 30: the singularity
     // the new arising (Self-Awareness): born at the cone's point as the yellow streams inward, and growing on
     growFig(topChild, cl((lt - 30.5)/25.5), k*ramp(lt, 30, 30.8), dt, 0.06, 0.3);   // the singularity is a new seed, and the process begins again
     // in the coalescing, it gives birth in turn (Creative Self-Expression)
@@ -2011,13 +2064,13 @@ window.addEventListener("error", function(e){
     const tL = knotTip(2, new THREE.Vector3()), tR = knotTip(0, new THREE.Vector3());
     [LBL.infa, LBL.nound, LBL.seek].forEach(L=> L.group = topKnot.g);
     // (Doug, Dec 3, 4:18 p.m.) the two names begin beside the seed and travel outward with the tips of the arms as they stretch
-    const stL = stageOf(cl((lt - 1)/29)), ext = Math.max(0.36, 2.9*(0.06 + 0.3*stL.arm)*vS + Math.max(0.002, stL.arm));
+    const stL = stageOf(pT), ext = Math.max(0.36, 2.9*(0.06 + 0.3*stL.arm)*vS + Math.max(0.002, stL.arm));
     if (narrowL){ LBL.infa.pos.set(-0.8*ext, -0.3, 0); LBL.nound.pos.set(0.8*ext, 0.32, 0);   // on a phone: left beneath its arm, right above its arm, clear of the nested figure
       LBL.infa.el.style.transform = "translate(-50%,0)"; LBL.nound.el.style.transform = "translate(-50%,-100%)"; LBL.infa.el.style.textAlign = LBL.nound.el.style.textAlign = "center"; }
     else { LBL.infa.pos.set(-(ext + 0.1), 0, 0); LBL.nound.pos.set(ext + 0.1, 0, 0); LBL.infa.el.style.transform = "translate(-100%,-50%)"; LBL.nound.el.style.transform = "translate(0,-50%)"; LBL.infa.el.style.textAlign = LBL.nound.el.style.textAlign = ""; }
-    LBL.infa.op = k*ramp(lt, 3, 5); LBL.nound.op = k*ramp(lt, 3, 5);
+    LBL.infa.op = LBL.nound.op = k*ramp(lt, 2, 2.6)*(1 - ramp(lt, 30, 31.5));   // with the unfolding; gone once the screen divides (Dec 4, 3:51 and 3:58 p.m.)
     LBL.seek.rot = undefined; LBL.seek.el.style.transform = "translate(-50%,-50%)"; LBL.seek.el.style.textAlign = "center";
-    LBL.seek.pos.set(0, aspect < 2 ? 0.5 : 0.55, 0); LBL.seek.op = k*ramp(lt, 12, 14.5);
+    LBL.seek.pos.set(0, aspect < 2 ? 0.42 : 0.45, 0); LBL.seek.op = k*ramp(lt, 12, 14.5);
     // the right: the new arising up close
     LBL.selfa.group = topChild.g; LBL.selfa.view = "topR"; LBL.selfa.el.style.textAlign = "center"; LBL.selfa.el.style.transform = "translate(-50%,-50%)";
     LBL.selfa.pos.set(0, 0.8, 0); LBL.selfa.op = ramp(lt, 30.5, 32)*(1 - ramp(lt, 46, 47.5));
@@ -2030,11 +2083,15 @@ window.addEventListener("error", function(e){
     else { LBL.cA.pos.copy(tL).add(V(-0.25, 0, 0)); LBL.cB.pos.copy(tR).add(V(0.25, 0, 0)); LBL.cA.el.style.transform = LBL.cB.el.style.transform = ""; LBL.cA.el.style.textAlign = LBL.cB.el.style.textAlign = "";
       LBL.gArise.pos.copy(knotTip(1, new THREE.Vector3())).add(V(0.22, 0, 0)); LBL.gArise.el.style.transform = ""; LBL.gArise.el.style.textAlign = "left"; }
     LBL.cSeek.pos.set(0, 0.78, 0);
-    const c3 = ramp(lt, 47, 49); LBL.cA.op = LBL.cB.op = LBL.cSeek.op = c3; LBL.gArise.op = ramp(lt, 56, 58);
+    const c3 = ramp(lt, 47, 49)*(1 - ramp(lt, 56.5, 58.5)); LBL.cA.op = LBL.cB.op = LBL.cSeek.op = c3;
+    // (Dec 4, 3:51 p.m.) the right side features only the newest generation: its name centered above it
+    LBL.gArise.group = topGrand.g; LBL.gArise.pos.set(0, narrowR ? -0.75 : 0.8, 0); LBL.gArise.el.style.transform = narrowR ? "translate(-50%,0)" : "translate(-50%,-50%)";   // on a phone, beneath the figure, clear of the panel title LBL.gArise.el.style.textAlign = "center";
+    LBL.gArise.op = ramp(lt, 58.5, 60.5);
     // the close-up camera: framing the new arising, and in the coalescing drifting toward the next one as it grows
     topChild.g.getWorldPosition(wpC); topGrand.g.getWorldPosition(wpG);
-    camRT.copy(wpC).lerp(wpG, 0.45*ramp(lt, 56, 72));
-    const sz = TS*NEST, asp = camR.aspect || 1;
+    const fg = ramp(lt, 56.5, 60.5); topLT = lt;
+    camRT.copy(wpC).lerp(wpG, fg);                                       // the close-up moves fully onto the newest generation
+    const sz = TS*NEST*(1 - (1 - NEST)*fg), asp = camR.aspect || 1;
     const dist = Math.max((asp < 1 ? 1.75 : 2.5)*sz/(0.466*asp), 1.6*sz/0.466);
     camR.position.set(camRT.x, camRT.y, camRT.z + dist); camR.lookAt(camRT);
   }
@@ -2047,7 +2104,7 @@ window.addEventListener("error", function(e){
   function updateFund(lt){                         // lt: seconds into scene 2 on its own (slowed) clock; -1 when elsewhere
     if (lt < 0){ fundEl.style.opacity = 0; [tPre, tCore, tPost, tFull].forEach(e=> e.style.opacity = 0); return; }
     const up = ramp(lt, 2.2, 3.6);
-    fundEl.style.opacity = envl(lt, 0.6, 21.8, 0.8)*(1 - 0.3*up);
+    fundEl.style.opacity = ramp(lt, 0.6, 1.4)*(1 - ramp(lt, 21.75, 21.97))*(1 - 0.3*up);
     fundEl.style.top = (30 - 19*up) + "%"; fundEl.style.transform = "translateX(-50%) scale(" + (1 - 0.3*up).toFixed(3) + ")"; fundEl.style.transformOrigin = "50% 0";
     // TENSION: appears and grows, then eases back a little; stays until the full name takes its place
     const grow = ramp(lt, 3.6, 5.6), settle = ramp(lt, 5.8, 7);
@@ -2064,10 +2121,29 @@ window.addEventListener("error", function(e){
     else { tPost.style.left = (mid + cw/2 + 14) + "px"; tPost.style.transform = "translateY(-50%)"; }
     tPre.style.opacity = tPost.style.opacity = Math.max(felt, seeks);
     // the full name
-    tFull.style.opacity = ramp(lt, 15.6, 16.8)*envl(lt, 15, 21.8, 0.6);
+    tFull.style.opacity = ramp(lt, 15.6, 16.8)*(1 - ramp(lt, 21.75, 21.97));
     { const fr = fundEl.getBoundingClientRect(), tt = tsrEl.getBoundingClientRect().top;   // (Doug, Dec 3, 3:48 p.m.) the full name just under the title
       tFull.style.top = (fr.bottom - tt + 0.5*tFull.offsetHeight + 14) + "px"; }
     tFull.style.transform = "translate(-50%,-50%) scale(" + (0.9 + 0.1*ramp(lt, 15.6, 17)).toFixed(3) + ")";
+  }
+
+  // ---------- scene 2's bullets, one at a time; scene 3, the Law of Three (Doug, Dec 4, 1:47 p.m.) ----------
+  const defEl = document.getElementById("c-def"), defLis = [...defEl.querySelectorAll("li")];
+  const DEF_AT = [47.45, 48.25, 49.05, 49.85];        // model time; the clock runs at 0.1 here, so about 8 seconds apart
+  function updateDef(T){
+    if (T < 0){ defEl.style.opacity = 0; return; }
+    defEl.style.opacity = ramp(T, 47.35, 47.45)*(1 - ramp(T, 51.75, 51.97));
+    defLis.forEach((li, i)=> li.style.opacity = ramp(T, DEF_AT[i], DEF_AT[i] + 0.12));
+    const fb = tFull.getBoundingClientRect().bottom;      // just beneath the full name
+    if (fb > 0) defEl.style.top = (fb + 22) + "px";
+  }
+  const lawEl = document.getElementById("c-law"), lawH = lawEl.querySelector(".lh"), lawLis = [...lawEl.querySelectorAll("li")];
+  const LAW_AT = [2.5, 11, 22];                        // seconds into the scene
+  function updateLaw(lt){
+    if (lt < 0){ lawEl.style.opacity = 0; return; }
+    lawEl.style.opacity = 1 - ramp(lt, LAWD - 1.5, LAWD - 0.1);
+    lawH.style.opacity = ramp(lt, 0.3, 1.5);
+    lawLis.forEach((li, i)=> li.style.opacity = ramp(lt, LAW_AT[i], LAW_AT[i] + 1.2));
   }
 
   // ---------- timeline ----------
@@ -2082,7 +2158,6 @@ window.addEventListener("error", function(e){
   ];
   const CARDS = [
     ["c-arch", 1, 8], ["c-ety", 9, 20.5], ["c-what", 21.5, 29.5],
-    ["c-def", 47.6, 51.8],
     ["c-mer1", 53, 77.5], ["c-mer2", 55, 64.5], ["c-mer3", 66, 77.5],
     ["c-ex", 78.5, 84],
     ["c-bow", 98.5, 121.5], ["c-ibaw", 128.5, 148.6], ["c-disc", 149.4, 169.6], ["c-turn", 157.5, 169.6], ["c-geo", 191, 198.6]
@@ -2096,26 +2171,38 @@ window.addEventListener("error", function(e){
   const cardEls = CARDS.map(c=> [document.getElementById(c[0]), c[1], c[2]]);
   const capEl = document.getElementById("c-cap");
   let lastCap = "";
-  let T = 0, paused = false, splitOn = 0, holding = false, blueK = 0;
+  // (Doug, Dec 4, 1:47 p.m.) a new scene 3, the Law of Three, inserted after the Fundamentum. TR is the viewing clock;
+  // T (inside update and frame) is the model's own clock, which simply waits at the end of scene 2 while scene 3 plays,
+  // so every later scene keeps its times. Viewing time = model time + LAWD from mereology on.
+  const LAW0 = 52, LAWD = 40;
+  const toOld = tr=> tr < LAW0 ? tr : tr < LAW0 + LAWD ? LAW0 - 0.001 : tr - LAWD;
+  const lawAt = tr=> tr >= LAW0 && tr < LAW0 + LAWD ? tr - LAW0 : -1;
+  const RSCENES = SCENES.slice(0, 2).concat([{ name:"The Law of Three", t0:LAW0, t1:LAW0 + LAWD }],
+    [{ name:"Mereology: The Pattern", t0:SCENES[2].t0 + LAWD, t1:SCENES[3].t1 + LAWD }],   // merged (Doug, Dec 4, 2:11 p.m.)
+    SCENES.slice(4).map(sc=> ({ name:sc.name, t0:sc.t0 + LAWD, t1:sc.t1 + LAWD })));
+  function rsceneAt(tr){ let s = 0; RSCENES.forEach((sc,i)=>{ if (tr >= sc.t0) s = i; }); return s; }
+  let TR = 0, paused = false, splitOn = 0, holding = false, blueK = 0;
   const sceneName = document.getElementById("scene-name"), sceneNum = document.getElementById("scene-num");
   // (Doug, Dec 4, 7:51 a.m.) the definition stays up long enough to read: scene 2 runs at 0.42, and at 0.18 while it shows
-  function rateAt(t){ return sceneAt(t) !== 1 ? 1 : (t >= 47 ? 0.18 : 0.42); }
+  function rateAt(tr){ return tr >= LAW0 || sceneAt(tr) !== 1 ? 1 : (tr >= 47 ? 0.1 : 0.42); }   // slower still for the bullets (Dec 4)
   // five seconds of viewing time, forward or back, whatever the scene's clock
   function skip(sec){ const dir = Math.sign(sec); let left = Math.abs(sec);
-    while (left > 1e-6){ const st = Math.min(0.05, left); T = Math.max(0, T + dir*st*rateAt(dir > 0 ? T : Math.max(0, T - 1e-4))); left -= st; if (T <= 0) break; } }
+    while (left > 1e-6){ const st = Math.min(0.05, left); TR = Math.max(0, TR + dir*st*rateAt(dir > 0 ? TR : Math.max(0, TR - 1e-4))); left -= st; if (TR <= 0) break; } }
   function sceneAt(t){ let s = 0; SCENES.forEach((sc,i)=>{ if (t >= sc.t0) s = i; }); return s; }
   // scene 6 is one continuous unfolding (Doug, Dec 2, 7:17 p.m.): red outward, then yellow inward, then blue coalescing.
   // Its three movements keep their own clocks inside it: phase 5 the outward (126-148), 6 the inward (148-170), 7 the coalescing (from 170).
   function phaseAt(t){ const s = sceneAt(t); return s < 5 ? s : (t < 148 ? 5 : t < 170 ? 6 : 7); }
 
   function update(now){
+    const T = toOld(TR), lawT = lawAt(TR), rs = rsceneAt(TR);
     const s0 = sceneAt(T), sc = SCENES[s0], lt = T - sc.t0, s = phaseAt(T);
     const aT = T - 126;                          // one clock across the awareness scene: 0-22 the outward, 22-44 the inward, 44 on the coalescing
-    sceneName.textContent = sc.name;
-    const sn = "Scene " + (s0 + 1); if (sceneNum.textContent !== sn) sceneNum.textContent = sn;
+    sceneName.textContent = RSCENES[rs].name;
+    const sn = "Scene " + (rs + 1); if (sceneNum.textContent !== sn) sceneNum.textContent = sn;
     // cards
     cardEls.forEach(c=> c[0].style.opacity = envl(T, c[1], c[2]));
-    updateFund(s0 === 1 ? T - 30 : -1);
+    updateFund(s0 === 1 && lawT < 0 ? T - 30 : -1);
+    updateDef(s0 === 1 && lawT < 0 ? T : -1); updateLaw(lawT);
     // captions
     let cap = "", co = 0;
     if (s === 3){ for (const c of EXCAPS){ if (lt >= c[0] && lt < c[1]){ cap = c[2]; co = envl(lt, c[0], c[1], 0.8); } } }
@@ -2124,13 +2211,14 @@ window.addEventListener("error", function(e){
     capEl.style.opacity = co;
     // groups
     for (const k in LBL) LBL[k].op = 0;
-    merG.visible = s === 2; exG.visible = s === 3; bowG.visible = s === 4; awG.visible = s >= 5; fG.visible = s >= 5;
+    merG.visible = false; exG.visible = s === 2 || s === 3; bowG.visible = s === 4; awG.visible = s >= 5; fG.visible = s >= 5;
     if (s === 2){
       const whole = 1 - ramp(lt, 11, 14);
       fade(merWhole, ramp(lt, 1, 3)*(0.12 + 0.88*whole));
       merParts.forEach((m,i)=>{ const k = ramp(lt, 11.5 + i*0.25, 14.5 + i*0.25); m.position.copy(merWhole.position).lerp(m.userData.home, k); fade(m, k); });
       merG.rotation.y = Math.sin(now*0.12)*0.35;
     }
+    if (s === 2){ layoutSets(now); const lp = lt*18/26; SETS.forEach((S, k)=> updateExample(S, k, lp)); }   // (Dec 4) one slow cycle beneath the mereology words
     if (s === 3){ layoutSets(now); SETS.forEach((S, k)=> updateExample(S, k, lt)); }
     if (s === 4){ updateBow(lt, paused ? 0 : 0.016); bowG.rotation.y = Math.sin(now*0.12)*0.25; }
     setBeat(sceneAt(T) >= 6 ? T - 190 : -1);      // (Dec 3, 4:22 p.m.) set before the streams are colored, so scene 7's first frame is already dark
@@ -2152,11 +2240,11 @@ window.addEventListener("error", function(e){
   const playBtn = document.getElementById("btn-play");
   function setPaused(p){ paused = p; playBtn.textContent = p ? "Play" : "Pause"; playBtn.setAttribute("aria-label", p ? "Play" : "Pause"); }
   playBtn.addEventListener("click", ()=> setPaused(!paused));
-  document.getElementById("btn-next").addEventListener("click", ()=>{ const s = sceneAt(T); if (s < SCENES.length-1) T = SCENES[s+1].t0; });
+  document.getElementById("btn-next").addEventListener("click", ()=>{ const s = rsceneAt(TR); if (s < RSCENES.length-1) TR = RSCENES[s+1].t0; });
   document.getElementById("btn-rew").addEventListener("click", ()=> skip(-5));
   document.getElementById("btn-fwd").addEventListener("click", ()=> skip(5));
-  document.getElementById("btn-back").addEventListener("click", ()=>{ const s = sceneAt(T); const sc = SCENES[s]; T = (T - sc.t0 > 3 || s === 0) ? sc.t0 : SCENES[s-1].t0; });
-  document.getElementById("btn-replay").addEventListener("click", ()=>{ T = 0; setPaused(false); });
+  document.getElementById("btn-back").addEventListener("click", ()=>{ const s = rsceneAt(TR); const sc = RSCENES[s]; TR = (TR - sc.t0 > 3 || s === 0) ? sc.t0 : RSCENES[s-1].t0; });
+  document.getElementById("btn-replay").addEventListener("click", ()=>{ TR = 0; setPaused(false); });
   const about = document.getElementById("about"), aboutBtn = document.getElementById("btn-about");
   aboutBtn.addEventListener("click", ()=>{ about.hidden = !about.hidden; aboutBtn.setAttribute("aria-expanded", String(!about.hidden)); });
   const showBtn = document.getElementById("show-ui");
@@ -2164,8 +2252,8 @@ window.addEventListener("error", function(e){
   document.getElementById("btn-hide").addEventListener("click", ()=> setClean(true));
   showBtn.addEventListener("click", ()=> setClean(false));
   window.addEventListener("keydown", e=>{ if ((e.key === "h" || e.key === "H") && !e.metaKey && !e.ctrlKey) setClean(!document.body.classList.contains("clean")); if (e.key === " "){ e.preventDefault(); setPaused(!paused); } });
-  const hm = location.hash.match(/^#t=(\d+(?:\.\d+)?)$/); if (hm) T = parseFloat(hm[1]);
-  window.__ft = { get T(){ return T; }, set T(v){ T = v; }, setPaused, get cycle(){ return { cyc, CYC, tcol:RF ? RF.tcol : -1 }; } };
+  const hm = location.hash.match(/^#t=(\d+(?:\.\d+)?)$/); if (hm) TR = parseFloat(hm[1]);
+  window.__ft = { get T(){ return TR; }, set T(v){ TR = v; }, setPaused, get cycle(){ return { cyc, CYC, tcol:RF ? RF.tcol : -1 }; } };
 
   // ---------- render ----------
   let Wd = 1, Hd = 1, splitPx = 0;
@@ -2176,13 +2264,14 @@ window.addEventListener("error", function(e){
   const RR = { x:0, y:0, w:0, h:0 };
   function frame(nowMs){
     const dt = Math.min(0.05, Math.max(0, (nowMs - last)/1000)); last = nowMs;
-    const T0 = T;
-    if (!paused){ T += dt*rateAt(T); clock += dt*(reduce ? 0.5 : 1); flowClock += dt*(reduce ? 0.5 : 1)*beatSpd; } frameDt = dt*(reduce ? 0.5 : 1);   // scene 2's clock runs slower, so its words can be read
+    const T0 = TR;
+    if (!paused){ TR += dt*rateAt(TR); clock += dt*(reduce ? 0.5 : 1); flowClock += dt*(reduce ? 0.5 : 1)*beatSpd; } frameDt = dt*(reduce ? 0.5 : 1);   // scene 2's clock runs slower, so its words can be read
     // a scene marked hold waits at its end while playing on; only Next (or Back) moves past it
     holding = false;
     for (const sc of SCENES){ if (!sc.hold) continue; const end = sc.t1 - 0.02;
-      if (T0 <= end + 1e-6 && T > end && T0 >= sc.t0) T = end;
-      if (Math.abs(T - end) < 1e-6) holding = true; }
+      if (T0 <= end + 1e-6 && TR > end && T0 >= sc.t0) TR = end;
+      if (Math.abs(TR - end) < 1e-6) holding = true; }
+    const T = toOld(TR);
     document.getElementById("btn-next").classList.toggle("wait", holding);
     const splitFrac = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--split")) / 100 || 0.34;
     splitPx = Math.round(Hd*splitFrac*splitOn);
@@ -2237,12 +2326,15 @@ window.addEventListener("error", function(e){
         const gy = Hd - RR.y - RR.h;
         renderer.setViewport(RR.x, gy, RR.w, RR.h); renderer.setScissor(RR.x, gy, RR.w, RR.h);
         topKnot.pts.visible = false; topKnot.lines.forEach(l=> l.userData.v = l.visible, topKnot.lines.forEach(l=> l.visible = false));   // the close-up shows only the new arising
+        const recede = 1 - ramp(topLT, 56.5, 59.5), po = topChild.pts.material.opacity, lo = topChild.lines.map(l=> l.material.opacity);
+        topChild.pts.material.opacity = po*recede; topChild.lines.forEach(l=> l.material.opacity *= recede);   // and, once the newest is born, only that
         renderer.clearDepth(); renderer.render(top, camR);
+        topChild.pts.material.opacity = po; topChild.lines.forEach((l, i)=> l.material.opacity = lo[i]);
         topKnot.pts.visible = true; topKnot.lines.forEach(l=> l.visible = l.userData.v);
         { d3.style.left = RR.x + "px"; d3.style.top = "0px"; d3.style.width = "1px"; d3.style.height = splitPx + "px"; pt2.style.left = (RR.x + 14) + "px"; pt2.style.top = ""; }
         d3.style.opacity = splitT*splitOn; pt2.style.opacity = 0.9*splitT*splitOn*(Wd < 640 ? 1 - LBL.cSeek.op : 1);   // on a phone the right title gives way to the words beneath it
       } else { d3.style.opacity = 0; pt2.style.opacity = 0; }
-      document.getElementById("paneltitle").style.maxWidth = (topW - 28) + "px";
+      document.getElementById("paneltitle").style.width = topW + "px";   // centered over the upper panel (Dec 4, 3:42 p.m.)
     }
     renderer.setScissorTest(false);
     placeLabels(Wd, Hd, splitPx);
