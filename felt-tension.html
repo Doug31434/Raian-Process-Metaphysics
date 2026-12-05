@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Felt Tension-Seeking-Resolution: The Fundamentum</title>
+<title>Felt Tension-Bearing-Resolution: The Fundamentum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -41,7 +41,7 @@ button[aria-expanded="true"]{border-color:var(--gold);color:var(--gold);}
 body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important;}
 /* text cards */
 #cards{position:fixed;inset:0;pointer-events:none;z-index:3;}
-/* scene 2: TENSION, then A TENSION which is felt, A TENSION which seeks resolution, then the full name */
+/* scene 2: TENSION, then A TENSION which is felt, A TENSION which bears its resolution, then the name */
 #c-tsr{position:absolute;left:0;right:0;top:40%;height:0;}
 #c-tsr span{position:absolute;top:0;white-space:nowrap;opacity:0;transform-origin:50% 50%;}
 #c-tsr .core{left:50%;font-family:var(--f-display);font-weight:700;letter-spacing:.08em;font-size:clamp(38px,7vw,78px);color:var(--ring);transform:translate(-50%,-50%);}
@@ -57,6 +57,12 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 .body-card{font-size:clamp(16px,2vw,20px);line-height:1.5;top:52%;color:var(--text);text-wrap:pretty;}
 .body-card em,.q em{color:var(--ring);}
 .bullets{text-align:left;top:40%;}
+.f-all{font-family:var(--f-display);font-size:clamp(17px,2.4vw,26px);line-height:1.35;color:var(--text);width:min(700px,86vw);}
+.f-iow,.f-isa{font-family:var(--f-display);font-style:italic;font-size:clamp(17px,2.4vw,26px);color:var(--text);}
+.f-box{width:auto;max-width:92vw;border:1.5px solid var(--gold);border-radius:4px;padding:.25em 1.1em .45em;box-sizing:border-box;}
+.f-box span{display:block;text-align:center;}
+.f-box .felt{font-family:var(--f-display);font-weight:700;letter-spacing:.16em;font-size:clamp(42px,8vw,86px);line-height:1.05;color:var(--gold);}
+.f-box .tsr2{font-family:var(--f-display);font-size:clamp(17px,2.6vw,30px);letter-spacing:.03em;color:var(--ring);white-space:nowrap;}
 .bullets ul,.law ul{margin:0;padding-left:1.2em;}
 .bullets li,.law li{margin:.5em 0;opacity:0;}
 .law{text-align:left;top:9%;font-size:clamp(15px,1.9vw,19px);line-height:1.5;width:min(720px,88vw);}
@@ -146,7 +152,11 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   </div>
   <p class="card q" id="c-what">What if there were one archetype beneath all archetypes?</p>
   <p class="card title-card" id="c-fund"><span class="fterm"><u>The Fundamentum</u></span></p>
-  <div id="c-tsr" aria-hidden="true"><span class="pre">A</span><span class="core">TENSION</span><span class="post"></span><span class="full">Felt Tension-Seeking-Resolution</span></div>
+  <p class="card f-all" id="c-all">of all things, events, every iota, including the inner dynamic of the Creator itself, is in one word:</p>
+  <p class="card f-iow" id="c-iow">In other words,</p>
+  <p class="card f-isa" id="c-isa">is a</p>
+  <div class="card f-box" id="c-fbox"><span class="felt">FELT</span><span class="tsr2">Tension-Bearing-Resolution</span></div>
+  <div id="c-tsr" aria-hidden="true"><span class="pre">A</span><span class="core">TENSION</span><span class="post"></span><span class="full">Felt Tension-Bearing-Resolution</span></div>
   <div class="card body-card bullets" id="c-def">
     <ul>
       <li>Any tension is made up of at minimum three forces: two explicit contrasting forces and one hidden force.</li>
@@ -163,7 +173,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
       <li><b>Reconciling (Third Force):</b> A mediating, neutralizing, or connecting energy that bridges the first two forces so they don't stay stuck in a deadlock. It isn't a simple compromise or “synthesis” of the first two; it's an independent third strand, often spotted or “midwifed” through contemplative presence. <span class="src">(Cynthia Bourgeault)</span></li>
     </ul>
   </div>
-  <p class="card top-text mer-intro" id="c-mer1">Felt Tension-Seeking-Resolution as the Law of Three does not have one “geometric” shape, but it has a <em>kind</em> of form measured not in distance or orientation but rather in relationality between parts and wholes. The study of how parts belong to wholes is called <em>mereology</em>. How might we visualize this kind of form?</p>
+  <p class="card top-text mer-intro" id="c-mer1">Felt Tension-Bearing-Resolution as the Law of Three does not have one “geometric” shape, but it has a <em>kind</em> of form measured not in distance or orientation but rather in relationality between parts and wholes. The study of how parts belong to wholes is called <em>mereology</em>. How might we visualize this kind of form?</p>
   <p class="card cap" id="c-mer2">Here shape is understood through part-whole relationships, not through normal geometry.</p>
   <p class="card cap" id="c-mer3">Every part carries the pattern of the whole: “any portion, no matter how small… contains, as in an holographic picture, the One Creator” <span class="cite">(The Ra Contact, 13.13)</span></p>
   <p class="card top-text" id="c-ex">One pattern, three ways at once</p>
@@ -172,14 +182,14 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   <p class="card ula" id="c-ibaw"><span class="w">Infinity Becomes Aware</span><span class="cite">~ The Ra Contact, 13.6</span></p>
   <p class="card ura" id="c-turn"><span class="w">Felt Tension within<br>Pure Awareness pulls<br>towards the concrete.<br>“Inward” is discovered<br>resulting in an eternal<br>inward flow towards<br>the Heart of Self.</span></p>
   <p class="card q geo" id="c-geo">Now let's view this mereotopological, all-present reality from a geometrical perspective, looking from the side.</p>
-  <p class="card q" id="c-sym1">What if the archetype, the Fundamentum, Felt Tension-Seeking-Resolution, could be depicted in one symbol?</p>
+  <p class="card q" id="c-sym1">What if the archetype, the Fundamentum, Felt Tension-Bearing-Resolution, could be depicted in one symbol?</p>
   <p class="card q sym2" id="c-sym2">What would that be?</p>
   <p class="card ankh-t" id="c-ankhT">THE ANKH</p>
   <div class="card ankh-b" id="c-ankhB">
     <p class="a1">This is the ancient symbol which the Egyptians intended to mean <b class="life">LIFE</b>.</p>
     <p class="a2"><b class="life">LIFE</b> is the one pattern: the Law of Three</p>
     <svg class="a-arrow" viewBox="0 0 24 44" aria-hidden="true"><path d="M12 2 V38 M5 31 L12 40 L19 31" fill="none" stroke="#d8a648" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
-    <p class="a3">Felt Tension-Seeking-Resolution</p>
+    <p class="a3">Felt Tension-Bearing-Resolution</p>
   </div>
   <p class="card ula small" id="c-disc"><span class="w">Infinite Awareness discerns the concept of “finity”: A Singular Self</span><span class="cite">~ The Ra Contact, 13.12</span></p>
 </div>
@@ -194,7 +204,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   <h2>About this model</h2>
   <details open>
     <summary>What This Shows</summary>
-    <p>This is my attempt to show, in moving form, what I've come to call the Fundamentum: <em>Felt Tension-Seeking-Resolution</em>. Three words, one movement. The stretch, the aim already inside the stretch, and the loosening it aims at. Everything else I'm trying to say about reality rests on it.</p>
+    <p>This is my attempt to show, in moving form, what I've come to call the Fundamentum: <em>Felt Tension-Bearing-Resolution</em>. Three words, one movement. The stretch, and the resolution it already carries within it, the way a mother bears a child. <em>Bear</em> (Old English <em>beran</em>, "to carry, to bring forth, to give birth") also names a direction, a bearing, so the aim is held in the same word. Every tension is pregnant with its resolution. Everything else I'm trying to say about reality rests on it.</p>
     <p>The model begins with a question (what is an archetype?), names the Fundamentum, describes the Law of Three (its three forces: affirming, denying and reconciling), and introduces mereology, a way of thinking about shape through part and whole. Then it shows the pattern three times in plain grayish white, gives an everyday example (the bow), lets color in (<em>Infinity became aware</em>), and comes to ground level, where the whole movement shows itself as one toroidal flow. It ends with the whole of it gathered into one symbol, the ankh.</p>
   </details>
   <details>
@@ -214,7 +224,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   <details>
     <summary>The Bow</summary>
     <p>The bow is the plainest example I know. It begins as a single point. Two sharpened lines grow out of it in opposite directions, and as they grow the one line divides in two: the bow and the string. The bow reaches its full length at the very moment the string is drawn to its fullest tension.</p>
-    <p>Meanwhile, in the space between the two, a small vortex appears. It stretches like a cone as the tension grows, and then it slowly becomes the arrow: its narrow point becomes the arrowhead, and its wide end rolls into the stem. In other words, the arrow isn't added to the bow; it is born out of the tension itself, in the hidden place between the two. The words come with it: <em>Tension</em> as the lines move apart, then <em>Tension-Seeking-Resolution</em> as the string flexes, and at the end, beside the arrowhead, the focus of the next arising, fully potentiated.</p>
+    <p>Meanwhile, in the space between the two, a small vortex appears. It stretches like a cone as the tension grows, and then it slowly becomes the arrow: its narrow point becomes the arrowhead, and its wide end rolls into the stem. In other words, the arrow isn't added to the bow; it is born out of the tension itself, in the hidden place between the two. The words come with it: <em>Tension</em> as the lines move apart, then <em>Tension-Bearing-Resolution</em> as the string flexes, and at the end, beside the arrowhead, the focus of the next arising, fully potentiated.</p>
   </details>
   <details>
     <summary>Infinity Becomes Aware, and the Turning</summary>
@@ -227,7 +237,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   </details>
   <details>
     <summary>One Symbol: The Ankh</summary>
-    <p>Then a question: what if the archetype of all archetypes, Felt Tension-Seeking-Resolution, could be shown in one symbol? I think it can. The red, yellow and blue come back together, churning as one field, and then the field itself changes shape. The sphere draws in and becomes the loop; the poloidal core drops beneath it and lengthens into the staff. Out of the place where the loop rests on the staff, two braided double helices stretch left and right, the same braids as the two explicit forces in the pattern, and the figure is the ankh.</p>
+    <p>Then a question: what if the archetype of all archetypes, Felt Tension-Bearing-Resolution, could be shown in one symbol? I think it can. The red, yellow and blue come back together, churning as one field, and then the field itself changes shape. The sphere draws in and becomes the loop; the poloidal core drops beneath it and lengthens into the staff. Out of the place where the loop rests on the staff, two braided double helices stretch left and right, the same braids as the two explicit forces in the pattern, and the figure is the ankh.</p>
     <p>Ra calls it the crux ansata: "the circle indicating the magic of the spirit; the cross indicating that nature of manifestation which may only be valued by the losing," "an image of the eternal in and through manifestation, and beyond manifestation, through the sacrifice and transformation of that which is manifest" (93.24). Reading the loop as the toroidal field, the staff as the poloidal flow and the crossbar as the two explicit forces is my own step.</p>
     <p>Then the living figure slowly gives way to the ankh itself, in gold and in its Egyptian form: the loop an upright oval narrowing where it meets the bar, the arms flaring at their ends, the staff widening toward its foot.</p>
   </details>
@@ -238,7 +248,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
     <blockquote>"It shall be understood that any portion, no matter how small, of any density or illusory pattern contains, as in an holographic picture, the One Creator which is infinity." <span class="cite">(The Ra Contact, 13.13)</span></blockquote>
     <blockquote>"The red, yellow, and blue rays are primary because they signify activity of a primary nature… if you consider the function of the Logos as representative of the Infinite Creator in effectuating the knowing of the Creator by the Creator, you may perhaps see the steps by which this may be accomplished." <span class="cite">(The Ra Contact, 41.25)</span></blockquote>
     <blockquote>"The seed concept of the Significator being a complex introduces two things: firstly, the Creator against Creator in one sub-Logos in what you may call dynamic tension." <span class="cite">(The Ra Contact, 78.20)</span></blockquote>
-    <p>Ra's own phrase is "dynamic tension." Ra never calls tension the foundation of all things, and never names Felt Tension-Seeking-Resolution or the labels in the upper panel. Those steps are mine.</p>
+    <p>Ra's own phrase is "dynamic tension." Ra never calls tension the foundation of all things, and never names Felt Tension-Bearing-Resolution or the labels in the upper panel. Those steps are mine.</p>
   </details>
   <details>
     <summary>Where the Picture Bends</summary>
@@ -629,8 +639,8 @@ window.addEventListener("error", function(e){
     // the arrow, articulated
     setArrow(bow.arrow, V(0, base, 0), V(0,1,0), L);
     fade(bow.arrow, ramp(lt, 16.5, 20.5));
-    // the words: Tension as the lines move apart; Seeking-Resolution as the string flexes
-    const tsrText = lt < 5 ? "Tension" : "Tension-Seeking-Resolution";
+    // the words: Tension as the lines move apart; Bearing-Resolution as the string flexes
+    const tsrText = lt < 5 ? "Tension" : "Tension-Bearing-Resolution";
     if (LBL.tsr.el.textContent !== tsrText) LBL.tsr.el.textContent = tsrText;
     LBL.tsr.pos.set(0, -draw - 0.75, 0); LBL.tsr.op = envl(lt, 2, 27, 1.2);
     LBL.focus.pos.set(0.32, tipY - 0.05, 0); LBL.focus.op = ramp(lt, 19.5, 21.5)*envl(lt, 19, 27.5, 0.5);
@@ -2124,7 +2134,7 @@ window.addEventListener("error", function(e){
   const topGrand = makeKnot(220, 0.022, [PALE, 0xffffff, PALE]); topChild.g.add(topGrand.g);   // the next new arising, at the child's cone point
   topGrand.g.position.copy(knotTip(1, new THREE.Vector3())); topGrand.g.scale.setScalar(NEST);
   const camR = new THREE.PerspectiveCamera(50, 1, 0.01, 100);
-  let splitT = 0, topLT = -1;                                   // 0..1: how far the upper screen has divided
+  let splitT = 0, topLT = -1, closeSz = 1, closeTS = 1;                                   // 0..1: how far the upper screen has divided
   const wpC = new THREE.Vector3(), wpG = new THREE.Vector3(), camRT = new THREE.Vector3();
   function topText(L, html){ if (L.el.innerHTML !== html) L.el.innerHTML = html; }
   function updateTop(lt, aspect){
@@ -2159,7 +2169,7 @@ window.addEventListener("error", function(e){
     LBL.seek.pos.set(0, aspect < 2 ? 0.42 : 0.45, 0); LBL.seek.op = k*ramp(lt, 12, 14.5);
     // the right: the new arising up close
     LBL.selfa.group = topChild.g; LBL.selfa.view = "topR"; LBL.selfa.el.style.textAlign = "center"; LBL.selfa.el.style.transform = "translate(-50%,-50%)";
-    LBL.selfa.pos.set(0, 0.8, 0); LBL.selfa.op = ramp(lt, 30.5, 32)*(1 - ramp(lt, 46, 47.5));
+    LBL.selfa.pos.set(0, -0.75, 0); LBL.selfa.el.style.transform = "translate(-50%,0)"; LBL.selfa.op = ramp(lt, 30.5, 32)*(1 - ramp(lt, 46, 47.5));   // beneath, clear of the panel title and buttons (Dec 5)
     LBL.cA.group = LBL.cB.group = LBL.cSeek.group = LBL.gArise.group = topChild.g;
     const narrowR = Wd < 640;
     topText(LBL.cA, narrowR ? "Self-<br>Awareness" : "Self-Awareness"); topText(LBL.cB, narrowR ? "No<br>Experience" : "No Experience");
@@ -2171,34 +2181,38 @@ window.addEventListener("error", function(e){
     LBL.cSeek.pos.set(0, 0.78, 0);
     const c3 = ramp(lt, 47, 49)*(1 - ramp(lt, 56.5, 58.5)); LBL.cA.op = LBL.cB.op = LBL.cSeek.op = c3;
     // (Dec 4, 3:51 p.m.) the right side features only the newest generation: its name centered above it
-    LBL.gArise.group = topGrand.g; LBL.gArise.pos.set(0, narrowR ? -0.75 : 0.8, 0); LBL.gArise.el.style.transform = narrowR ? "translate(-50%,0)" : "translate(-50%,-50%)";   // on a phone, beneath the figure, clear of the panel title LBL.gArise.el.style.textAlign = "center";
+    LBL.gArise.group = topGrand.g; LBL.gArise.pos.set(0, -0.75, 0); LBL.gArise.el.style.transform = "translate(-50%,0)";   // on a phone, beneath the figure, clear of the panel title LBL.gArise.el.style.textAlign = "center";
     LBL.gArise.op = ramp(lt, 58.5, 60.5);
     // the close-up camera: framing the new arising, and in the coalescing drifting toward the next one as it grows
     topChild.g.getWorldPosition(wpC); topGrand.g.getWorldPosition(wpG);
     const fg = ramp(lt, 56.5, 60.5); topLT = lt;
     camRT.copy(wpC).lerp(wpG, fg);                                       // the close-up moves fully onto the newest generation
-    const sz = TS*NEST*(1 - (1 - NEST)*fg), asp = camR.aspect || 1;
+    const sz = TS*NEST*(1 - (1 - NEST)*fg), asp = camR.aspect || 1; closeSz = sz; closeTS = TS;
     const dist = Math.max((asp < 1 ? 1.75 : 2.5)*sz/(0.466*asp), 1.6*sz/0.466);
     camR.position.set(camRT.x, camRT.y, camRT.z + dist); camR.lookAt(camRT);
   }
 
   // ---------- scene 2: the Fundamentum, word by word (Doug, Dec 2, 8:01 p.m.) ----------
   // "The Fundamentum:" fades a little, shrinks and rises; TENSION appears in the center and grows, then eases back;
-  // "A … which is felt" gathers around it and fades; "A … which seeks resolution" gathers and fades; then the full name.
+  // "A … which is felt" gathers around it and fades; "A … which bears its resolution" gathers and fades; then the full name.
   const fundEl = document.getElementById("c-fund"), tsrEl = document.getElementById("c-tsr");
+  const allEl = document.getElementById("c-all"), iowEl = document.getElementById("c-iow"), isaEl = document.getElementById("c-isa"), boxEl = document.getElementById("c-fbox");
   const tPre = tsrEl.querySelector(".pre"), tCore = tsrEl.querySelector(".core"), tPost = tsrEl.querySelector(".post"), tFull = tsrEl.querySelector(".full");
   function updateFund(lt){                         // lt: seconds into scene 2 on its own (slowed) clock; -1 when elsewhere
-    if (lt < 0){ fundEl.style.opacity = 0; [tPre, tCore, tPost, tFull].forEach(e=> e.style.opacity = 0); return; }
+    if (lt < 0){ fundEl.style.opacity = 0; [tPre, tCore, tPost, tFull, allEl, iowEl, isaEl, boxEl].forEach(e=> e.style.opacity = 0); return; }
     const up = ramp(lt, 2.2, 3.6);
     fundEl.style.opacity = ramp(lt, 0.6, 1.4)*(1 - ramp(lt, 21.75, 21.97))*(1 - 0.3*up);
-    fundEl.style.top = (30 - 19*up) + "%"; fundEl.style.transform = "translateX(-50%) scale(" + (1 - 0.3*up).toFixed(3) + ")"; fundEl.style.transformOrigin = "50% 0";
-    // TENSION: appears and grows, then eases back a little; stays until the full name takes its place
-    const grow = ramp(lt, 3.6, 5.6), settle = ramp(lt, 5.8, 7);
+    fundEl.style.top = (30 - 16*up) + "%"; fundEl.style.transform = "translateX(-50%) scale(" + (1 - 0.3*up).toFixed(3) + ")"; fundEl.style.transformOrigin = "50% 0";
+    // (Doug, Dec 5, 10:27 a.m.) beneath the risen heading: "of all things, events, every iota… is in one word:" and then TENSION
+    const fr0 = fundEl.getBoundingClientRect();
+    allEl.style.top = (fr0.bottom + 12) + "px"; allEl.style.opacity = ramp(lt, 3.65, 4.05)*(1 - ramp(lt, 15, 15.8));
+    // TENSION: appears and grows, then eases back a little; stays until the name takes its place
+    const grow = ramp(lt, 4.4, 6.0), settle = ramp(lt, 6.0, 7);
     tCore.style.transform = "translate(-50%,-50%) scale(" + (0.55 + 0.65*grow - 0.25*settle).toFixed(3) + ")";
-    tCore.style.opacity = ramp(lt, 3.6, 4.6)*(1 - 0.12*settle)*(1 - ramp(lt, 15, 16));
+    tCore.style.opacity = ramp(lt, 4.4, 5.2)*(1 - 0.12*settle)*(1 - ramp(lt, 15, 16));
     // the words around it
     const felt = envl(lt, 7.2, 10.6, 0.7), seeks = envl(lt, 11.0, 14.6, 0.7);
-    const post = lt < 10.8 ? "which is felt" : "which seeks resolution";
+    const post = lt < 10.8 ? "which is felt" : "which bears its resolution";
     if (tPost.textContent !== post) tPost.textContent = post;
     const narrow = window.innerWidth < 640;
     const cw = tCore.getBoundingClientRect().width || 200, mid = window.innerWidth/2;
@@ -2206,8 +2220,13 @@ window.addEventListener("error", function(e){
     if (narrow){ tPost.style.left = mid + "px"; tPost.style.transform = "translate(-50%, 1.4em)"; }      // on a phone, beneath
     else { tPost.style.left = (mid + cw/2 + 14) + "px"; tPost.style.transform = "translateY(-50%)"; }
     tPre.style.opacity = tPost.style.opacity = Math.max(felt, seeks);
-    // the full name
-    tFull.style.opacity = ramp(lt, 15.6, 16.8)*(1 - ramp(lt, 21.75, 21.97));
+    // the name, now: "In other words," above the heading, "is a" beneath it, and a box: FELT, with Tension-Bearing-Resolution beneath
+    tFull.style.opacity = 0;
+    const endF = 1 - ramp(lt, 21.75, 21.97), fr1 = fundEl.getBoundingClientRect();
+    iowEl.style.top = (fr1.top - iowEl.offsetHeight - 2) + "px"; iowEl.style.opacity = ramp(lt, 15.9, 16.4)*endF;
+    isaEl.style.top = (fr1.bottom + 4) + "px"; isaEl.style.opacity = ramp(lt, 16.1, 16.6)*endF;
+    boxEl.style.top = (fr1.bottom + 4 + isaEl.offsetHeight + 8) + "px"; boxEl.style.opacity = ramp(lt, 16.4, 16.9)*endF;
+    boxEl.querySelector(".tsr2").style.opacity = ramp(lt, 16.8, 17.3);
     { const fr = fundEl.getBoundingClientRect(), tt = tsrEl.getBoundingClientRect().top;   // (Doug, Dec 3, 3:48 p.m.) the full name just under the title
       tFull.style.top = (fr.bottom - tt + 0.5*tFull.offsetHeight + 14) + "px"; }
     tFull.style.transform = "translate(-50%,-50%) scale(" + (0.9 + 0.1*ramp(lt, 15.6, 17)).toFixed(3) + ")";
@@ -2220,7 +2239,7 @@ window.addEventListener("error", function(e){
     if (T < 0){ defEl.style.opacity = 0; return; }
     defEl.style.opacity = ramp(T, 47.35, 47.45)*(1 - ramp(T, 51.75, 51.97));
     defLis.forEach((li, i)=> li.style.opacity = ramp(T, DEF_AT[i], DEF_AT[i] + 0.12));
-    const fb = tFull.getBoundingClientRect().bottom;      // just beneath the full name
+    const fb = boxEl.getBoundingClientRect().bottom;      // just beneath the box (Dec 5)
     if (fb > 0) defEl.style.top = (fb + 22) + "px";
   }
   const lawEl = document.getElementById("c-law"), lawH = lawEl.querySelector(".lh"), lawLis = [...lawEl.querySelectorAll("li")];
@@ -2269,11 +2288,20 @@ window.addEventListener("error", function(e){
   const RSCENES = SCENES.slice(0, 2).concat([{ name:"The Law of Three", t0:LAW0, t1:LAW0 + LAWD }],
     [{ name:"Mereology: The Pattern", t0:SCENES[2].t0 + LAWD, t1:SCENES[3].t1 + LAWD }],   // merged (Doug, Dec 4, 2:11 p.m.)
     SCENES.slice(4).map(sc=> ({ name:sc.name, t0:sc.t0 + LAWD, t1:sc.t1 + LAWD })));
+  // (Doug, Dec 5, 10:05 a.m.) a countdown beside the scene number: real seconds left in the scene, at the scene's own pace;
+  // in the last scene, until its final words have come
+  function sceneLeft(tr, rs){
+    const sc = RSCENES[rs]; let end = sc.t1;
+    if (end > 1e8) end = sc.t0 + 68;
+    if (tr >= end) return 0;
+    if (rs === 1){ let t = tr, s = 0; while (t < end){ const st = Math.min(0.02, end - t); s += st/rateAt(t); t += st; } return s; }   // scene 2's clock changes pace
+    return end - tr;
+  }
   function rsceneAt(tr){ let s = 0; RSCENES.forEach((sc,i)=>{ if (tr >= sc.t0) s = i; }); return s; }
   let TR = 0, paused = false, splitOn = 0, holding = false, blueK = 0;
   const sceneName = document.getElementById("scene-name"), sceneNum = document.getElementById("scene-num");
   // (Doug, Dec 4, 7:51 a.m.) the definition stays up long enough to read: scene 2 runs at 0.42, and at 0.18 while it shows
-  function rateAt(tr){ return tr >= LAW0 || sceneAt(tr) !== 1 ? 1 : (tr >= 47 ? 0.1 : 0.42); }   // slower still for the bullets (Dec 4)
+  function rateAt(tr){ return tr >= LAW0 || sceneAt(tr) !== 1 ? 1 : tr >= 47 ? 0.1 : (tr >= 33.6 && tr < 34.4) ? 0.12 : 0.42; }   // (Dec 5) a pause for "of all things…"   // slower still for the bullets (Dec 4)
   // five seconds of viewing time, forward or back, whatever the scene's clock
   function skip(sec){ const dir = Math.sign(sec); let left = Math.abs(sec);
     while (left > 1e-6){ const st = Math.min(0.05, left); TR = Math.max(0, TR + dir*st*rateAt(dir > 0 ? TR : Math.max(0, TR - 1e-4))); left -= st; if (TR <= 0) break; } }
@@ -2329,7 +2357,8 @@ window.addEventListener("error", function(e){
     const s0 = sceneAt(T), sc = SCENES[s0], lt = T - sc.t0, s = phaseAt(T);
     const aT = T - 126;                          // one clock across the awareness scene: 0-22 the outward, 22-44 the inward, 44 on the coalescing
     sceneName.textContent = RSCENES[rs].name;
-    const sn = "Scene " + (rs + 1) + " of " + RSCENES.length; if (sceneNum.textContent !== sn) sceneNum.textContent = sn;   // (Doug, Dec 4, 5:04 p.m.) e.g. "Scene 2 of 8"
+    const left = sceneLeft(TR, rs);
+    const sn = "Scene " + (rs + 1) + " of " + RSCENES.length + (left > 0.5 ? " \u00b7 " + Math.ceil(left) + " sec" : ""); if (sceneNum.textContent !== sn) sceneNum.textContent = sn;   // (Doug, Dec 4, 5:04 p.m.) e.g. "Scene 2 of 8"
     // cards
     cardEls.forEach(c=> c[0].style.opacity = envl(T, c[1], c[2]));
     updateFund(s0 === 1 && lawT < 0 ? T - 30 : -1);
@@ -2460,7 +2489,11 @@ window.addEventListener("error", function(e){
         const ty = Wd < 640 ? 0.1*tz*0.7 : 0;            // on a phone, lower the figure a little, clear of the buttons
         camT.position.set(0, ty, tz); camT.lookAt(0, ty, 0); }
       renderer.setViewport(0, Hd - topH, topW, topH); renderer.setScissor(0, Hd - topH, topW, topH);
-      renderer.clearDepth(); renderer.render(top, camT);
+      { const sC0 = topChild.pts.material.size, sG0 = topGrand.pts.material.size, k0 = topKnot.pts.material.size;   // (Dec 5) nested figures' dots in proportion to their size
+        const fW = Wd < 640 ? 1 : 0.6;                                                          // on a wide screen the panel's figure is smaller, so finer dots
+        topKnot.pts.material.size = k0*fW; topChild.pts.material.size = k0*NEST*1.5*fW; topGrand.pts.material.size = k0*NEST*NEST*2.2*fW;
+        renderer.clearDepth(); renderer.render(top, camT);
+        topKnot.pts.material.size = k0; topChild.pts.material.size = sC0; topGrand.pts.material.size = sG0; }
       const d3 = document.getElementById("divider3"), pt2 = document.getElementById("paneltitle2");
       if (RR.w > 2 && RR.h > 2){
         camR.aspect = RR.w/RR.h; camR.updateProjectionMatrix();
@@ -2469,7 +2502,12 @@ window.addEventListener("error", function(e){
         topKnot.pts.visible = false; topKnot.lines.forEach(l=> l.userData.v = l.visible, topKnot.lines.forEach(l=> l.visible = false));   // the close-up shows only the new arising
         const recede = 1 - ramp(topLT, 56.5, 59.5), po = topChild.pts.material.opacity, lo = topChild.lines.map(l=> l.material.opacity);
         topChild.pts.material.opacity = po*recede; topChild.lines.forEach(l=> l.material.opacity *= recede);   // and, once the newest is born, only that
+        // (Doug, Dec 5, 10:12 a.m.) the close-up zooms in, which would swell every dot; shrink the dots by the same zoom,
+        // so the figure on the right looks as fine as the one on the left
+        const sC = topChild.pts.material.size, sG = topGrand.pts.material.size, dotR = topKnot.pts.material.size*closeSz/closeTS;
+        topChild.pts.material.size = topGrand.pts.material.size = dotR;
         renderer.clearDepth(); renderer.render(top, camR);
+        topChild.pts.material.size = sC; topGrand.pts.material.size = sG;
         topChild.pts.material.opacity = po; topChild.lines.forEach((l, i)=> l.material.opacity = lo[i]);
         topKnot.pts.visible = true; topKnot.lines.forEach(l=> l.visible = l.userData.v);
         { d3.style.left = RR.x + "px"; d3.style.top = "0px"; d3.style.width = "1px"; d3.style.height = splitPx + "px"; pt2.style.left = (RR.x + 14) + "px"; pt2.style.top = ""; }
