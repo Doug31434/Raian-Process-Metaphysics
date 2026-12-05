@@ -2320,8 +2320,9 @@ window.addEventListener("error", function(e){
   function bandFrac(){ const H = Math.max(1, window.innerHeight), t = aT_.getBoundingClientRect().bottom + 14, b = aB.getBoundingClientRect().top - 14;
     const top = Math.min(0.4, t/H), bot = Math.max(0.55, b/H); return { h:bot - top, c:(top + bot)/2 }; }
   const aT_ = document.getElementById("c-ankhT"), aB = document.getElementById("c-ankhB"), aP = [...aB.querySelectorAll("p")], aArrow = aB.querySelector("path");
-  const crossLen = ()=> 2*TOR_R*LSX;   // (Dec 4, 4:37 p.m.) twice as long:   // (Doug, Dec 4, 4:34 p.m.) each arm grows out half the width of the loop beyond the staff
-  const LOOP_C = 3.0, LSX = 0.19, LSY = 0.32, STAFF_B = -5.0;
+  const crossLen = ()=> 2.23;   // (Dec 4, 4:37 p.m.) twice as long as at first; kept at that length when the sphere grew (Dec 5)   // (Doug, Dec 4, 4:34 p.m.) each arm grows out half the width of the loop beyond the staff
+  const LSX = 0.26, LSY = 0.44, STAFF_B = -3.6, TIP_IN = 0.4;   // (Doug, Dec 5, 10:51 a.m.) a larger sphere, a shorter staff, its tip just inside the sphere
+  const LOOP_C = 1.96 + 3.24*LSY;                                // the nexus stays where it was
   function updateAnkh(la, dt){
     if (la < 0){ ankhM = 0; streamsL.scale.set(1, 1, 1); streamsL.position.y = 0; streamsL.material.opacity = 1; bvMat.opacity = 0.95;
       northTrails.material.opacity = 0.9; northHeads.material.opacity = 0.95; updateCross(0, 0, dt, 0, 1); goldLight.intensity = 0; if (goldAnkh) goldAnkh.visible = false;
@@ -2333,7 +2334,7 @@ window.addEventListener("error", function(e){
     // the sphere draws in to the loop, resting on the nexus
     streamsL.scale.set(lerp(1, LSX, m), lerp(1, LSY, m), lerp(1, LSX, m)); streamsL.position.y = LOOP_C*m; streamsL.material.opacity = vis;
     // the poloidal core drops beneath it and lengthens into the staff
-    if (RF){ const top = 8.5 + Z4_D, sCy = (Yn - STAFF_B)/(top + 3.5), pyF = Yn - sCy*top;
+    if (RF){ const top = 8.5 + Z4_D, yTip = Yn + TIP_IN, sCy = (yTip - STAFF_B)/(top + 3.5), pyF = yTip - sCy*top;   // the tip reaches just inside the sphere
       const sx = lerp(0.5, 0.36, m); rfG.scale.set(sx, lerp(0.5, sCy, m), sx); rfG.position.y = lerp(rfG.position.y, pyF, m);
       RF.trails.material.opacity = 0.9*vis; RF.heads.material.opacity = vis; }
     northTrails.material.opacity = 0.9*vis*(1 - m); northHeads.material.opacity = 0.95*vis*(1 - m);
