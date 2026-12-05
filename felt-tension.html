@@ -2329,7 +2329,7 @@ window.addEventListener("error", function(e){
     const s0 = sceneAt(T), sc = SCENES[s0], lt = T - sc.t0, s = phaseAt(T);
     const aT = T - 126;                          // one clock across the awareness scene: 0-22 the outward, 22-44 the inward, 44 on the coalescing
     sceneName.textContent = RSCENES[rs].name;
-    const sn = "Scene " + (rs + 1); if (sceneNum.textContent !== sn) sceneNum.textContent = sn;
+    const sn = "Scene " + (rs + 1) + " of " + RSCENES.length; if (sceneNum.textContent !== sn) sceneNum.textContent = sn;   // (Doug, Dec 4, 5:04 p.m.) e.g. "Scene 2 of 8"
     // cards
     cardEls.forEach(c=> c[0].style.opacity = envl(T, c[1], c[2]));
     updateFund(s0 === 1 && lawT < 0 ? T - 30 : -1);
