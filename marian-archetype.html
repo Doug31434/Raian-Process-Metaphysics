@@ -7,12 +7,12 @@
 <meta name="description" content="The Marian archetype at the headwaters of cosmogenesis: an animated 3-D presentation.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://doug31434.github.io/Raian-Process-Metaphysics/marian-archetype.html">
-<meta property="og:image" content="https://doug31434.github.io/Raian-Process-Metaphysics/marian-archetype-preview.png">
+<meta property="og:image" content="https://doug31434.github.io/Raian-Process-Metaphysics/marian-archetype-title-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A glowing golden vortex between two braided helices beside the words The Marian Archetype, at the headwaters of cosmogenesis">
+<meta property="og:image:alt" content="An expectant Mary in a dark blue veil stands on a shore at night under one star, a golden spiral glowing at her womb, beside the words The Marian Archetype, at the headwaters of cosmogenesis">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://doug31434.github.io/Raian-Process-Metaphysics/marian-archetype-preview.png">
+<meta name="twitter:image" content="https://doug31434.github.io/Raian-Process-Metaphysics/marian-archetype-title-preview.png">
 <meta property="og:title" content="MAP: The Marian Archetype Presentation">
 <meta property="og:description" content="The Marian archetype at the headwaters of cosmogenesis: an animated 3-D presentation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -148,6 +148,12 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 #prologue{position:fixed;inset:0;z-index:5;background:var(--ink);overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:calc(64px + env(safe-area-inset-top,0px)) 18px calc(96px + env(safe-area-inset-bottom,0px));box-sizing:border-box;transition:opacity 1.2s;}
 #prologue.off{opacity:0;pointer-events:none;}
 #prologue .pin[hidden]{display:none;}
+#prologue.titled{background:#05060a url("mary-title.jpg") 30% 50%/cover no-repeat;}
+#prologue #pro-title{align-self:flex-end;width:min(560px,42vw);margin:auto 4vw auto 0;text-align:left;text-shadow:0 0 10px #000,0 0 24px #000;}
+#pro-title .tk{font-family:var(--f-body);letter-spacing:.3em;color:var(--muted);font-size:clamp(14px,1.5vw,18px);margin:0 0 .6em;}
+#pro-title .tt{font-family:var(--f-display);color:var(--gold);font-size:clamp(34px,5.2vw,68px);line-height:1.05;margin:0;}
+#pro-title .ts{font-family:var(--f-display);color:var(--ring);font-size:clamp(18px,2.3vw,28px);margin:.55em 0 0;}
+#pro-title .td{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:clamp(14px,1.5vw,17px);margin:1.4em 0 0;}
 #prologue .pin{max-width:900px;width:100%;margin:auto 0;text-align:center;}
 #prologue .pt{font-family:var(--f-display);font-size:clamp(30px,5.4vw,58px);color:var(--gold);margin:0;line-height:1.1;}
 #prologue .ps{font-family:var(--f-display);font-size:clamp(16px,2.3vw,24px);color:var(--ring);margin:.35em 0 0;}
@@ -161,7 +167,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 #prologue .pf{margin-top:1.6em;font-size:clamp(13.5px,1.6vw,15.5px);color:var(--muted);font-style:italic;}
 #prologue .rise{opacity:0;transform:translateY(8px);transition:opacity 1.4s,transform 1.4s;}
 #prologue.on .rise{opacity:1;transform:none;}
-@media (max-width:640px){ #prologue .pcols{flex-direction:column;gap:14px;} #prologue{padding-top:calc(58px + env(safe-area-inset-top,0px));} }
+@media (max-width:640px){ #prologue.titled{background-position:28% 50%;} #prologue #pro-title{align-self:center;width:94vw;margin:auto 0 46px;text-align:center;padding:16px 10px 8px;background:linear-gradient(rgba(5,6,10,0),rgba(5,6,10,.78) 30%);border-radius:6px;} #prologue .pcols{flex-direction:column;gap:14px;} #prologue{padding-top:calc(58px + env(safe-area-inset-top,0px));} }
 
 /* (Dec 8) the control bar can dock at the bottom, the left or the right, like the Mac dock */
 body.dock-left .playbar,body.dock-right .playbar{top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;flex-wrap:nowrap;width:auto!important;max-width:none;padding:8px 6px;gap:6px;}
@@ -205,7 +211,13 @@ body.dock-left #scene-num{left:auto;right:12px;}
 <p id="narr" aria-live="polite"></p><p id="narrB" aria-hidden="true"></p>
 
 <section id="prologue" aria-label="Opening">
-  <div class="pin" id="pro-feast">
+  <div class="pin" id="pro-title">
+    <p class="tk rise" style="transition-delay:.4s">M A P</p>
+    <p class="tt rise" style="transition-delay:1s">The Marian Archetype</p>
+    <p class="ts rise" style="transition-delay:2s">At the Headwaters of Cosmogenesis</p>
+    <p class="td rise" style="transition-delay:3s">Building 4th · Evening One · December 8, 2026</p>
+  </div>
+  <div class="pin" id="pro-feast" hidden>
     <p class="ps rise" style="transition-delay:.2s">Tonight, December 8</p>
     <p class="pt rise" style="transition-delay:.8s">The Feast of the Immaculate Conception</p>
     <p class="pl rise" style="transition-delay:1.8s">In Catholic teaching, Mary was conceived in the womb of her mother, Anna (Saint Anne), and from the first moment of her existence was “preserved free from all stain of original sin.”</p>
@@ -2867,7 +2879,7 @@ window.addEventListener("error", function(e){
     const T = toOld(TR), lawT = lawAt(TR), rs = rsceneAt(TR);
     const s0 = sceneAt(T), sc = SCENES[s0], lt = T - sc.t0, s = phaseAt(T);
     const aT = T - 126;                          // one clock across the awareness scene: 0-22 the outward, 22-44 the inward, 44 on the coalescing
-    sceneName.textContent = proOn ? (proStep === 0 ? "Opening: Tonight\u2019s Feast" : "Opening: Our Sources") : RSCENES[rs].name;
+    sceneName.textContent = proOn ? (["Opening: Title", "Opening: Tonight\u2019s Feast", "Opening: Our Sources"][proStep]) : RSCENES[rs].name;
     const left = sceneLeft(TR, rs);
     let sn = "Scene " + (rs + 1) + " of " + RSCENES.length + (left > 0.5 ? " \u00b7 " + Math.ceil(left) + " sec" : ""); if (proOn) sn = "Opening"; if (sceneNum.textContent !== sn) sceneNum.textContent = sn;
     if (T >= EPI0 && !proOn){
@@ -2932,15 +2944,15 @@ window.addEventListener("error", function(e){
   const playBtn = document.getElementById("btn-play");
   function setPaused(p){ paused = p; playBtn.textContent = p ? "Play" : "Pause"; playBtn.setAttribute("aria-label", p ? "Play" : "Pause"); }
   playBtn.addEventListener("click", ()=> setPaused(!paused));
-  document.getElementById("btn-next").addEventListener("click", ()=>{ if (proOn){ if (proStep === 0) showPro(1); else hidePro(); return; } const s = rsceneAt(TR); if (s < RSCENES.length-1) TR = RSCENES[s+1].t0; });
+  document.getElementById("btn-next").addEventListener("click", ()=>{ if (proOn){ if (proStep < 2) showPro(proStep + 1); else hidePro(); return; } const s = rsceneAt(TR); if (s < RSCENES.length-1) TR = RSCENES[s+1].t0; });
   document.getElementById("btn-rew").addEventListener("click", ()=> skip(-5));
   document.getElementById("btn-fwd").addEventListener("click", ()=> skip(5));
   const proEl = document.getElementById("prologue");
-  let proStep = 0; const proPins = [document.getElementById("pro-feast"), document.getElementById("pro-src")];
-  function showPro(step){ proOn = true; TR = 0; proStep = step || 0; proPins.forEach((el, i)=> el.hidden = i !== proStep);
+  let proStep = 0; const proPins = [document.getElementById("pro-title"), document.getElementById("pro-feast"), document.getElementById("pro-src")];
+  function showPro(step){ proOn = true; TR = 0; proStep = step || 0; proPins.forEach((el, i)=> el.hidden = i !== proStep); proEl.classList.toggle("titled", proStep === 0);
     proEl.classList.remove("off"); proEl.classList.remove("on"); proEl.scrollTop = 0; void proEl.offsetWidth; proEl.classList.add("on"); }
   function hidePro(){ proOn = false; TR = 0; proEl.classList.add("off"); setPaused(false); }
-  document.getElementById("btn-back").addEventListener("click", ()=>{ if (proOn){ if (proStep === 1) showPro(0); return; } if (rsceneAt(TR) === 0 && TR < 3){ showPro(1); return; } const s = rsceneAt(TR); const sc = RSCENES[s]; TR = (TR - sc.t0 > 3 || s === 0) ? sc.t0 : RSCENES[s-1].t0; });
+  document.getElementById("btn-back").addEventListener("click", ()=>{ if (proOn){ if (proStep > 0) showPro(proStep - 1); return; } if (rsceneAt(TR) === 0 && TR < 3){ showPro(2); return; } const s = rsceneAt(TR); const sc = RSCENES[s]; TR = (TR - sc.t0 > 3 || s === 0) ? sc.t0 : RSCENES[s-1].t0; });
   document.getElementById("btn-replay").addEventListener("click", ()=>{ showPro(); setPaused(false); });
   const DOCKS = ["bottom", "left", "right"]; let dockI = 0;
   function setDock(i){ dockI = (i + DOCKS.length) % DOCKS.length; DOCKS.forEach(d=> document.body.classList.toggle("dock-" + d, DOCKS[dockI] === d && d !== "bottom"));
