@@ -162,6 +162,15 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 #prologue .rise{opacity:0;transform:translateY(8px);transition:opacity 1.4s,transform 1.4s;}
 #prologue.on .rise{opacity:1;transform:none;}
 @media (max-width:640px){ #prologue .pcols{flex-direction:column;gap:14px;} #prologue{padding-top:calc(58px + env(safe-area-inset-top,0px));} }
+
+/* (Dec 8) the control bar can dock at the bottom, the left or the right, like the Mac dock */
+body.dock-left .playbar,body.dock-right .playbar{top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;flex-wrap:nowrap;width:auto!important;max-width:none;padding:8px 6px;gap:6px;}
+body.dock-left .playbar{left:calc(10px + env(safe-area-inset-left,0px));right:auto;}
+body.dock-right .playbar{right:calc(10px + env(safe-area-inset-right,0px));left:auto;}
+body.dock-left .playbar button,body.dock-right .playbar button{width:100%;}
+body.dock-left .playbar .scene,body.dock-right .playbar .scene{flex-basis:auto;min-width:0;max-width:11ch;white-space:normal;line-height:1.3;}
+body.dock-left #scene-num{left:auto;right:12px;}
+@media (max-width:640px){ body.dock-left .playbar,body.dock-right .playbar{padding:6px 4px;} body.dock-left .playbar button,body.dock-right .playbar button{font-size:12px;padding:6px 6px;} body.dock-left .playbar .scene,body.dock-right .playbar .scene{max-width:9ch;font-size:10px;} body.dock-left #scene-num,body.dock-right #scene-num{bottom:calc(14px + env(safe-area-inset-bottom,0px));} }
 @media (max-width:640px){
   :root{--split:30%;}
   .playbar{gap:6px;padding:5px 8px;width:calc(100% - 24px);box-sizing:border-box;}
@@ -371,6 +380,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   <button id="btn-fwd" class="skip" aria-label="Forward five seconds">5 SEC →</button>
   <button id="btn-next" aria-label="Next scene">Next ›</button>
   <span class="scene" id="scene-name"></span>
+  <button id="btn-dock" title="Move these controls: bottom, left, right (key D)" aria-label="Move the controls">Dock ⇆</button>
 </div>
 <button id="show-ui" hidden>Show controls</button>
 <div id="scene-num" aria-hidden="true"></div>
@@ -2932,6 +2942,12 @@ window.addEventListener("error", function(e){
   function hidePro(){ proOn = false; TR = 0; proEl.classList.add("off"); setPaused(false); }
   document.getElementById("btn-back").addEventListener("click", ()=>{ if (proOn){ if (proStep === 1) showPro(0); return; } if (rsceneAt(TR) === 0 && TR < 3){ showPro(1); return; } const s = rsceneAt(TR); const sc = RSCENES[s]; TR = (TR - sc.t0 > 3 || s === 0) ? sc.t0 : RSCENES[s-1].t0; });
   document.getElementById("btn-replay").addEventListener("click", ()=>{ showPro(); setPaused(false); });
+  const DOCKS = ["bottom", "left", "right"]; let dockI = 0;
+  function setDock(i){ dockI = (i + DOCKS.length) % DOCKS.length; DOCKS.forEach(d=> document.body.classList.toggle("dock-" + d, DOCKS[dockI] === d && d !== "bottom"));
+    try { localStorage.setItem("map-dock", DOCKS[dockI]); } catch(_){} }
+  try { const sd = localStorage.getItem("map-dock"); if (sd && DOCKS.indexOf(sd) > 0) setDock(DOCKS.indexOf(sd)); } catch(_){}
+  document.getElementById("btn-dock").addEventListener("click", ()=> setDock(dockI + 1));
+  window.addEventListener("keydown", e=>{ if ((e.key === "d" || e.key === "D") && !e.metaKey && !e.ctrlKey && !e.altKey) setDock(dockI + 1); });
   const about = document.getElementById("about"), aboutBtn = document.getElementById("btn-about");
   aboutBtn.addEventListener("click", ()=>{ about.hidden = !about.hidden; aboutBtn.setAttribute("aria-expanded", String(!about.hidden)); });
   const showBtn = document.getElementById("show-ui");
