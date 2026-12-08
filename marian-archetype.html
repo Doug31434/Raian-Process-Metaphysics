@@ -836,6 +836,10 @@ window.addEventListener("error", function(e){
       const front = u <= rv ? Math.min(1, (rv - u)/0.03 + 0.2) : 0;
       const fizz = 1 - (1 - ramp(lt, 22, 24))*(u < 0.43 ? sm((u - 0.3)/0.12) : 1);   // in the first scene the red fades into blackness at the edge
       let b = (0.38 + 0.62*pulse)*front*0.9*fizz*(1 - 0.5*torK)*beatBr;   // dimmer once the torus forms, so the column shows
+      // (Dec 8) in Finding Self the yellow instreaming leads: it brightens and the red recedes a little; in the coalescing
+      // the balance eases partway back so the blue can come forward
+      if (torK < 0.01 && lt > 24){ const yk = ramp(lt, 24, 30)*(1 - 0.45*ramp(lt, 44, 48));
+        if (k === 2) b *= 1 + 1.1*yk; else if (k === 0) b *= 1 - 0.42*yk; else b *= 1 + 0.4*yk; }
       if (cyc >= 0) b *= 1.35*maskOuter(stTau[v]);   // the pulses: lit only while one passes, black between
       if (blueK > 0){                            // scene 8: the yellow turns blue as it nears the heart; the red softens at the center
         if (k === 2 && u > 0.78){ const m = blueK*sm((u - 0.78)/0.17); c = [c[0] + (0.2 - c[0])*m, c[1] + (0.45 - c[1])*m, c[2] + (1.0 - c[2])*m]; }
