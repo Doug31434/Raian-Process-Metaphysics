@@ -122,9 +122,10 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 #epiLine .cite,#epiLineB .cite{display:block;margin-top:.35em;font-size:12px;}
 #epiLine em,#epiLineB em{color:var(--ring);} #epiLine b,#epiLineB b{color:var(--gold);font-weight:400;}
 @media (max-width:640px){ #epiLine,#epiLineB{bottom:calc(118px + env(safe-area-inset-bottom,0px));font-size:17px;width:92vw;} #epiTitle{top:calc(56px + env(safe-area-inset-top,0px));} }
+#narrArrows #marPath{stroke:#dfe2ea;stroke-width:1.8;}
 #marLbl{position:fixed;margin:0;z-index:5;pointer-events:none;opacity:0;font-family:var(--f-display);font-size:clamp(15px,1.9vw,21px);line-height:1.3;color:var(--ring);text-shadow:0 0 8px #000,0 0 16px #000;text-wrap:balance;}
 #marLbl em{color:var(--gold);font-style:normal;}
-#narrArrows path.ln{fill:none;stroke:#dfe2ea;stroke-width:1.8;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(0,0,0,.9));}
+#narrArrows path.ln{fill:none;stroke:#9a2638;stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(0,0,0,.9));}
 /* labels projected from 3-D */
 #labels{position:fixed;inset:0;pointer-events:none;z-index:4;}
 .lbl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--f-display);font-size:clamp(13px,1.6vw,17px);color:var(--ring);text-shadow:0 0 6px #000,0 0 12px #000;opacity:0;}
@@ -209,7 +210,7 @@ body.dock-left #scene-num{left:auto;right:12px;}
 <div id="paneltitle2">The new arising, up close</div>
 <div id="paneltitle">The Fundamentum eternally at play<span class="ptsub">A metaphysical view behind the scenes of each new becoming</span></div>
 <div id="labels"></div>
-<svg id="narrArrows" aria-hidden="true"><defs><marker id="nah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#dfe2ea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="ln" id="narrPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="narrPath2" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="marPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/></svg>
+<svg id="narrArrows" aria-hidden="true"><defs><marker id="nah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#9a2638" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="nah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#dfe2ea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="ln" id="narrPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="narrPath2" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="marPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/></svg>
 <div id="epi" style="display:none"><p id="epiTitle"></p><p id="epiLine" aria-live="polite"></p><p id="epiLineB" aria-hidden="true"></p></div>
 <p id="marLbl">The place of gestation, the reconciling force, is <em>Marian</em>.</p>
 <p id="narr" aria-live="polite"></p><p id="narrB" aria-hidden="true"></p>
@@ -944,7 +945,7 @@ window.addEventListener("error", function(e){
     if (op < 0.01 || Math.abs(y1 - y0) < 10){ path.style.opacity = 0; return; }
     path.setAttribute("d", "M" + x0.toFixed(1) + " " + y0.toFixed(1) + " L" + x1.toFixed(1) + " " + y1.toFixed(1));
     path.style.strokeDashoffset = (1 - drawn).toFixed(3); path.style.opacity = op.toFixed(3);
-    if (drawn > 0.97) path.setAttribute("marker-end", "url(#nah)"); else path.removeAttribute("marker-end");
+    if (drawn > 0.97) path.setAttribute("marker-end", path.id === "marPath" ? "url(#nah2)" : "url(#nah)"); else path.removeAttribute("marker-end");
   }
   function updateNarrArrow(){
     let A = null; const aT = narrAT;
@@ -3162,7 +3163,7 @@ window.addEventListener("error", function(e){
     }
     renderer.setScissorTest(false);
     placeLabels(Wd, Hd, splitPx);
-    { let ny = splitPx > 20 ? splitPx + (Wd >= 640 ? 24 : 6) : Hd*0.3;
+    { let ny = splitPx > 20 ? splitPx + (Wd >= 640 ? 24 : 40) : Hd*0.3;
       // (Doug, Dec 7, 10:18 a.m.) Ra's line on the center first appears just above the singularity in the heart, calling the
       // eye to it, then slowly rises to its place on the seam
       if (narrAT >= 0 && narrAT < 9.9){ aw1.set(0, 0, 0); awG.localToWorld(aw1); const hy = scr(aw1, "main")[1];
