@@ -181,7 +181,11 @@ body.dock-left #scene-num{left:auto;right:12px;}
   :root{--split:30%;}
   .playbar{gap:6px;padding:5px 8px;width:calc(100% - 24px);box-sizing:border-box;}
   .playbar .scene{flex-basis:100%;}
-  .playbar button{padding:6px 8px;font-size:13px;}
+  .playbar button{padding:5px 7px;font-size:12px;}
+  .playbar .skip{font-size:10.5px;letter-spacing:0;}
+  .playbar .scene{order:10;}
+  .playbar .dl{display:none;}
+  .playbar{gap:5px;}
   .mer-intro{top:6%;font-size:14.5px;line-height:1.38;}
   .ankh-b{bottom:calc(104px + env(safe-area-inset-bottom,0px));font-size:14.5px;}
   .ankh-t{top:calc(56px + env(safe-area-inset-top,0px));}
@@ -392,7 +396,7 @@ body.dock-left #scene-num{left:auto;right:12px;}
   <button id="btn-fwd" class="skip" aria-label="Forward five seconds">5 SEC →</button>
   <button id="btn-next" aria-label="Next scene">Next ›</button>
   <span class="scene" id="scene-name"></span>
-  <button id="btn-dock" title="Move these controls: bottom, left, right (key D)" aria-label="Move the controls">Dock ⇆</button>
+  <button id="btn-dock" title="Move these controls: bottom, left, right (key D)" aria-label="Move the controls"><span class="dl">Dock </span>⇆</button>
 </div>
 <button id="show-ui" hidden>Show controls</button>
 <div id="scene-num" aria-hidden="true"></div>
@@ -2958,6 +2962,12 @@ window.addEventListener("error", function(e){
   function hidePro(){ proOn = false; TR = 0; proEl.classList.add("off"); setPaused(false); }
   document.getElementById("btn-back").addEventListener("click", ()=>{ if (proOn){ if (proStep > 0) showPro(proStep - 1); return; } if (rsceneAt(TR) === 0 && TR < 3){ showPro(2); return; } const s = rsceneAt(TR); const sc = RSCENES[s]; TR = (TR - sc.t0 > 3 || s === 0) ? sc.t0 : RSCENES[s-1].t0; });
   document.getElementById("btn-replay").addEventListener("click", ()=>{ showPro(); setPaused(false); });
+  // (Dec 8) the scene counter sits just above the control bar, whatever its height
+  const playbarEl = document.querySelector(".playbar");
+  function seatSceneNum(){ const sn = document.getElementById("scene-num");
+    if (document.body.classList.contains("dock-left") || document.body.classList.contains("dock-right") || document.body.classList.contains("clean")){ sn.style.bottom = ""; return; }
+    const r = playbarEl.getBoundingClientRect(); if (r.height > 0) sn.style.bottom = Math.max(12, window.innerHeight - r.top + 6) + "px"; }
+  window.addEventListener("resize", seatSceneNum); setInterval(seatSceneNum, 500); requestAnimationFrame(seatSceneNum);
   const DOCKS = ["bottom", "left", "right"]; let dockI = 0;
   function setDock(i){ dockI = (i + DOCKS.length) % DOCKS.length; DOCKS.forEach(d=> document.body.classList.toggle("dock-" + d, DOCKS[dockI] === d && d !== "bottom"));
     try { localStorage.setItem("map-dock", DOCKS[dockI]); } catch(_){} }
