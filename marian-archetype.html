@@ -449,9 +449,15 @@ window.addEventListener("error", function(e){
   function setBeat(lt){ cyc = lt < 0 ? -1 : lt < CY_START ? CY_END + 1.3 : (lt - CY_START) % CYC; }
   function envl(t, a, b, f){ f = f || 1.4; if (t < a || t > b) return 0; return Math.min(1, (t-a)/f, (b-t)/f); }
 
-  function dotTex(){ const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d");
-    const r = g.createRadialGradient(32,32,0,32,32,32); r.addColorStop(0,"rgba(255,255,255,1)"); r.addColorStop(.35,"rgba(255,255,255,.7)"); r.addColorStop(1,"rgba(255,255,255,0)");
-    g.fillStyle = r; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); }
+  // (Dec 8, 5:35 p.m.) radial glow textures built from pixel data, not a canvas: Safari's fingerprinting protection
+  // sprinkles random colored noise into canvas images, which showed as multicolored speckles in every soft glow on the phone
+  function radialTex(n, stops){ const d = new Uint8Array(n*n*4), h = n/2;
+    for (let y=0;y<n;y++) for (let x=0;x<n;x++){ const r = Math.min(1, Math.hypot(x + 0.5 - h, y + 0.5 - h)/h);
+      let k = 0; while (k < stops.length - 2 && r > stops[k+1][0]) k++;
+      const A = stops[k], B = stops[k+1], u = B[0] > A[0] ? Math.min(1, Math.max(0, (r - A[0])/(B[0] - A[0]))) : 0, i = (y*n + x)*4;
+      for (let c=0;c<4;c++) d[i+c] = Math.round(((A[c+1] + (B[c+1] - A[c+1])*u))*(c < 3 ? 1 : 255)); }
+    const t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; }
+  function dotTex(){ return radialTex(64, [[0,255,255,255,1],[0.35,255,255,255,0.7],[1,255,255,255,0]]); }
   const DOT = dotTex();
   const ptsMat = (color, size, op)=> new THREE.PointsMaterial({ color, size, map:DOT, transparent:true, opacity:op, depthWrite:false, blending:THREE.AdditiveBlending });
 
@@ -864,11 +870,7 @@ window.addEventListener("error", function(e){
   }
 
   // ---------- scene 7 (Dec 7): the hidden edge discovered, a flash running round the whole circumference ----------
-  function ringTex(){ const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
-    const r = g.createRadialGradient(128,128,0,128,128,128);
-    r.addColorStop(0, "rgba(255,240,210,0)"); r.addColorStop(0.72, "rgba(255,240,210,0)"); r.addColorStop(0.84, "rgba(255,236,200,0.55)");
-    r.addColorStop(0.89, "rgba(255,250,235,1)"); r.addColorStop(0.94, "rgba(255,220,170,0.45)"); r.addColorStop(1, "rgba(255,200,150,0)");
-    g.fillStyle = r; g.fillRect(0,0,256,256); return new THREE.CanvasTexture(c); }
+  function ringTex(){ return radialTex(256, [[0,255,240,210,0],[0.72,255,240,210,0],[0.84,255,236,200,0.55],[0.89,255,250,235,1],[0.94,255,220,170,0.45],[1,255,200,150,0]]); }
   const edgeFlash = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map:ringTex(), transparent:true, opacity:0, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending }));
   edgeFlash.renderOrder = 9; edgeFlash.visible = false; main.add(edgeFlash);
   const burstFlash = makeFlash(0xffb0a0); burstFlash.material.depthTest = false; burstFlash.renderOrder = 9; burstFlash.visible = false; main.add(burstFlash);
@@ -981,11 +983,7 @@ window.addEventListener("error", function(e){
   for (let i=0;i<NBV;i++) bvSeed.push({ ph:Math.random(), ang:Math.random()*Math.PI*2, ct:Math.random()*2-1, sp:0.8 + 0.4*Math.random(), arm:(i%3)*2*Math.PI/3 });
   const bvMat = ptsMat(0xffffff, 0.03, 0.95); bvMat.vertexColors = true; bvMat.depthTest = false;
   const bvPts = new THREE.Points(bvGeo, bvMat); bvPts.frustumCulled = false; bvPts.renderOrder = 6;
-  function glowTex(){ const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
-    const r = g.createRadialGradient(64,64,0,64,64,64);
-    r.addColorStop(0, "rgba(200,230,255,1)"); r.addColorStop(0.18, "rgba(90,160,255,0.95)"); r.addColorStop(0.55, "rgba(30,80,230,0.6)");
-    r.addColorStop(0.9, "rgba(15,40,170,0.35)"); r.addColorStop(1, "rgba(10,25,120,0)");
-    g.fillStyle = r; g.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); }
+  function glowTex(){ return radialTex(128, [[0,200,230,255,1],[0.18,90,160,255,0.95],[0.55,30,80,230,0.6],[0.9,15,40,170,0.35],[1,10,25,120,0]]); }
   const bvBall = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex(), transparent:true, opacity:0, depthWrite:false, depthTest:false }));
   const bvCore = new THREE.Sprite(new THREE.SpriteMaterial({ map:DOT, color:0xd6ecff, transparent:true, opacity:0, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending }));
   bvBall.renderOrder = 5; bvCore.renderOrder = 7;
@@ -1816,12 +1814,7 @@ window.addEventListener("error", function(e){
   const refs = {}, labels = [], updaters = [];
   function reg(key, obj){ refs[key] = obj; system.add(obj); return obj; }
   function az(r, a, y){ return new THREE.Vector3(r*Math.cos(a), y, -r*Math.sin(a)); } // CCW from above
-  function dotTexture(){
-    const c = document.createElement("canvas"); c.width = c.height = 64;
-    const g = c.getContext("2d"); const grd = g.createRadialGradient(32,32,0,32,32,32);
-    grd.addColorStop(0,"rgba(255,255,255,1)"); grd.addColorStop(0.35,"rgba(255,255,255,0.7)"); grd.addColorStop(1,"rgba(255,255,255,0)");
-    g.fillStyle = grd; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
-  }
+  function dotTexture(){ return radialTex(64, [[0,255,255,255,1],[0.35,255,255,255,0.7],[1,255,255,255,0]]); }
   const DOT = dotTexture();
   function lineFrom(points, color, opacity){
     const geo = new THREE.BufferGeometry().setFromPoints(points);
