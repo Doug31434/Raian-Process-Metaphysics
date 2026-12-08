@@ -369,7 +369,7 @@ body.dock-left #scene-num{left:auto;right:12px;}
   </details>
   <details>
     <summary>Scenes 11–14: From the Ankh to Advent</summary>
-    <p><b>Reaching and Awaiting.</b> Ra names the reaching as a male principle and the awaiting as a female principle (92.20), and yet consciousness "of itself… is unmoved" (78.11), while the awaiting one "is the activator in potentiation" (79.20). So I picture each holding a seed of the other, with the hidden third always between them. Cana (John 2:1–11) is the human picture: Mary notices first, Jesus waits, Mary stirs, and the water becomes wine. That the awaiting one moves first in the unseen is my reading.</p>
+    <p><b>Reaching and Awaiting.</b> Ra names the reaching as a male principle and the awaiting as a female principle (92.20), and yet consciousness "of itself… is unmoved" (78.11), while the awaiting one "is the activator in potentiation" (79.20). So I picture each holding a seed of the other, with the hidden third always between them. I draw them as two crescent moons facing each other, the Matrix on the left and the Potentiator on the right. The Potentiator moves first: a slow beam of light goes out from its upper point to the Matrix's upper point. Then the Matrix responds, its braided helix reaching from its lower point toward the Potentiator's lower point, and arriving at Cana. Between them the vortex of the hidden third keeps turning. Cana (John 2:1–11) is the human picture: Mary notices first, Jesus waits, Mary stirs, and the water becomes wine. That the awaiting one moves first in the unseen is my reading.</p>
     <p><b>Miryam: The Sea.</b> One name in three layers: bitter (Hebrew <em>mar</em>), beloved (Egyptian <em>mry</em>), and self-emptying, the bearing of the Christ in every moment. Ra speaks of our nature as water, "easily impressed and moved" (88.23). <em>Stella maris</em> likely began as a copyist's slip for <em>stilla maris</em>, a drop of the sea, so the scene lets one drop fall from the star.</p>
     <p><b>Tension, Attention, Intention.</b> My co-presenter's insight: before choosing we live in unconscious tension; attention is awareness of it; intention is the choice, taking the tension in a direction. One Latin root, <em>tendere</em>. Ra: "Infinity became aware" (13.6); the choice is "the axis upon which the creation turns" (76.16).</p>
     <p><b>Advent: Holding the Waiting.</b> The open vortex from the ankh's crux returns alone. There is no tension without hope and no hope without tension, and to occupy the waiting is to stand inside the reconciling force. Then my reading of the Immaculate Conception through the Law of Three: every tension conceives a third, the place where resolution is borne, pressed on by both forces and belonging to neither, held open so that something new can be born. This is a metaphysical reading offered beside the Church's teaching. Ra says nothing of the Immaculate Conception.</p>
@@ -2723,26 +2723,64 @@ window.addEventListener("error", function(e){
   let eSpin = 0;
 
   // ---- scene 11: Reaching and Awaiting ----
+  // (Doug, Dec 8, 5:04 p.m.) two crescent moons facing each other: on the left the Matrix (gold), on the right the
+  // Potentiator (pearl). The Potentiator moves first: from its upper point a slow beam of light goes out to the Matrix's
+  // upper point. Then the Matrix responds: from its lower point its braided helix reaches toward the Potentiator's lower
+  // point, arriving at Cana. Between them, always, the swirling vortex of the hidden third.
   const e11 = new THREE.Group(); epiScene.add(e11);
-  const e11reach = mkHelix(1400, GOLDC, 0.045), e11reachBase = mkSphereV(500, GOLDC, 0.04), e11wait = mkSphereV(1600, PEARL, 0.045), e11third = mkCone(900, SILV, 0.04);
+  const CR_R = 0.78, CR_r = CR_R*0.86, CR_E = CR_R*0.46, CR_X = 2.15;           // outer circle, inner circle, inner offset, centers at ±CR_X
+  const CR_TX = (CR_R*CR_R - CR_r*CR_r + CR_E*CR_E)/(2*CR_E), CR_TY = Math.sqrt(CR_R*CR_R - CR_TX*CR_TX);   // the horns' points
+  function mkCrescent(n, color, size){ const P = ePts(n, color, size); P.userData.s = [];
+    while (P.userData.s.length < n){ const x = (Math.random()*2 - 1)*CR_R, y = (Math.random()*2 - 1)*CR_R;
+      if (x*x + y*y > CR_R*CR_R || (x - CR_E)*(x - CR_E) + y*y < CR_r*CR_r) continue;
+      P.userData.s.push({ a:Math.atan2(y, x), r:Math.hypot(x, y), z:(Math.random()*2 - 1)*0.06, ph:Math.random()*Math.PI*2, w:0.6 + 0.8*Math.random() }); }
+    return P; }
+  function setCrescent(P, side, t, op){ const pa = P.geometry.attributes.position.array, S = P.userData.s;   // side 1 opens right, -1 opens left
+    for (let i=0;i<S.length;i++){ const q = S[i], a = q.a + 0.035*Math.sin(t*q.w + q.ph), r = q.r*(1 + 0.012*Math.sin(t*1.7*q.w + q.ph));
+      let x = r*Math.cos(a), y = r*Math.sin(a);
+      if ((x - CR_E)*(x - CR_E) + y*y < CR_r*CR_r){ x = q.r*Math.cos(q.a); y = q.r*Math.sin(q.a); }   // the shimmer never crosses into the hollow
+      pa[i*3] = side*x; pa[i*3+1] = y; pa[i*3+2] = q.z; }
+    P.geometry.attributes.position.needsUpdate = true; P.material.opacity = 0.9*op; P.visible = op > 0.01; }
+  const e11mat = mkCrescent(1500, GOLDC, 0.045), e11pot = mkCrescent(1500, PEARL, 0.045), e11reach = mkHelix(1400, GOLDC, 0.045), e11third = mkCone(900, SILV, 0.04);
   const e11seedA = mkSphereV(160, PEARL, 0.035), e11seedB = mkHelix(160, GOLDC, 0.03), e11flash = glow(0xffb0a0, 1), e11glow = glow(SILV, 1.6);
-  const gReach = new THREE.Group(), gWait = new THREE.Group(), gThird = new THREE.Group();
-  gReach.add(e11reach, e11reachBase, e11seedA); gWait.add(e11wait, e11seedB); gThird.add(e11third, e11glow, e11flash);
-  e11.add(gReach, gWait, gThird);
-  gReach.position.set(-2.6, 0, 0); gWait.position.set(2.2, 0, 0); e11seedB.position.set(-0.2, 0, 0);
+  const e11beam = mkHelix(700, PEARL, 0.04), e11beamHead = glow(0xe8f0ff, 0.7), e11touch = glow(GOLDC, 1.1);
+  const gMat = new THREE.Group(), gPot = new THREE.Group(), gThird = new THREE.Group();
+  gMat.add(e11mat, e11seedA); gPot.add(e11pot, e11seedB); gThird.add(e11third, e11glow, e11flash);
+  e11.add(gMat, gPot, gThird, e11reach, e11beam, e11beamHead, e11touch);
+  gMat.position.set(-CR_X, 0, 0); gPot.position.set(CR_X, 0, 0);
+  e11seedA.position.set(-CR_R*0.72, 0, 0); e11seedB.position.set(CR_R*0.72 + 0.22, 0, 0);
+  const M_TOP = new THREE.Vector3(-CR_X + CR_TX, CR_TY, 0), M_BOT = new THREE.Vector3(-CR_X + CR_TX, -CR_TY, 0);
+  const P_TOP = new THREE.Vector3(CR_X - CR_TX, CR_TY, 0), P_BOT = new THREE.Vector3(CR_X - CR_TX, -CR_TY, 0);
+  e11reach.position.copy(M_BOT); e11beam.position.copy(P_TOP);
+  const e11span = P_TOP.x - M_TOP.x;
+  const e11names = [["Matrix", "#f1cf7e", -CR_X - 0.25], ["Potentiator", "#bcd6ff", CR_X + 0.25]].map(([txt, col, x])=>{
+    const d = document.createElement("div"); d.textContent = txt;
+    d.style.cssText = "position:fixed;transform:translate(-50%,0);pointer-events:none;z-index:5;font-family:var(--f-display);font-style:italic;font-size:clamp(13px,1.6vw,17px);opacity:0;text-shadow:0 0 6px #000;color:" + col;
+    document.getElementById("epi").appendChild(d); return { d, p:new THREE.Vector3(x, -CR_R - 0.12, 0) }; });
   function upd11(t){
     const op = ramp(t, 0.5, 3)*(1 - ramp(t, EPI_LEN[0] + 0.5, EPI_LEN[0] + 2));
-    const reach = 0.5*ramp(t, 3, 12) + 0.5*ramp(t, 48, 54);             // reaching toward the third; at Cana it arrives
-    setSphereV(e11reachBase, 0.32, eSpin, op);
-    setHelix(e11reach, 0.25 + 1.55*reach, 0.17, eSpin*1.6, op);
-    setSphereV(e11wait, 0.75, eSpin*0.55, op*ramp(t, 12, 16));
+    setCrescent(e11mat, 1, eSpin, op*ramp(t, 1, 4));
+    setCrescent(e11pot, -1, eSpin, op*ramp(t, 4, 7));
     setCone(e11third, 0.42, 0.7, eSpin, op*ramp(t, 4, 8));
     e11glow.material.opacity = 0.25*op*ramp(t, 4, 8)*(1 + 1.3*ramp(t, 28, 32));
+    // the Potentiator moves first: a slow beam from its upper point to the Matrix's upper point
+    const bk = ramp(t, 20, 25.5), bl = e11span*sm(bk);
+    setHelix(e11beam, bl, 0.025, eSpin*2.5, op*ramp(t, 20, 20.6), -1);
+    e11beamHead.position.set(P_TOP.x - bl, P_TOP.y, 0); e11beamHead.material.opacity = op*(bk > 0 && bk < 1 ? 0.9 : 0);
+    // the Matrix is stirred: its upper point lights, and it brightens as it begins to respond
+    const tk = t > 25 ? Math.exp(-Math.pow((t - 25.8)/(t < 25.8 ? 0.4 : 1.6), 2)) : 0;
+    e11touch.position.copy(M_TOP); e11touch.material.opacity = Math.min(1, 1.2*tk)*op; const ts = 0.5 + 1.2*tk; e11touch.scale.set(ts, ts, 1);
+    e11mat.material.size = 0.045*(1 + 0.35*tk);
+    // then it reaches back: from its lower point the braided helix reaches toward the Potentiator's lower point, arriving at Cana
+    const reach = 0.5*ramp(t, 26.5, 34) + 0.5*ramp(t, 48, 54);
+    setHelix(e11reach, 0.02 + (e11span - 0.02)*reach, 0.15, eSpin*1.6, op*ramp(t, 26.5, 27.3));
     setSphereV(e11seedA, 0.13, eSpin*1.4, op*ramp(t, 28, 31));            // each holds a seed of the other
-    setHelix(e11seedB, 0.45, 0.06, eSpin*2, op*ramp(t, 28, 31));
+    setHelix(e11seedB, 0.45, 0.06, eSpin*2, op*ramp(t, 28, 31), -1);
     const fk = t > 53 ? Math.exp(-Math.pow((t - 54.5)/(t < 54.5 ? 0.5 : 1.8), 2)) : 0;   // water becomes wine
     e11flash.material.opacity = Math.min(1, 1.3*fk)*op; const fs = 0.4 + 2.6*fk; e11flash.scale.set(fs, fs, 1);
     e11third.material.color.setHex(SILV).lerp(new THREE.Color(WINE), 0.7*ramp(t, 54, 57));
+    const SR = stage.getBoundingClientRect(), no = op*ramp(t, 4, 7);
+    e11names.forEach(n=>{ eV.copy(n.p).project(camE); n.d.style.left = (SR.left + (eV.x*0.5 + 0.5)*SR.width) + "px"; n.d.style.top = (SR.top + (-eV.y*0.5 + 0.5)*SR.height) + "px"; n.d.style.opacity = no.toFixed(3); });
   }
   const L11 = [
     [3, 11.5, [[3, "“That which reaches may be seen as a male principle; that which awaits the reaching may be seen as a female principle.”"], [3, '<span class="cite">The Ra Contact, 92.20</span>']]],
@@ -2851,13 +2889,13 @@ window.addEventListener("error", function(e){
     [64, 72.5, [[64, "“Here am I, the servant of the Lord; let it be with me according to your word.”"], [64, '<span class="cite">Luke 1:38 (NRSVue)</span>']]],
     [73, 85.8, [[73, "Next week: the path."], [76, " The Tree of Mary the Tower."]]]
   ];
-  const EPI = [ { g:e11, upd:upd11, L:L11, cam:{ y:0, ly:0, half:3.3 } }, { g:e12, upd:upd12, L:L12, cam:{ y:3.0, ly:-0.9, half:3.2 } },
+  const EPI = [ { g:e11, upd:upd11, L:L11, cam:{ y:0, ly:0, half:3.5 } }, { g:e12, upd:upd12, L:L12, cam:{ y:3.0, ly:-0.9, half:3.2 } },
                 { g:e13, upd:upd13, L:L13, cam:{ y:0, ly:0.3, half:2.8 } }, { g:e14, upd:upd14, L:L14, cam:{ y:0, ly:0, half:3.5 } } ];
   const epiTitle = document.getElementById("epiTitle"), epiLA = document.getElementById("epiLine"), epiLB = document.getElementById("epiLineB"), epiKeys = ["", ""];
   function epiFrame(et){
     epiOn = true; let k = 0; for (let i=0;i<EPI.length;i++) if (et >= EPI_OFF[i]) k = i;
     const t = et - EPI_OFF[k], dt = paused ? 0 : 0.016; eSpin += dt*1.6;
-    EPI.forEach((E, i)=> E.g.visible = i === k); EPI[k].upd(t); epiCam = EPI[k].cam;
+    EPI.forEach((E, i)=> E.g.visible = i === k); EPI[k].upd(t); epiCam = EPI[k].cam; if (k !== 0) e11names.forEach(n=> n.d.style.opacity = 0);
     epiTitle.textContent = EPI_NAME[k]; epiTitle.style.opacity = ramp(t, 0.3, 1.8)*(1 - ramp(t, EPI_LEN[k] + 0.3, EPI_LEN[k] + 1.2));
     [epiLA, epiLB].forEach((el, j)=>{ let Lb = null, op = 0;
       EPI[k].L.forEach((n, i)=>{ if (i % 2 !== j) return; const o = envl(t, n[0] - 0.3, n[1] + 0.3, 0.6); if (o > op){ op = o; Lb = n; } });
