@@ -369,7 +369,7 @@ body.dock-left #scene-num{left:auto;right:12px;}
   </details>
   <details>
     <summary>Scenes 11–14: From the Ankh to Advent</summary>
-    <p><b>Reaching and Awaiting.</b> Ra names the reaching as a male principle and the awaiting as a female principle (92.20), and yet consciousness "of itself… is unmoved" (78.11), while the awaiting one "is the activator in potentiation" (79.20). So I picture each holding a seed of the other, with the hidden third always between them. I draw them as two crescent moons facing each other, the Matrix on the left and the Potentiator on the right. The Potentiator moves first: a slow beam of light goes out from its upper point to the Matrix's upper point. Then the Matrix responds, its braided helix reaching from its lower point toward the Potentiator's lower point, and arriving at Cana. Between them, filling most of the space, the vortex of the hidden third keeps turning, and within the Potentiator small pulses of light come and go: nudges of inspiration. Cana (John 2:1–11) is the human picture: Mary notices first, Jesus waits, Mary stirs, and the water becomes wine. That the awaiting one moves first in the unseen is my reading.</p>
+    <p><b>Reaching and Awaiting.</b> Ra names the reaching as a male principle and the awaiting as a female principle (92.20), and yet consciousness "of itself… is unmoved" (78.11), while the awaiting one "is the activator in potentiation" (79.20). So I picture each holding a seed of the other, with the hidden third always between them. I draw them as two crescent moons facing each other, the Matrix on the left and the Potentiator on the right. The Potentiator moves first: a slow beam of light goes out from its upper point to the Matrix's upper point. Then the Matrix responds, its braided helix reaching from its lower point toward the Potentiator's lower point, and arriving at Cana. Between them, filling most of the space, the vortex of the hidden third keeps turning, and within the Potentiator small pulses of light come and go: nudges of inspiration. Once the beam is there, an occasional pulse travels along it from the Potentiator to the Matrix: the potentiating goes on. Cana (John 2:1–11) is the human picture: Mary notices first, Jesus waits, Mary stirs, and the water becomes wine. That the awaiting one moves first in the unseen is my reading.</p>
     <p><b>Miryam: The Sea.</b> One name in three layers: bitter (Hebrew <em>mar</em>), beloved (Egyptian <em>mry</em>), and self-emptying, the bearing of the Christ in every moment. Ra speaks of our nature as water, "easily impressed and moved" (88.23). <em>Stella maris</em> likely began as a copyist's slip for <em>stilla maris</em>, a drop of the sea, so the scene lets one drop fall from the star.</p>
     <p><b>Tension, Attention, Intention.</b> My co-presenter's insight: before choosing we live in unconscious tension; attention is awareness of it; intention is the choice, taking the tension in a direction. One Latin root, <em>tendere</em>. Ra: "Infinity became aware" (13.6); the choice is "the axis upon which the creation turns" (76.16).</p>
     <p><b>Advent: Holding the Waiting.</b> The open vortex from the ankh's crux returns alone. There is no tension without hope and no hope without tension, and to occupy the waiting is to stand inside the reconciling force. Then my reading of the Immaculate Conception through the Law of Three: every tension conceives a third, the place where resolution is borne, pressed on by both forces and belonging to neither, held open so that something new can be born. This is a metaphysical reading offered beside the Church's teaching. Ra says nothing of the Immaculate Conception.</p>
@@ -2767,6 +2767,9 @@ window.addEventListener("error", function(e){
   const e11span = P_TOP.x - M_TOP.x;
   // (Doug, Dec 8, 5:25 p.m.) pulses of light within the Potentiator: nudges of inspiration
   const e11pulses = [0,1,2,3,4,5].map(i=>{ const g = glow(0xeef4ff, 0.5); g.userData = { per:2.2 + 0.9*((i*0.618) % 1), off:i*0.83 }; gPot.add(g); return g; });
+  // (Doug, Dec 8, 5:31 p.m.) once the beam is there, an occasional pulse travels along it from the Potentiator to the Matrix
+  const e11runners = [0,1].map(i=>{ const g = glow(0xeef4ff, 0.4); g.userData = { off:i*2.3 }; e11.add(g); return g; });
+  let e11runLand = 0;
   const e11hash = x=>{ const v = Math.sin(x*127.1)*43758.5453; return v - Math.floor(v); };
   const e11names = [["Matrix", "#f1cf7e", -CR_X - 0.25], ["Potentiator", "#bcd6ff", CR_X + 0.25]].map(([txt, col, x])=>{
     const d = document.createElement("div"); d.textContent = txt;
@@ -2790,9 +2793,16 @@ window.addEventListener("error", function(e){
     const bk = ramp(t, 20, 25.5), bl = e11span*sm(bk);
     setHelix(e11beam, bl, 0.025, eSpin*2.5, op*ramp(t, 20, 20.6), -1);
     e11beamHead.position.set(P_TOP.x - bl, P_TOP.y, 0); e11beamHead.material.opacity = op*(bk > 0 && bk < 1 ? 0.9 : 0);
+    { const RP = 4.6, ro = op*ramp(t, 26, 27); let land = 0;          // one every 2.3 s or so, each taking 2.2 s to cross
+      e11runners.forEach(g=>{ const ph = ((t - 26 + g.userData.off) % RP + RP) % RP, f = ph/2.2;
+        if (t < 26 || f > 1){ g.material.opacity = 0; if (t >= 26 && f < 1.25) land = Math.max(land, 1 - (f - 1)/0.25); return; }
+        const x = P_TOP.x - e11span*sm(f);
+        g.position.set(x, P_TOP.y, 0.02); const k = Math.min(1, f/0.1)*(f > 0.9 ? (1 - f)/0.1*0.6 + 0.4 : 1);
+        g.material.opacity = 0.95*ro*k; const sz = 0.22 + 0.16*k; g.scale.set(sz, sz, 1); });
+      e11runLand = land*ro; }
     // the Matrix is stirred: its upper point lights, and it brightens as it begins to respond
     const tk = t > 25 ? Math.exp(-Math.pow((t - 25.8)/(t < 25.8 ? 0.4 : 1.6), 2)) : 0;
-    e11touch.position.copy(M_TOP); e11touch.material.opacity = Math.min(1, 1.2*tk)*op; const ts = 0.5 + 1.2*tk; e11touch.scale.set(ts, ts, 1);
+    e11touch.position.copy(M_TOP); e11touch.material.opacity = Math.min(1, 1.2*tk + 0.55*e11runLand)*op; const ts = 0.5 + 1.2*tk + 0.4*e11runLand; e11touch.scale.set(ts, ts, 1);
     e11mat.material.size = 0.045*(1 + 0.35*tk);
     // then it reaches back: from its lower point the braided helix reaches toward the Potentiator's lower point, arriving at Cana
     const reach = 0.5*ramp(t, 26.5, 34) + 0.5*ramp(t, 48, 54);
