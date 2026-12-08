@@ -2454,6 +2454,8 @@ window.addEventListener("error", function(e){
     // (Doug, Dec 5, 10:27 a.m.) beneath the risen heading: "of all things, events, every iota… is in one word:" and then TENSION
     const fr0 = fundEl.getBoundingClientRect();
     allEl.style.top = (fr0.bottom + 12) + "px"; allEl.style.opacity = ramp(lt, 3.65, 4.05)*(1 - ramp(lt, 15, 15.8));
+    { const ab = allEl.getBoundingClientRect().bottom, coreH = tCore.offsetHeight || 80;   // (Dec 8) TENSION sits below "of all things…", however many lines it wraps to
+      tsrEl.style.top = Math.max(0.4*window.innerHeight, ab + 0.62*coreH + 18) + "px"; }
     // TENSION: appears and grows, then eases back a little; stays until the name takes its place
     const grow = ramp(lt, 4.4, 6.0), settle = ramp(lt, 6.0, 7);
     tCore.style.transform = "translate(-50%,-50%) scale(" + (0.55 + 0.65*grow - 0.25*settle).toFixed(3) + ")";
