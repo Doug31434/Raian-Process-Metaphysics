@@ -3092,7 +3092,8 @@ window.addEventListener("error", function(e){
     const s = phaseAt(T);
     let D = 12.5*(camM.aspect < 1 ? Math.min(1.9, 1/Math.sqrt(camM.aspect))*(s >= 5 ? 1.18 : 1) : (s >= 5 ? 1.1 : 1));
     if (lrK > 0 && camM.aspect < 1) D = Math.max(D, 4.4/(0.384*camM.aspect));   // a narrow half still holds the whole sphere
-    if (torK > 0){ const fit = Math.max(TOR_R*1.12/(0.384*camM.aspect), (TOR_HT + TOR_HB + 1.6)*0.6/0.384); D += (fit - D)*torK; }   // (Dec 8) room above the apex for the harvests
+    if (torK > 0){ const fit = Math.max(TOR_R*1.12/(0.384*camM.aspect), (TOR_HT + TOR_HB + 1.6)*0.6/0.384); D += (fit - D)*torK;   // (Dec 8) room above the apex for the harvests
+      const rv = Wd < 640 ? 0.34 : 0.24, need = 10.2/(2*(1 - rv))/0.384; D += Math.max(0, need - D)*torK; }   // and room below for the caption and controls
     if (ankhM > 0){ const ankhH = LOOP_C + TOR_HT*LSY - STAFF_B, cw = 2*(0.3 + crossLen());
       let fitA = Math.max(cw*0.6/(0.384*camM.aspect), ankhH*(camM.aspect < 0.8 ? 0.6 : 0.7)/0.384);
       if (ankhTxt > 0){ const band = bandFrac(), gH = goldTop() - STAFF_B;   // (Dec 4, 4:55 p.m.) the ankh fits the space left between title and words
@@ -3105,7 +3106,7 @@ window.addEventListener("error", function(e){
     lift6 += ((sceneAt(T) === 5 ? 1 : 0) - lift6)*0.05;
     if (Wd >= 640) D *= 1 + 0.14*lift6;                               // on a wide screen, a little farther back as well
     const Dn = D*(1 + 0.45*narrowShift)*(1 - 0.12*heartZoom*(Wd < 640 ? 0.4 : 1)), ox = 2.55*narrowShift;
-    let oyT = 0.55*torK - lift6*(Wd < 640 ? 0.06 : 0.035)*Dn;   // (Dec 7) scenes 6-8: the sphere sits a little lower, clear of the narration on the seam above
+    let oyT = torK*(-4.7 + 0.384*Dn*(1 - 2*(Wd < 640 ? 0.34 : 0.24))) - lift6*(Wd < 640 ? 0.06 : 0.035)*Dn;   // (Dec 7) scenes 6-8: the sphere sits a little lower, clear of the narration on the seam above
     if (ankhM > 0){ let cy = (LOOP_C + TOR_HT*LSY + STAFF_B)/2 - 0.35;
       if (ankhTxt > 0){ const band = bandFrac(), cyT = (goldTop() + STAFF_B)/2 - (0.5 - band.c)*2*0.384*Dn; cy += (cyT - cy)*ankhTxt; }
       oyT += (cy - oyT)*ankhM; }   // with the words, the ankh sits in the band between them   // scene 8: centered on the ankh                        // scene 8: the view lowers a little so the oval clears the controls
