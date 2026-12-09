@@ -47,6 +47,14 @@ button[aria-expanded="true"]{border-color:var(--gold);color:var(--gold);}
 .cite{font-family:var(--f-mono);font-size:12px;color:var(--gold);font-style:normal;}
 .playbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;z-index:6;max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center;}
 .playbar .scene{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);min-width:15ch;text-align:center;}
+/* (Dec 8, 7:20 p.m.) at the bottom on wider screens: one compact line */
+@media (min-width:641px){
+  body:not(.dock-left):not(.dock-right) .playbar{flex-wrap:nowrap;gap:5px;padding:4px 7px;}
+  body:not(.dock-left):not(.dock-right) .playbar button{padding:3px 9px;font-size:13px;line-height:1.3;white-space:nowrap;flex-shrink:0;}
+  body:not(.dock-left):not(.dock-right) .playbar .skip{font-size:11px;}
+  body:not(.dock-left):not(.dock-right) .playbar .scene{min-width:0;max-width:30ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;padding:0 4px;}
+  body:not(.dock-left):not(.dock-right) .playbar .dl{display:none;}
+}
 #show-ui{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;opacity:.35;font-size:12px;padding:4px 9px;}
 #show-ui:hover,#show-ui:focus-visible{opacity:1;}
 #scene-num{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;font-family:var(--f-mono);font-size:12px;color:var(--muted);opacity:.8;pointer-events:none;}
@@ -125,7 +133,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 #narrArrows #marPath{stroke:#dfe2ea;stroke-width:1.8;}
 #marLbl{position:fixed;margin:0;z-index:5;pointer-events:none;opacity:0;font-family:var(--f-display);font-size:clamp(15px,1.9vw,21px);line-height:1.3;color:var(--ring);text-shadow:0 0 8px #000,0 0 16px #000;text-wrap:balance;}
 #marLbl em{color:var(--gold);font-style:normal;}
-#narrArrows path.ln{fill:none;stroke:#5a9cff;stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(0,0,0,.9));}
+#narrArrows path.ln{fill:none;stroke:#2a5bd7;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(0,0,0,.9));}
 /* labels projected from 3-D */
 #labels{position:fixed;inset:0;pointer-events:none;z-index:4;}
 .lbl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--f-display);font-size:clamp(13px,1.6vw,17px);color:var(--ring);text-shadow:0 0 6px #000,0 0 12px #000;opacity:0;}
@@ -210,14 +218,13 @@ body.dock-left #scene-num{left:auto;right:12px;}
 <div id="paneltitle2">The new arising, up close</div>
 <div id="paneltitle">The Fundamentum eternally at play<span class="ptsub">A metaphysical view behind the scenes of each new becoming</span></div>
 <div id="labels"></div>
-<svg id="narrArrows" aria-hidden="true"><defs><marker id="nah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#5a9cff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="nah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#dfe2ea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="ln" id="narrPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="narrPath2" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="marPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/></svg>
+<svg id="narrArrows" aria-hidden="true"><defs><marker id="nah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2a5bd7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="nah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#dfe2ea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="ln" id="narrPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="narrPath2" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="marPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/></svg>
 <div id="epi" style="display:none"><p id="epiTitle"></p><p id="epiLine" aria-live="polite"></p><p id="epiLineB" aria-hidden="true"></p></div>
 <p id="marLbl">The place of gestation, the reconciling force, is <em>Marian</em>.</p>
 <p id="narr" aria-live="polite"></p><p id="narrB" aria-hidden="true"></p>
 
 <section id="prologue" aria-label="Opening">
   <div class="pin" id="pro-title">
-    <p class="tk rise" style="transition-delay:.4s">M A P</p>
     <p class="tt rise" style="transition-delay:1s">The Marian Archetype</p>
     <p class="ts rise" style="transition-delay:2s">At the Headwaters of Cosmogenesis</p>
     <p class="td rise" style="transition-delay:3s">Building 4th · Evening One · December 8, 2026</p>
