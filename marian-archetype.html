@@ -221,7 +221,7 @@ body.dock-left #scene-num{left:auto;right:12px;}
 <div id="paneltitle">The Fundamentum eternally at play<span class="ptsub">A metaphysical view behind the scenes of each new becoming</span></div>
 <div id="labels"></div>
 <svg id="narrArrows" aria-hidden="true"><defs><marker id="nah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2a5bd7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="nah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#dfe2ea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="ln" id="narrPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="narrPath2" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="marPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/></svg>
-<audio id="narrMain" src="narr-main.mp3" preload="auto"></audio><audio id="narrPro0" src="narr-title.mp3" preload="auto"></audio><audio id="narrPro1" src="narr-feast.mp3" preload="auto"></audio><audio id="narrPro2" src="narr-sources.mp3" preload="auto"></audio>
+<audio id="narr" preload="auto"></audio>
 <div id="epi" style="display:none"><img id="hopeImg" src="hope.jpg" alt="A yard sign spelling HOPE, its O holding Mary, Joseph and the child, a star above" draggable="false"><p id="epiTitle"></p><p id="epiLine" aria-live="polite"></p><p id="epiLineB" aria-hidden="true"></p></div>
 <p id="marLbl">The place of gestation, the reconciling force, is <em>Marian</em>.</p>
 <p id="narr" aria-live="polite"></p><p id="narrB" aria-hidden="true"></p>
@@ -3273,38 +3273,49 @@ window.addEventListener("error", function(e){
   // ---------- Doug's narration (Dec 9): his own voice, from the read-through of Dec 9 and the talk of Dec 8.
   // The sound button turns it off with the music. While it plays, its clock leads the picture. ----------
   const NARRATION = (()=>{
-    const main = document.getElementById("narrMain"), pro = [0,1,2].map(i=> document.getElementById("narrPro" + i));
-    let on = SND.on, unlocked = false, lastTR = -1, proPlaying = -1;
-    const all = [main].concat(pro);
-    // phones allow sound only from inside a tap: each recording is started silently once, then stopped unless it is wanted
-    function unlock(){ if (unlocked) return; unlocked = true; all.forEach(a=>{ if (a._want) return; try { a.muted = true; const p = a.play(); if (p) p.then(()=>{ if (!a._want) a.pause(); a.muted = false; }).catch(()=>{ a.muted = false; }); } catch(e){} }); }
-    const play = a=>{ a._want = true; a.muted = false; const p = a.play(); if (p) p.catch(()=>{}); }, stop = a=>{ a._want = false; if (!a.paused) a.pause(); };
+    // one player for all four recordings, so two voices can never sound at once
+    const el = document.getElementById("narr"), FILES = { main:"narr-main.mp3", p0:"narr-title.mp3", p1:"narr-feast.mp3", p2:"narr-sources.mp3" }, MAIN_DUR = 1801.7;
+    let on = SND.on, unlocked = false, lastTR = -1, cur = "", pendingSeek = null, want = false, proPlaying = -1;
+    function load(key){ if (cur === key) return; cur = key; want = false; try { el.pause(); } catch(e){} el.src = FILES[key]; try { el.load(); } catch(e){} }
+    el.addEventListener("loadedmetadata", ()=>{ if (pendingSeek != null){ try { el.currentTime = pendingSeek; } catch(e){} pendingSeek = null; } if (want){ const p = el.play(); if (p) p.catch(()=>{}); } });
+    const ready = ()=> el.readyState >= 1;
+    function seek(t){ if (ready()){ try { el.currentTime = t; } catch(e){} } else pendingSeek = t; }
+    function play(){ want = true; el.muted = false; if (!ready()) return; if (el.paused){ const p = el.play(); if (p) p.catch(()=>{}); announce(); } }
+    function stop(){ want = false; if (!el.paused) el.pause(); }
+    // phones allow sound only from inside a tap: the player is started silently once, inside the first tap
+    function unlock(){ if (unlocked) return; unlocked = true; if (!cur) load("p0"); if (!want){ el.muted = true; const p = el.play(); if (p) p.then(()=>{ if (!want) el.pause(); el.muted = false; }).catch(()=>{ el.muted = false; }); } }
     ["pointerdown", "keydown", "touchstart"].forEach(ev=> window.addEventListener(ev, unlock, { passive:true, capture:true }));
-    window.NARR_AUDIO = { setOn(v){ on = v; if (!v) all.forEach(stop); } };
-    const playing = ()=> !main.paused || pro.some(a=> !a.paused);
+    // if this presentation is open twice (another tab or window), the one that starts speaking silences the other; a hidden tab pauses
+    let chan = null; try { chan = new BroadcastChannel("marian-archetype-narration"); } catch(e){}
+    const me = Math.random().toString(36).slice(2);
+    function announce(){ if (chan) try { chan.postMessage(me); } catch(e){} }
+    if (chan) chan.onmessage = ev=>{ if (ev.data !== me && !el.paused){ stop(); setPaused(true); } };
+    document.addEventListener("visibilitychange", ()=>{ if (document.hidden && !el.paused){ stop(); setPaused(true); } });
+    window.NARR_AUDIO = { setOn(v){ on = v; if (!v) stop(); } };
     return {
       // before the clock advances: if the narration is playing, the picture follows it; if the viewer moved the picture, the narration follows
       lead(TRnow, proOnNow, pausedNow){
-        if (!on || !unlocked || proOnNow) { lastTR = TRnow; return null; }
-        if (lastTR >= 0 && Math.abs(TRnow - lastTR) > 1e-6){ try { main.currentTime = aOf(TRnow); } catch(e){} lastTR = TRnow; return null; }
-        if (!pausedNow && !main.paused && !main.seeking && main.readyState >= 2){ const t = trOf(main.currentTime); if (t > TRnow - 0.5 && t < TRnow + 2) return t; }
+        if (!on || !unlocked || proOnNow || cur !== "main") { lastTR = TRnow; return null; }
+        if (lastTR >= 0 && Math.abs(TRnow - lastTR) > 1e-6){ seek(aOf(TRnow)); lastTR = TRnow; return null; }
+        if (!pausedNow && !el.paused && !el.seeking && el.readyState >= 2){ const t = trOf(el.currentTime); if (t > TRnow - 0.5 && t < TRnow + 2) return t; }
         return null;
       },
       // after the clock: start, stop and correct
       sync(TRnow, proOnNow, proStepNow, pausedNow, holdingNow){
         lastTR = TRnow;
-        if (!on || !unlocked){ all.forEach(stop); SND.duck(0); return; }
-        // the opening steps each have their own short recording, heard when the step is shown
-        if (proOnNow){ stop(main);
-          if (proPlaying !== proStepNow){ pro.forEach((a, i)=>{ if (i !== proStepNow) stop(a); }); const a = pro[proStepNow]; if (a){ try { a.currentTime = 0; } catch(e){} if (!pausedNow) play(a); } proPlaying = proStepNow; }
-          else { const a = pro[proStepNow]; if (a){ if (pausedNow) stop(a); else if (a.paused && !a.ended) play(a); } }
+        if (!on || !unlocked){ stop(); SND.duck(0); return; }
+        if (proOnNow){
+          // the opening steps each have their own short recording, heard from the start when the step is shown
+          if (proPlaying !== proStepNow){ proPlaying = proStepNow; load("p" + proStepNow); seek(0); if (!pausedNow) play(); else stop(); }
+          else if (pausedNow) stop(); else if (!el.ended) play();
         } else {
-          if (proPlaying >= 0){ pro.forEach(stop); proPlaying = -1; }
-          const want = aOf(TRnow), should = !pausedNow && !holdingNow && want < main.duration - 0.05;
-          if (should){ if (main.paused){ try { main.currentTime = want; } catch(e){} play(main); } else if (Math.abs(main.currentTime - want) > 0.6){ try { main.currentTime = want; } catch(e){} } }
-          else stop(main);
+          proPlaying = -1;
+          const t = aOf(TRnow), should = !pausedNow && !holdingNow && t < MAIN_DUR - 0.05;
+          if (cur !== "main"){ if (should){ load("main"); seek(t); play(); } else if (!el.paused) stop(); }
+          else if (should){ if (el.paused){ seek(t); play(); } else if (ready() && Math.abs(el.currentTime - t) > 0.6) seek(t); }
+          else stop();
         }
-        SND.duck(playing() ? 1 : 0);
+        SND.duck(!el.paused ? 1 : 0);
       }
     };
   })();
