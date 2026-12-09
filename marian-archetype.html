@@ -2962,7 +2962,7 @@ window.addEventListener("error", function(e){
   ];
   const CARDS = [
     ["c-arch", 1, 8], ["c-ety", 9, 20.5], ["c-what", 21.5, 29.5],
-    ["c-mer1", 53, 77.5], ["c-mer2", 55, 64.5], ["c-mer3", 66, 77.5],
+    ["c-mer1", 53, 64.5], ["c-mer2", 65, 70], ["c-mer3", 70.5, 77.5],   // (Dec 9) one at a time, so each can be read
     ["c-ex", 78.5, 84],
     ["c-bow", 98.5, 121.5], ["c-geo", 191, 198.6],
     ["c-sym1", ANK0 + 0.8, ANK0 + 9.6], ["c-sym2", ANK0 + 3.8, ANK0 + 9.6],
@@ -3003,6 +3003,9 @@ window.addEventListener("error", function(e){
   // (Doug, Dec 4, 7:51 a.m.) the definition stays up long enough to read: scene 2 runs at 0.42, and at 0.18 while it shows
   const AWR = 0.6;                                    // (Doug, Dec 7) scenes 6-8 run at 0.6, so each narrated line can be read
   function rateAt(tr){ { const a = tr - 126 - LAWD; if ((a >= 10 && a < 14.2) || (a >= 35.3 && a < 39.6) || (a >= 44.5 && a < 49) || (a >= 58.8 && a < 63.8)) return 0.32; }   // (MAP) the Marian lines have time to be read
+    { const m = tr - LAWD;   // (Doug, Dec 9, 9:56 a.m.) scene 4, Mereology: The Pattern, slowed where there is text to read
+      if (tr >= LAW0 + LAWD){ if (m >= 53 && m < 64.5) return 0.48; if (m >= 64.5 && m < 70.5) return 0.8; if (m >= 70.5 && m < 77.5) return 0.6;
+        if (m >= 78.5 && m < 79.5) return 0.6; if (m >= 79.5 && m < 87.5) return 0.8; if (m >= 87.8 && m < 92.5) return 0.6; if (m >= 92.8 && m < 96) return 0.38; } }
     if (tr >= 126 + LAWD && tr < 148 + LAWD) return 0.5; if (tr >= 149 + LAWD && tr < 153 + LAWD) return 0.3; if (tr >= 148 + LAWD && tr < 190 + LAWD) return AWR; return tr >= LAW0 || sceneAt(tr) !== 1 ? 1 : tr >= 47 ? 0.1 : (tr >= 33.6 && tr < 34.4) ? 0.12 : 0.42; }   // (Dec 5) a pause for "of all things…"   // slower still for the bullets (Dec 4)
   // five seconds of viewing time, forward or back, whatever the scene's clock
   function skip(sec){ const dir = Math.sign(sec); let left = Math.abs(sec);
