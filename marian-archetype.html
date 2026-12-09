@@ -2962,7 +2962,7 @@ window.addEventListener("error", function(e){
   ];
   const CARDS = [
     ["c-arch", 1, 8], ["c-ety", 9, 20.5], ["c-what", 21.5, 29.5],
-    ["c-mer1", 53, 64.5], ["c-mer2", 65, 70], ["c-mer3", 70.5, 77.5],   // (Dec 9) one at a time, so each can be read
+    ["c-mer1", 53, 60.5], ["c-mer2", 61, 66], ["c-mer3", 66.5, 77.5],   // (Dec 9) one at a time, so each can be read; the paragraph alone first
     ["c-ex", 78.5, 84],
     ["c-bow", 98.5, 121.5], ["c-geo", 191, 198.6],
     ["c-sym1", ANK0 + 0.8, ANK0 + 9.6], ["c-sym2", ANK0 + 3.8, ANK0 + 9.6],
@@ -3004,7 +3004,7 @@ window.addEventListener("error", function(e){
   const AWR = 0.6;                                    // (Doug, Dec 7) scenes 6-8 run at 0.6, so each narrated line can be read
   function rateAt(tr){ { const a = tr - 126 - LAWD; if ((a >= 10 && a < 14.2) || (a >= 35.3 && a < 39.6) || (a >= 44.5 && a < 49) || (a >= 58.8 && a < 63.8)) return 0.32; }   // (MAP) the Marian lines have time to be read
     { const m = tr - LAWD;   // (Doug, Dec 9, 9:56 a.m.) scene 4, Mereology: The Pattern, slowed where there is text to read
-      if (tr >= LAW0 + LAWD){ if (m >= 53 && m < 64.5) return 0.48; if (m >= 64.5 && m < 70.5) return 0.8; if (m >= 70.5 && m < 77.5) return 0.6;
+      if (tr >= LAW0 + LAWD){ if (m >= 53 && m < 60.5) return 0.2; if (m >= 60.5 && m < 66.5) return 0.8; if (m >= 66.5 && m < 77.5) return 0.6;   // (10:10 a.m.) the opening paragraph, read contemplatively, about 37 s
         if (m >= 78.5 && m < 79.5) return 0.6; if (m >= 79.5 && m < 87.5) return 0.8; if (m >= 87.8 && m < 92.5) return 0.6; if (m >= 92.8 && m < 96) return 0.38; } }
     if (tr >= 126 + LAWD && tr < 148 + LAWD) return 0.5; if (tr >= 149 + LAWD && tr < 153 + LAWD) return 0.3; if (tr >= 148 + LAWD && tr < 190 + LAWD) return AWR; return tr >= LAW0 || sceneAt(tr) !== 1 ? 1 : tr >= 47 ? 0.1 : (tr >= 33.6 && tr < 34.4) ? 0.12 : 0.42; }   // (Dec 5) a pause for "of all things…"   // slower still for the bullets (Dec 4)
   // five seconds of viewing time, forward or back, whatever the scene's clock
@@ -3127,7 +3127,7 @@ window.addEventListener("error", function(e){
       merParts.forEach((m,i)=>{ const k = ramp(lt, 11.5 + i*0.25, 14.5 + i*0.25); m.position.copy(merWhole.position).lerp(m.userData.home, k); fade(m, k); });
       merG.rotation.y = Math.sin(now*0.12)*0.35;
     }
-    if (s === 2){ layoutSets(now); const lp = lt*18/26; SETS.forEach((S, k)=> updateExample(S, k, lp)); }   // (Dec 4) one slow cycle beneath the mereology words
+    if (s === 2){ layoutSets(now); const lp = Math.max(0, lt - 8.6)*18/17.4; SETS.forEach((S, k)=> updateExample(S, k, lp)); }   // (Doug, Dec 9, 10:10 a.m.) the drawings wait until the opening paragraph has been read   // (Dec 4) one slow cycle beneath the mereology words
     if (s === 3){ layoutSets(now); SETS.forEach((S, k)=> updateExample(S, k, lt)); }
     if (s === 4){ updateBow(lt, paused ? 0 : 0.016); bowG.rotation.y = Math.sin(now*0.12)*0.25; }
     setBeat(sceneAt(T) >= 6 && !inAnkh ? T - 190 : -1);   // in scene 8 the field flows steadily, all lit      // (Dec 3, 4:22 p.m.) set before the streams are colored, so scene 7's first frame is already dark
