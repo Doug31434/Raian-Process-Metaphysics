@@ -127,6 +127,8 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 #narrArrows{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;}
 #epiTitle{position:fixed;left:50%;transform:translateX(-50%);top:calc(58px + env(safe-area-inset-top,0px));margin:0;z-index:5;pointer-events:none;width:min(760px,90vw);text-align:center;font-family:var(--f-display);font-size:clamp(24px,3.6vw,40px);color:var(--gold);opacity:0;text-wrap:balance;}
 #epiLine,#epiLineB{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:0;z-index:5;pointer-events:none;width:min(780px,90vw);text-align:center;font-family:var(--f-display);font-size:clamp(18px,2.3vw,25px);line-height:1.4;color:var(--text);text-shadow:0 0 8px #000,0 0 16px #000,0 0 24px #000;opacity:0;text-wrap:balance;}
+#hopeImg{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%);width:min(680px,90vw);height:auto;z-index:4;pointer-events:none;opacity:0;border-radius:8px;box-shadow:0 0 40px rgba(0,0,0,.8);-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);}
+@media (max-width:640px){ #hopeImg{top:40%;width:94vw;} }
 #epiLine .cite,#epiLineB .cite{display:block;margin-top:.35em;font-size:12px;}
 #epiLine em,#epiLineB em{color:var(--ring);} #epiLine b,#epiLineB b{color:var(--gold);font-weight:400;}
 @media (max-width:640px){ #epiLine,#epiLineB{bottom:calc(118px + env(safe-area-inset-bottom,0px));font-size:17px;width:92vw;} #epiTitle{top:calc(56px + env(safe-area-inset-top,0px));} }
@@ -219,7 +221,7 @@ body.dock-left #scene-num{left:auto;right:12px;}
 <div id="paneltitle">The Fundamentum eternally at play<span class="ptsub">A metaphysical view behind the scenes of each new becoming</span></div>
 <div id="labels"></div>
 <svg id="narrArrows" aria-hidden="true"><defs><marker id="nah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2a5bd7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="nah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#dfe2ea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="ln" id="narrPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="narrPath2" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="marPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/></svg>
-<div id="epi" style="display:none"><p id="epiTitle"></p><p id="epiLine" aria-live="polite"></p><p id="epiLineB" aria-hidden="true"></p></div>
+<div id="epi" style="display:none"><img id="hopeImg" src="hope.jpg" alt="A yard sign spelling HOPE, its O holding Mary, Joseph and the child, a star above" draggable="false"><p id="epiTitle"></p><p id="epiLine" aria-live="polite"></p><p id="epiLineB" aria-hidden="true"></p></div>
 <p id="marLbl">The place of gestation, the reconciling force, is <em>Marian</em>.</p>
 <p id="narr" aria-live="polite"></p><p id="narrB" aria-hidden="true"></p>
 
@@ -2704,7 +2706,7 @@ window.addEventListener("error", function(e){
   // ======================================================================
   const epiScene = new THREE.Scene(), camE = new THREE.PerspectiveCamera(42, 1, 0.05, 200);
   epiScene.add(new THREE.AmbientLight(0xffffff, 0.6));
-  const EPI_LEN = [64, 60, 56, 86];
+  const EPI_LEN = [64, 60, 56, 98];
   const EPI_NAME = ["Reaching and Awaiting", "Miryam: The Sea", "Tension, Attention, Intention", "Advent: Holding the Waiting"];
   const EPI_OFF = EPI_LEN.reduce((a, l)=>{ a.push(a[a.length-1] + l); return a; }, [0]);
   let epiOn = false, epiCam = { y:0, ly:0, half:3.6 };
@@ -2901,8 +2903,11 @@ window.addEventListener("error", function(e){
   const e14 = new THREE.Group(); epiScene.add(e14);
   const e14cone = mkCone(1800, SILV, 0.05), e14glow = glow(GOLDC, 2.6), e14L = mkHelix(1000, PALE, 0.04), e14R = mkHelix(1000, PALE, 0.04);
   e14.add(e14glow, e14cone, e14L, e14R);
+  const hopeImg = document.getElementById("hopeImg");
   function upd14(t){
-    const op = ramp(t, 0.5, 4)*(1 - ramp(t, EPI_LEN[3] + 0.5, EPI_LEN[3] + 2));
+    const hk = ramp(t, 63.5, 65.5)*(1 - ramp(t, 75, 76.5));   // the HOPE sign: bearing resolution, met behind the veil as hope
+    hopeImg.style.opacity = hk.toFixed(3);
+    const op = ramp(t, 0.5, 4)*(1 - ramp(t, EPI_LEN[3] + 0.5, EPI_LEN[3] + 2))*(1 - 0.85*hk);
     const press = ramp(t, 29, 36), breathe = 0.5 + 0.5*Math.sin(clock*0.9);
     setCone(e14cone, 0.85*(1 + 0.03*breathe), 1.2, eSpin*0.8, op);
     const L = 2.1*press*(1 - 0.05*breathe);
@@ -2919,8 +2924,9 @@ window.addEventListener("error", function(e){
     [37, 43.5, [[37, "Both forces press upon it,"], [39.5, " and yet it belongs to neither."]]],
     [44, 51.5, [[44, "It is held open, kept clear of the pull of either side,"], [47.5, " so that something new can be born."]]],
     [52, 63.5, [[52, "In other words, at the heart of every tension there is an immaculate womb,"], [56.5, " and that womb is <span class=\"big\">Marian</span>."]]],
-    [64, 72.5, [[64, "“Here am I, the servant of the Lord; let it be with me according to your word.”"], [64, '<span class="cite">Luke 1:38 (NRSVue)</span>']]],
-    [73, 85.8, [[73, "Next week: the path."], [76, " The Tree of Mary the Tower."]]]
+    [64, 75.5, [[64, "Behind the veil, the bearing of resolution is experienced as hope."], [68.5, " At the heart of HOPE, the O holds the child, and the star stands over it."]]],   // (Doug, Dec 8, 7:36 p.m.) a yard sign seen on his run
+    [76, 84.5, [[76, "“Here am I, the servant of the Lord; let it be with me according to your word.”"], [76, '<span class="cite">Luke 1:38 (NRSVue)</span>']]],
+    [85, 97.8, [[85, "Next week: the path."], [88, " The Tree of Mary the Tower."]]]
   ];
   const EPI = [ { g:e11, upd:upd11, L:L11, cam:{ y:0, ly:0, half:3.15 } }, { g:e12, upd:upd12, L:L12, cam:{ y:3.0, ly:-0.9, half:3.2 } },
                 { g:e13, upd:upd13, L:L13, cam:{ y:0, ly:0.3, half:2.8 } }, { g:e14, upd:upd14, L:L14, cam:{ y:0, ly:0, half:3.5 } } ];
@@ -2928,7 +2934,7 @@ window.addEventListener("error", function(e){
   function epiFrame(et){
     epiOn = true; let k = 0; for (let i=0;i<EPI.length;i++) if (et >= EPI_OFF[i]) k = i;
     const t = et - EPI_OFF[k], dt = paused ? 0 : 0.016; eSpin += dt*1.6;
-    EPI.forEach((E, i)=> E.g.visible = i === k); EPI[k].upd(t); epiCam = EPI[k].cam; if (k !== 0) e11names.forEach(n=> n.d.style.opacity = 0);
+    EPI.forEach((E, i)=> E.g.visible = i === k); EPI[k].upd(t); epiCam = EPI[k].cam; if (k !== 0) e11names.forEach(n=> n.d.style.opacity = 0); if (k !== 3) hopeImg.style.opacity = 0;
     epiTitle.textContent = EPI_NAME[k]; epiTitle.style.opacity = ramp(t, 0.3, 1.8)*(1 - ramp(t, EPI_LEN[k] + 0.3, EPI_LEN[k] + 1.2));
     [epiLA, epiLB].forEach((el, j)=>{ let Lb = null, op = 0;
       EPI[k].L.forEach((n, i)=>{ if (i % 2 !== j) return; const o = envl(t, n[0] - 0.3, n[1] + 0.3, 0.6); if (o > op){ op = o; Lb = n; } });
