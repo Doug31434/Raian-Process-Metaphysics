@@ -911,7 +911,9 @@ window.addEventListener("error", function(e){
     [22.3, 27.0, "As the tension begets the discovery of <em>Finity</em>, the streamings of pure awareness find an edge and begin to turn inward, in search of the fulfillment of this burgeoning concept.", null, "",
       [[22.3, "As the tension begets the discovery of <em>Finity</em>,"], [23.4, " the streamings of pure awareness find an edge"], [24.4, " and begin to turn inward,"], [25.4, " in search of the fulfillment of this burgeoning concept."]]],   // (Doug, Dec 7, 10:36) phrase by phrase
     [27.3, 30.6, "Infinite Awareness discerns a concept: <em>Finity</em>.", "~ The Ra Contact, 13.12"],
-    [30.9, 35.0, "The \u201cself\u201d: an apparent <em>Finity</em> within the Infinity of infinite value."],
+    // (Doug, Dec 9, 10:31 a.m.) the line on the Self rewritten, with time to read it
+    [30.9, 35.0, "The \u201cSelf,\u201d the phenomenon of Ra\u2019s \u201c<em>Finity</em>,\u201d is of infinite value. For it is through Self-as-<em>Finity</em> that the Creator experiences Itself, and through experience, comes to know Itself.", null, "",
+      [[30.9, "The \u201cSelf,\u201d the phenomenon of Ra\u2019s \u201c<em>Finity</em>,\u201d is of infinite value."], [32.4, " For it is through Self-as-<em>Finity</em> that the Creator experiences Itself,"], [33.7, " and through experience, comes to know Itself."]]],
     [35.3, 39.6, "Slowly, awareness turns inward. Self-awareness is a slow awakening. Like Mary, it treasures all these things and ponders them in its heart.", null, "",
       [[35.3, "Slowly, awareness turns inward. Self-awareness is a slow awakening."], [37.2, " Like Mary, it treasures all these things and ponders them in its heart."], [37.2, '<span class="cite">~ Luke 2:19</span>']]],
     [40.0, 43.9, "Who am I?", null, "who"],
@@ -3002,7 +3004,7 @@ window.addEventListener("error", function(e){
   const sceneName = document.getElementById("scene-name"), sceneNum = document.getElementById("scene-num");
   // (Doug, Dec 4, 7:51 a.m.) the definition stays up long enough to read: scene 2 runs at 0.42, and at 0.18 while it shows
   const AWR = 0.6;                                    // (Doug, Dec 7) scenes 6-8 run at 0.6, so each narrated line can be read
-  function rateAt(tr){ { const a = tr - 126 - LAWD; if ((a >= 10 && a < 14.2) || (a >= 35.3 && a < 39.6) || (a >= 44.5 && a < 49) || (a >= 58.8 && a < 63.8)) return 0.32; }   // (MAP) the Marian lines have time to be read
+  function rateAt(tr){ { const a = tr - 126 - LAWD; if (a >= 30.9 && a < 35.0) return 0.26; if ((a >= 10 && a < 14.2) || (a >= 35.3 && a < 39.6) || (a >= 44.5 && a < 49) || (a >= 58.8 && a < 63.8)) return 0.32; }   // (MAP) the Marian lines have time to be read
     { const m = tr - LAWD;   // (Doug, Dec 9, 9:56 a.m.) scene 4, Mereology: The Pattern, slowed where there is text to read
       if (tr >= LAW0 + LAWD){ if (m >= 53 && m < 60.5) return 0.2; if (m >= 60.5 && m < 66.5) return 0.8; if (m >= 66.5 && m < 77.5) return 0.6;   // (10:10 a.m.) the opening paragraph, read contemplatively, about 37 s
         if (m >= 78.5 && m < 79.5) return 0.6; if (m >= 79.5 && m < 87.5) return 0.8; if (m >= 87.8 && m < 92.5) return 0.6; if (m >= 92.8 && m < 96) return 0.38; } }
