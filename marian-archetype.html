@@ -3311,7 +3311,7 @@ window.addEventListener("error", function(e){
     }
     renderer.setScissorTest(false);
     placeLabels(Wd, Hd, splitPx);
-    { let ny = splitPx > 20 ? splitPx + (Wd >= 640 ? 24 : 40) : Hd*0.3;
+    { let ny = splitPx > 20 ? splitPx + (Wd >= 640 ? 18 : 34) + Math.max(narrA.offsetHeight, narrB.offsetHeight)/2 : Hd*0.3;   // (Dec 8, 7:45 p.m.) its top edge, not its middle, sits just under the divider, so a long line never rises into the upper panel
       // (Doug, Dec 7, 10:18 a.m.) Ra's line on the center first appears just above the singularity in the heart, calling the
       // eye to it, then slowly rises to its place on the seam
       if (narrAT >= 0 && narrAT < 9.9){ aw1.set(0, 0, 0); awG.localToWorld(aw1); const hy = scr(aw1, "main")[1];
