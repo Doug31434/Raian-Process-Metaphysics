@@ -194,7 +194,7 @@ body.dock-left #scene-num{left:auto;right:12px;}
 <div id="paneltitle2">The new arising, up close</div>
 <div id="paneltitle">The Fundamentum eternally at play<span class="ptsub">A metaphysical view behind the scenes of each new becoming</span></div>
 <div id="labels"></div>
-<audio id="narr" preload="auto"></audio>
+<audio id="narrAudio" preload="auto"></audio>
 <svg id="narrArrows" aria-hidden="true"><defs><marker id="nah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2a5bd7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="nah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#dfe2ea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="ln" id="narrPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="narrPath2" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="marPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/></svg>
 <p id="marLbl">The place of gestation: the <em>reconciling force</em>, where resolution is borne.</p>
 <p id="narr" aria-live="polite"></p><p id="narrB" aria-hidden="true"></p>
@@ -853,7 +853,9 @@ window.addEventListener("error", function(e){
     narrAT = aT; let best = -1, bestOp = 0;
     [narrA, narrB].forEach((el, j)=>{
       let L = null, op = 0;
-      if (aT >= 0) NARR.forEach((n, i)=>{ if (i % 2 !== j) return; const o = envl(aT, n[0] - 0.3, n[1] + 0.3, 0.6); if (o > op){ op = o; L = n; } });
+      // (Dec 10) the cross-fade between lines kept to about half a second of viewing time, however slowly the picture moves for the voice
+      const fw = Math.max(0.03, Math.min(0.6, 0.6*rateAt(TR))), fm = fw/2;
+      if (aT >= 0) NARR.forEach((n, i)=>{ if (i % 2 !== j) return; const o = envl(aT, n[0] - fm, n[1] + fm, fw); if (o > op){ op = o; L = n; } });
       if (!L){ el.style.opacity = 0; return; }
       if (narrKeys[j] !== L[2]){ narrKeys[j] = L[2]; el.className = L[4] || "";
         el.innerHTML = L[5] ? L[5].map(sg=> '<span class="seg">' + sg[1] + '</span>').join("") : L[2] + (L[3] ? '<span class="cite">' + L[3] + '</span>' : ""); }
@@ -2920,7 +2922,7 @@ window.addEventListener("error", function(e){
   // ---------- Doug's narration (Dec 10): his own voice, from his slow read of the whole script (the Marian lines left out).
   // The sound button (or S) turns it off with the music. While it plays, its clock leads the picture. ----------
   const NARRATION = (()=>{
-    const el = document.getElementById("narr"), SRC = "narr-ft.mp3?v=1", MAIN_DUR = 836.9;
+    const el = document.getElementById("narrAudio"), SRC = "narr-ft.mp3?v=1", MAIN_DUR = 836.9;
     let on = SND.on, unlocked = false, lastTR = -1, loaded = false, pendingSeek = null, want = false;
     function load(){ if (loaded) return; loaded = true; el.src = SRC; try { el.load(); } catch(e){} }
     el.addEventListener("loadedmetadata", ()=>{ if (pendingSeek != null){ try { el.currentTime = pendingSeek; } catch(e){} pendingSeek = null; } if (want){ const p = el.play(); if (p) p.catch(()=>{}); } });
