@@ -3309,6 +3309,22 @@ window.addEventListener("error", function(e){
         const bend = S(R(76, 86)), dF = 293.66 + (329.63 - 293.66)*bend;
         f.D.oscs.forEach((o, i)=> o.frequency.setTargetAtTime(dF*(i ? 2 : 1), t, 0.2));
         [0.26, 0.22, 0.18, 0.10].forEach((a, i)=> f.G[i].g.gain.setTargetAtTime(a*gk[i]*k, t, 0.3));
+        // (Doug, Dec 10) the search for the self: "Who am I?" sung on E, G, C, first when the streams turn inward as yellow
+        // (scenes 6-8, slowly repeated until they gather in the heart), then each time the red becomes yellow at the equator in
+        // the toroidal flow (scene 9, once in each octave). While it sounds, the drone steps back.
+        const phrase = (amt)=>{
+          [[329.63, 0, 1.1, -0.2], [392.0, 1.25, 1.1, 0.0], [523.25, 2.5, 3.0, 0.2]].forEach(([fr, at, dur, pn])=>{
+            const g = ctx.createGain(), t0 = t + at; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt, t0 + 0.12); g.gain.setTargetAtTime(amt*0.75, t0 + 0.18, 0.5); g.gain.setTargetAtTime(0, t0 + dur, 0.4);
+            const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p){ p.pan.value = pn; g.connect(p); p.connect(f.lp); } else g.connect(f.lp);
+            [[1, 1], [2, 0.3], [3, 0.12], [4, 0.05]].forEach(([r, a])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr*r; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 2.5); });
+          });
+          this._quiet = t + 6.5;
+        };
+        if (playing && tr > 192.5 && tr < 209.5){ if (!this._wNext || t >= this._wNext){ phrase(0.6*(1 - S(R(206, 209.5)))); this._wNext = t + 9; } }
+        else this._wNext = 0;
+        if (playing && this._lastTr != null && tr - this._lastTr < 1){ [245.2, 290.0, 334.8].forEach(b=>{ if (this._lastTr < b && tr >= b) phrase(0.6); }); }
+        this._lastTr = tr;
+        if (this._quiet && t < this._quiet){ bed.gain.setTargetAtTime(0.04*k, t, 0.4); noiseG.gain.setTargetAtTime(0.025*k, t, 0.4); }
         // while the chord sounds, the low drone steps back so the harmony is heard
         if (aC + aD > 0.01) { bed.gain.setTargetAtTime(0.05*k, t, 0.6); noiseG.gain.setTargetAtTime(0.03*k, t, 0.6); }
       }

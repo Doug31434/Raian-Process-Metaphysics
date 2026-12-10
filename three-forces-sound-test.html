@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TEST (three forces sound) · Felt Tension-Bearing-Resolution: The Fundamentum</title>
+<title>TEST (low A in the drone) · Felt Tension-Bearing-Resolution: The Fundamentum</title>
 <meta name="claude:search" content="An animated 3-D model in ten scenes that moves from the question of what an archetype is, through the Law of Three and a pattern of braided vortices, to a toroidal flow and a golden ankh. A single narrating line guides the viewer, with a quiet ambient soundtrack, with playback controls to pause, skip and move between scenes. Dark, contemplative, metaphysical visualization in red, yellow, blue and gold.">
 <meta name="description" content="An animated 3-D model in ten scenes: the one pattern beneath all things, from tension to the ankh.">
 <meta property="og:type" content="website">
@@ -2928,7 +2928,7 @@ window.addEventListener("error", function(e){
         o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 3.2); },
       chime(amt){ this.bell(1174.7, 0.35*(amt == null ? 1 : amt)); },
       duck(x){ if (!live()) return; master.gain.setTargetAtTime(0.4*(1 - 0.6*x), ctx.currentTime, 0.4); },
-      // (Doug, Dec 10: a test, scene 3 only) the three forces as harmony: the affirming force a soft C (left), the denying
+      // (Doug, Dec 10) scene 3: the three forces as harmony: the affirming force a soft C (left), the denying
       // force a D a step above it (right), rubbing against it; as the reconciling force rises, a G in every octave from low to
       // high (center), and the D bends slowly up to E, so the dissonance opens into a full C major chord
       forces(tr, playing){
@@ -2956,19 +2956,22 @@ window.addEventListener("error", function(e){
         const bend = S(R(76, 86)), dF = 293.66 + (329.63 - 293.66)*bend;
         f.D.oscs.forEach((o, i)=> o.frequency.setTargetAtTime(dF*(i ? 2 : 1), t, 0.2));
         [0.26, 0.22, 0.18, 0.10].forEach((a, i)=> f.G[i].g.gain.setTargetAtTime(a*gk[i]*k, t, 0.3));
-        // (Doug, Dec 10, test) the search for the self: while the yellow streams turn inward, "Who am I?" sung slowly on E, G, C,
-        // again and again, soft, a little to either side
-        if (playing && tr > 189.5 && tr < 212){
-          if (!this._wNext || t >= this._wNext){
-            const fade = 1 - S(R(208, 212)), amt = 0.24*fade;
-            [[329.63, 0, 1.0, -0.2], [392.0, 1.15, 1.0, 0.0], [523.25, 2.3, 2.8, 0.2]].forEach(([fr, at, dur, pn])=>{
-              const g = ctx.createGain(), t0 = t + at; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt, t0 + 0.14); g.gain.setTargetAtTime(amt*0.7, t0 + 0.2, 0.4); g.gain.setTargetAtTime(0, t0 + dur, 0.35);
-              const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p){ p.pan.value = pn; g.connect(p); p.connect(f.lp); } else g.connect(f.lp);
-              [[1, 1], [2, 0.25], [3, 0.08]].forEach(([r, a])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr*r; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 2.5); });
-            });
-            this._wNext = t + 8.5;
-          }
-        } else this._wNext = 0;
+        // (Doug, Dec 10) the search for the self: "Who am I?" sung on E, G, C, first when the streams turn inward as yellow
+        // (scenes 6-8, slowly repeated until they gather in the heart), then each time the red becomes yellow at the equator in
+        // the toroidal flow (scene 9, once in each octave). While it sounds, the drone steps back.
+        const phrase = (amt)=>{
+          [[329.63, 0, 1.1, -0.2], [392.0, 1.25, 1.1, 0.0], [523.25, 2.5, 3.0, 0.2]].forEach(([fr, at, dur, pn])=>{
+            const g = ctx.createGain(), t0 = t + at; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt, t0 + 0.12); g.gain.setTargetAtTime(amt*0.75, t0 + 0.18, 0.5); g.gain.setTargetAtTime(0, t0 + dur, 0.4);
+            const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p){ p.pan.value = pn; g.connect(p); p.connect(f.lp); } else g.connect(f.lp);
+            [[1, 1], [2, 0.3], [3, 0.12], [4, 0.05]].forEach(([r, a])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr*r; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 2.5); });
+          });
+          this._quiet = t + 6.5;
+        };
+        if (playing && tr > 190.5 && tr < 209.5){ if (!this._wNext || t >= this._wNext){ phrase(0.6*(1 - S(R(206, 209.5)))); this._wNext = t + 9; } }
+        else this._wNext = 0;
+        if (playing && this._lastTr != null && tr - this._lastTr < 1){ [245.2, 290.0, 334.8].forEach(b=>{ if (this._lastTr < b && tr >= b) phrase(0.6); }); }
+        this._lastTr = tr;
+        if (this._quiet && t < this._quiet){ bed.gain.setTargetAtTime(0.04*k, t, 0.4); noiseG.gain.setTargetAtTime(0.025*k, t, 0.4); }
         // while the chord sounds, the low drone steps back so the harmony is heard
         if (aC + aD > 0.01) { bed.gain.setTargetAtTime(0.05*k, t, 0.6); noiseG.gain.setTargetAtTime(0.03*k, t, 0.6); }
       }
