@@ -3,10 +3,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Felt Tension-Bearing-Resolution: The Fundamentum</title>
-<meta name="description" content="An animated 3-D model in eight scenes: the one pattern beneath all things, from tension to the ankh.">
+<meta name="claude:search" content="An animated 3-D model in ten scenes that moves from the question of what an archetype is, through the Law of Three and a pattern of braided vortices, to a toroidal flow and a golden ankh. A single narrating line guides the viewer, with a quiet ambient soundtrack, with playback controls to pause, skip and move between scenes. Dark, contemplative, metaphysical visualization in red, yellow, blue and gold.">
+<meta name="description" content="An animated 3-D model in ten scenes: the one pattern beneath all things, from tension to the ankh.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Felt Tension-Bearing-Resolution: The Fundamentum">
-<meta property="og:description" content="An animated 3-D model in eight scenes: the one pattern beneath all things, from tension to the ankh.">
+<meta property="og:description" content="An animated 3-D model in ten scenes: the one pattern beneath all things, from tension to the ankh.">
 <meta property="og:url" content="https://doug31434.github.io/Raian-Process-Metaphysics/felt-tension.html">
 <meta property="og:image" content="https://doug31434.github.io/Raian-Process-Metaphysics/felt-tension-preview.png">
 <meta property="og:image:width" content="1200">
@@ -46,6 +47,14 @@ button[aria-expanded="true"]{border-color:var(--gold);color:var(--gold);}
 .cite{font-family:var(--f-mono);font-size:12px;color:var(--gold);font-style:normal;}
 .playbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;z-index:6;max-width:calc(100% - 24px);flex-wrap:wrap;justify-content:center;}
 .playbar .scene{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);min-width:15ch;text-align:center;}
+/* (Dec 8, 7:20 p.m.) at the bottom on wider screens: one compact line */
+@media (min-width:641px){
+  body:not(.dock-left):not(.dock-right) .playbar{flex-wrap:nowrap;gap:5px;padding:4px 7px;}
+  body:not(.dock-left):not(.dock-right) .playbar button{padding:3px 9px;font-size:13px;line-height:1.3;white-space:nowrap;flex-shrink:0;}
+  body:not(.dock-left):not(.dock-right) .playbar .skip{font-size:11px;}
+  body:not(.dock-left):not(.dock-right) .playbar .scene{order:-1;text-align:right;min-width:0;max-width:30ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;padding:0 4px;}
+  body:not(.dock-left):not(.dock-right) .playbar .dl{display:none;}
+}
 #show-ui{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;opacity:.35;font-size:12px;padding:4px 9px;}
 #show-ui:hover,#show-ui:focus-visible{opacity:1;}
 #scene-num{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:6;font-family:var(--f-mono);font-size:12px;color:var(--muted);opacity:.8;pointer-events:none;}
@@ -79,6 +88,8 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 .law{text-align:left;top:9%;font-size:clamp(15px,1.9vw,19px);line-height:1.5;width:min(720px,88vw);}
 .law .lh{font-family:var(--f-display);font-size:clamp(26px,4vw,42px);color:var(--gold);text-align:center;margin:0 0 .5em;opacity:0;}
 .law b{font-weight:500;color:var(--ring);}
+.law ol{margin:0;padding-left:1.6em;}
+.law ol li::marker{color:var(--gold);font-family:var(--f-display);font-weight:700;}
 .law .src{color:var(--muted);font-style:italic;white-space:nowrap;}
 .ety .w{font-family:var(--f-display);font-size:clamp(32px,5vw,50px);color:var(--gold);margin:0 0 .3em;}
 .ety{top:30%;font-size:clamp(16px,2vw,20px);line-height:1.5;}
@@ -96,7 +107,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 .ura .w{display:block;font-family:var(--f-display);font-size:clamp(14px,1.7vw,20px);color:#ffe08a;line-height:1.25;text-shadow:0 0 6px #000,0 0 12px #000,0 0 18px #000;}
 .ula.small .w{font-size:clamp(19px,2.8vw,30px);max-width:24ch;}
 .q.geo{top:calc((100% + var(--split))/2);transform:translate(-50%,-50%);font-size:clamp(22px,3.4vw,36px);}
-#c-sym1{top:30%;}
+#c-sym1{top:auto;bottom:51%;}   /* (Dec 8, 7:41 p.m.) anchored from below, so however many lines it wraps to it never runs into the gold line */
 .ankh-t{top:calc(16px + env(safe-area-inset-top,0px));font-family:var(--f-display);font-weight:700;letter-spacing:.22em;font-size:clamp(26px,4vw,44px);color:var(--gold);}
 .ankh-b{top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));font-size:clamp(15px,1.9vw,20px);line-height:1.4;}
 .ankh-b p{margin:0;opacity:0;}
@@ -106,8 +117,18 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 .ankh-b .a3{font-family:var(--f-display);font-size:clamp(20px,3vw,32px);color:var(--gold);}
 .ankh-b .a-arrow{display:block;margin:.35em auto;width:18px;height:34px;}
 .ankh-b .a-arrow path{stroke-dasharray:1;stroke-dashoffset:1;}
-.q.sym2{top:56%;color:var(--gold);}
+.q.sym2{top:53%;color:var(--gold);}
 .big{font-family:var(--f-display);font-style:normal;color:var(--gold);font-size:clamp(22px,3.2vw,34px);}
+/* scenes 6-8: one narrating voice (Doug, Dec 7) */
+#narr,#narrB{position:fixed;left:50%;transform:translate(-50%,-50%);top:30%;margin:0;width:min(780px,90vw);text-align:center;z-index:5;pointer-events:none;opacity:0;
+  font-family:var(--f-display);font-size:clamp(18px,2.3vw,25px);line-height:1.35;color:var(--text);text-shadow:0 0 8px #000,0 0 16px #000,0 0 24px #000;text-wrap:balance;}
+#narr .cite,#narrB .cite{display:block;margin-top:.3em;font-size:12px;}
+#narr.who,#narrB.who{font-size:clamp(30px,5vw,54px);color:var(--gold);letter-spacing:.04em;}
+#narrArrows{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;}
+#narrArrows #marPath{stroke:#dfe2ea;stroke-width:1.8;}
+#marLbl{position:fixed;margin:0;z-index:5;pointer-events:none;opacity:0;font-family:var(--f-display);font-size:clamp(15px,1.9vw,21px);line-height:1.3;color:var(--ring);text-shadow:0 0 8px #000,0 0 16px #000;text-wrap:balance;}
+#marLbl em{color:var(--gold);font-style:normal;}
+#narrArrows path.ln{fill:none;stroke:#2a5bd7;stroke-width:2.6;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(0,0,0,.9));}
 /* labels projected from 3-D */
 #labels{position:fixed;inset:0;pointer-events:none;z-index:4;}
 .lbl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-family:var(--f-display);font-size:clamp(13px,1.6vw,17px);color:var(--ring);text-shadow:0 0 6px #000,0 0 12px #000;opacity:0;}
@@ -121,16 +142,35 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 .lbl.big{font-size:clamp(15px,2vw,22px);}
 /* split screen divider and panel title */
 #divider{position:fixed;left:0;right:0;top:var(--split);height:1px;background:linear-gradient(90deg,transparent,rgba(216,166,72,.5),transparent);opacity:0;z-index:2;pointer-events:none;}
-#divider3{position:fixed;top:0;width:1px;background:rgba(216,166,72,.45);opacity:0;z-index:2;pointer-events:none;}
+#divider3{position:fixed;top:0;width:3px;background:linear-gradient(to bottom,rgba(232,234,240,0),rgba(232,234,240,.42) 50%,rgba(232,234,240,0));clip-path:ellipse(50% 50% at 50% 50%);opacity:0;z-index:2;pointer-events:none;}   /* (Doug, Dec 7, 9:51 a.m.) a faint white spindle: pointed at both ends, barely bulging */
 #paneltitle2{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:0;z-index:2;pointer-events:none;}
 #divider2{position:fixed;background:rgba(216,166,72,.45);opacity:0;z-index:2;pointer-events:none;}
 #paneltitle .ptsub{display:block;margin-top:5px;font-family:var(--f-body);font-style:italic;font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--text);opacity:.85;}
 #paneltitle{position:fixed;left:0;text-align:center;box-sizing:border-box;padding:0 14px;top:calc(12px + env(safe-area-inset-top,0px));font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:0;z-index:2;pointer-events:none;}
+
+
+#pro-title .tk{font-family:var(--f-body);letter-spacing:.3em;color:var(--muted);font-size:clamp(14px,1.5vw,18px);margin:0 0 .6em;}
+#pro-title .tt{font-family:var(--f-display);color:var(--gold);font-size:clamp(34px,5.2vw,68px);line-height:1.05;margin:0;}
+#pro-title .ts{font-family:var(--f-display);color:var(--ring);font-size:clamp(18px,2.3vw,28px);margin:.55em 0 0;}
+#pro-title .td{font-family:var(--f-body);font-style:italic;color:var(--muted);font-size:clamp(14px,1.5vw,17px);margin:1.4em 0 0;}
+
+/* (Dec 8) the control bar can dock at the bottom, the left or the right, like the Mac dock */
+body.dock-left .playbar,body.dock-right .playbar{top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;flex-wrap:nowrap;width:auto!important;max-width:none;padding:8px 6px;gap:6px;}
+body.dock-left .playbar{left:calc(10px + env(safe-area-inset-left,0px));right:auto;}
+body.dock-right .playbar{right:calc(10px + env(safe-area-inset-right,0px));left:auto;}
+body.dock-left .playbar button,body.dock-right .playbar button{width:100%;}
+body.dock-left .playbar .scene,body.dock-right .playbar .scene{flex-basis:auto;min-width:0;max-width:11ch;white-space:normal;line-height:1.3;}
+body.dock-left #scene-num{left:auto;right:12px;}
+@media (max-width:640px){ body.dock-left .playbar,body.dock-right .playbar{padding:6px 4px;} body.dock-left .playbar button,body.dock-right .playbar button{font-size:12px;padding:6px 6px;} body.dock-left .playbar .scene,body.dock-right .playbar .scene{max-width:9ch;font-size:10px;} body.dock-left #scene-num,body.dock-right #scene-num{bottom:calc(14px + env(safe-area-inset-bottom,0px));} }
 @media (max-width:640px){
   :root{--split:30%;}
   .playbar{gap:6px;padding:5px 8px;width:calc(100% - 24px);box-sizing:border-box;}
   .playbar .scene{flex-basis:100%;}
-  .playbar button{padding:6px 8px;font-size:13px;}
+  .playbar button{padding:5px 7px;font-size:12px;}
+  .playbar .skip{font-size:10.5px;letter-spacing:0;}
+  .playbar .scene{order:10;}
+  .playbar .dl{display:none;}
+  .playbar{gap:5px;}
   .mer-intro{top:6%;font-size:14.5px;line-height:1.38;}
   .ankh-b{bottom:calc(104px + env(safe-area-inset-bottom,0px));font-size:14.5px;}
   .ankh-t{top:calc(56px + env(safe-area-inset-top,0px));}
@@ -143,6 +183,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   .ura{max-width:40vw;}
   .ura .w{font-size:12px;}
   #scene-num{bottom:calc(88px + env(safe-area-inset-bottom,0px));}
+  #narr,#narrB{font-size:17px;width:92vw;}
 }
 </style>
 
@@ -153,6 +194,9 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 <div id="paneltitle2">The new arising, up close</div>
 <div id="paneltitle">The Fundamentum eternally at play<span class="ptsub">A metaphysical view behind the scenes of each new becoming</span></div>
 <div id="labels"></div>
+<svg id="narrArrows" aria-hidden="true"><defs><marker id="nah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#2a5bd7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="nah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#dfe2ea" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path class="ln" id="narrPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="narrPath2" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/><path class="ln" id="marPath" d="" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;opacity:0"/></svg>
+<p id="marLbl">The place of gestation: the <em>reconciling force</em>, where resolution is borne.</p>
+<p id="narr" aria-live="polite"></p><p id="narrB" aria-hidden="true"></p>
 
 <div id="cards" aria-live="polite">
   <p class="card q" id="c-arch">What is an archetype?</p>
@@ -178,11 +222,11 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   </div>
   <div class="card law" id="c-law">
     <p class="lh">The Three Forces</p>
-    <ul>
+    <ol>
       <li><b>Affirming (First Force):</b> The initiating, pushing, or active energy that starts movement or agitation in a situation.</li>
       <li><b>Denying (Second Force):</b> The resisting, passive, or push-back energy that meets the first force. Resistance isn't an “enemy” to eliminate, but a necessary part of reality that gives structure and prevents runaway motion.</li>
       <li><b>Reconciling (Third Force):</b> A mediating, neutralizing, or connecting energy that bridges the first two forces so they don't stay stuck in a deadlock. It isn't a simple compromise or “synthesis” of the first two; it's an independent third strand, often spotted or “midwifed” through contemplative presence. <span class="src">(Cynthia Bourgeault)</span></li>
-    </ul>
+    </ol>
   </div>
   <p class="card top-text mer-intro" id="c-mer1">Felt Tension-Bearing-Resolution as the Law of Three does not have one “geometric” shape, but it has a <em>kind</em> of form measured not in distance or orientation but rather in relationality between parts and wholes. The study of how parts belong to wholes is called <em>mereology</em>. How might we visualize this kind of form?</p>
   <p class="card cap" id="c-mer2">Here shape is understood through part-whole relationships, not through normal geometry.</p>
@@ -192,7 +236,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   <p class="card top-text" id="c-bow">For an everyday example, consider the bow.</p>
   <p class="card ula" id="c-ibaw"><span class="w">Infinity Becomes Aware</span><span class="cite">~ The Ra Contact, 13.6</span></p>
   <p class="card ura" id="c-turn"><span class="w">Felt Tension within<br>Pure Awareness pulls<br>towards the concrete.<br>“Inward” is discovered<br>resulting in an eternal<br>inward flow towards<br>the Heart of Self.</span></p>
-  <p class="card q geo" id="c-geo">Now let's view this mereotopological, all-present reality from a geometrical perspective, looking from the side.</p>
+  <p class="card q geo" id="c-geo">If we apply a geometric perspective, how might this eternal pattern of awakening to the self through creativity look?</p>
   <p class="card q" id="c-sym1">What if the archetype, the Fundamentum, Felt Tension-Bearing-Resolution, could be depicted in one symbol?</p>
   <p class="card q sym2" id="c-sym2">What would that be?</p>
   <p class="card ankh-t" id="c-ankhT">THE ANKH</p>
@@ -202,13 +246,14 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
     <svg class="a-arrow" viewBox="0 0 24 44" aria-hidden="true"><path d="M12 2 V38 M5 31 L12 40 L19 31" fill="none" stroke="#d8a648" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
     <p class="a3">Felt Tension-Bearing-Resolution</p>
   </div>
-  <p class="card ula small" id="c-disc"><span class="w">Infinite Awareness discerns the concept of “finity”: A Singular Self</span><span class="cite">~ The Ra Contact, 13.12</span></p>
+  <p class="card ula small" id="c-disc"><span class="w">Infinite Awareness discerns the concept of “<em>Finity</em>”: A Singular Self</span><span class="cite">~ The Ra Contact, 13.12</span></p>
 </div>
 
 <nav class="topbar" aria-label="Controls">
   <button id="btn-about" aria-expanded="false" aria-controls="about">About</button>
   <button id="btn-replay">Replay</button>
   <button id="btn-hide" title="Hide every control (key H)">Hide controls</button>
+  <button id="btn-sound" aria-pressed="true" title="Turn the sound on or off (key S)">Sound: on</button>
 </nav>
 
 <section class="drawer" id="about" hidden aria-label="About">
@@ -217,6 +262,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
     <summary>What This Shows</summary>
     <p>This is my attempt to show, in moving form, what I've come to call the Fundamentum: <em>Felt Tension-Bearing-Resolution</em>. Three words, one movement. The stretch, and the resolution it already carries within it, the way a mother bears a child. <em>Bear</em> (Old English <em>beran</em>, "to carry, to bring forth, to give birth") also names a direction, a bearing, so the aim is held in the same word. Every tension is pregnant with its resolution. Everything else I'm trying to say about reality rests on it.</p>
     <p>The model begins with a question (what is an archetype?), names the Fundamentum, describes the Law of Three (its three forces: affirming, denying and reconciling), and introduces mereology, a way of thinking about shape through part and whole. Then it shows the pattern three times in plain grayish white, gives an everyday example (the bow), lets color in (<em>Infinity became aware</em>), and comes to ground level, where the whole movement shows itself as one toroidal flow. It ends with the whole of it gathered into one symbol, the ankh.</p>
+    <p>There is a quiet soundtrack, made in the browser as the model plays: a low, slowly beating open fifth, a churning hum like deep water that swells toward each singularity, and a soft bell with a falling breath at each new arising. It begins with your first tap. The Sound button (or the S key) turns it off.</p>
   </details>
   <details>
     <summary>The Archetype of All Archetypes</summary>
@@ -225,6 +271,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   <details>
     <summary>Mereology</summary>
     <p><em>Mereology</em> (from the Greek <em>meros</em>, "part") is the study of how parts belong to wholes. I use it because the shape I'm after isn't a matter of measuring angles and distances, the way Euclid taught us. It's a matter of belonging: every part carries the pattern of the whole. In the model I let the pattern itself show this: the same figure three ways at once, and each new arising born from it carrying the whole.</p>
+    <p>The words in this scene come one at a time, so each can be read. My opening paragraph stands alone first, and the drawings wait until it has been read; the clock slows wherever there is reading to do.</p>
   </details>
   <details>
     <summary>The Pattern</summary>
@@ -238,18 +285,22 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
     <p>Meanwhile, in the space between the two, a small vortex appears. It stretches like a cone as the tension grows, and then it slowly becomes the arrow: its narrow point becomes the arrowhead, and its wide end rolls into the stem. In other words, the arrow isn't added to the bow; it is born out of the tension itself, in the hidden place between the two. The words come with it: <em>Tension</em> as the lines move apart, then <em>Tension-Bearing-Resolution</em> as the string flexes, and at the end, beside the arrowhead, the focus of the next arising, fully potentiated.</p>
   </details>
   <details>
-    <summary>Infinity Becomes Aware, and the Turning</summary>
+    <summary>Infinity Becomes Aware, Finding Self, and the Coalescing</summary>
+    <p>The scene opens on a blank screen. Then a single point of light appears in the heart, and in the same instant another in the panel above: “There is a center to infinity. From this center all spreads” (82.7). The red begins from it very slowly. Above, the affirming force, <em>Infinite Awareness</em>, comes out first, with the red; only when the narration turns to the tension does the denying force, <em>No Understanding</em>, arise beside it, and with it the pregnant center begins to grow. And in the very middle of the red, inside the heart, the same figure grows small, in step with the one above: the pattern is intrinsic everywhere, at every scale.</p>
     <p>The black sphere is the heart, the same color as the space around it, so you sense it more than see it. From it, red streams out in every direction at once: awareness, the first of the primary activities. Ra's words are "Infinity became aware" (13.6); I put them in the present, <em>Infinity Becomes Aware</em>, because I don't think of it as over and done. The red keeps flowing out, and where it reaches a hidden outer edge it fades into the dark.</p>
+    <p>From here on a single voice narrates what you're seeing, one line at a time, in the band between the two screens; at each correspondence two short blue arrows leave the words at once, one up to the Fundamentum at work behind the scenes, one down to the heart. Here is what I'm trying to show. Awareness of nothing in particular is, in a sense, no awareness at all: it has no context. So the moment awareness arises, a tension arises with it, awareness with no understanding, and that tension is the search for the Self, a touchstone, a context. The two come together, and yet in order: awareness first, the tension because of it. Ra says the steps "are, at the point of question, simultaneous and infinite" (13.11). In other words, the Fundamentum, Felt Tension-Bearing-Resolution, is already at work inside the first spark of awareness, and what it bears is the "self": an apparent <em>Finity</em> within the Infinity of infinite value. The self becomes the context-giver, orienting the "What next?" That reading is mine. In the scene I put it this way: <em>The "Self," the phenomenon of Ra's "Finity," is of infinite value. For it is through Self-as-Finity that the Creator experiences Itself, and through experience, comes to know Itself.</em> The line stays up for about sixteen seconds, so there is time to sit with it. Ra's words are "It is recognized that the Creator will know Itself" (27.8); that the Creator experiences Itself through the Self as <em>Finity</em> is my step.</p>
+    <p>"All of it groans toward a Touchstone" carries an echo of Paul: "We know that the whole creation has been groaning together as it suffers together the pains of labor" (Romans 8:22, NRSVue). A tension pregnant with its resolution: labor pains.</p>
     <p>This last scene is one unfolding in three movements, each arising out of the one before: first the red, outward; then the yellow, inward; then the blue, coalescing. Together they make one complex. Ra describes the rhythm of reality as "the vast and silent all beating outward, outward, focusing outward and inward until the focuses are complete… inward, inward, inward until all is coalesced" (27.6), and names red, yellow and blue as the primary rays (41.25). Pairing the three colors with the three movements is my own step.</p>
-    <p>Above, in the smaller panel, is the Fundamentum at work behind the scenes, drawn as the same figure. Everything there begins as a seed vortex. As the red streams out below, three vortices grow out of it at one pace. The two braided ones, stretching left and right, are named <em>Infinite Awareness</em> and <em>No Understanding</em>; the third, the cone, coils down and toward you: the hidden, reconciling force. Above the center, level, run its words: <em>Seeking a Touchstone</em>.</p>
-    <p>Then comes the turning: the red streams no longer fade at the edge. They begin a slow turning there, always in the same sense, so the turn is asymmetrical, and they come back inward as yellow, toward the center, each along its own path. The red keeps flowing out, and the yellow never lies over it. The words for this scene are mine, built on Ra's: <em>Infinite Awareness discerns the concept of “finity”: A Singular Self</em>, and then, as the yellow streams toward the center, <em>Felt Tension within Pure Awareness pulls towards the concrete. “Inward” is discovered resulting in an eternal inward flow towards the Heart of Self.</em> Ra says, "The intelligent infinity discerned a concept… This concept was finity" (13.12). Above, the figure keeps growing without breaking open, and once the yellow is streaming inward a new seed forms, quietly, at the cone's point and grows its own small figure. Here the upper screen divides: on the left the whole Fundamentum, still growing, now with a figure nested within it; on the right the new arising up close, named: <em>The New Arising: Self-Awareness</em>.</p>
-    <p>Then the coalescing: the yellow streams reach the heart, and there they begin to gather into a blue vortex: the view draws a little closer, the black heart widens slightly, and within it, the heartspace, the inflowing yellow becomes a vibrant blue sphere that fills the heart to its outer edge, dim at the rim and brightening toward the center, swirling inward as it coalesces toward a single bright point. Above, nothing starts over. The new arising gives birth in its turn, so the left side now holds three figures nested one within another, and the close-up on the right shows the middle one, its braided vortices named <em>Self-Awareness</em> and <em>No Experience</em>, with the words <em>Make the inner become the outer</em> above it, while the figure born at its cone's point is named <em>The New Arising: Creative Self-Expression</em>. In other words, each new arising carries the whole pattern and becomes the ground of the next. Ra names red, yellow and blue as the primary rays (41.25); my reading of blue as the outward expression of self-awareness is my own.</p>
-        <p>In the seventh and last scene the screen goes dark, and I invite you to view this mereotopological, all-present reality from a geometrical perspective, looking from the side, at ground level. What appears is a flowing toroidal field, the same oval I use in my pyramid models: the red now pours out from the top and flows down around the sides to the equator, turning around the field as it goes, and comes back in beneath as yellow toward the separatrix, the bell at the base. The equator, where red turns to yellow, sits at the height of the King's Chamber. The blue center of the scene before has settled at the base and flattened into the swirl at the separatrix that begins the upward flow. Within the yellow instreamings the flow swirls in toward the separatrix, and at the north pole, within the red outstreamings, a red vortex spirals outward, turning the other way: the one mirrors the other. And from the separatrix the blue begins to rise up the center. Its movement is the rising flow from my model of the Great Pyramid (<em>The Rising Flow in the Pyramid</em>), here in blue throughout, each zone moving at its own pace: the streams rushing in beneath, voluminous, into the separatrix, crashing in chaos and then, near the top of that churning, beginning to find their order, finding their center in a gathering spiral, turning back on themselves at the Queen's Chamber (I've drawn that zone a little taller here, so you can watch an inner counterflow writhe inside it, circling the opposite way from the field around it, up its walls and down its center, while the outer flow, pushed out to the periphery, slows around the bubble's equator and quickens toward its top), rising as a clean corkscrew, breaking down, building again as a narrowing spiral, passing through the turbulence of Position 2, and quieting in the cone that closes on the apex, the field's own north pole, where the flow pours outward again. In other words, the pyramid's flow is one more telling of the same heartbeat: outward, inward, coalescing (27.6). And it beats as a heart beats, each beat the whole octave in small. Each cycle begins with an explosion at the apex, marking the awakening to awareness: the red blows out of the apex, the Central Sun, like a big bang, and moves down, down, down to the equator, where it turns yellow and moves inward, inward to the separatrix. There everything coalesces into a single point, and that point blows up in a new kind of big bang: the place where, in Ra's words, "space/time then begins to unroll its scroll of livingness" (29.11). The blue flow forms up the column, and for a few seconds the whole structure stands intact, flowing. Then it phases out in order: the red from the top, then the yellow, then the separatrix, and the blue climbs up the column and is drawn into the Central Sun at the apex, the whole column collapsing in on itself as it falls in, slowly at first and then faster and faster. A second of total darkness, and it all begins again. Ra describes the end of an octave as an absorption into the One Creator that continues "until all the infinity of creations have attained sufficient spiritual mass in order that all form, once again, the Great Central Sun" (40.1), and speaks of "a mystery-clad unity of creation in which all consciousness periodically coalesces and, again, begins" (28.16). Placing the Central Sun at the apex, the second big bang at the separatrix, and drawing the rest between beats as darkness are my own steps. The fluid dynamics in that model is an analogy I find fruitful, not a claim of Ra's.</p>
+    <p>Above, in the smaller panel, is the Fundamentum at work behind the scenes, drawn as the same figure. Everything there begins as a seed vortex. As the red streams out below, three vortices grow out of it at one pace. The two braided ones, stretching left and right, are named <em>Infinite Awareness</em> and <em>No Understanding</em>; the third, the cone, coils down and toward you: the hidden, reconciling force. </p>
+    <p>Then comes Finding Self. The red reaches its hidden edge, and a flash runs around the whole circumference: the edge is discovered. Ra says, "The intelligent infinity discerned a concept… This concept was finity" (13.12). The red streams no longer fade at the edge. They begin a slow turning there, always in the same sense, so the turn is asymmetrical, and they come back inward as yellow, toward the center, each along its own path. The red keeps flowing out, and the yellow never lies over it. Self-awareness is a slow awakening, and the scene closes on one question: <em>Who am I?</em> Above, the figure keeps growing without breaking open, and once the yellow is streaming inward a new seed forms, quietly, at the cone's point and grows its own small figure. Here the upper screen divides: on the left the whole Fundamentum, still growing, now with a figure nested within it; on the right the new arising up close, named: <em>The New Arising: Self-Awareness</em>.</p>
+    <p>Then the coalescing, where the self discovers it can experience itself through creating. At the very center the Fundamentum is still there, silver-white, as it always is; around it the blue churns, as the pattern's own seed churns: creativity as the next expression of the same pattern. The yellow streams reach the heart, and there they begin to gather into a blue vortex: the view draws a little closer, the black heart widens slightly, and within it, the heartspace, the inflowing yellow becomes a vibrant blue sphere that fills the heart to its outer edge, dim at the rim and brightening toward the center, swirling inward as it coalesces toward a single bright point. Above, nothing starts over. The new arising gives birth in its turn, so the left side now holds three figures nested one within another, and the close-up on the right shows the middle one, its braided vortices named <em>Self-Awareness</em> and <em>No Experience</em>, while the narration gives the reconciling force its words, <em>Make the inner become the outer</em>, and the figure born at its cone's point is named <em>The New Arising: Creative Self-Expression</em>. In other words, each new arising carries the whole pattern and becomes the ground of the next. Ra names red, yellow and blue as the primary rays (41.25); my reading of blue as the outward expression of self-awareness is my own.</p>
+        <p>In the ninth scene the screen goes dark, and a question comes: if we apply a geometric perspective, how might this eternal pattern of awakening to the self through creativity look? We look from the side, at ground level. What appears is a flowing toroidal field, the same oval I use in my pyramid models: the red now pours out from the top and flows down around the sides to the equator, turning around the field as it goes, and comes back in beneath as yellow toward the separatrix, the bell at the base. The equator, where red turns to yellow, sits at the height of the King's Chamber. The blue center of the scene before has settled at the base and flattened into the swirl at the separatrix that begins the upward flow. Within the yellow instreamings the flow swirls in toward the separatrix, and at the north pole, within the red outstreamings, a red vortex spirals outward, turning the other way: the one mirrors the other. And from the separatrix the blue begins to rise up the center. Its movement is the rising flow from my model of the Great Pyramid (<em>The Rising Flow in the Pyramid</em>), here in blue throughout, each zone moving at its own pace: the streams rushing in beneath, voluminous, into the separatrix, crashing in chaos and then, near the top of that churning, beginning to find their order, finding their center in a gathering spiral, turning back on themselves at the Queen's Chamber (I've drawn that zone a little taller here, so you can watch an inner counterflow writhe inside it, circling the opposite way from the field around it, up its walls and down its center, while the outer flow, pushed out to the periphery, slows around the bubble's equator and quickens toward its top), rising as a clean corkscrew, breaking down, building again as a narrowing spiral, passing through the turbulence of Position 2, and quieting in the cone that closes on the apex, the field's own north pole, where the flow pours outward again. In other words, the pyramid's flow is one more telling of the same heartbeat: outward, inward, coalescing (27.6). And it beats as a heart beats, each beat the whole octave in small. Each cycle begins with an explosion at the apex, marking the awakening to awareness: the red blows out of the apex, the Central Sun, like a big bang, and moves down, down, down to the equator, where it turns yellow and moves inward, inward to the separatrix. There everything coalesces into a single point, and that point blows up in a new kind of big bang: the place where, in Ra's words, "space/time then begins to unroll its scroll of livingness" (29.11). The blue flow forms up the column, and for a few seconds the whole structure stands intact, flowing. Then it phases out in order: the red from the top, then the yellow, then the separatrix, and the blue climbs up the column and is drawn into the Central Sun at the apex, the whole column collapsing in on itself as it falls in, slowly at first and then faster and faster. A second of total darkness, and it all begins again. The scene now plays three octaves. At the end of each, as the last of the blue is drawn into the apex, the octave's harvest appears just above it, solid and softly lit in silver-white, at first obscure and then, over a couple of seconds, clear, and turns slowly: after the first, a triangular pyramid standing on its point inside the sphere that fits it most closely; after the second, the same held within a cube; after the third, all three, a little smaller, in the heart of a four-sided pyramid pointing up. Beneath each, a few words name it: <em>Diversity within unity</em>; <em>The original thought, complexified</em>; <em>The eternal Creator, eternally processing and becoming</em>. After the first two, in the darkness between octaves, the thought form becomes the pregnant center: the triangular pyramid swells (and, after the second octave, the cube settles) onto the sphere that holds it, and the sphere begins to turn. Then the Fundamentum plays out once more, small, above the apex. The affirming force comes out to the left, a braided helix ending in an arrowhead, and with it the words <em>I am that</em>; the denying force follows to the right, asking <em>Who am I?</em> Between them the hidden third, the cone, grows down and narrows until its point touches the apex, and in that singularity the next octave bursts out. Then the figure fades. The third harvest stays. That is how I picture what the Creator carries forward from one octave to the next, the harvest of all that was experienced; the shapes and their order are my own. Ra describes the end of an octave as an absorption into the One Creator that continues "until all the infinity of creations have attained sufficient spiritual mass in order that all form, once again, the Great Central Sun" (40.1), and speaks of "a mystery-clad unity of creation in which all consciousness periodically coalesces and, again, begins" (28.16). Placing the Central Sun at the apex, the second big bang at the separatrix, and drawing the rest between beats as darkness are my own steps. The fluid dynamics in that model is an analogy I find fruitful, not a claim of Ra's.</p>
   </details>
   <details>
     <summary>One Symbol: The Ankh</summary>
     <p>Then a question: what if the archetype of all archetypes, Felt Tension-Bearing-Resolution, could be shown in one symbol? I think it can. The red, yellow and blue come back together, churning as one field, and then the field itself changes shape. The sphere draws in and becomes the loop; the poloidal core drops beneath it and lengthens into the staff. Out of the place where the loop rests on the staff, two braided double helices stretch left and right, the same braids as the two explicit forces in the pattern, and the figure is the ankh.</p>
     <p>Ra calls it the crux ansata: "the circle indicating the magic of the spirit; the cross indicating that nature of manifestation which may only be valued by the losing," "an image of the eternal in and through manifestation, and beyond manifestation, through the sacrifice and transformation of that which is manifest" (93.24). Reading the loop as the toroidal field, the staff as the poloidal flow and the crossbar as the two explicit forces is my own step.</p>
+    <p>At the crux, where the vertical meets the horizontal, in both the living figure and the golden ankh, a vortex swirls that never comes to a full point: the reconciling force still gestating, the hidden third held open. A short arrow names it, <em>the place of gestation: the reconciling force, where resolution is borne</em>. Ra doesn't speak of a vortex at the crux; drawing it there is my own step.</p>
     <p>Then the living figure slowly gives way to the ankh itself, in gold and in its Egyptian form: the loop an upright oval narrowing where it meets the bar, the arms flaring at their ends, the staff widening toward its foot.</p>
   </details>
   <details>
@@ -275,6 +326,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
   <button id="btn-fwd" class="skip" aria-label="Forward five seconds">5 SEC →</button>
   <button id="btn-next" aria-label="Next scene">Next ›</button>
   <span class="scene" id="scene-name"></span>
+  <button id="btn-dock" title="Move these controls: bottom, left, right (key D)" aria-label="Move the controls"><span class="dl">Dock </span>⇆</button>
 </div>
 <button id="show-ui" hidden>Show controls</button>
 <div id="scene-num" aria-hidden="true"></div>
@@ -315,7 +367,8 @@ window.addEventListener("error", function(e){
   // stands intact, flowing, about three seconds; then the red fades from the top, then the yellow, then the separatrix,
   // and the blue fades upward as all flows into the Central Sun at the apex (40.1); one second of total darkness; again.
   const CY_OUT = 12, CY_SING = 12, CY_BANG = 14, CY_FORM = 5, CY_FADE = 22, CY_FOUT = 6, CY_FSEP = 28.5, CY_FCOL = 29, CY_END = 34;
-  const CYC = CY_END + 0.8 + 1.0;              // the last of the blue gone into the apex, then one second of darkness
+  const HARV = 9.0;                            // (MAP, Dec 8) time after each octave for its harvest to rise, rest, and be drawn into the singularity
+  const CYC = CY_END + 0.8 + 1.0 + HARV;       // the last of the blue gone into the apex, then the darkness in which the harvest rests
   let cyc = -1, frameDt = 0.016;               // seconds into the cycle (-1: the steady flow before the first cycle)
   function cmask(h, t){ if (cyc < 0) return 1; return sm((cyc - h)/0.5)*(1 - sm((cyc - t)/0.8)); }   // lit once its front has passed, until its end passes
   const maskOuter = f=> cmask(CY_OUT*f, CY_FADE + CY_FOUT*f);        // f: 0 at the apex, 0.5 at the equator, 1 at the separatrix
@@ -325,9 +378,15 @@ window.addEventListener("error", function(e){
   function setBeat(lt){ cyc = lt < 0 ? -1 : lt < CY_START ? CY_END + 1.3 : (lt - CY_START) % CYC; }
   function envl(t, a, b, f){ f = f || 1.4; if (t < a || t > b) return 0; return Math.min(1, (t-a)/f, (b-t)/f); }
 
-  function dotTex(){ const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d");
-    const r = g.createRadialGradient(32,32,0,32,32,32); r.addColorStop(0,"rgba(255,255,255,1)"); r.addColorStop(.35,"rgba(255,255,255,.7)"); r.addColorStop(1,"rgba(255,255,255,0)");
-    g.fillStyle = r; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); }
+  // (Dec 8, 5:35 p.m.) radial glow textures built from pixel data, not a canvas: Safari's fingerprinting protection
+  // sprinkles random colored noise into canvas images, which showed as multicolored speckles in every soft glow on the phone
+  function radialTex(n, stops){ const d = new Uint8Array(n*n*4), h = n/2;
+    for (let y=0;y<n;y++) for (let x=0;x<n;x++){ const r = Math.min(1, Math.hypot(x + 0.5 - h, y + 0.5 - h)/h);
+      let k = 0; while (k < stops.length - 2 && r > stops[k+1][0]) k++;
+      const A = stops[k], B = stops[k+1], u = B[0] > A[0] ? Math.min(1, Math.max(0, (r - A[0])/(B[0] - A[0]))) : 0, i = (y*n + x)*4;
+      for (let c=0;c<4;c++) d[i+c] = Math.round(((A[c+1] + (B[c+1] - A[c+1])*u))*(c < 3 ? 1 : 255)); }
+    const t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; }
+  function dotTex(){ return radialTex(64, [[0,255,255,255,1],[0.35,255,255,255,0.7],[1,255,255,255,0]]); }
   const DOT = dotTex();
   const ptsMat = (color, size, op)=> new THREE.PointsMaterial({ color, size, map:DOT, transparent:true, opacity:op, depthWrite:false, blending:THREE.AdditiveBlending });
 
@@ -493,7 +552,7 @@ window.addEventListener("error", function(e){
     K.spin += dt*(2.2 + 2*grow)*go;
     const pa = K.geo.attributes.position.array, ca = K.geo.attributes.color.array, g = Math.max(0.002, st ? st.arm : grow);
     const gc = st ? Math.max(0.002, st.cone) : g, fill = st ? st.fill : 1;
-    const Rh = 0.6*R0, Rc = 2.9*R0, sR = SEED_R*(1 - 0.25*grow), sOp = 1 - 0.2*grow;
+    const Rh = 0.6*R0, Rc = 2.9*R0, sR = SEED_R*(1 - 0.25*grow)*(st && st.seedS !== undefined ? st.seedS : 1), sOp = 1 - 0.2*grow;
     GAP = Rc;                                          // the space between the helices is the rim
     for (let i=0;i<K.seeds.length;i++){ const S = K.seeds[i]; let br;
       if (S.lobe === 3){                                                 // the seed: a swirling sphere
@@ -501,7 +560,8 @@ window.addEventListener("error", function(e){
       } else if (S.lobe === 1){                                          // the cone: wide at the center, coiling tighter toward its point
         const u = S.u*gc; armPoint(1, u, S.u*COILS*2*Math.PI - K.spin*1.5 + S.half*0.25, Rc*(1 - 0.9*S.u)*S.j, kP); br = op*(0.55 + 0.45*S.u);
       } else {                                                           // the side arms: braided double helices flowing outward
-        const u = S.u*g; armPoint(S.lobe, u, S.half*Math.PI + S.u*TWISTS*2*Math.PI*g - K.spin, Rh*S.j*arrowTip(S.u), kP); br = op*(0.45 + 0.4*(1 - S.u));
+        const gg = st && st.armL !== undefined ? Math.max(0.002, S.lobe === 2 ? st.armL : st.armR) : g;   // (Dec 7) the two arms may grow one at a time
+        const u = S.u*gg; armPoint(S.lobe, u, S.half*Math.PI + S.u*TWISTS*2*Math.PI*gg - K.spin, Rh*S.j*arrowTip(S.u), kP); br = op*(0.45 + 0.4*(1 - S.u))*(gg > 0.004 ? 1 : 0);
       }
       pa[i*3] = kP.x; pa[i*3+1] = kP.y; pa[i*3+2] = kP.z;
       const c = new THREE.Color(K.cols[Math.min(S.lobe, 2)]);
@@ -513,9 +573,11 @@ window.addEventListener("error", function(e){
       for (let i=0;i<NL;i++){ const v = i/(NL-1);
         if (l === 3) armPoint(3, 2*v - 1, v*6*2*Math.PI + K.spin*1.6, sR, kP);
         else if (l === 1) armPoint(1, v*gc, v*COILS*2*Math.PI - K.spin*1.5, Rc*(1 - 0.9*v), kP);
-        else armPoint(l, v*g, h*Math.PI + v*TWISTS*2*Math.PI*g - K.spin, Rh*arrowTip(v), kP);
+        else { const gg = st && st.armL !== undefined ? Math.max(0.002, l === 2 ? st.armL : st.armR) : g; armPoint(l, v*gg, h*Math.PI + v*TWISTS*2*Math.PI*gg - K.spin, Rh*arrowTip(v), kP); }
         p[i*3] = kP.x; p[i*3+1] = kP.y; p[i*3+2] = kP.z; }
-      ln.geometry.attributes.position.needsUpdate = true; ln.material.opacity = (l === 3 ? 0.5*sOp : 0.6)*op; ln.visible = op > 0.01; }
+      ln.geometry.attributes.position.needsUpdate = true; ln.material.opacity = (l === 3 ? 0.5*sOp : 0.6)*op;
+      const lg = st && st.armL !== undefined && (l === 0 || l === 2) ? (l === 2 ? st.armL : st.armR) : 1;
+      ln.visible = op > 0.01 && lg > 0.004 && !(l === 1 && st && st.cone < 0.004); }
   }
   // grow a figure in order from p = 0 (a hollow seed) to p = 1 (the cone's point reached: the singularity, the new arising)
   const stageOf = p=> ({ fill:ramp(p, 0.03, 0.3), arm:ramp(p, 0.18, 0.62), cone:ramp(p, 0.34, 1) });
@@ -676,11 +738,14 @@ window.addEventListener("error", function(e){
       const d2 = d.clone().applyAxisAngle(ax, delta);
       const pts = [], us = [], kind = [];
       for (let k=0;k<NO;k++){ const s = k/(NO-1); pts.push(d.clone().multiplyScalar(0.58 + (edge - 0.58)*s)); us.push(0.42*s); kind.push(0); }
-      for (let k=1;k<=NA;k++){ const s = k/(NA+1), sk = Math.pow(s, 0.65);      // skewed: the turn bulges early and eases late
-        const dir = d.clone().applyAxisAngle(ax, delta*s);
-        const rad = edge + 0.42*Math.sin(Math.PI*sk) - 0.12*edge*0.4*s;
-        pts.push(dir.multiplyScalar(rad)); us.push(0.42 + 0.14*s); kind.push(s); }
-      for (let k=0;k<NI;k++){ const s = k/(NI-1), e2 = edge*0.95; pts.push(d2.clone().multiplyScalar(e2 - (e2 - 0.62)*s)); us.push(0.56 + 0.44*s); kind.push(2); }
+      // (Dec 8) one smooth curve: the red leaves the edge still heading outward, bends over and inward, and only
+      // straightens once the bend is complete; a cubic curve from the red's end (tangent outward) to a point on the
+      // inward line (tangent inward), then the straight inflow to the heart
+      { const P0 = d.clone().multiplyScalar(edge), r3 = edge*0.58, P3 = d2.clone().multiplyScalar(r3);
+        const C1 = P0.clone().add(d.clone().multiplyScalar(0.55)), C2 = P3.clone().add(d2.clone().multiplyScalar(edge*0.42));
+        const bz = (t)=>{ const u = 1 - t; return P0.clone().multiplyScalar(u*u*u).add(C1.clone().multiplyScalar(3*u*u*t)).add(C2.clone().multiplyScalar(3*u*t*t)).add(P3.clone().multiplyScalar(t*t*t)); };
+        for (let k=1;k<=NA;k++){ const s = k/(NA+1); pts.push(bz(s)); us.push(0.42 + 0.14*s); kind.push(s); }
+        for (let k=0;k<NI;k++){ const s = k/(NI-1); pts.push(d2.clone().multiplyScalar(r3 - (r3 - 0.62)*s)); us.push(0.56 + 0.44*s); kind.push(2); } }
       rays.push({ pts, us, kind });
     }
   }
@@ -697,8 +762,8 @@ window.addEventListener("error", function(e){
   streamsL.frustumCulled = false; awG.add(streamsL);
   const C_RED = [1.0, 0.33, 0.27], C_YEL = [1.0, 0.85, 0.3];
   function reveal(lt){                         // how far along each stream has been drawn
-    if (lt < 2) return 0;
-    if (lt < 22) return 0.42*sm(Math.min(1, (lt-2)/10));
+    if (lt < AW_RED) return 0;
+    if (lt < 22){ const x = Math.min(1, (lt - AW_RED)/(14 - AW_RED)); return 0.42*Math.pow(x, 1.8); }   // (Dec 7, 9:56) very slow at first, gathering pace
     if (lt < 30) return 0.42 + 0.14*sm((lt-22)/8);
     return 0.56 + 0.44*sm(Math.min(1, (lt-30)/10));
   }
@@ -715,6 +780,10 @@ window.addEventListener("error", function(e){
       const front = u <= rv ? Math.min(1, (rv - u)/0.03 + 0.2) : 0;
       const fizz = 1 - (1 - ramp(lt, 22, 24))*(u < 0.43 ? sm((u - 0.3)/0.12) : 1);   // in the first scene the red fades into blackness at the edge
       let b = (0.38 + 0.62*pulse)*front*0.9*fizz*(1 - 0.5*torK)*beatBr;   // dimmer once the torus forms, so the column shows
+      // (Dec 8) in Finding Self the yellow instreaming leads: it brightens and the red recedes a little; in the coalescing
+      // the balance eases partway back so the blue can come forward
+      if (torK < 0.01 && lt > 24){ const yk = ramp(lt, 24, 30)*(1 - 0.45*ramp(lt, 44, 48));
+        if (k === 2) b *= 1 + 1.1*yk; else if (k === 0) b *= 1 - 0.42*yk; else b *= 1 + 0.4*yk; }
       if (cyc >= 0) b *= 1.35*maskOuter(stTau[v]);   // the pulses: lit only while one passes, black between
       if (blueK > 0){                            // scene 8: the yellow turns blue as it nears the heart; the red softens at the center
         if (k === 2 && u > 0.78){ const m = blueK*sm((u - 0.78)/0.17); c = [c[0] + (0.2 - c[0])*m, c[1] + (0.45 - c[1])*m, c[2] + (1.0 - c[2])*m]; }
@@ -727,6 +796,103 @@ window.addEventListener("error", function(e){
     // Divine Eros, labelled as it flows out along the red
     const ef = (now*0.11) % 1; LBL.eros.pos.copy(ERO).multiplyScalar(0.9 + 2.2*ef);
     LBL.eros.op = 0;   // label removed at Doug's word (Dec 2)
+  }
+
+  // ---------- scene 7 (Dec 7): the hidden edge discovered, a flash running round the whole circumference ----------
+  function ringTex(){ return radialTex(256, [[0,255,240,210,0],[0.72,255,240,210,0],[0.84,255,236,200,0.55],[0.89,255,250,235,1],[0.94,255,220,170,0.45],[1,255,200,150,0]]); }
+  const edgeFlash = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map:ringTex(), transparent:true, opacity:0, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending }));
+  edgeFlash.renderOrder = 9; edgeFlash.visible = false; main.add(edgeFlash);
+  const burstFlash = makeFlash(0xffb0a0); burstFlash.material.depthTest = false; burstFlash.renderOrder = 9; burstFlash.visible = false; main.add(burstFlash);
+  const EF_AT = 22.6;
+  const AW_BURST = 2;
+  // (Doug, Dec 7, 9:56 a.m.) scene 6 opens on a blank screen; then one singularity, below in the heart and above at once;
+  // the red begins very slowly; above, the affirming helix (Infinite Awareness) comes out first, with the red; the denying
+  // helix (No Understanding) arises later, with the line on the tension; the pregnant center grows from then to the edge flash
+  const AW_SING = 1.0, AW_RED = 2.5, AW_DENY = 14.5;   // the denying helix arises with the line on the tension
+  const S8_AT = 53.4;                                  // (Doug, Dec 7, 9:21 a.m.) scene 8: the blue's single bright point and the upper singularity, one moment                                  // awareness time: the red reaches its hidden edge and the turning begins
+  function updateEdgeFlash(aT){
+    const d = aT - EF_AT, k = d < 0 ? (d > -0.3 ? 1 + d/0.3 : 0) : Math.exp(-d/0.9);
+    edgeFlash.visible = k > 0.01 && aT < 30; if (!edgeFlash.visible) return;
+    const R = 2*ER*1.02*(1 + 0.05*Math.max(0, d));   // the ring sits on the streams' outer edge and breathes outward a little
+    edgeFlash.scale.set(R/0.89, R/0.89, 1); edgeFlash.material.opacity = Math.min(1, 1.2*k);
+    edgeFlash.quaternion.copy(camM.quaternion);
+  }
+
+  // ---------- scenes 6-8 (Dec 7): one narrating voice, with arrows to the Fundamentum above ----------
+  // times are awareness time aT (model seconds from 126); scenes 6-8 run at 0.6, so one model second is about 1.7 s
+  const NARR = [
+    // (Doug, Dec 7, 11:45) the whole of 82.7, sentence by sentence; the line "Awareness arises…" is retired
+    [1.3, 9.6, "82.7", null, "",
+      [[1.3, "\u201cThere is a center to infinity."], [2.9, " From this center all spreads."], [4.6, " Therefore, there are centers to the creation, to the galaxies, to star systems, to planetary systems, and to consciousness."], [7.0, " In each case you may see growth from the center outward.\u201d"], [7.0, '<span class="cite">The Ra Contact, 82.7</span>']]],
+    [9.9, 14.2, "The Fundamentum\u2014Felt TENSION-BEARING-RESOLUTION\u2014is intrinsic in every phase of process."],
+    [14.5, 18.3, "As awareness streams out from the center, in the same breath a tension arises: awareness with no context, no understanding."],   // (Doug, Dec 7, 1:34 p.m.) expanded, now that "Awareness arises…" is gone
+    [18.6, 22.0, "All of it groans toward a Touchstone, what Ra calls \u201c<em>Finity</em>,\u201d what we are calling \u201cSelf.\u201d"],
+    [22.3, 27.0, "As the tension begets the discovery of <em>Finity</em>, the streamings of pure awareness find an edge and begin to turn inward in search of the fulfillment of this burgeoning concept.", null, "",
+      [[22.3, "As the tension begets the discovery of <em>Finity</em>,"], [23.4, " the streamings of pure awareness find an edge"], [24.4, " and begin to turn inward"], [25.4, " in search of the fulfillment of this burgeoning concept."]]],   // (Doug, Dec 7, 10:36) phrase by phrase
+    [27.3, 30.6, "Infinite Awareness discerns a concept: <em>Finity</em>.", "~ The Ra Contact, 13.12"],
+    // (Doug, Dec 9, 10:31 a.m.) the line on the Self rewritten, with time to read it
+    [30.9, 35.0, "The \u201cSelf,\u201d the phenomenon of Ra\u2019s \u201c<em>Finity</em>,\u201d is of infinite value. For it is through Self-as-<em>Finity</em> that the Creator experiences Itself, and through experience, comes to know Itself.", null, "",
+      [[30.9, "The \u201cSelf,\u201d the phenomenon of Ra\u2019s \u201c<em>Finity</em>,\u201d is of infinite value."], [32.4, " For it is through Self-as-<em>Finity</em> that the Creator experiences Itself,"], [33.7, " and through experience, comes to know Itself."]]],
+    [35.3, 39.6, "Slowly, awareness turns inward. Self-awareness is a slow awakening."],
+    [40.0, 43.9, "Who am I?", null, "who"],
+    [44.5, 49.0, "At the heart, the inflowing streams gather."],
+    [49.3, 53.8, "Self-awareness coalesces toward a single bright point."],
+    [54.0, 58.5, "And the self discovers it can experience itself through creating."],
+    [58.8, 63.8, "Make the inner become the outer."]
+  ];
+  // the arrows: from what is seen below to its correspondence above
+  const NARROWS = [ { a:10.2, b:14.2, from:"red", to:"knot" }, { a:14.8, b:18.5, from:"red", to:"knot" }, { a:35.5, b:41.5, from:"heart", to:"child" }, { a:54.4, b:63.6, from:"core", to:"grand", straight:true } ];
+  const narrA = document.getElementById("narr"), narrB = document.getElementById("narrB"); let narrEl = narrA; const narrKeys = ["", ""];
+  const narrX = document.getElementById("narr"), narrPath = document.getElementById("narrPath"), narrPath2 = document.getElementById("narrPath2");
+  let narrKey = "", narrAT = -1;
+  // (Doug, Dec 7, 10:24 a.m.) no blanking out and in between lines: two layers take the lines in turn (even lines on one,
+  // odd on the other), and each line's fade overlaps its neighbour's, so one line dissolves straight into the next
+  function updateNarr(aT){
+    narrAT = aT; let best = -1, bestOp = 0;
+    [narrA, narrB].forEach((el, j)=>{
+      let L = null, op = 0;
+      if (aT >= 0) NARR.forEach((n, i)=>{ if (i % 2 !== j) return; const o = envl(aT, n[0] - 0.3, n[1] + 0.3, 0.6); if (o > op){ op = o; L = n; } });
+      if (!L){ el.style.opacity = 0; return; }
+      if (narrKeys[j] !== L[2]){ narrKeys[j] = L[2]; el.className = L[4] || "";
+        el.innerHTML = L[5] ? L[5].map(sg=> '<span class="seg">' + sg[1] + '</span>').join("") : L[2] + (L[3] ? '<span class="cite">' + L[3] + '</span>' : ""); }
+      if (L[5]) [...el.querySelectorAll(".seg")].forEach((sp, q)=> sp.style.opacity = ramp(aT, L[5][q][0], L[5][q][0] + 0.3).toFixed(3));   // each phrase appears in its place
+      el.style.opacity = op; if (op > bestOp){ bestOp = op; best = j; }
+    });
+    if (best >= 0) narrEl = best ? narrB : narrA;
+  }
+  const aw1 = new THREE.Vector3(), aw2 = new THREE.Vector3();
+  function scr(w, view){
+    const cam = view === "top" ? camT : view === "topR" ? camR : camM;
+    pv.copy(w).project(cam); let x = pv.x*0.5 + 0.5, y = -pv.y*0.5 + 0.5;
+    if (view === "top") return [x*topW, y*topH];
+    if (view === "topR") return [RR.x + x*RR.w, RR.y + y*RR.h];
+    return [x*Wd, splitPx + y*(Hd - splitPx)];
+  }
+  // (Doug, Dec 7, 9:35 a.m.) the narration lives in the band between the two screens; at each correspondence two short
+  // straight arrows leave it at once: one up to the figure behind the scenes, one down to the heart
+  function drawArrow(path, x0, y0, x1, y1, drawn, op){
+    if (op < 0.01 || Math.abs(y1 - y0) < 10){ path.style.opacity = 0; return; }
+    path.setAttribute("d", "M" + x0.toFixed(1) + " " + y0.toFixed(1) + " L" + x1.toFixed(1) + " " + y1.toFixed(1));
+    path.style.strokeDashoffset = (1 - drawn).toFixed(3); path.style.opacity = op.toFixed(3);
+    if (drawn > 0.97) path.setAttribute("marker-end", path.id === "marPath" ? "url(#nah2)" : "url(#nah)"); else path.removeAttribute("marker-end");
+  }
+  function updateNarrArrow(){
+    let A = null; const aT = narrAT;
+    if (aT >= 0) for (const n of NARROWS) if (aT >= n.a && aT < n.b) A = n;
+    if (!A || splitPx < 20){ narrPath.style.opacity = 0; narrPath2.style.opacity = 0; return; }
+    const nr = narrEl.getBoundingClientRect(), drawn = ramp(aT, A.a, A.a + 1.2), op = envl(aT, A.a, A.b, 0.6);
+    // up: from the top of the words to beneath the figure (and its name)
+    let p1;
+    if (A.to === "knot"){ topKnot.g.getWorldPosition(aw2); p1 = scr(aw2, "top"); }
+    else { (A.to === "child" ? topChild : topGrand).g.getWorldPosition(aw2); if (RR.w < 2) return; p1 = scr(aw2, "topR"); }
+    let yEnd = p1[1] + Math.min(40, 0.22*splitPx);
+    const lab = A.to === "child" ? LBL.selfa : A.to === "grand" ? LBL.gArise : null;
+    if (lab && lab.op > 0.05){ const rb = lab.el.getBoundingClientRect(); if (rb.height > 0) yEnd = Math.max(yEnd, rb.bottom + 6); }
+    drawArrow(narrPath, p1[0], nr.top - 4, p1[0], yEnd, drawn, op);
+    // down: from the bottom of the words to the heart
+    aw1.set(0, 0, 0); awG.localToWorld(aw1); const h0 = scr(aw1, "main");
+    aw1.set(0, 0.62*heart.scale.x, 0); awG.localToWorld(aw1); const h1 = scr(aw1, "main");
+    drawArrow(narrPath2, h0[0], nr.bottom + 4, h0[0], Math.min(h1[1], h0[1] - 8), drawn, op);
   }
 
   // ---------- scene 8: the coalescing (main) ----------
@@ -744,16 +910,13 @@ window.addEventListener("error", function(e){
   for (let i=0;i<NBV;i++) bvSeed.push({ ph:Math.random(), ang:Math.random()*Math.PI*2, ct:Math.random()*2-1, sp:0.8 + 0.4*Math.random(), arm:(i%3)*2*Math.PI/3 });
   const bvMat = ptsMat(0xffffff, 0.03, 0.95); bvMat.vertexColors = true; bvMat.depthTest = false;
   const bvPts = new THREE.Points(bvGeo, bvMat); bvPts.frustumCulled = false; bvPts.renderOrder = 6;
-  function glowTex(){ const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
-    const r = g.createRadialGradient(64,64,0,64,64,64);
-    r.addColorStop(0, "rgba(200,230,255,1)"); r.addColorStop(0.18, "rgba(90,160,255,0.95)"); r.addColorStop(0.55, "rgba(30,80,230,0.6)");
-    r.addColorStop(0.9, "rgba(15,40,170,0.35)"); r.addColorStop(1, "rgba(10,25,120,0)");
-    g.fillStyle = r; g.fillRect(0,0,128,128); return new THREE.CanvasTexture(c); }
+  function glowTex(){ return radialTex(128, [[0,200,230,255,1],[0.18,90,160,255,0.95],[0.55,30,80,230,0.6],[0.9,15,40,170,0.35],[1,10,25,120,0]]); }
   const bvBall = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex(), transparent:true, opacity:0, depthWrite:false, depthTest:false }));
   const bvCore = new THREE.Sprite(new THREE.SpriteMaterial({ map:DOT, color:0xd6ecff, transparent:true, opacity:0, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending }));
   bvBall.renderOrder = 5; bvCore.renderOrder = 7;
   const bvArm = [0,1,2].map(()=>{ const l = makeLine(100, 0x7fb6ff, 0.6); l.material.depthTest = false; l.material.blending = THREE.AdditiveBlending; l.renderOrder = 6; return l; });
-  bvG.add(bvBall, bvPts, ...bvArm, bvCore);
+  const bvFlash = makeFlash(0xe2f1ff); bvFlash.material.depthTest = false; bvFlash.renderOrder = 9;
+  bvG.add(bvBall, bvPts, ...bvArm, bvCore, bvFlash);
   const C_DIM = [0.12, 0.3, 0.95], C_BRIGHT = [0.6, 0.85, 1.0];
   let bvSpin = 0;
   function updateBlue(lt, now){
@@ -763,8 +926,19 @@ window.addEventListener("error", function(e){
     { BAX.copy(BAX0).lerp(UPV, torK).normalize(); BP1.crossVectors(BAX, ZV).normalize(); BP2.crossVectors(BAX, BP1).normalize(); }   // the swirl's axis turns upright at the base
     const pa = bvGeo.attributes.position.array, ca = bvGeo.attributes.color.array;
     const pmSep = maskSep();           // the swirl at the separatrix brightens as each pulse enters it
+    const churn = torK < 0.01;                  // (Doug, Dec 7, 10:10 a.m.) scene 8: a churning vortex like the pattern's seed, not spiral arms
     for (let i=0;i<NBV;i++){
-      const S = bvSeed[i], ph = (S.ph + flowClock*0.06*S.sp) % 1;
+      const S = bvSeed[i];
+      if (churn){
+        const u = S.ct, st = Math.sqrt(Math.max(0, 1 - u*u)), r = R*Math.pow(S.ph, 0.4);   // (Dec 7, 10:16) filling the whole heart   // a filled sphere, turning faster near its middle band
+        const a = S.ang + bvSpin*1.6*S.sp + u*4;
+        const x = st*Math.cos(a)*r, y = st*Math.sin(a)*r, z = u*r;
+        pa[i*3] = BP1.x*x + BP2.x*y + BAX.x*z; pa[i*3+1] = BP1.y*x + BP2.y*y + BAX.y*z; pa[i*3+2] = BP1.z*x + BP2.z*y + BAX.z*z;
+        const inn = 1 - r/R, b = 2.3*k*(0.55 + 0.45*st)*(0.6 + 0.4*inn)*pmSep;
+        ca[i*3] = (C_DIM[0] + (C_BRIGHT[0]-C_DIM[0])*inn*0.6)*b; ca[i*3+1] = (C_DIM[1] + (C_BRIGHT[1]-C_DIM[1])*inn*0.6)*b; ca[i*3+2] = (C_DIM[2] + (C_BRIGHT[2]-C_DIM[2])*inn*0.6)*b;
+        continue;
+      }
+      const ph = (S.ph + flowClock*0.06*S.sp) % 1;
       const q = Math.pow(1 - ph, 0.75), r = R*q, inn = 1 - q;               // from the rim inward to the center
       const st = 0.75 + 0.25*Math.sqrt(1 - S.ct*S.ct), a = S.arm + (S.ang - Math.PI)*0.07 + bvSpin*(1 + 3*inn) + inn*5.5;   // three spiral arms, faster near the center
       const zx = r*S.ct*0.3*(1 - 0.85*torK);                            // flattening into a swirl as it settles at the base                                                 // a flattened sphere, swirling about its axis
@@ -778,10 +952,10 @@ window.addEventListener("error", function(e){
     bvArm.forEach((l, j)=>{ const p = l.geometry.attributes.position.array;
       for (let i=0;i<100;i++){ const inn = i/99, r = R*(1 - inn)*0.97, a = j*2*Math.PI/3 + bvSpin*(1 + 3*inn) + inn*5.5;
         p[i*3] = BP1.x*Math.cos(a)*r + BP2.x*Math.sin(a)*r; p[i*3+1] = BP1.y*Math.cos(a)*r + BP2.y*Math.sin(a)*r; p[i*3+2] = BP1.z*Math.cos(a)*r + BP2.z*Math.sin(a)*r; }
-      l.geometry.attributes.position.needsUpdate = true; l.material.opacity = 0.55*k*pmSep; l.visible = k > 0.01; });
+      l.geometry.attributes.position.needsUpdate = true; l.material.opacity = 0.55*k*pmSep; l.visible = k > 0.01 && !churn; });
     const pulse = 0.5 + 0.5*Math.sin(now*1.6);
     bvBall.scale.set(2*HR, 2*HR*(1 - 0.72*torK), 1); bvBall.material.opacity = 0.9*k*(1 - 0.35*torK)*pmSep;
-    const cs = 0.16 + 0.04*pulse; bvCore.scale.set(cs, cs, 1); bvCore.material.opacity = Math.min(1, k*ramp(lt, 2, 6)*pmSep); if (beatBegin > 0) bvCore.scale.multiplyScalar(1 + 1.2*beatBegin);
+    const cs = 0.16 + 0.04*pulse; bvCore.scale.set(cs, cs, 1); bvCore.material.opacity = churn ? 0 : Math.min(1, k*ramp(lt, 2, 6)*pmSep);   // (Dec 7) in scene 8 the center belongs to the Fundamentum if (beatBegin > 0) bvCore.scale.multiplyScalar(1 + 1.2*beatBegin);
   }
 
 
@@ -1567,12 +1741,7 @@ window.addEventListener("error", function(e){
   const refs = {}, labels = [], updaters = [];
   function reg(key, obj){ refs[key] = obj; system.add(obj); return obj; }
   function az(r, a, y){ return new THREE.Vector3(r*Math.cos(a), y, -r*Math.sin(a)); } // CCW from above
-  function dotTexture(){
-    const c = document.createElement("canvas"); c.width = c.height = 64;
-    const g = c.getContext("2d"); const grd = g.createRadialGradient(32,32,0,32,32,32);
-    grd.addColorStop(0,"rgba(255,255,255,1)"); grd.addColorStop(0.35,"rgba(255,255,255,0.7)"); grd.addColorStop(1,"rgba(255,255,255,0)");
-    g.fillStyle = grd; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
-  }
+  function dotTexture(){ return radialTex(64, [[0,255,255,255,1],[0.35,255,255,255,0.7],[1,255,255,255,0]]); }
   const DOT = dotTexture();
   function lineFrom(points, color, opacity){
     const geo = new THREE.BufferGeometry().setFromPoints(points);
@@ -1972,6 +2141,143 @@ window.addEventListener("error", function(e){
   const rfG = new THREE.Group(); awG.add(rfG); rfG.visible = false;
   const apexGlow = makeFlash(0xffffff); apexGlow.renderOrder = 8; awG.add(apexGlow);
   const sepGlow = makeFlash(0xffffff); sepGlow.renderOrder = 8; sepGlow.visible = false; awG.add(sepGlow);   // the singularity at the separatrix
+  // ---------- (Doug, Dec 8) the harvest of each octave, rising like a flame above the apex ----------
+  // octave 1: a triangular pyramid standing on its point inside the closest sphere; octave 2: the same inside a cube;
+  // octave 3: all three, a little smaller, in the heart of a four-sided pyramid pointing up. Ghostly silver-white,
+  // turning slowly. Each rests through the darkness, then (octaves 1 and 2) is twisted and drawn into the singularity
+  // at the apex; only when it has vanished does the next octave burst out.
+  const HV_C = 0xe6eaf3;
+  const hvLine = (geo, op)=> new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color:HV_C, transparent:true, opacity:op, depthWrite:false, blending:THREE.AdditiveBlending }));
+  const hvFace = (geo, op)=> new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color:HV_C, transparent:true, opacity:op, side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending }));
+  const hvG = new THREE.Group(); hvG.visible = false; awG.add(hvG);
+  // (Doug, Dec 8, 5:14 p.m.) larger, and more solid than wire: shaded, softly lit forms, with the edges only faint.
+  // The triangular pyramid and the cube are built from many small facets so that, in the morph, they swell or settle
+  // onto the sphere that holds them.
+  const HV_S = 1.45;                                     // the forms' overall size
+  const hvPhong = (op, extra)=> new THREE.MeshPhongMaterial(Object.assign({ color:HV_C, specular:0xffffff, shininess:70, emissive:0x2a2e38,
+    transparent:true, opacity:op, side:THREE.DoubleSide, depthWrite:false, flatShading:true }, extra || {}));
+  function hvFacets(tris, n){                            // each triangle divided into n×n small facets, positions remembered for the morph
+    const P = [];
+    for (const [A, B, C] of tris) for (let i=0;i<n;i++) for (let j=0;j<n-i;j++){
+      const q = (u, v)=> A.clone().multiplyScalar(1 - u/n - v/n).addScaledVector(B, u/n).addScaledVector(C, v/n);
+      P.push(q(i, j), q(i+1, j), q(i, j+1)); if (j < n - i - 1) P.push(q(i+1, j), q(i+1, j+1), q(i, j+1)); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(P.length*3), 3));
+    g.userData.base = P; hvMorphGeo(g, 0); return g; }
+  function hvMorphGeo(g, m){ const a = g.attributes.position.array, P = g.userData.base;
+    for (let i=0;i<P.length;i++){ const v = P[i], r = v.length() || 1, f = 1 + (1/r - 1)*m; a[i*3] = v.x*f; a[i*3+1] = v.y*f; a[i*3+2] = v.z*f; }
+    g.attributes.position.needsUpdate = true; g.computeVertexNormals(); }
+  const hvFresnel = op=> new THREE.ShaderMaterial({ transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.FrontSide,
+    uniforms:{ op:{ value:op }, col:{ value:new THREE.Color(0xe8eeff) } },
+    vertexShader:"varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }",
+    fragmentShader:"uniform float op; uniform vec3 col; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - max(dot(normalize(vN), normalize(vV)), 0.0); float k = 0.06 + 0.94*pow(f, 2.4); gl_FragColor = vec4(col*k*op, 1.0); }" });
+  const hvTrio = new THREE.Group(); hvG.add(hvTrio);
+  { // the triangular pyramid, circumradius 1, its point straight down
+    const tg = new THREE.TetrahedronGeometry(1, 0), v = new THREE.Vector3(1, -1, -1).normalize();
+    tg.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(v, new THREE.Vector3(0, -1, 0))));
+    const tp = tg.attributes.position.array, tris = [];
+    for (let i=0;i<tp.length;i+=9) tris.push([new THREE.Vector3(tp[i], tp[i+1], tp[i+2]), new THREE.Vector3(tp[i+3], tp[i+4], tp[i+5]), new THREE.Vector3(tp[i+6], tp[i+7], tp[i+8])]);
+    const tet = new THREE.Mesh(hvFacets(tris, 10), hvPhong(0.82)); tet.renderOrder = 1; tet.userData.morph = true;
+    const tedge = hvLine(new THREE.EdgesGeometry(tg), 0.22); tedge.userData.edge = true;
+    // the sphere that fits it most closely: a softly lit shell, brightest at its rim
+    const sph = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), hvPhong(0.14, { flatShading:false, shininess:110 })); sph.renderOrder = 2;
+    const rim = new THREE.Mesh(new THREE.SphereGeometry(1.005, 48, 32), hvFresnel(0.9)); rim.renderOrder = 3; rim.userData.sphere = true; sph.userData.sphere = true;
+    hvTrio.add(tet, tedge, sph, rim);
+  }
+  const hvCube = new THREE.Group(); hvTrio.add(hvCube);
+  { const bg = new THREE.BoxGeometry(2, 2, 2), bp = bg.toNonIndexed().attributes.position.array, tris = [];   // the cube that holds the sphere
+    for (let i=0;i<bp.length;i+=9) tris.push([new THREE.Vector3(bp[i], bp[i+1], bp[i+2]), new THREE.Vector3(bp[i+3], bp[i+4], bp[i+5]), new THREE.Vector3(bp[i+6], bp[i+7], bp[i+8])]);
+    const cube = new THREE.Mesh(hvFacets(tris, 8), hvPhong(0.16, { shininess:90 })); cube.renderOrder = 4; cube.userData.morph = true;
+    const cedge = hvLine(new THREE.EdgesGeometry(bg), 0.3); cedge.userData.edge = true;
+    hvCube.add(cube, cedge); }
+  const HV_B = 1.18, HV_H = HV_B*1.273;                  // the four-sided pyramid: the Great Pyramid's slope
+  const hvPyr = new THREE.Group(); hvG.add(hvPyr);
+  { const cg = new THREE.ConeGeometry(HV_B*Math.SQRT2, HV_H, 4, 1); cg.rotateY(Math.PI/4); cg.translate(0, HV_H/2, 0);
+    const pm = new THREE.Mesh(cg, hvPhong(0.2, { shininess:60 })); pm.renderOrder = 5;
+    hvPyr.add(pm, hvLine(new THREE.EdgesGeometry(cg), 0.4)); }
+  const hvSync = g=> g.traverse(o=>{ if (o.material && o.material.uniforms && o.material.uniforms.op) o.material.uniforms.op.value = o.material.opacity; });
+  hvCube.userData.tag = "cube";
+  const hvBody = new THREE.Group(); hvG.add(hvBody); hvBody.add(hvTrio, hvPyr);
+  // (Doug, Dec 8, 4:53 p.m.) no inflation at the apex: the thought form itself appears there, first obscure, then clear,
+  // over about two seconds. Two ghost copies, a little larger and smaller and turned, converge into the one form.
+  // (5:14 p.m.) and no glow around it as it comes.
+  const hvCloneDeep = o=>{ const c = o.clone(true); c.traverse(x=>{ if (x.material) x.material = x.material.clone(); }); return c; };
+  const hvGhosts = [hvCloneDeep(hvBody), hvCloneDeep(hvBody)]; hvGhosts.forEach(g=> hvG.add(g));
+  const hvGlow = makeFlash(HV_C); hvGlow.material.opacity = 0; hvG.add(hvGlow);
+  // then the pregnant center: the Fundamentum's figure. The sphere turns; the affirming force comes out to the left
+  // ("I am that"), the denying force to the right ("Who am I?"); the cone grows down until its point touches the apex,
+  // and in that singularity the next octave bursts out. Then the figure is gone.
+  const fdK = makeKnot(260, 0.05, [HV_C, 0xffffff, HV_C]);
+  const fdG = new THREE.Group(); fdG.add(fdK.g); awG.add(fdG); fdG.visible = false;
+  const FD_KF = 0.5*HV_S/SEED_R;                                   // the seed's sphere the size of the harvest's sphere
+  const FD_DIR = new THREE.Vector3(0, -0.94, 0.34).normalize(), FD_P2 = new THREE.Vector3(0, 0.34, 0.94).normalize();
+  const FD_OFF = FD_DIR.clone().multiplyScalar(-CONE_LEN*FD_KF);   // from the cone's point (the apex) up to the figure's center
+  label("iam", "I am that", "gold"); label("whoam", "Who am I?", "gold");
+  // (Doug, Dec 9 read-through) a few words under each thought form, as he named them
+  label("hvCap", "", "gold"); LBL.hvCap.el.style.transform = "translate(-50%,0)"; LBL.hvCap.el.style.fontStyle = "italic";
+  const HV_CAPS = ["Diversity within unity", "The original thought, complexified", "The eternal Creator, eternally processing and becoming"];
+  LBL.iam.el.style.transform = LBL.whoam.el.style.transform = "translate(-50%,-100%)";
+  const fdTmpA = new THREE.Vector3(), fdTmpB = new THREE.Vector3();
+  function updateHvFund(c, op, dt){
+    // c: time in the octave whose harvest this is (it runs on past CYC into the first moments of the next octave)
+    const appear = ramp(c, 37.0, 38.2);
+    const st = { fill:ramp(c, 37.4, 39.0), armL:ramp(c, 38.2, 40.6), armR:ramp(c, 39.4, 41.8), cone:ramp(c, 40.6, CYC - 0.6), seedS:1 };
+    st.arm = Math.max(st.armL, st.armR);
+    const o = appear*op;
+    fdG.visible = o > 0.003; if (!fdG.visible) return;
+    fdG.position.set(0, TOR_HT - 0.15 + FD_OFF.y, FD_OFF.z).applyAxisAngle(UP, -awG.rotation.y); fdG.scale.setScalar(FD_KF);
+    fdG.rotation.set(0, -awG.rotation.y, 0);   // (Dec 8, 5:14 p.m.) level and facing us, as in the first generation, while the field turns
+    const a = CONE_DIR.clone(), b = CP2.clone(); CONE_DIR.copy(FD_DIR); CP2.copy(FD_P2);
+    updateKnot(fdK, st.arm, (0.08 + 0.3*st.arm)*vS, o, dt, st);
+    const tipL = GAP + st.armL, tipR = GAP + st.armR;
+    CONE_DIR.copy(a); CP2.copy(b);
+    fdG.updateMatrixWorld(true);
+    fdG.localToWorld(LBL.iam.pos.set(-tipL, 0.28, 0)); LBL.iam.group = null;
+    fdG.localToWorld(LBL.whoam.pos.set(tipR, 0.28, 0)); LBL.whoam.group = null;
+    const lo = c > CYC ? 1 - ramp(c, CYC, CYC + 0.8) : 1;
+    LBL.iam.op = ramp(c, 38.8, 39.5)*lo*op; LBL.whoam.op = ramp(c, 40.0, 40.7)*lo*op;
+  }
+  let hvSpin = 0, hvPull = 0;
+  function hvLayout(b, idx, third, cy, ts){
+    const tr = b.children[0], py = b.children[1];
+    tr.position.set(0, cy, 0); tr.scale.setScalar(ts); py.position.set(0, 0.1, 0); py.visible = third;
+    tr.traverse(x=>{ if (x.userData.tag === "cube") x.visible = idx >= 1; });
+  }
+  function updateHarvest(lt, dt){
+    hvPull = 0; fdG.visible = false;
+    if (lt < CY_START || lt >= ANK0 - 190){ hvG.visible = false; return; }
+    let idx = Math.floor((lt - CY_START)/CYC), c = (lt - CY_START) % CYC;
+    // the first moments of a new octave: the last octave's Fundamentum is still there, fading as the burst comes out
+    if (idx >= 1 && idx <= 2 && c < 1.6){ updateHvFund(c + CYC, 1 - ramp(c, 0.15, 1.6), dt); }
+    const clear = ramp(c, 33.0, 35.0);                                  // obscure to clear, where the inflation used to be
+    const morph = idx < 2 ? ramp(c, 36.0, 38.0) : 0;
+    if (idx < 2 && c > 36.5) updateHvFund(c, 1, dt);
+    if (clear <= 0.001 || idx > 2 || morph >= 0.999){ hvG.visible = false; return; }
+    hvG.visible = true;
+    hvSpin += dt*0.35*(1 - morph);                                      // turning slowly
+    const third = idx === 2, ts = third ? 0.4 : 0.5;
+    const cy0 = third ? 0.1 + 0.05*HV_H + ts : 0.62;                     // the trio's center above the apex (in the forms' own scale)
+    const mk = sm(morph), cy = cy0 + (FD_OFF.y/HV_S - cy0)*mk;          // rising, as it morphs, to the pregnant center's place
+    hvLayout(hvBody, idx, third, cy, ts); hvGhosts.forEach(g=> hvLayout(g, idx, third, cy, ts));
+    hvG.scale.setScalar(HV_S); hvG.position.set(0, TOR_HT - 0.15, FD_OFF.z*mk).applyAxisAngle(UP, -awG.rotation.y);
+    hvG.rotation.set(0, hvSpin*(1 - mk) - awG.rotation.y*mk, 0);
+    const ck = sm(clear);
+    fade(hvBody, (0.12 + 0.88*ck)*ck);
+    { const tr = hvBody.children[0]; tr.updateMatrixWorld(true); tr.localToWorld(LBL.hvCap.pos.set(0, -1.35, 0)); LBL.hvCap.group = null;
+      if (LBL.hvCap.el.textContent !== HV_CAPS[idx]) LBL.hvCap.el.textContent = HV_CAPS[idx];
+      LBL.hvCap.op = ramp(c, 34.5, 35.8)*(idx < 2 ? 1 - ramp(c, 36.2, 37.2) : 1); }
+    hvGhosts.forEach((g, j)=>{ const u = 1 - ck, sc = j ? 1 - 0.28*u : 1 + 0.38*u;
+      g.scale.setScalar(sc); g.rotation.set(0.25*u*(j ? -1 : 1), (j ? -0.9 : 0.9)*u, 0.2*u); g.position.set(0, (j ? -0.06 : 0.08)*u, 0);
+      fade(g, 0.45*u*Math.min(1, clear*5)); hvSync(g); });
+    hvGlow.material.opacity = 0;
+    // the morph: the triangular pyramid swells and the cube settles onto the sphere that holds them; then the sphere
+    // gives way to the turning seed of the pregnant center
+    const morphing = morph > 0;
+    hvBody.traverse(o=>{
+      if (o.userData.morph && o.geometry.userData.base){ if (morphing || o.userData.mk) hvMorphGeo(o.geometry, mk); o.userData.mk = morphing; }
+      if (o.userData.edge && o.material) o.material.opacity *= 1 - ramp(morph, 0, 0.35);
+      if ((o.userData.morph || o.userData.sphere) && o.material) o.material.opacity *= 1 - ramp(morph, 0.6, 1); });
+    hvSync(hvBody);
+  }
   rfG.scale.setScalar(0.5); rfG.position.y = -(1.822 + Z4_D)*0.5;          // one scale with the oval field; the King's Chamber at y = 0, the apex at the field's north apex
 
   // the north pole (Doug, Dec 3, 8:23 a.m.): a red vortex spiraling outward from the apex, turning the opposite way,
@@ -2028,6 +2334,7 @@ window.addEventListener("error", function(e){
       stGeo.attributes.position.needsUpdate = true; }
     coreG.visible = false;                         // the static column gives way to the streaming flow (Dec 3, 8:15 a.m.)
     rfG.visible = lt >= 0; apexGlow.visible = rfG.visible;
+    if (!rfG.visible){ hvG.visible = false; fdG.visible = false; }
     if (rfG.visible){
       if (!RF) ensureRF();
       const rise = 1; coreClip.constant = -TOR_HB - 0.1 + rise*(TOR_HB + TOR_HT + 1.4);   // the blue climbs from the separatrix to the apex
@@ -2041,13 +2348,18 @@ window.addEventListener("error", function(e){
       let ag = 0, gs = 1, sg = 0, ss = 1;
       if (cyc >= 0){
         const b0 = sm(cyc/0.15)*Math.exp(-cyc/0.9);                                  // the big bang at the apex
-        const g1 = ramp(cyc, CY_FCOL, CY_END)*(1 - ramp(cyc, CY_END + 0.1, CY_END + 0.8));   // the singularity's mass growing as the column falls into it
+        const g1 = 0;   // (Doug, Dec 8, 4:53 p.m.) no inflation: the thought form appears at the apex instead
         ag = Math.max(b0, g1); gs = 0.8 + 2.6*b0 + 2.4*g1;
         apexGlow.material.color.setRGB(1.0, 0.55 + 0.4*g1, 0.35 + 0.55*g1);           // warm at the burst, white-gold as all gathers in
         // the singularity at the separatrix: all coalesces to a point, then blows up into the rising flow
         if (cyc >= CY_SING && cyc < CY_BANG){ const k = ramp(cyc, CY_SING, CY_BANG); sg = k; ss = 1.8 - 1.4*k; sepGlow.material.color.setRGB(1.0, 0.92, 0.7); }
         else if (cyc >= CY_BANG && cyc < CY_BANG + 1.8){ const k = (cyc - CY_BANG)/1.8; sg = 1 - sm(k); ss = 0.4 + 5*Math.sqrt(k); sepGlow.material.color.setRGB(0.75, 0.88, 1.0); }
       }
+      updateHarvest(lt, fd);
+      { // the cone's point touching down: a small bright singularity at the apex, out of which the next octave bursts
+        const ci = lt >= CY_START ? (lt - CY_START) % CYC : -1, oi = Math.floor((lt - CY_START)/CYC);
+        const td = ci >= 0 && oi < 2 ? ramp(ci, CYC - 1.0, CYC - 0.05) : 0;
+        if (td > 0){ ag = Math.max(ag, td); gs = Math.max(gs, 0.35 + 0.55*td); apexGlow.material.color.setRGB(1, 0.97, 0.92); } }
       apexGlow.material.opacity = Math.min(1, 1.1*ag); apexGlow.scale.set(gs/colF, gs/colF, 1);
       sepGlow.visible = sg > 0.01; sepGlow.material.opacity = Math.min(1, sg); sepGlow.scale.set(ss/colF, ss/colF, 1);
     }
@@ -2127,6 +2439,15 @@ window.addEventListener("error", function(e){
   const topKnot = makeKnot(320, 0.032, [PALE, 0xffffff, PALE]); fG.add(topKnot.g);
   const topChild = makeKnot(120, 0.026, [PALE, 0xffffff, PALE]); topKnot.g.add(topChild.g);   // the new arising, born at the strand's end
   topChild.g.position.copy(knotTip(1, new THREE.Vector3())); topChild.g.scale.setScalar(0.42);
+  const topSing = makeFlash(0xffffff); topSing.visible = false; topKnot.g.add(topSing);
+  // (Doug, Dec 7, 10:06 a.m.) the same figure, small, in the very middle of the red arising: the pattern intrinsic everywhere.
+  // It sits in the heart and grows in step with the figure above (same stages, same moment)
+  const heartKnot = makeKnot(260, 0.026, [PALE, 0xffffff, PALE2]); heartKnot.g.visible = false; main.add(heartKnot.g);
+  heartKnot.g.rotation.set(0.1, 0, 0);
+  heartKnot.pts.material.depthTest = false; heartKnot.pts.renderOrder = 10;
+  heartKnot.lines.forEach(l=>{ l.material.depthTest = false; l.renderOrder = 10; });
+  let topSt = null, topGE = 0;
+  const topFlash = makeFlash(0xffffff); topFlash.position.copy(knotTip(1, new THREE.Vector3())); topKnot.g.add(topFlash);   // (Dec 7) the singularity above flashes with the edge below
   const NEST = 0.42;                                  // each new arising at 0.42 of its parent, so three nested figures stay visible
   const VD = new THREE.Vector3(0.4, -0.36, 0.84).normalize();          // the pointed end: down, right and a little toward us
   const VP1 = new THREE.Vector3().crossVectors(VD, new THREE.Vector3(0,0,1)).normalize();
@@ -2144,6 +2465,7 @@ window.addEventListener("error", function(e){
   // three nested figures on the left, and on the right the new arising as Creative Self-Expression.
   const topGrand = makeKnot(220, 0.022, [PALE, 0xffffff, PALE]); topChild.g.add(topGrand.g);   // the next new arising, at the child's cone point
   topGrand.g.position.copy(knotTip(1, new THREE.Vector3())); topGrand.g.scale.setScalar(NEST);
+  const childFlash = makeFlash(0xffffff); childFlash.position.copy(knotTip(1, new THREE.Vector3())); topChild.g.add(childFlash);
   const camR = new THREE.PerspectiveCamera(50, 1, 0.01, 100);
   let splitT = 0, topLT = -1, closeSz = 1, closeTS = 1;                                   // 0..1: how far the upper screen has divided
   const wpC = new THREE.Vector3(), wpG = new THREE.Vector3(), camRT = new THREE.Vector3();
@@ -2158,29 +2480,42 @@ window.addEventListener("error", function(e){
     topChild.g.quaternion.copy(topKnot.g.quaternion).invert();         // each newborn faces us
     // (Doug, Dec 4, 3:58 p.m.) the figure begins to unfold the moment the red begins below (aT 2): the seed forms in the
     // first two seconds, the arms start at 2, and the cone's point is still reached at 30
-    const pT = lt < 2 ? 0.18*cl(lt/2) : 0.18 + 0.82*cl((lt - 2)/28);
-    growFig(topKnot, pT, k, dt, 0.06, 0.3);         // hollow seed, filling; helices; the cone's point reached at aT 30: the singularity
+    const pT = lt < 2 ? 0.18*cl(lt/2) : 0.18 + 0.82*cl((lt - 2)/(EF_AT - 2));   // (Doug, Dec 7, 9:03 a.m.) the cone's point, the singularity, is reached at the very moment of the edge flash below: one event
+    // (Doug, Dec 7, 9:46 a.m.) the seed, the two helices and the pregnant center all begin together from a single point,
+    // at the same moment as the red bursts out below, and the cone reaches its point at the edge flash
+    const eo = x=> 1 - Math.pow(1 - x, 1.6);
+    const gL = eo(cl((lt - AW_RED)/(20 - AW_RED))), gR = eo(cl((lt - AW_DENY)/(EF_AT - AW_DENY))), gC = eo(cl((lt - AW_DENY)/(EF_AT - AW_DENY))), gE = Math.max(gL, gR);
+    topSt = { fill:Math.min(1, 1.2*(0.04 + 0.36*gL + 0.6*gR)), arm:gE, armL:gL, armR:gR, cone:gC, seedS:0.04 + 0.36*gL + 0.6*gR };   // (Dec 7, 10:30) the center defined by both forces topGE = gE;
+    updateKnot(topKnot, gE, (0.06 + 0.3*gE)*vS, ramp(lt, AW_SING, AW_SING + 0.35), dt, topSt);
+    { const on = ramp(lt, AW_SING, AW_SING + 0.35)*(1 - ramp(lt, AW_RED + 1, AW_RED + 5)); topSing.visible = on > 0.01 && lt < 20;   // the singularity above
+      topSing.material.opacity = on; const fs = 0.32 + 0.03*Math.sin(performance.now()/1000*3); topSing.scale.set(fs, fs, 1); }         // hollow seed, filling; helices; the cone's point reached at aT 30: the singularity
     // the new arising (Self-Awareness): born at the cone's point as the yellow streams inward, and growing on
-    growFig(topChild, cl((lt - 30.5)/25.5), k*ramp(lt, 30, 30.8), dt, 0.06, 0.3);   // the singularity is a new seed, and the process begins again
+    growFig(topChild, cl((lt - (EF_AT + 0.5))/(S8_AT - EF_AT - 0.5)), k*ramp(lt, EF_AT, EF_AT + 0.8), dt, 0.06, 0.3);   // the singularity is a new seed, and the process begins again
     // in the coalescing, it gives birth in turn (Creative Self-Expression)
-    growFig(topGrand, cl((lt - 56.5)/24), k*ramp(lt, 56, 56.8), dt, 0.06, 0.3);       // its own singularity at aT 56: the next new arising
-    splitT = ramp(lt, 30, 33.5);
+    growFig(topGrand, cl((lt - (S8_AT + 0.5))/24), k*ramp(lt, S8_AT, S8_AT + 0.8), dt, 0.06, 0.3);
+    { const d = lt - S8_AT, fk = d > -0.8 && d < 3 ? Math.exp(-Math.pow(d/(d < 0 ? 0.25 : 0.6), 2)) : 0;
+      childFlash.visible = fk > 0.01; childFlash.material.opacity = Math.min(1, 1.5*fk); const fs = 0.15 + 1.1*fk; childFlash.scale.set(fs, fs, 1); }       // its own singularity at aT 56: the next new arising
+    splitT = ramp(lt, EF_AT + 0.2, EF_AT + 3.7);
+    { const d = lt - EF_AT, fk = d > -0.8 && d < 3 ? Math.exp(-Math.pow(d/(d < 0 ? 0.25 : 0.6), 2)) : 0;
+      topFlash.visible = fk > 0.01; topFlash.material.opacity = Math.min(1, 1.5*fk); const fs = 0.15 + 1.1*fk; topFlash.scale.set(fs, fs, 1); }
     // the left: the Fundamentum's own words stay with the first figure
     const narrowL = aspect < 1.2;
     topText(LBL.infa, narrowL ? "Infinite<br>Awareness" : "Infinite Awareness"); topText(LBL.nound, narrowL ? "No<br>Understanding" : "No Understanding");
     const tL = knotTip(2, new THREE.Vector3()), tR = knotTip(0, new THREE.Vector3());
     [LBL.infa, LBL.nound, LBL.seek].forEach(L=> L.group = topKnot.g);
     // (Doug, Dec 3, 4:18 p.m.) the two names begin beside the seed and travel outward with the tips of the arms as they stretch
-    const stL = stageOf(pT), ext = Math.max(0.36, 2.9*(0.06 + 0.3*stL.arm)*vS + Math.max(0.002, stL.arm));
-    if (narrowL){ LBL.infa.pos.set(-0.8*ext, -0.3, 0); LBL.nound.pos.set(0.8*ext, 0.32, 0);   // on a phone: left beneath its arm, right above its arm, clear of the nested figure
+    const extOf = a=> Math.max(0.36, 2.9*(0.06 + 0.3*gE)*vS + Math.max(0.002, a)), ext = extOf(gL), extR = extOf(gR);
+    if (narrowL){ LBL.infa.pos.set(-0.8*ext, -0.3, 0); LBL.nound.pos.set(0.8*extR, 0.32, 0);   // on a phone: left beneath its arm, right above its arm, clear of the nested figure
       LBL.infa.el.style.transform = "translate(-50%,0)"; LBL.nound.el.style.transform = "translate(-50%,-100%)"; LBL.infa.el.style.textAlign = LBL.nound.el.style.textAlign = "center"; }
-    else { LBL.infa.pos.set(-(ext + 0.1), 0, 0); LBL.nound.pos.set(ext + 0.1, 0, 0); LBL.infa.el.style.transform = "translate(-100%,-50%)"; LBL.nound.el.style.transform = "translate(0,-50%)"; LBL.infa.el.style.textAlign = LBL.nound.el.style.textAlign = ""; }
-    LBL.infa.op = LBL.nound.op = k*ramp(lt, 2, 2.6)*(1 - ramp(lt, 30, 31.5));   // with the unfolding; gone once the screen divides (Dec 4, 3:51 and 3:58 p.m.)
+    else { LBL.infa.pos.set(-(ext + 0.1), 0, 0); LBL.nound.pos.set(extR + 0.1, 0, 0); LBL.infa.el.style.transform = "translate(-100%,-50%)"; LBL.nound.el.style.transform = "translate(0,-50%)"; LBL.infa.el.style.textAlign = LBL.nound.el.style.textAlign = ""; }
+    const goneK = 1 - ramp(lt, EF_AT + 0.2, EF_AT + 1.7);
+    LBL.infa.op = ramp(lt, AW_RED, AW_RED + 0.8)*goneK;              // with the affirming helix as it emerges
+    LBL.nound.op = ramp(lt, AW_DENY, AW_DENY + 0.8)*goneK;           // with the denying helix as it emerges   // with the unfolding; gone once the screen divides (Dec 4, 3:51 and 3:58 p.m.)
     LBL.seek.rot = undefined; LBL.seek.el.style.transform = "translate(-50%,-50%)"; LBL.seek.el.style.textAlign = "center";
-    LBL.seek.pos.set(0, aspect < 2 ? 0.42 : 0.45, 0); LBL.seek.op = k*ramp(lt, 12, 14.5);
+    LBL.seek.pos.set(0, aspect < 2 ? 0.42 : 0.45, 0); LBL.seek.op = 0;   // (Dec 7) the narration carries the search
     // the right: the new arising up close
     LBL.selfa.group = topChild.g; LBL.selfa.view = "topR"; LBL.selfa.el.style.textAlign = "center"; LBL.selfa.el.style.transform = "translate(-50%,-50%)";
-    LBL.selfa.pos.set(0, -0.75, 0); LBL.selfa.el.style.transform = "translate(-50%,0)"; LBL.selfa.op = ramp(lt, 30.5, 32)*(1 - ramp(lt, 46, 47.5));   // beneath, clear of the panel title and buttons (Dec 5)
+    LBL.selfa.pos.set(0, -0.75, 0); LBL.selfa.el.style.transform = "translate(-50%,0)"; LBL.selfa.op = ramp(lt, EF_AT + 0.8, EF_AT + 2.3)*(1 - ramp(lt, 46, 47.5));   // beneath, clear of the panel title and buttons (Dec 5)
     LBL.cA.group = LBL.cB.group = LBL.cSeek.group = LBL.gArise.group = topChild.g;
     const narrowR = Wd < 640;
     topText(LBL.cA, narrowR ? "Self-<br>Awareness" : "Self-Awareness"); topText(LBL.cB, narrowR ? "No<br>Experience" : "No Experience");
@@ -2190,13 +2525,13 @@ window.addEventListener("error", function(e){
     else { LBL.cA.pos.copy(tL).add(V(-0.25, 0, 0)); LBL.cB.pos.copy(tR).add(V(0.25, 0, 0)); LBL.cA.el.style.transform = LBL.cB.el.style.transform = ""; LBL.cA.el.style.textAlign = LBL.cB.el.style.textAlign = "";
       LBL.gArise.pos.copy(knotTip(1, new THREE.Vector3())).add(V(0.22, 0, 0)); LBL.gArise.el.style.transform = ""; LBL.gArise.el.style.textAlign = "left"; }
     LBL.cSeek.pos.set(0, 0.78, 0);
-    const c3 = ramp(lt, 47, 49)*(1 - ramp(lt, 56.5, 58.5)); LBL.cA.op = LBL.cB.op = LBL.cSeek.op = c3;
+    const c3 = ramp(lt, 47, 49)*(1 - ramp(lt, S8_AT + 0.5, S8_AT + 2.5)); LBL.cA.op = LBL.cB.op = c3; LBL.cSeek.op = 0;   // (Dec 7) "Make the inner become the outer" is now narrated
     // (Dec 4, 3:51 p.m.) the right side features only the newest generation: its name centered above it
     LBL.gArise.group = topGrand.g; LBL.gArise.pos.set(0, -0.75, 0); LBL.gArise.el.style.transform = "translate(-50%,0)";   // on a phone, beneath the figure, clear of the panel title LBL.gArise.el.style.textAlign = "center";
-    LBL.gArise.op = ramp(lt, 58.5, 60.5);
+    LBL.gArise.op = ramp(lt, S8_AT + 1.5, S8_AT + 3.5);
     // the close-up camera: framing the new arising, and in the coalescing drifting toward the next one as it grows
     topChild.g.getWorldPosition(wpC); topGrand.g.getWorldPosition(wpG);
-    const fg = ramp(lt, 56.5, 60.5); topLT = lt;
+    const fg = ramp(lt, S8_AT + 0.5, S8_AT + 4.5); topLT = lt;
     camRT.copy(wpC).lerp(wpG, fg);                                       // the close-up moves fully onto the newest generation
     const sz = TS*NEST*(1 - (1 - NEST)*fg), asp = camR.aspect || 1; closeSz = sz; closeTS = TS;
     const dist = Math.max((asp < 1 ? 1.75 : 2.5)*sz/(0.466*asp), 1.6*sz/0.466);
@@ -2255,6 +2590,30 @@ window.addEventListener("error", function(e){
     const fb = boxEl.getBoundingClientRect().bottom;      // just beneath the box (Dec 5)
     if (fb > 0) defEl.style.top = (fb + 22) + "px";
   }
+  // (Doug, Dec 7, 9:12 a.m.) beneath the three forces, the Fundamentum's figure punctuates each one as it is named:
+  // 1, the affirming force, a helix unwinding slowly to the left from the center; 2, the denying force, its partner
+  // unfolding to the right to meet it; 3, the reconciling force, the pregnant center, the cone coiling toward its point
+  const lawG = new THREE.Group(); main.add(lawG); lawG.visible = false;
+  const lawKnot = makeKnot(300, 0.05, [PALE, 0xffffff, PALE2]); lawKnot.g.rotation.set(-0.08, 0, 0); lawG.add(lawKnot.g);
+  label("ln1", "1", "gold big"); label("ln2", "2", "gold big"); label("ln3", "3", "gold big");
+  const lawSing = makeFlash(0xffffff); lawSing.visible = false; lawKnot.g.add(lawSing);   // the singularity at the center
+  let lawLT = -1;
+  function updateLawFig(lt, dt){
+    lawLT = lt; lawG.visible = lt >= 0; if (lt < 0) return;
+    const endK = 1 - ramp(lt, LAWD - 1.5, LAWD - 0.1);
+    const armL = 0.55*ramp(lt, 4.5, 13) + 0.45*ramp(lt, 13, 24), armR = ramp(lt, 13, 24), cone = ramp(lt, 24.5, 35);
+    // (Doug, Dec 7, 10:30 a.m.) the center begins as a single tiny white point in the dark; the affirming force gives it
+    // its first shape, the denying force defines it further, and from there it grows slowly into the focusing
+    const seedS = 0.04 + 0.36*armL + 0.6*armR;
+    const st = { fill:Math.min(1, seedS*1.2), arm:Math.max(armL, armR), armL, armR, cone, seedS };
+    { const on = ramp(lt, 3.2, 3.6)*(1 - ramp(seedS, 0.12, 0.45))*endK; lawSing.visible = on > 0.01; lawSing.material.opacity = on; lawSing.scale.set(0.1, 0.1, 1); }
+    updateKnot(lawKnot, st.arm, (0.08 + 0.3*st.arm)*vS, ramp(lt, 3.2, 4.4)*endK, dt, st);
+    const Rc = 2.9*(0.08 + 0.3*st.arm)*vS;
+    [LBL.ln1, LBL.ln2, LBL.ln3].forEach(L=>{ L.group = lawKnot.g; L.el.style.fontWeight = "700"; });
+    LBL.ln1.pos.set(-(Rc + armL) - 0.17, 0.12, 0); LBL.ln1.op = ramp(lt, 4.6, 5.6)*endK;
+    LBL.ln2.pos.set(Rc + armR + 0.17, 0.12, 0); LBL.ln2.op = ramp(lt, 13.1, 14.1)*endK;
+    LBL.ln3.pos.copy(CONE_DIR).multiplyScalar(CONE_LEN*Math.max(0.3, cone)).add(V(0.32, -0.08, 0)); LBL.ln3.op = ramp(lt, 24.6, 25.6)*endK;
+  }
   const lawEl = document.getElementById("c-law"), lawH = lawEl.querySelector(".lh"), lawLis = [...lawEl.querySelectorAll("li")];
   const LAW_AT = [2.5, 11, 22];                        // seconds into the scene
   function updateLaw(lt){
@@ -2264,8 +2623,9 @@ window.addEventListener("error", function(e){
     lawLis.forEach((li, i)=> li.style.opacity = ramp(lt, LAW_AT[i], LAW_AT[i] + 1.2));
   }
 
+
   // ---------- timeline ----------
-  const ANK0 = 190 + 9.2 + 2*CYC;                     // model time: scene 7 plays two full heartbeats, then the symbol
+  const ANK0 = 190 + 9.2 + 3*CYC;                     // (MAP, Dec 8) three octaves
   const SCENES = [
     { name:"What is an archetype?", t0:0,   t1:30  },
     { name:"The Fundamentum",       t0:30,  t1:52  },
@@ -2273,14 +2633,14 @@ window.addEventListener("error", function(e){
     { name:"The pattern",           t0:78,  t1:98  },
     { name:"The bow",               t0:98,  t1:126 },
     { name:"Infinity Becomes Aware: Outward, Inward, Coalescing", t0:126, t1:190 },
-    { name:"Seen from the Ground: The Toroidal Flow", t0:190, t1:ANK0 },   // two full heartbeats, ending in darkness (Dec 4)
+    { name:"Seen from the Ground: The Toroidal Flow", t0:190, t1:ANK0 },   // three octaves, each ending in its harvest (Dec 8)
     { name:"One Symbol", t0:ANK0, t1:1e9 }   // (Doug, Dec 4, 4:17 p.m.) the Fundamentum in one symbol: the ankh
   ];
   const CARDS = [
     ["c-arch", 1, 8], ["c-ety", 9, 20.5], ["c-what", 21.5, 29.5],
-    ["c-mer1", 53, 77.5], ["c-mer2", 55, 64.5], ["c-mer3", 66, 77.5],
+    ["c-mer1", 53, 60.5], ["c-mer2", 61, 66], ["c-mer3", 66.5, 77.5],   // (Dec 9) one at a time, so each can be read; the paragraph alone first
     ["c-ex", 78.5, 84],
-    ["c-bow", 98.5, 121.5], ["c-ibaw", 128.5, 148.6], ["c-disc", 149.4, 169.6], ["c-turn", 157.5, 169.6], ["c-geo", 191, 198.6],
+    ["c-bow", 98.5, 121.5], ["c-geo", 191, 198.6],
     ["c-sym1", ANK0 + 0.8, ANK0 + 9.6], ["c-sym2", ANK0 + 3.8, ANK0 + 9.6]
   ];
   const EXCAPS = [
@@ -2300,21 +2660,27 @@ window.addEventListener("error", function(e){
   const lawAt = tr=> tr >= LAW0 && tr < LAW0 + LAWD ? tr - LAW0 : -1;
   const RSCENES = SCENES.slice(0, 2).concat([{ name:"The Law of Three", t0:LAW0, t1:LAW0 + LAWD }],
     [{ name:"Mereology: The Pattern", t0:SCENES[2].t0 + LAWD, t1:SCENES[3].t1 + LAWD }],   // merged (Doug, Dec 4, 2:11 p.m.)
-    SCENES.slice(4).map(sc=> ({ name:sc.name, t0:sc.t0 + LAWD, t1:sc.t1 + LAWD })));
+    // (Doug, Dec 7) the old scene 6 is now three scenes: the red outward, the finding of Self, the blue coalescing
+    [SCENES[4], { name:"Infinity Becomes Aware", t0:126, t1:148 }, { name:"Finding Self", t0:148, t1:170 }, { name:"Self-Awareness Coalesces", t0:170, t1:190 }]
+      .concat(SCENES.slice(6)).map(sc=> ({ name:sc.name, t0:sc.t0 + LAWD, t1:sc.t1 + LAWD })));
   // (Doug, Dec 5, 10:05 a.m.) a countdown beside the scene number: real seconds left in the scene, at the scene's own pace;
   // in the last scene, until its final words have come
   function sceneLeft(tr, rs){
     const sc = RSCENES[rs]; let end = sc.t1;
     if (end > 1e8) end = sc.t0 + 68;
     if (tr >= end) return 0;
-    if (rs === 1){ let t = tr, s = 0; while (t < end){ const st = Math.min(0.02, end - t); s += st/rateAt(t); t += st; } return s; }   // scene 2's clock changes pace
-    return end - tr;
+    { let t = tr, s = 0; while (t < end){ const st = Math.min(rs === 1 ? 0.02 : 0.05, end - t); s += st/rateAt(t); t += st; } return s; }   // scenes 2, 4 and 6-8 run on slowed clocks
   }
   function rsceneAt(tr){ let s = 0; RSCENES.forEach((sc,i)=>{ if (tr >= sc.t0) s = i; }); return s; }
   let TR = 0, paused = false, splitOn = 0, holding = false, blueK = 0;
   const sceneName = document.getElementById("scene-name"), sceneNum = document.getElementById("scene-num");
   // (Doug, Dec 4, 7:51 a.m.) the definition stays up long enough to read: scene 2 runs at 0.42, and at 0.18 while it shows
-  function rateAt(tr){ return tr >= LAW0 || sceneAt(tr) !== 1 ? 1 : tr >= 47 ? 0.1 : (tr >= 33.6 && tr < 34.4) ? 0.12 : 0.42; }   // (Dec 5) a pause for "of all things…"   // slower still for the bullets (Dec 4)
+  const AWR = 0.6;                                    // (Doug, Dec 7) scenes 6-8 run at 0.6, so each narrated line can be read
+  function rateAt(tr){ { const a = tr - 126 - LAWD; if (a >= 30.9 && a < 35.0) return 0.26; }   // (Dec 9) the line on the Self has about 16 s to be read
+    { const m = tr - LAWD;   // (Doug, Dec 9, 9:56 a.m.) scene 4, Mereology: The Pattern, slowed where there is text to read
+      if (tr >= LAW0 + LAWD){ if (m >= 53 && m < 60.5) return 0.2; if (m >= 60.5 && m < 66.5) return 0.8; if (m >= 66.5 && m < 77.5) return 0.6;   // (10:10 a.m.) the opening paragraph, read contemplatively, about 37 s
+        if (m >= 78.5 && m < 79.5) return 0.6; if (m >= 79.5 && m < 87.5) return 0.8; if (m >= 87.8 && m < 92.5) return 0.6; if (m >= 92.8 && m < 96) return 0.38; } }
+    if (tr >= 126 + LAWD && tr < 148 + LAWD) return 0.5; if (tr >= 149 + LAWD && tr < 153 + LAWD) return 0.3; if (tr >= 148 + LAWD && tr < 190 + LAWD) return AWR; return tr >= LAW0 || sceneAt(tr) !== 1 ? 1 : tr >= 47 ? 0.1 : (tr >= 33.6 && tr < 34.4) ? 0.12 : 0.42; }   // (Dec 5) a pause for "of all things…"   // slower still for the bullets (Dec 4)
   // five seconds of viewing time, forward or back, whatever the scene's clock
   function skip(sec){ const dir = Math.sign(sec); let left = Math.abs(sec);
     while (left > 1e-6){ const st = Math.min(0.05, left); TR = Math.max(0, TR + dir*st*rateAt(dir > 0 ? TR : Math.max(0, TR - 1e-4))); left -= st; if (TR <= 0) break; } }
@@ -2336,10 +2702,44 @@ window.addEventListener("error", function(e){
   const crossLen = ()=> 2.23;   // (Dec 4, 4:37 p.m.) twice as long as at first; kept at that length when the sphere grew (Dec 5)   // (Doug, Dec 4, 4:34 p.m.) each arm grows out half the width of the loop beyond the staff
   const LSX = 0.26, LSY = 0.44, STAFF_B = -3.6, TIP_IN = 0.4;   // (Doug, Dec 5, 10:51 a.m.) a larger sphere, a shorter staff, its tip just inside the sphere
   const LOOP_C = 1.96 + 3.24*LSY;                                // the nexus stays where it was
+  // (Doug, Dec 7, 2:37 p.m.) at the crux of the ankh, where the vertical meets the horizontal, the reconciling force:
+  // a vortex swirling that never comes to a full point (an open cone), with a short arrow and the words naming it
+  const MVN = 1100, mvGeo = new THREE.BufferGeometry(); mvGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(MVN*3), 3));
+  const mvSeed = []; for (let i=0;i<MVN;i++) mvSeed.push({ u:Math.random(), a:Math.random()*Math.PI*2, j:0.85 + 0.15*Math.random() });
+  const mvPts = new THREE.Points(mvGeo, ptsMat(0xeef0f6, 0.04, 0.95)); mvPts.frustumCulled = false; mvPts.material.depthTest = false; mvPts.renderOrder = 11;
+  const mvLines = [0,1].map(h=>{ const l = makeLine(120, h ? PALE2 : PALE, 0.7); l.material.depthTest = false; l.renderOrder = 11; l.userData.h = h; return l; });
+  const mvG = new THREE.Group(); mvG.add(mvPts, ...mvLines); mvG.visible = false; main.add(mvG);
+  const mvTmp = new THREE.Vector3(); let mvSpin = 0, marLA = -1, marY = 0;
+  const MV_R0 = 0.36, MV_R1 = 0.09, MV_L = 0.62;          // wide at the crux, narrowing, but always open at its far end
+  function mvPoint(u, a, r, out){ const c = Math.cos(a)*r, d = Math.sin(a)*r, w = u*MV_L;
+    return out.set(CONE_DIR.x*w + CP1.x*c + CP2.x*d, CONE_DIR.y*w + CP1.y*c + CP2.y*d, CONE_DIR.z*w + CP1.z*c + CP2.z*d); }
+  function updateMarVort(la, Yn, goldK, dt){
+    marLA = la; const op = la < 0 ? 0 : ramp(la, 34, 37.5); mvG.visible = op > 0.01; if (!mvG.visible) return;
+    mvSpin += dt*2.2;
+    marY = Yn - 0.32*goldK;                               // the living figure's nexus, then the middle of the golden bar
+    mvG.position.set(0, marY, 0.42);
+    const pa = mvGeo.attributes.position.array;
+    for (let i=0;i<MVN;i++){ const S = mvSeed[i], r = (MV_R0 - (MV_R0 - MV_R1)*S.u)*S.j;
+      mvPoint(S.u, S.a + mvSpin*(1 + 2.2*S.u) + S.u*14, r, mvTmp); pa[i*3] = mvTmp.x; pa[i*3+1] = mvTmp.y; pa[i*3+2] = mvTmp.z; }
+    mvGeo.attributes.position.needsUpdate = true; mvPts.material.opacity = 0.95*op;
+    mvLines.forEach(l=>{ const p = l.geometry.attributes.position.array, h = l.userData.h;
+      for (let i=0;i<120;i++){ const u = i/119; mvPoint(u, h*Math.PI + mvSpin*(1 + 2.2*u) + u*14, MV_R0 - (MV_R0 - MV_R1)*u, mvTmp); p[i*3] = mvTmp.x; p[i*3+1] = mvTmp.y; p[i*3+2] = mvTmp.z; }
+      l.geometry.attributes.position.needsUpdate = true; l.material.opacity = 0.6*op; });
+  }
+  const marLbl = document.getElementById("marLbl"), marPath = document.getElementById("marPath");
+  function updateMarLbl(){
+    if (marLA < 0){ marLbl.style.opacity = 0; marPath.style.opacity = 0; return; }
+    const op = ramp(marLA, 38.5, 40), drawn = ramp(marLA, 39.2, 40.6);
+    aw1.set(0, marY, 0.42); const c = scr(aw1, "main");
+    const narrow = Wd < 640, w = narrow ? Math.min(170, Wd - c[0] - 22) : 260;
+    const lx = c[0] + (narrow ? 34 : 70), ly = c[1] + (narrow ? 70 : 64);
+    marLbl.style.width = w + "px"; marLbl.style.left = lx + "px"; marLbl.style.top = ly + "px"; marLbl.style.opacity = op;
+    drawArrow(marPath, lx - 4, ly + 6, c[0] + 10, c[1] + 12, drawn, op);
+  }
   function updateAnkh(la, dt){
     if (la < 0){ ankhM = 0; streamsL.scale.set(1, 1, 1); streamsL.position.y = 0; streamsL.material.opacity = 1; bvMat.opacity = 0.95;
       northTrails.material.opacity = 0.9; northHeads.material.opacity = 0.95; updateCross(0, 0, dt, 0, 1); goldLight.intensity = 0; if (goldAnkh) goldAnkh.visible = false;
-      ankhTxt = 0; aT_.style.opacity = 0; aB.style.opacity = 0; return; }
+      ankhTxt = 0; aT_.style.opacity = 0; aB.style.opacity = 0; updateMarVort(-1, 0, 0, dt); return; }
     // (Dec 4, 4:46 p.m.) the finished figure holds about six seconds (38-44), then slowly gives way to the golden ankh (44-51)
     const goldK = ramp(la, 44, 51);
     const vis = ramp(la, 10, 13)*(1 - goldK), m = ramp(la, 17, 30); ankhM = m;
@@ -2356,6 +2756,7 @@ window.addEventListener("error", function(e){
     bvMat.opacity = 0.95*vis; bvBall.material.opacity *= vis; bvCore.material.opacity *= vis; bvArm.forEach(l=> l.material.opacity *= vis);
     // the crossbar: two braided double helices from the nexus
     updateCross(ramp(la, 30, 38), ramp(la, 30, 30.8)*(1 - goldK), dt, Yn, crossLen());
+    updateMarVort(la, Yn, goldK, dt);
     if (!goldAnkh && la > 30) goldAnkh = buildGoldAnkh(Yn, 0.3 + crossLen(), STAFF_B);
     // (Doug, Dec 4, 4:50 p.m.) the words: THE ANKH above; beneath, the Egyptians' meaning, Life, the one pattern, an arrow, the name
     ankhTxt = ramp(la, 51.5, 54);
@@ -2372,7 +2773,7 @@ window.addEventListener("error", function(e){
     const aT = T - 126;                          // one clock across the awareness scene: 0-22 the outward, 22-44 the inward, 44 on the coalescing
     sceneName.textContent = RSCENES[rs].name;
     const left = sceneLeft(TR, rs);
-    const sn = "Scene " + (rs + 1) + " of " + RSCENES.length + (left > 0.5 ? " \u00b7 " + Math.ceil(left) + " sec" : ""); if (sceneNum.textContent !== sn) sceneNum.textContent = sn;   // (Doug, Dec 4, 5:04 p.m.) e.g. "Scene 2 of 8"
+    let sn = "Scene " + (rs + 1) + " of " + RSCENES.length + (left > 0.5 ? " \u00b7 " + Math.ceil(left) + " sec" : ""); if (sceneNum.textContent !== sn) sceneNum.textContent = sn;
     // cards
     cardEls.forEach(c=> c[0].style.opacity = envl(T, c[1], c[2]));
     updateFund(s0 === 1 && lawT < 0 ? T - 30 : -1);
@@ -2385,6 +2786,7 @@ window.addEventListener("error", function(e){
     capEl.style.opacity = co;
     // groups
     for (const k in LBL) LBL[k].op = 0;
+    updateLawFig(lawT, paused ? 0 : 0.016);
     const inAnkh = sceneAt(T) >= 7, la = inAnkh ? T - ANK0 : -1;
     merG.visible = false; exG.visible = s === 2 || s === 3; bowG.visible = s === 4; awG.visible = s >= 5; fG.visible = s >= 5 && !inAnkh;
     if (s === 2){
@@ -2393,12 +2795,23 @@ window.addEventListener("error", function(e){
       merParts.forEach((m,i)=>{ const k = ramp(lt, 11.5 + i*0.25, 14.5 + i*0.25); m.position.copy(merWhole.position).lerp(m.userData.home, k); fade(m, k); });
       merG.rotation.y = Math.sin(now*0.12)*0.35;
     }
-    if (s === 2){ layoutSets(now); const lp = lt*18/26; SETS.forEach((S, k)=> updateExample(S, k, lp)); }   // (Dec 4) one slow cycle beneath the mereology words
+    if (s === 2){ layoutSets(now); const lp = Math.max(0, lt - 8.6)*18/17.4; SETS.forEach((S, k)=> updateExample(S, k, lp)); }   // (Doug, Dec 9, 10:10 a.m.) the drawings wait until the opening paragraph has been read   // (Dec 4) one slow cycle beneath the mereology words
     if (s === 3){ layoutSets(now); SETS.forEach((S, k)=> updateExample(S, k, lt)); }
     if (s === 4){ updateBow(lt, paused ? 0 : 0.016); bowG.rotation.y = Math.sin(now*0.12)*0.25; }
     setBeat(sceneAt(T) >= 6 && !inAnkh ? T - 190 : -1);   // in scene 8 the field flows steadily, all lit      // (Dec 3, 4:22 p.m.) set before the streams are colored, so scene 7's first frame is already dark
     if (!RF && s >= 7 && T > 180) ensureRF();      // build the rising column quietly near the end of scene 6, so scene 7 opens without a pause
     if (s >= 5){ updateAware(aT, now); awG.rotation.y = now*0.025; if (!inAnkh) updateTop(aT, topW/Math.max(1,topH)); }
+    updateNarr(sceneAt(T) === 5 ? aT : -1); updateEdgeFlash(sceneAt(T) === 5 ? aT : -1);
+    { const hop = sceneAt(T) === 5 && topSt ? ramp(aT, AW_SING, AW_SING + 0.35) : 0;   // the small figure in the heart: always present, scenes 6-8
+      heartKnot.g.visible = hop > 0.01;
+      const hDim = 1 - 0.62*ramp(aT, 44, 47);   // (Dec 7, 10:16) in scene 8 the blue overshadows it: seen, but quieter
+      if (heartKnot.g.visible){ heartKnot.g.position.set(0, 0, 0); heartKnot.g.scale.setScalar((0.46 - 0.12*ramp(aT, 44, 47))*heart.scale.x);   // in scene 8, held within the blue
+        updateKnot(heartKnot, topGE, (0.06 + 0.3*topGE)*vS, hop*hDim, paused ? 0 : 0.016, topSt); } }
+    { const on = sceneAt(T) === 5 ? ramp(aT, AW_SING, AW_SING + 0.35)*(1 - ramp(aT, AW_RED + 2, AW_RED + 7)) : 0;   // the singularity in the heart
+      burstFlash.material.color.setRGB(1.0, 0.9, 0.85); burstFlash.visible = on > 0.01; burstFlash.material.opacity = on;
+      const fs = 0.55 + 0.06*Math.sin(now*3) + 0.25*ramp(aT, AW_SING, AW_SING + 0.35)*(1 - ramp(aT, AW_SING + 0.35, AW_SING + 1.2)); burstFlash.scale.set(fs, fs, 1); }
+    { const d = aT - S8_AT, fk = sceneAt(T) === 5 && d > -0.8 && d < 3 ? Math.exp(-Math.pow(d/(d < 0 ? 0.25 : 0.6), 2)) : 0;
+      bvFlash.visible = fk > 0.01; bvFlash.material.opacity = Math.min(1, 1.4*fk); const fs = 0.2 + 1.3*fk; bvFlash.scale.set(fs, fs, 1); }
     blueK = s >= 7 ? ramp(T - 170, 0.3, 5) : 0;
     { const hs = 1 + 0.3*(s >= 7 ? ramp(T - 170, 0.5, 7) : 0); heart.scale.setScalar(hs); bvG.scale.setScalar(hs); }   // the heartspace widens to hold the blue
     updateTorus(sceneAt(T) >= 6 ? T - 190 : -1);
@@ -2408,8 +2821,9 @@ window.addEventListener("error", function(e){
     if (colF < 1){ bvG.scale.multiplyScalar(colF); bvG.position.y = TOR_HT + (bvG.position.y - TOR_HT)*colF; }   // the blue swirl falls into the Central Sun with the rest
     updateAnkh(la, paused ? 0 : 0.016);
     splitOn += ((s >= 5 && !inAnkh ? 1 : 0) - splitOn)*0.05;
-    document.getElementById("divider").style.opacity = splitOn;
-    document.getElementById("paneltitle").style.opacity = splitOn*0.9*(Wd < 640 ? 1 - splitT : 1);   // on a phone the left title gives way once the panel divides
+    document.getElementById("divider").style.opacity = splitOn*(1 - lift6);   // (Dec 7) in scenes 6-8 the narration takes the divider's place
+    const blankK = sceneAt(T) === 5 ? ramp(aT, AW_SING - 0.2, AW_SING + 0.6) : 1;   // (Dec 7) scene 6 opens on a blank screen
+    document.getElementById("paneltitle").style.opacity = blankK*splitOn*0.9*(Wd < 640 ? 1 - splitT : 1);   // on a phone the left title gives way once the panel divides
   }
 
   // ---------- controls ----------
@@ -2421,6 +2835,18 @@ window.addEventListener("error", function(e){
   document.getElementById("btn-fwd").addEventListener("click", ()=> skip(5));
   document.getElementById("btn-back").addEventListener("click", ()=>{ const s = rsceneAt(TR); const sc = RSCENES[s]; TR = (TR - sc.t0 > 3 || s === 0) ? sc.t0 : RSCENES[s-1].t0; });
   document.getElementById("btn-replay").addEventListener("click", ()=>{ TR = 0; setPaused(false); });
+  // (Dec 8) the scene counter sits just above the control bar, whatever its height
+  const playbarEl = document.querySelector(".playbar");
+  function seatSceneNum(){ const sn = document.getElementById("scene-num");
+    if (document.body.classList.contains("dock-left") || document.body.classList.contains("dock-right") || document.body.classList.contains("clean")){ sn.style.bottom = ""; return; }
+    const r = playbarEl.getBoundingClientRect(); if (r.height > 0) sn.style.bottom = Math.max(12, window.innerHeight - r.top + 6) + "px"; }
+  window.addEventListener("resize", seatSceneNum); setInterval(seatSceneNum, 500); requestAnimationFrame(seatSceneNum);
+  const DOCKS = ["bottom", "left", "right"]; let dockI = 0;
+  function setDock(i){ dockI = (i + DOCKS.length) % DOCKS.length; DOCKS.forEach(d=> document.body.classList.toggle("dock-" + d, DOCKS[dockI] === d && d !== "bottom"));
+    try { localStorage.setItem("ft-dock", DOCKS[dockI]); } catch(_){} }
+  try { const sd = localStorage.getItem("ft-dock"); if (sd && DOCKS.indexOf(sd) > 0) setDock(DOCKS.indexOf(sd)); } catch(_){}
+  document.getElementById("btn-dock").addEventListener("click", ()=> setDock(dockI + 1));
+  window.addEventListener("keydown", e=>{ if ((e.key === "d" || e.key === "D") && !e.metaKey && !e.ctrlKey && !e.altKey) setDock(dockI + 1); });
   const about = document.getElementById("about"), aboutBtn = document.getElementById("btn-about");
   aboutBtn.addEventListener("click", ()=>{ about.hidden = !about.hidden; aboutBtn.setAttribute("aria-expanded", String(!about.hidden)); });
   const showBtn = document.getElementById("show-ui");
@@ -2431,12 +2857,81 @@ window.addEventListener("error", function(e){
   const hm = location.hash.match(/^#t=(\d+(?:\.\d+)?)$/); if (hm) TR = parseFloat(hm[1]);
   window.__ft = { get T(){ return TR; }, set T(v){ TR = v; }, setPaused, get cycle(){ return { cyc, CYC, tcol:RF ? RF.tcol : -1 }; } };
 
+  // ---------- sound (Doug, Dec 9): a deep, slow ambient bed: churning, swelling toward each singularity,
+  // a soft bell at each new arising. Built in the browser; the button (or key S) turns it off. ----------
+  const SND = (()=>{
+    let ctx = null, master, bed, filt, noiseG, lfo, verb, on = true, tension = 0.25, started = false;
+    try { on = localStorage.getItem("ftSound") !== "off"; } catch(e){}
+    const btn = document.getElementById("btn-sound");
+    const show = ()=>{ btn.textContent = on ? "Sound: on" : "Sound: off"; btn.setAttribute("aria-pressed", on ? "true" : "false"); };
+    function impulse(sec){ const n = Math.floor(ctx.sampleRate*sec), b = ctx.createBuffer(2, n, ctx.sampleRate);
+      for (let c=0;c<2;c++){ const d = b.getChannelData(c); for (let i=0;i<n;i++) d[i] = (Math.random()*2 - 1)*Math.pow(1 - i/n, 3); } return b; }
+    function build(){
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+      verb = ctx.createConvolver(); verb.buffer = impulse(4.5); const vg = ctx.createGain(); vg.gain.value = 0.55; verb.connect(vg); vg.connect(master);
+      // the bed: a low open fifth, slowly beating, through a breathing filter
+      filt = ctx.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = 320; filt.Q.value = 0.8;
+      bed = ctx.createGain(); bed.gain.value = 0.16; filt.connect(bed); bed.connect(master); bed.connect(verb);
+      [[55, -0.25], [55, 0.3], [82.41, 0.15], [110, -0.1], [164.8, 0.2]].forEach(([f, d], i)=>{ const o = ctx.createOscillator(); o.type = i < 2 ? "sawtooth" : "triangle";
+        o.frequency.value = f + d; const g = ctx.createGain(); g.gain.value = i < 2 ? 0.22 : 0.3; o.connect(g); g.connect(filt); o.start(); });
+      lfo = ctx.createOscillator(); lfo.frequency.value = 0.06; const lg = ctx.createGain(); lg.gain.value = 140; lfo.connect(lg); lg.connect(filt.frequency); lfo.start();
+      // the churning: brown noise in a slowly moving band, like deep water turning
+      const n = ctx.sampleRate*6, nb = ctx.createBuffer(1, n, ctx.sampleRate), d = nb.getChannelData(0); let last = 0;
+      for (let i=0;i<n;i++){ last = (last + 0.02*(Math.random()*2 - 1))/1.02; d[i] = last*3.2; }
+      const ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true; const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 260; bp.Q.value = 0.6;
+      noiseG = ctx.createGain(); noiseG.gain.value = 0.09; ns.connect(bp); bp.connect(noiseG); noiseG.connect(master); noiseG.connect(verb); ns.start();
+      const l2 = ctx.createOscillator(); l2.frequency.value = 0.045; const l2g = ctx.createGain(); l2g.gain.value = 120; l2.connect(l2g); l2g.connect(bp.frequency); l2.start();
+    }
+    function start(){ if (!on) return; try { if (!ctx) build(); if (ctx.state === "suspended") ctx.resume(); master.gain.setTargetAtTime(0.4, ctx.currentTime, 1.5); started = true; } catch(e){} }
+    function stop(){ if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, 0.3); }
+    ["pointerdown", "keydown"].forEach(ev=> window.addEventListener(ev, ()=>{ if (on && !started) start(); }, { passive:true }));
+    btn.addEventListener("click", e=>{ e.stopPropagation(); on = !on; try { localStorage.setItem("ftSound", on ? "on" : "off"); } catch(err){} show(); if (on){ started = false; start(); } else stop(); });
+    window.addEventListener("keydown", e=>{ if ((e.key === "s" || e.key === "S") && !e.metaKey && !e.ctrlKey) btn.click(); });
+    show();
+    const live = ()=> ctx && on && started;
+    return {
+      get on(){ return on; },
+      setTension(x, playing){ if (!live()) return; tension += (x - tension)*0.02; const t = ctx.currentTime, k = playing ? 1 : 0.55;
+        filt.frequency.setTargetAtTime(220 + 900*tension, t, 0.5); bed.gain.setTargetAtTime((0.11 + 0.12*tension)*k, t, 0.6);
+        noiseG.gain.setTargetAtTime((0.05 + 0.14*tension)*k, t, 0.6); lfo.frequency.setTargetAtTime(0.05 + 0.25*tension, t, 1); },
+      bell(f, amt){ if (!live()) return; const t = ctx.currentTime; f = f || 392; amt = amt == null ? 1 : amt;   // a soft struck bell: inharmonic partials, long decay
+        [[1, 0.5], [2.76, 0.22], [5.4, 0.1], [8.93, 0.05], [0.5, 0.18]].forEach(([r, a])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f*r;
+          const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a*0.22*amt, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 6/(0.6 + r*0.4));
+          o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 9); }); },
+      whoomp(amt){ if (!live()) return; const t = ctx.currentTime; amt = amt == null ? 1 : amt;   // the singularity opening: a deep falling breath
+        const o = ctx.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(36, t + 2.2);
+        const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5*amt, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 3);
+        o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 3.2); },
+      chime(amt){ this.bell(1174.7, 0.35*(amt == null ? 1 : amt)); },
+      duck(x){ if (!live()) return; master.gain.setTargetAtTime(0.4*(1 - 0.6*x), ctx.currentTime, 0.4); }
+    };
+  })();
+  // the moments that sound: model time T heard only while playing forward
+  let sndLastT = -1;
+  function soundEvents(T, playing){
+    if (!SND.on) return;
+    const jump = sndLastT < 0 || T < sndLastT || T - sndLastT > 1;
+    const crossed = x=> !jump && sndLastT < x && T >= x;
+    if (playing){
+      if (crossed(70.56) || crossed(88.3)) SND.bell(330, 0.6);                    // the pattern's new arising, at the cone's point
+      if (crossed(126.05)) { SND.whoomp(0.8); SND.bell(261.6, 0.8); }             // infinity becomes aware
+      for (let k=0;k<3;k++){ const b = 190 + CY_START + k*CYC; if (crossed(b)){ SND.whoomp(1); SND.bell([293.7, 349.2, 392][k], 1); } }   // each octave bursts from the singularity
+      if (crossed(ANK0 + 0.5)) SND.bell(220, 0.7);
+    }
+    // tension: in the octaves it gathers toward each singularity; elsewhere a quieter bed
+    let tn = 0.22;
+    if (T >= 190 + CY_START && T < ANK0){ const c = (T - 190 - CY_START) % CYC; tn = c < CY_END ? 0.25 + 0.6*Math.pow(c/CY_END, 1.6) : 0.3 + 0.5*Math.min(1, (c - CY_END)/(CYC - CY_END)); }
+    else if (T >= 126 && T < 190) tn = 0.3 + 0.25*(T - 126)/64;
+    SND.setTension(tn, playing);
+    sndLastT = T;
+  }
   // ---------- render ----------
   let Wd = 1, Hd = 1, splitPx = 0;
   function resize(){ Wd = stage.clientWidth; Hd = stage.clientHeight; renderer.setSize(Wd, Hd, false); }
   window.addEventListener("resize", resize); resize();
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let last = performance.now(), clock = 0, narrowShift = 0, heartZoom = 0, lrK = 0, topW = 1, topH = 1;
+  let last = performance.now(), clock = 0, lift6 = 0, narrowShift = 0, heartZoom = 0, lrK = 0, topW = 1, topH = 1;
   const RR = { x:0, y:0, w:0, h:0 };
   function frame(nowMs){
     const dt = Math.min(0.05, Math.max(0, (nowMs - last)/1000)); last = nowMs;
@@ -2454,6 +2949,7 @@ window.addEventListener("error", function(e){
     { const st = sceneAt(T) >= 5 ? splitT : 0;          // the upper screen divides: side by side, or stacked on a phone
       { topW = Math.round(Wd*(1 - 0.5*st)); topH = splitPx; RR.x = topW; RR.y = 0; RR.w = Wd - topW; RR.h = splitPx; } }
     update(clock);
+    soundEvents(T, !paused);
     renderer.setScissorTest(true);
     renderer.setViewport(0, 0, Wd, Hd); renderer.setScissor(0, 0, Wd, Hd); renderer.clear();
     const mainH = Hd - splitPx;
@@ -2467,7 +2963,8 @@ window.addEventListener("error", function(e){
     const s = phaseAt(T);
     let D = 12.5*(camM.aspect < 1 ? Math.min(1.9, 1/Math.sqrt(camM.aspect))*(s >= 5 ? 1.18 : 1) : (s >= 5 ? 1.1 : 1));
     if (lrK > 0 && camM.aspect < 1) D = Math.max(D, 4.4/(0.384*camM.aspect));   // a narrow half still holds the whole sphere
-    if (torK > 0){ const fit = Math.max(TOR_R*1.12/(0.384*camM.aspect), (TOR_HT + TOR_HB)*0.7/0.384); D += (fit - D)*torK; }
+    if (torK > 0){ const fit = Math.max(TOR_R*1.12/(0.384*camM.aspect), (TOR_HT + TOR_HB + 1.6)*0.6/0.384); D += (fit - D)*torK;   // (Dec 8) room above the apex for the harvests
+      const rv = Wd < 640 ? 0.34 : 0.24, need = 11.8/(2*(1 - rv))/0.384; D += Math.max(0, need - D)*torK; }   // and room below for the caption and controls
     if (ankhM > 0){ const ankhH = LOOP_C + TOR_HT*LSY - STAFF_B, cw = 2*(0.3 + crossLen());
       let fitA = Math.max(cw*0.6/(0.384*camM.aspect), ankhH*(camM.aspect < 0.8 ? 0.6 : 0.7)/0.384);
       if (ankhTxt > 0){ const band = bandFrac(), gH = goldTop() - STAFF_B;   // (Dec 4, 4:55 p.m.) the ankh fits the space left between title and words
@@ -2475,14 +2972,20 @@ window.addEventListener("error", function(e){
       D += (fitA - D)*ankhM; }   // the crossbar may reach nearly to the edges;   // scene 8 frames the ankh   // the wide oval field fits the view
     const el = s >= 5 ? 0.0 : 0.12;
     // on a narrow screen in the turning, the sphere eases smaller and to the left to make room for the words beside it
-    narrowShift += (((s === 6 && Wd < 640) ? 1 : 0) - narrowShift)*0.05;
+    narrowShift += (0 - narrowShift)*0.05;   // (Dec 7) the turning words are gone, so the sphere stays centered
     heartZoom += ((s >= 7 && sceneAt(T) < 6 ? 1 : 0) - heartZoom)*0.025;   // scene 8 draws closer to the heartspace
+    lift6 += ((sceneAt(T) === 5 ? 1 : 0) - lift6)*0.05;
+    if (Wd >= 640) D *= 1 + 0.14*lift6;                               // on a wide screen, a little farther back as well
     const Dn = D*(1 + 0.45*narrowShift)*(1 - 0.12*heartZoom*(Wd < 640 ? 0.4 : 1)), ox = 2.55*narrowShift;
-    let oyT = -0.22*torK;
+    let oyT = torK*(-4.7 + 0.384*Dn*(1 - 2*(Wd < 640 ? 0.34 : 0.24))) - lift6*(Wd < 640 ? 0.06 : 0.035)*Dn;   // (Dec 7) scenes 6-8: the sphere sits a little lower, clear of the narration on the seam above
     if (ankhM > 0){ let cy = (LOOP_C + TOR_HT*LSY + STAFF_B)/2 - 0.35;
       if (ankhTxt > 0){ const band = bandFrac(), cyT = (goldTop() + STAFF_B)/2 - (0.5 - band.c)*2*0.384*Dn; cy += (cyT - cy)*ankhTxt; }
       oyT += (cy - oyT)*ankhM; }   // with the words, the ankh sits in the band between them   // scene 8: centered on the ankh                        // scene 8: the view lowers a little so the oval clears the controls
     camM.position.set(ox, oyT + Dn*Math.sin(el), Dn*Math.cos(el)); camM.lookAt(ox, oyT, 0);
+    if (lawLT >= 0){ const r = lawEl.getBoundingClientRect(), sn = document.getElementById("scene-num").getBoundingClientRect();
+      const bot = (sn.top > 0 ? sn.top : Hd - 90) - 8, top = Math.min(r.bottom + 8, bot - 60), bandH = bot - top;
+      const wpp = 2*0.384*Dn/Hd, sc = Math.min(2.2, 0.82*Wd*wpp/3.4, 0.85*bandH*wpp/1.7);
+      lawG.scale.setScalar(sc); lawG.position.set(0, (Hd/2 - (top + bot)/2)*wpp + 0.1*sc + Dn*Math.sin(el)*0.0, 0); }
     renderer.setViewport(0, my, mw, mh); renderer.setScissor(0, my, mw, mh);
     renderer.render(main, camM);
     const d2 = document.getElementById("divider2");
@@ -2514,7 +3017,7 @@ window.addEventListener("error", function(e){
         const gy = Hd - RR.y - RR.h;
         renderer.setViewport(RR.x, gy, RR.w, RR.h); renderer.setScissor(RR.x, gy, RR.w, RR.h);
         topKnot.pts.visible = false; topKnot.lines.forEach(l=> l.userData.v = l.visible, topKnot.lines.forEach(l=> l.visible = false));   // the close-up shows only the new arising
-        const recede = 1 - ramp(topLT, 56.5, 59.5), po = topChild.pts.material.opacity, lo = topChild.lines.map(l=> l.material.opacity);
+        const recede = 1 - ramp(topLT, S8_AT + 0.5, S8_AT + 3.5), po = topChild.pts.material.opacity, lo = topChild.lines.map(l=> l.material.opacity);
         topChild.pts.material.opacity = po*recede; topChild.lines.forEach(l=> l.material.opacity *= recede);   // and, once the newest is born, only that
         // (Doug, Dec 5, 10:12 a.m.) the close-up zooms in, which would swell every dot; shrink the dots by the same zoom,
         // so the figure on the right looks as fine as the one on the left
@@ -2524,14 +3027,24 @@ window.addEventListener("error", function(e){
         topChild.pts.material.size = sC; topGrand.pts.material.size = sG;
         topChild.pts.material.opacity = po; topChild.lines.forEach((l, i)=> l.material.opacity = lo[i]);
         topKnot.pts.visible = true; topKnot.lines.forEach(l=> l.visible = l.userData.v);
-        { d3.style.left = RR.x + "px"; d3.style.top = "0px"; d3.style.width = "1px"; d3.style.height = splitPx + "px"; pt2.style.left = (RR.x + 14) + "px"; pt2.style.top = ""; }
+        { const nt = narrEl.getBoundingClientRect().top, dTop = Math.round(splitPx*0.12), dBot = Math.min(splitPx, nt > 0 && lift6 > 0.5 ? nt - 10 : splitPx) - 6;
+          d3.style.left = (RR.x - 1.5) + "px"; d3.style.top = dTop + "px"; d3.style.height = Math.max(0, dBot - dTop) + "px"; pt2.style.left = (RR.x + 14) + "px"; pt2.style.top = ""; }
         d3.style.opacity = splitT*splitOn; pt2.style.opacity = 0.9*splitT*splitOn*(Wd < 640 ? 1 - LBL.cSeek.op : 1);   // on a phone the right title gives way to the words beneath it
       } else { d3.style.opacity = 0; pt2.style.opacity = 0; }
       document.getElementById("paneltitle").style.width = topW + "px";   // centered over the upper panel (Dec 4, 3:42 p.m.)
     }
     renderer.setScissorTest(false);
     placeLabels(Wd, Hd, splitPx);
-    if (s === 6){ // the turning words: just beyond the sphere's right edge, a little above center
+    { let lb = splitPx;   // (Dec 8, 7:52 p.m.) and below any upper-panel label that hangs past the divider (at large zoom it can)
+      if (splitPx > 20) document.querySelectorAll(".lbl.tp").forEach(el=>{ if (+el.style.opacity > 0.05 && el.offsetParent !== null){ const r = el.getBoundingClientRect(); if (r.bottom > lb && r.top < splitPx + 4) lb = r.bottom; } });
+      let ny = splitPx > 20 ? lb + (Wd >= 640 ? 18 : 34) + Math.max(narrA.offsetHeight, narrB.offsetHeight)/2 : Hd*0.3;   // (Dec 8, 7:45 p.m.) its top edge, not its middle, sits just under the divider, so a long line never rises into the upper panel
+      // (Doug, Dec 7, 10:18 a.m.) Ra's line on the center first appears just above the singularity in the heart, calling the
+      // eye to it, then slowly rises to its place on the seam
+      if (narrAT >= 0 && narrAT < 9.9){ aw1.set(0, 0, 0); awG.localToWorld(aw1); const hy = scr(aw1, "main")[1];
+        const start = hy - 34 - narrA.offsetHeight/2; ny = start + (ny - start)*ramp(narrAT, 3.0, 9.0); }
+      narrA.style.top = narrB.style.top = ny + "px"; }
+    updateNarrArrow(); updateMarLbl();
+    if (false){ // the turning words (retired Dec 7): just beyond the sphere's right edge, a little above center
       const ct = document.getElementById("c-turn");
       pv.set(ER + 0.55, 0, 0).project(camM);
       const mainTop = splitPx, mainH2 = Hd - splitPx;
