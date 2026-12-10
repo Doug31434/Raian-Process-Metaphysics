@@ -2892,6 +2892,7 @@ window.addEventListener("error", function(e){
       // the bed: a low open fifth, slowly beating, through a breathing filter
       filt = ctx.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = 320; filt.Q.value = 0.8;
       bed = ctx.createGain(); bed.gain.value = 0.16; filt.connect(bed); bed.connect(master); bed.connect(verb);
+      { const sub = ctx.createOscillator(); sub.type = "sine"; sub.frequency.value = 27.5; const sg = ctx.createGain(); sg.gain.value = 0.55; sub.connect(sg); sg.connect(filt); sub.start(); }   // (Doug, Dec 10, test) the A an octave below, for depth
       [[55, -0.25], [55, 0.3], [82.41, 0.15], [110, -0.1], [164.8, 0.2]].forEach(([f, d], i)=>{ const o = ctx.createOscillator(); o.type = i < 2 ? "sawtooth" : "triangle";
         o.frequency.value = f + d; const g = ctx.createGain(); g.gain.value = i < 2 ? 0.22 : 0.3; o.connect(g); g.connect(filt); o.start(); });
       lfo = ctx.createOscillator(); lfo.frequency.value = 0.06; const lg = ctx.createGain(); lg.gain.value = 140; lfo.connect(lg); lg.connect(filt.frequency); lfo.start();
@@ -2937,9 +2938,9 @@ window.addEventListener("error", function(e){
             const vib = ctx.createOscillator(); vib.frequency.value = 4.6 + Math.random()*0.8; const vg = ctx.createGain(); vg.gain.value = freq*0.0025; vib.connect(vg); oscs.forEach(o=> vg.connect(o.detune ? o.frequency : o.frequency)); vib.start();
             if (p){ p.pan.value = pan; g.connect(p); p.connect(f.lp); } else g.connect(f.lp);
             return { g, oscs, freq }; };
-          const soft = [[1, 1, "sine"], [2, 0.18, "sine"], [3, 0.06, "sine"]];
+          const soft = [[1, 1, "sine"], [2, 0.35, "sine"], [3, 0.15, "sine"], [4, 0.06, "sine"]];
           f.C = voice(261.63, -0.45, soft);
-          f.D = voice(293.66, 0.45, [[1, 1, "triangle"], [2, 0.12, "sine"]]);
+          f.D = voice(293.66, 0.45, [[1, 1, "triangle"], [2, 0.3, "sine"], [3, 0.1, "sine"]]);
           f.G = [[98.0, 0.0], [196.0, 0.0], [392.0, 0.0], [784.0, 0.0]].map(([fr, pn], i)=> voice(fr, (i - 1.5)*0.15, soft));
           this._f = f;
         }
@@ -2947,11 +2948,24 @@ window.addEventListener("error", function(e){
         const R = (a, b)=> Math.max(0, Math.min(1, (tr - a)/(b - a))), S = x=> x*x*(3 - 2*x);
         const out = 1 - S(R(90.0, 92.5)), inS = tr > 52 && tr < 93 ? 1 : 0;
         const aC = S(R(55.0, 58.5))*out*inS, aD = S(R(63.5, 67.0))*out*inS, gk = [S(R(74.5, 80)), S(R(75.5, 82)), S(R(77, 84)), S(R(79, 86))].map(x=> x*out*inS);
-        f.C.g.gain.setTargetAtTime(0.075*aC*k, t, 0.25);
-        f.D.g.gain.setTargetAtTime(0.06*aD*k, t, 0.25);
+        f.C.g.gain.setTargetAtTime(0.30*aC*k, t, 0.25);
+        f.D.g.gain.setTargetAtTime(0.24*aD*k, t, 0.25);
         const bend = S(R(76, 86)), dF = 293.66 + (329.63 - 293.66)*bend;
         f.D.oscs.forEach((o, i)=> o.frequency.setTargetAtTime(dF*(i ? 2 : 1), t, 0.2));
-        [0.075, 0.055, 0.045, 0.03].forEach((a, i)=> f.G[i].g.gain.setTargetAtTime(a*gk[i]*k, t, 0.3));
+        [0.26, 0.22, 0.18, 0.10].forEach((a, i)=> f.G[i].g.gain.setTargetAtTime(a*gk[i]*k, t, 0.3));
+        // (Doug, Dec 10, test) the search for the self: while the yellow streams turn inward, "Who am I?" sung slowly on E, G, C,
+        // again and again, soft, a little to either side
+        if (playing && tr > 189.5 && tr < 212){
+          if (!this._wNext || t >= this._wNext){
+            const fade = 1 - S(R(208, 212)), amt = 0.24*fade;
+            [[329.63, 0, 1.0, -0.2], [392.0, 1.15, 1.0, 0.0], [523.25, 2.3, 2.8, 0.2]].forEach(([fr, at, dur, pn])=>{
+              const g = ctx.createGain(), t0 = t + at; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt, t0 + 0.14); g.gain.setTargetAtTime(amt*0.7, t0 + 0.2, 0.4); g.gain.setTargetAtTime(0, t0 + dur, 0.35);
+              const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p){ p.pan.value = pn; g.connect(p); p.connect(f.lp); } else g.connect(f.lp);
+              [[1, 1], [2, 0.25], [3, 0.08]].forEach(([r, a])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr*r; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 2.5); });
+            });
+            this._wNext = t + 8.5;
+          }
+        } else this._wNext = 0;
         // while the chord sounds, the low drone steps back so the harmony is heard
         if (aC + aD > 0.01) { bed.gain.setTargetAtTime(0.05*k, t, 0.6); noiseG.gain.setTargetAtTime(0.03*k, t, 0.6); }
       }
@@ -3043,7 +3057,7 @@ window.addEventListener("error", function(e){
       { topW = Math.round(Wd*(1 - 0.5*st)); topH = splitPx; RR.x = topW; RR.y = 0; RR.w = Wd - topW; RR.h = splitPx; } }
     update(clock);
     soundEvents(T, !paused);
-    SND.forces(TR, !paused);
+    SND.forces(TR, !paused); window.__SND = SND;
     renderer.setScissorTest(true);
     renderer.setViewport(0, 0, Wd, Hd); renderer.setScissor(0, 0, Wd, Hd); renderer.clear();
     const mainH = Hd - splitPx;
