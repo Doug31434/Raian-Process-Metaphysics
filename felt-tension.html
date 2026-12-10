@@ -185,6 +185,13 @@ body.dock-left #scene-num{left:auto;right:12px;}
   #scene-num{bottom:calc(88px + env(safe-area-inset-bottom,0px));}
   #narr,#narrB{font-size:17px;width:92vw;}
 }
+@media (max-width:380px){   /* (Dec 10) very narrow screens, such as the box in a blog post: every control stays on one row */
+  .topbar{gap:4px;right:8px;}
+  .topbar button{padding:5px 7px;font-size:12px;}
+  .playbar{gap:3px;padding:4px 5px;}
+  .playbar button{padding:4px 5px;font-size:11px;}
+  .playbar .skip{font-size:9.5px;}
+}
 </style>
 
 <div id="stage"></div>
@@ -2983,6 +2990,7 @@ window.addEventListener("error", function(e){
   function resize(){ Wd = stage.clientWidth; Hd = stage.clientHeight; renderer.setSize(Wd, Hd, false); }
   window.addEventListener("resize", resize); resize();
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let fit6 = 1, oy6 = 0, oy6on = false;   // (Dec 10) scenes 6-8 on a narrow screen: the heart's fit below the narration
   let last = performance.now(), clock = 0, lift6 = 0, narrowShift = 0, heartZoom = 0, lrK = 0, topW = 1, topH = 1;
   const RR = { x:0, y:0, w:0, h:0 };
   function frame(nowMs){
@@ -3035,7 +3043,24 @@ window.addEventListener("error", function(e){
     if (ankhM > 0){ let cy = (LOOP_C + TOR_HT*LSY + STAFF_B)/2 - 0.35;
       if (ankhTxt > 0){ const band = bandFrac(), cyT = (goldTop() + STAFF_B)/2 - (0.5 - band.c)*2*0.384*Dn; cy += (cyT - cy)*ankhTxt; }
       oyT += (cy - oyT)*ankhM; }   // with the words, the ankh sits in the band between them   // scene 8: centered on the ankh                        // scene 8: the view lowers a little so the oval clears the controls
-    camM.position.set(ox, oyT + Dn*Math.sin(el), Dn*Math.cos(el)); camM.lookAt(ox, oyT, 0);
+    // (Doug, Dec 10) on a narrow screen (a phone, or the box in a blog post) scenes 6-8 keep the heart clear of the words:
+    // it fits, a little smaller if need be, in the band between the narration line and the scene counter
+    let DnF = Dn, oyF = oyT;
+    if (Wd < 640 && lift6 > 0.01){
+      const nr = [narrA, narrB].filter(e=> +e.style.opacity > 0.05).map(e=> e.getBoundingClientRect());
+      const snR = document.getElementById("scene-num").getBoundingClientRect();
+      const nb = (nr.length ? Math.max(...nr.map(r=> r.bottom)) : splitPx + 0.18*mh) + 8, sb = (snR.top > 0 ? snR.top : Hd - 120) - 6;
+      if (sb - nb > 80){
+        const R = 4.7, need = R*mh/(0.384*(sb - nb));
+        fit6 += (Math.max(1, need/Dn) - fit6)*0.06;
+        DnF = Dn*(1 + (fit6 - 1)*lift6);
+        const wpp = 2*0.384*DnF/mh, tgt = ((nb + sb)/2 - splitPx - mh/2)*wpp;
+        if (!oy6on){ oy6 = oyT; oy6on = true; }
+        oy6 += (-tgt - oy6)*0.06;
+        oyF = oyT + (oy6 - oyT)*lift6;
+      }
+    } else { fit6 += (1 - fit6)*0.06; oy6on = false; }
+    camM.position.set(ox, oyF + DnF*Math.sin(el), DnF*Math.cos(el)); camM.lookAt(ox, oyF, 0);
     if (lawLT >= 0){ const r = lawEl.getBoundingClientRect(), sn = document.getElementById("scene-num").getBoundingClientRect();
       const bot = (sn.top > 0 ? sn.top : Hd - 90) - 8, top = Math.min(r.bottom + 8, bot - 60), bandH = bot - top;
       const wpp = 2*0.384*Dn/Hd, sc = Math.min(2.2, 0.82*Wd*wpp/3.4, 0.85*bandH*wpp/1.7);
