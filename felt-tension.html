@@ -2965,18 +2965,18 @@ window.addEventListener("error", function(e){
         // "I am that" on E, D, E (quarter, quarter, whole; the "am" dips, "that" returns and is held): the blue, the coalescing,
         // in the heart in scenes 6-8 and each time the blue column forms in the toroidal flow (scene 9).
         const sing = (notes, amt)=>{
-          notes.forEach(([fr, at, dur, pn])=>{
-            const g = ctx.createGain(), t0 = t + at; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt, t0 + Math.min(0.7, dur*0.45)); g.gain.setTargetAtTime(0, t0 + dur, 0.9);
+          notes.forEach(([fr, at, dur, pn, rel = 0.9, att])=>{
+            const g = ctx.createGain(), t0 = t + at; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt, t0 + (att || Math.min(0.7, dur*0.45))); g.gain.setTargetAtTime(0, t0 + dur, rel);
             const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; g.connect(lp);
             const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p){ p.pan.value = pn; lp.connect(p); p.connect(f.lp); p.connect(verb); } else lp.connect(f.lp);
             [[1, 1, 0], [1, 0.6, 5], [2, 0.12, 0], [0.5, 0.25, 0]].forEach(([r, a, cents])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr*r; o.detune.value = cents; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 5); });
           });
         };
         const WHO = [[329.63, 0, 2.4, -0.2], [392.0, 1.7, 2.4, 0.0], [261.63, 3.4, 4.8, 0.2]];
-        const IAM = [[329.63, 0, 1.6, -0.15], [293.66, 1.1, 1.6, 0.0], [329.63, 2.2, 5.6, 0.15]];
+        const IAM = [[329.63, 0, 0.75, -0.15, 0.18, 0.25], [293.66, 0.95, 0.75, 0.0, 0.18, 0.25], [329.63, 2.55, 4.5, 0.15, 2.2, 0.45]];   // I · am — (breath) — that, ringing out
         if (playing && tr > 192.5 && tr < 209.5){ if (!this._wNext || t >= this._wNext){ sing(WHO, 0.45*(1 - S(R(206, 209.5)))); this._wNext = t + 10; } }
         else this._wNext = 0;
-        if (playing && tr > 212.5 && tr < 229){ if (!this._iNext || t >= this._iNext){ sing(IAM, 0.42*(1 - S(R(226, 229)))); this._iNext = t + 10; } }
+        if (playing && tr > 212.5 && tr < 229){ if (!this._iNext || t >= this._iNext){ sing(IAM, 0.42*(1 - S(R(226, 229)))); this._iNext = t + 14; } }
         else this._iNext = 0;
         if (playing && this._lastTr != null && tr - this._lastTr < 1){
           [245.2, 290.0, 334.8].forEach(b=>{ if (this._lastTr < b && tr >= b) sing(WHO, 0.45); });
