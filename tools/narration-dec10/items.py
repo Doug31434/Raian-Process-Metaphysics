@@ -14,7 +14,7 @@ ITEMS=[
 (166.5,'infinity becomes aware',''),(167.5,'the fundamentum eternally',''),(169.25,'from this center',''),
 (170.75,'therefore there are',''),(173.25,'in each case',''),(176.25,'the fundamentum felt tension',''),
 (178.25,'its pregnant center','M'),(180.5,'as awareness streams',''),(184.75,'all of it groans',''),
-(188.5,'as the tension begets',''),(189.75,'the streamings',''),(190.75,'and begin to turn',''),(191.75,'in search of',''),
+(188.5,'as the tension begets',''),(189.75,'the streamings',''),(190.75,'and begin to turn',''),(191.75,'in search of',''),(192.2,'__SUNG__',''),
 (193.5,'infinite awareness discerns',''),(197.25,'the self the phenomena',''),(198.75,'for it is through',''),
 (200.0,'and through experience',''),(201.5,'slowly awareness',''),(203.5,'like mary it treasures','M'),(206.0,'who am i self',''),
 (210.75,'at the heart the inflowing',''),(212.75,'the heart becomes','M'),(215.5,'self awareness coalesces toward',''),

@@ -9,18 +9,26 @@ for c,(a,b,k,j,_) in enumerate(A):
     first_in[k]=c
 hop=441;n=len(X)//hop;R=np.sqrt((X[:n*hop].reshape(n,hop)**2).mean(1));Rs=np.convolve(R,np.ones(5)/5,'same')
 def onset(i):
+    if i==688: return 564.42
     if i in first_in: return A[first_in[i]][0]
     return words[i][0]
 def cutpoint(i):
     """a cut just before word i"""
     if i==796: return 663.5   # after "look", before the false start
+    if i==688: return 564.36  # (Dec 10 eve) before "who am I", after "heart,"
     if i>=len(words): return len(X)/SR
     if i in first_in:
         c=first_in[i]; s=A[c][0]; pe=A[c-1][1] if c>0 else 0
         return max(pe, s-min(0.25,(s-pe)/2))
     t=words[i][0]; a,b=int((t-0.35)*100),int((t+0.15)*100)
     k=a+int(np.argmin(Rs[a:b])); return k/100
+SUNG=None
+INS_T=508.83
 def build(cuts,name):
+    global SUNG
+    import wave as _w
+    sw=_w.open('/home/claude/audio10/sung_who.wav'); sung=np.frombuffer(sw.readframes(sw.getnframes()),dtype=np.int16).astype(np.float32)/32768*1.0
+    ins_done=False
     cuts=sorted(cuts); keep=[]; t0=cutpoint(0)-0.4
     for a,b in cuts:
         keep.append((t0,cutpoint(a))); t0=cutpoint(b)
@@ -40,6 +48,11 @@ def build(cuts,name):
                     tmap.append(((j-150)/100,pos/SR)); out.append(X[(j-150)*hop:j*hop]); pos+=150*hop
                     i=j; continue
             while j<i1 and (m[j] or j==i): j+=1
+            if not ins_done and i/100 <= INS_T < j/100 + 1e-9 and not m[i]:
+                k=int(INS_T*100); seg=X[i*hop:k*hop]; tmap.append((i/100,pos/SR)); out.append(seg); pos+=len(seg)
+                pre=np.zeros(int(0.7*SR),np.float32); post=np.zeros(int(0.9*SR),np.float32)
+                out.append(pre); pos+=len(pre); SUNG=pos/SR; out.append(sung); pos+=len(sung); out.append(post); pos+=len(post)
+                tmap.append((k/100,pos/SR)); seg=X[k*hop:j*hop]; out.append(seg); pos+=len(seg); i=j; ins_done=True; continue
             tmap.append((i/100,pos/SR)); seg=X[i*hop:j*hop]; out.append(seg); pos+=len(seg); i=j
         # short crossfade guard: 10 ms fades at each kept-span edge
         f=int(0.01*SR); 
@@ -62,7 +75,7 @@ for name,cuts,tags,END in [('map',mapcuts,('','M'),723.6),('ft',ftcuts,('','F'),
     pts=[(0.0,0.0)]
     for tr,ph,tag,i in items:
         if tag not in tags: continue
-        et=e(tmap,onset(i)-0.05)
+        et=(SUNG-0.05) if ph=='__SUNG__' else e(tmap,onset(i)-0.05)
         if et is None: print(name,'nomap',tr,ph); continue
         if et<=pts[-1][1]+0.2 or tr<=pts[-1][0]: print(name,'skip',tr,round(et,1),ph); continue
         pts.append((tr,et))

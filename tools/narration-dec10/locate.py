@@ -12,6 +12,7 @@ for i,(t,w) in enumerate(words):
         if q: T.append(q);TI.append(i)
 pos=0;res=[]
 for tr,ph,tag in ITEMS:
+    if ph=='__SUNG__': res.append([tr,ph,tag,0]); continue
     q=[nw(x) for x in ph.split()]
     found=None
     for k in range(pos,len(T)-len(q)+1):
