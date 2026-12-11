@@ -3329,7 +3329,10 @@ window.addEventListener("error", function(e){
         // left and D to the right, the D bending up to E; and as the ankh turns to gold the chord stands full, then rests softly
         const la = tr - LAWD - ANK0;
         const aKG = la > 0 ? S(R(LAWD + ANK0 + 17, LAWD + ANK0 + 30)) : 0, aKC = la > 0 ? S(R(LAWD + ANK0 + 30, LAWD + ANK0 + 33)) : 0, aKD = la > 0 ? S(R(LAWD + ANK0 + 33, LAWD + ANK0 + 37)) : 0;
-        const aKrest = la > 0 ? 1 - 0.5*S(R(LAWD + ANK0 + 56, LAWD + ANK0 + 66)) : 0;
+        // (Doug, Dec 10, 9:32 p.m.) no resting down now: after the full chord it widens; and the music stops with the ankh scene
+        // (in MAP the scenes that follow are silent: the whole chord fades over the scene's last 2.5 seconds)
+        const ANK_END = typeof EPI0 === "undefined" ? 1e9 : EPI0;
+        const aKrest = la > 0 ? 1 - S(R(LAWD + ANK_END - 2.5, LAWD + ANK_END)) : 0;
         f.C.g.gain.setTargetAtTime(0.30*Math.max(aC, aKC*aKrest)*k, t, 0.25);
         f.D.g.gain.setTargetAtTime(0.24*Math.max(aD, aKD*aKrest)*k, t, 0.25);
         const bend = la > 0 ? S(R(LAWD + ANK0 + 38, LAWD + ANK0 + 46)) : S(R(76, 86)), dF = 293.66 + (329.63 - 293.66)*bend;
@@ -3416,6 +3419,22 @@ window.addEventListener("error", function(e){
             });
           }
           this._lastTrM = tr;
+        }
+        // (Doug, Dec 10, 9:32 p.m.) after the full major chord, the chord slowly expands through every octave: the C major
+        // tones enter one by one, spreading outward from the middle, down to a deep bass on C (like the drone) and up to the high C
+        if (!this._ax){
+          const tones = [[130.81, 52], [523.25, 53.5], [164.81, 55], [659.26, 56.5], [65.41, 58], [783.99, 59.5], [98.0, 61], [1046.5, 62.5], [32.70, 64]];
+          this._ax = tones.map(([fr, at], i)=>{ const g = ctx.createGain(); g.gain.value = 0; const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+            const parts = fr < 70 ? [[1, 1, "sine"], [2, 0.5, "triangle"], [3, 0.12, "sine"]] : [[1, 1, "sine"], [2, 0.25, "sine"], [3, 0.08, "sine"]];
+            parts.forEach(([r, a, ty], j)=>{ const o = ctx.createOscillator(); o.type = ty; o.frequency.value = fr*r; o.detune.value = j ? 4 : (i % 2 ? -3 : 3); const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(); });
+            if (p){ p.pan.value = (i % 2 ? 1 : -1)*Math.min(0.7, 0.1 + i*0.07); g.connect(p); p.connect(f.lp); } else g.connect(f.lp); g.connect(verb);
+            const amp = fr < 40 ? 0.42 : fr < 70 ? 0.30 : fr > 900 ? 0.05 : fr > 600 ? 0.08 : 0.15;
+            return { g, at, amp }; });
+        }
+        { const ankh = la > 0 && la < (typeof EPI0 === "undefined" ? 1e9 : EPI0 - ANK0) + 1 ? 1 : 0;
+          this._ax.forEach(x=> x.g.gain.setTargetAtTime(ankh*x.amp*S(R(LAWD + ANK0 + x.at, LAWD + ANK0 + x.at + 6))*aKrest*k, t, 0.4));
+          // the A drone steps back while the ankh's chord sounds, so the C below carries the bass
+          if (ankh && aKG > 0.01){ bed.gain.setTargetAtTime(0.05*k*(1 - S(R(LAWD + ANK0 + 52, LAWD + ANK0 + 60))), t, 0.6); noiseG.gain.setTargetAtTime(0.03*k, t, 0.6); }
         }
         // (Doug, Dec 10, 7:56 p.m.) the bow (scene 5; viewing time 138-166): as the string is drawn, a low bowed tone tightens and
         // rises; as the vortex is born between bow and string it swirls, its whirl quickening and narrowing as the cone draws to its
