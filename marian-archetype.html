@@ -3278,13 +3278,19 @@ window.addEventListener("error", function(e){
       for (let i=0;i<n;i++) d[i] = x[i]; for (let i=0;i<F;i++){ const w = i/F; d[i] = x[i]*w + x[n + i]*(1 - w); } }
     function impulse(sec){ const n = Math.floor(ctx.sampleRate*sec), b = ctx.createBuffer(2, n, ctx.sampleRate);
       for (let c=0;c<2;c++){ const d = b.getChannelData(c); for (let i=0;i<n;i++) d[i] = (Math.random()*2 - 1)*Math.pow(1 - i/n, 3); } return b; }
+    // (Dec 11) a control is given a new target only when the target has really moved: sixty new targets a second on
+    // dozens of controls crowd the sound thread, and a crowded sound thread crackles
+    const ST = (p, v, t, tc)=>{ if (p.__v != null && p.__tc === tc && Math.abs(v - p.__v) <= Math.max(1e-4, Math.abs(p.__v)*0.004)) return; p.__v = v; p.__tc = tc; p.setTargetAtTime(v, t, tc); };
     function build(){
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       master = ctx.createGain(); master.gain.value = 0;
       // (Dec 11) a gentle limiter before the speakers: when bells, booms and chords stack up they are held under the ceiling
       // instead of overloading (small speakers crackle and rattle)
       { const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.25;
-        master.connect(lim); lim.connect(ctx.destination); }
+        // (Dec 11) and before it, a gentle floor at 60 Hz: a MacBook's speakers cannot play the deepest booms and whoomps (36-60 Hz)
+        // and rattle when pushed there; what is heard of the booms (their own note an octave up, and the drum) stays
+        const hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 60; hp.Q.value = 0.7;
+        master.connect(hp); hp.connect(lim); lim.connect(ctx.destination); }
       verb = ctx.createConvolver(); verb.buffer = impulse(3.2); const vg = ctx.createGain(); vg.gain.value = 0.55; verb.connect(vg); vg.connect(master);
       // the bed: a low open fifth, slowly beating, through a breathing filter
       filt = ctx.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = 320; filt.Q.value = 0.8;
@@ -3299,8 +3305,8 @@ window.addEventListener("error", function(e){
       noiseG = ctx.createGain(); noiseG.gain.value = 0.09; ns.connect(bp); bp.connect(noiseG); noiseG.connect(master); noiseG.connect(verb); ns.start();
       const l2 = ctx.createOscillator(); l2.frequency.value = 0.045; const l2g = ctx.createGain(); l2g.gain.value = 120; l2.connect(l2g); l2g.connect(bp.frequency); l2.start();
     }
-    function start(){ if (!on) return; try { if (!ctx) build(); if (ctx.state === "suspended") ctx.resume(); master.gain.setTargetAtTime(0.4, ctx.currentTime, 1.5); started = true; } catch(e){} }
-    function stop(){ if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, 0.3); }
+    function start(){ if (!on) return; try { if (!ctx) build(); if (ctx.state === "suspended") ctx.resume(); ST(master.gain, 0.4, ctx.currentTime, 1.5); started = true; } catch(e){} }
+    function stop(){ if (ctx) ST(master.gain, 0, ctx.currentTime, 0.3); }
     // (Dec 10) an iPhone allows sound only from a completed tap (not the first touch): try on every tap until it runs
     const kick = ()=>{ if (on && !paused && (!started || (ctx && ctx.state !== "running"))) { started = false; start(); } };
     ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(ev=> window.addEventListener(ev, kick, { passive:true, capture:true }));
@@ -3312,8 +3318,8 @@ window.addEventListener("error", function(e){
       get on(){ return on; },
       drone(x){ this._gT = x; },
       setTension(x, playing){ if (!live()) return; tension += (x - tension)*0.02; this._g = (this._g == null ? 0 : this._g) + ((this._gT == null ? 0 : this._gT) - (this._g || 0))*0.02; const t = ctx.currentTime, k = (playing ? 1 : 0.55)*this._g;
-        filt.frequency.setTargetAtTime(220 + 900*tension, t, 0.5); bed.gain.setTargetAtTime((0.11 + 0.12*tension)*k, t, 0.6);
-        noiseG.gain.setTargetAtTime((0.05 + 0.14*tension)*k, t, 0.6); lfo.frequency.setTargetAtTime(0.05 + 0.25*tension, t, 1); },
+        ST(filt.frequency, 220 + 900*tension, t, 0.5); ST(bed.gain, (0.11 + 0.12*tension)*k, t, 0.6);
+        ST(noiseG.gain, (0.05 + 0.14*tension)*k, t, 0.6); ST(lfo.frequency, 0.05 + 0.25*tension, t, 1); },
       bell(f, amt, boom){ if (!live()) return; const t = ctx.currentTime; f = f || 392; amt = amt == null ? 1 : amt;   // a soft struck bell: inharmonic partials, long decay
         if (boom !== false) this.boom(f, amt);
         [[1, 0.5], [2.76, 0.22], [5.4, 0.1], [8.93, 0.05], [0.5, 0.18]].forEach(([r, a])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f*r;
@@ -3341,26 +3347,35 @@ window.addEventListener("error", function(e){
       // (Doug, Dec 11) scene 11: each pulse of inspiration from the Potentiator: a soft C, with the deep bass C and the low kettle drum
       cpulse(amt){ if (!live()) return; const t = ctx.currentTime; amt = amt == null ? 1 : amt;
         [[261.63, 1], [523.25, 0.18]].forEach(([fr, a])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr; const g = ctx.createGain();
-          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.22*a*amt, t + 0.04); g.gain.setTargetAtTime(0, t + 0.3, 0.7);
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.22*a*amt, t + 0.04); ST(g.gain, 0, t + 0.3, 0.7);
           o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 4.5); });
         this.boom(261.63, 0.55*amt); },
       chime(amt){ this.bell(1174.7, 0.35*(amt == null ? 1 : amt), false); },
       hold(p){ if (!ctx) return; try { if (p) ctx.suspend(); else if (on) ctx.resume(); } catch(e){} },
-      duck(x){ if (!live()) return; master.gain.setTargetAtTime(0.4*(1 - 0.6*x), ctx.currentTime, 0.4); },
+      duck(x){ if (!live()) return; ST(master.gain, 0.4*(1 - 0.6*x), ctx.currentTime, 0.4); },
       // (Doug, Dec 10) scene 3: the three forces as harmony: the affirming force a soft C (left), the denying
       // force a D a step above it (right), rubbing against it; as the reconciling force rises, a G in every octave from low to
       // high (center), and the D bends slowly up to E, so the dissonance opens into a full C major chord
       forces(tr, playing){
         if (!live()) return;
+        // (Dec 11) the scene's sound is steered about thirty times a second, not on every frame
+        const pnow = performance.now();
+        if (this._fT != null && pnow - this._fT < 32 && Math.abs(tr - this._fTr) < 0.5) return;
+        const fdt = this._fT == null ? 0.033 : Math.min(0.1, (pnow - this._fT)/1000); this._fT = pnow; this._fTr = tr;
         // (Dec 11) each scene's instruments exist only while that scene plays: built on entering, stopped on leaving. Left
         // running silently they overloaded phones (crackling, and the narration breaking up)
         const zone = (name, on, build)=>{
-          if (on && !this[name]){ const list = [], co = ctx.createOscillator, cb = ctx.createBufferSource;
+          if (on && !this[name]){ const list = [], gl = [], co = ctx.createOscillator, cb = ctx.createBufferSource, cg = ctx.createGain;
             ctx.createOscillator = function(){ const o = co.call(ctx); list.push(o); return o; };
             ctx.createBufferSource = function(){ const o = cb.call(ctx); list.push(o); return o; };
-            try { this[name] = build(); } finally { delete ctx.createOscillator; delete ctx.createBufferSource; }
-            this[name].__src = list; }
-          else if (!on && this[name]){ const tt = ctx.currentTime; this[name].__src.forEach(o=>{ try { o.stop(tt + 2); } catch (e){} }); this[name] = null; }
+            ctx.createGain = function(){ const g = cg.call(ctx); gl.push(g); return g; };
+            try { this[name] = build(); } finally { delete ctx.createOscillator; delete ctx.createBufferSource; delete ctx.createGain; }
+            this[name].__src = list; this[name].__g = gl; }
+          else if (!on && this[name]){ const tt = ctx.currentTime;
+            // (Dec 11) a scene left mid-sound (Next, Back, a jump) was cut off two seconds later at full level: a crack. Now every
+            // level in it slides to silence first
+            this[name].__g.forEach(g=>{ try { g.gain.setTargetAtTime(0, tt, 0.06); } catch (e){} });
+            this[name].__src.forEach(o=>{ try { o.stop(tt + 1.2); } catch (e){} }); this[name] = null; }
           return this[name]; };
         if (!this._f){
           const f = { out: ctx.createGain(), lp: ctx.createBiquadFilter() };
@@ -3391,11 +3406,11 @@ window.addEventListener("error", function(e){
         // (in MAP the scenes that follow are silent: the whole chord fades over the scene's last 2.5 seconds)
         const aKrest = la > 0 ? 1 - S(R(LAWD + ANK_END - 2.5, LAWD + ANK_END)) : 0;
         if (fc){
-        fc.C.g.gain.setTargetAtTime(0.30*Math.max(aC, aKC*aKrest)*k, t, 0.25);
-        fc.D.g.gain.setTargetAtTime(0.24*Math.max(aD, aKD*aKrest)*k, t, 0.25);
+        ST(fc.C.g.gain, 0.30*Math.max(aC, aKC*aKrest)*k, t, 0.25);
+        ST(fc.D.g.gain, 0.24*Math.max(aD, aKD*aKrest)*k, t, 0.25);
         const bend = la > 0 ? S(R(LAWD + ANK0 + 38, LAWD + ANK0 + 46)) : S(R(76, 86)), dF = 293.66 + (329.63 - 293.66)*bend;
-        fc.D.oscs.forEach((o, i)=> o.frequency.setTargetAtTime(dF*(i ? 2 : 1), t, 0.2));
-        [0.26, 0.22, 0.18, 0.10].forEach((a, i)=> fc.G[i].g.gain.setTargetAtTime(a*Math.max(gk[i], aKG*aKrest*(i === 3 ? S(R(LAWD + ANK0 + 44, LAWD + ANK0 + 51)) : 1))*k, t, 0.3));
+        fc.D.oscs.forEach((o, i)=> ST(o.frequency, dF*(i ? 2 : 1), t, 0.2));
+        [0.26, 0.22, 0.18, 0.10].forEach((a, i)=> ST(fc.G[i].g.gain, a*Math.max(gk[i], aKG*aKrest*(i === 3 ? S(R(LAWD + ANK0 + 44, LAWD + ANK0 + 51)) : 1))*k, t, 0.3));
         }
         // (Doug, Dec 10) two sung phrases, soft and drone-like (slow swells, the notes held and overlapping), over the drone,
         // which stays fully present beneath them:
@@ -3407,7 +3422,7 @@ window.addEventListener("error", function(e){
         const sing = (notes, amt)=>{
           const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.connect(f.lp); lp.connect(verb);
           notes.forEach(([fr, at, dur, pn, rel = 0.9, att, sc = 1])=>{
-            const g = ctx.createGain(), t0 = t + at, end = t0 + dur + rel*6 + 0.2; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt*sc, t0 + (att || Math.min(0.7, dur*0.45))); g.gain.setTargetAtTime(0, t0 + dur, rel);
+            const g = ctx.createGain(), t0 = t + at, end = t0 + dur + rel*6 + 0.2; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt*sc, t0 + (att || Math.min(0.7, dur*0.45))); ST(g.gain, 0, t0 + dur, rel);
             const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p){ p.pan.value = pn; g.connect(p); p.connect(lp); } else g.connect(lp);
             (sc === 1 ? [[1, 1, 0], [1, 0.6, 5], [2, 0.12, 0], [0.5, 0.25, 0]] : [[1, 1, 0], [1, 0.6, 5]]).forEach(([r, a, cents])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr*r; o.detune.value = cents;
               if (a === 1) o.connect(g); else { const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); } o.start(t0); o.stop(end); });
@@ -3427,7 +3442,7 @@ window.addEventListener("error", function(e){
             g.connect(lp); lp.connect(f.lp); lp.connect(verb); return { g, lvl }; }));
         { const oc = tr >= 239.2 && tr < 239.2 + 3*44.8 ? Math.floor((tr - 239.2)/44.8) : -1, ph = oc >= 0 ? (tr - 239.2 - oc*44.8) : 0;
           const swell = oc >= 0 ? S(R(239.2 + oc*44.8, 239.2 + oc*44.8 + 4))*(1 - S(R(239.2 + (oc + 1)*44.8 - 3, 239.2 + (oc + 1)*44.8))) : 0;
-          if (dh) dh.forEach(d=> d.g.gain.setTargetAtTime((oc >= d.lvl ? 0.07 : 0)*swell*k*(this._g || 0), t, 0.8)); }
+          if (dh) dh.forEach(d=> ST(d.g.gain, (oc >= d.lvl ? 0.07 : 0)*swell*k*(this._g || 0), t, 0.8)); }
         if (playing && tr > 193.4 && tr < 209.5){ if (!this._wNext || t >= this._wNext){ sing(WHO, 0.45*(1 - S(R(206, 209.5)))); this._wNext = t + 10; } }
         else this._wNext = 0;
         if (playing && tr > 212.5 && tr < 229){ if (!this._iNext || t >= this._iNext){ sing(IAM, 0.42*(1 - S(R(226, 229)))); this._iNext = t + 14; } }
@@ -3461,19 +3476,19 @@ window.addEventListener("error", function(e){
           return m; });
         if (this._m){ const m = this._m, now = performance.now()/1000;
           const inM = tr > 94.3 && tr < 118.5 ? 1 : 0, env = S(R(94.5, 96.0))*(1 - S(R(115.5, 118.3)))*inM;   // (Doug, Dec 10) begins with the unfolding
-          m.out.gain.setTargetAtTime(1.0*env*k, t, 0.3);
+          ST(m.out.gain, 1.0*env*k, t, 0.3);
           m.voices.forEach(v=>{
             const c = S(R(v.conv - 2, v.conv + 4));
             const wander = Math.pow(2, (Math.sin(now*v.ws*6.28 + v.wp)*0.9 + Math.sin(now*v.ws*2.3 + v.wp*2)*0.5)*(1 - c)/12*3);
-            v.o.frequency.setTargetAtTime(v.base*wander*(1 - c) + v.tg*c, t, 0.12);
+            ST(v.o.frequency, v.base*wander*(1 - c) + v.tg*c, t, 0.12);
             const flutter = 0.55 + 0.45*Math.sin(now*v.fs*6.28 + v.fp);
-            v.g.gain.setTargetAtTime(0.45*flutter*(1 - c) + 0.88*c, t, 0.05);   // (Doug, Dec 10) the chaos softer, under the voice; the chorus as it was
+            ST(v.g.gain, 0.45*flutter*(1 - c) + 0.88*c, t, 0.05);   // (Doug, Dec 10) the chaos softer, under the voice; the chorus as it was
           });
           const pd = S(R(101.5, 108))*env;
-          [0.22, 0.26, 0.10].forEach((a, i)=> m.ped[i].gain.setTargetAtTime(a*pd*k, t, 0.6));
+          [0.22, 0.26, 0.10].forEach((a, i)=> ST(m.ped[i].gain, a*pd*k, t, 0.6));
           if (playing && this._lastTrM != null && this._lastTrM < 111.75 && tr >= 111.75 && tr - this._lastTrM < 1){
             [[130.81, 0], [196.0, 1.6], [261.63, 3.2]].forEach(([fr, at], j)=>{
-              const t0 = t + at, dur = j === 2 ? 4.5 : 1.7, g = ctx.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.45, t0 + 0.35); g.gain.setTargetAtTime(0, t0 + dur, 0.6);
+              const t0 = t + at, dur = j === 2 ? 4.5 : 1.7, g = ctx.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.45, t0 + 0.35); ST(g.gain, 0, t0 + dur, 0.6);
               const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; g.connect(lp); lp.connect(f.lp); lp.connect(verb);
               [[1, "sawtooth", 0.5], [1.003, "sawtooth", 0.5], [2, "triangle", 0.3]].forEach(([r, ty, a])=>{ const o = ctx.createOscillator(); o.type = ty; o.frequency.value = fr*r; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 3); });
             });
@@ -3492,9 +3507,9 @@ window.addEventListener("error", function(e){
             return { g, at, amp }; });
           return ax; });
         if (this._ax){ const ankh = la > 0 && la < (typeof EPI0 === "undefined" ? 1e9 : EPI0 - ANK0) + 1 ? 1 : 0;
-          this._ax.forEach(x=> x.g.gain.setTargetAtTime(ankh*x.amp*S(R(LAWD + ANK0 + x.at, LAWD + ANK0 + x.at + 6))*aKrest*k, t, 0.4));
+          this._ax.forEach(x=> ST(x.g.gain, ankh*x.amp*S(R(LAWD + ANK0 + x.at, LAWD + ANK0 + x.at + 6))*aKrest*k, t, 0.4));
           // the A drone steps back while the ankh's chord sounds, so the C below carries the bass
-          if (ankh && aKG > 0.01){ bed.gain.setTargetAtTime(0.05*k*(1 - S(R(LAWD + ANK0 + 52, LAWD + ANK0 + 60))), t, 0.6); noiseG.gain.setTargetAtTime(0.03*k, t, 0.6); }
+          if (ankh && aKG > 0.01){ ST(bed.gain, 0.05*k*(1 - S(R(LAWD + ANK0 + 52, LAWD + ANK0 + 60))), t, 0.6); ST(noiseG.gain, 0.03*k, t, 0.6); }
         }
         // (Doug, Dec 11) the closing scenes (MAP only)
         if (typeof EPI0 !== "undefined"){
@@ -3511,7 +3526,7 @@ window.addEventListener("error", function(e){
                                                                  G: [98.0, 123.47, 146.83, 196.0].map((fr, i)=> soft(fr, i, 4)) }));
           if (s11){ const end = 1 - SS(RR(61.5, 63.8, t11));
             const aC = SS(RR(20, 24, t11))*(1 - SS(RR(30, 42, t11)))*end, aG = SS(RR(26.5, 30, t11))*(0.3 + 0.7*SS(RR(30, 54, t11)))*end;
-            s11.C.forEach(g=> g.gain.setTargetAtTime(0.055*aC*k, t, 0.4)); s11.G.forEach(g=> g.gain.setTargetAtTime(0.06*aG*k, t, 0.4)); }
+            s11.C.forEach(g=> ST(g.gain, 0.055*aC*k, t, 0.4)); s11.G.forEach(g=> ST(g.gain, 0.06*aG*k, t, 0.4)); }
           // scene 12, Miryam: The Sea: the third octave's fuller drone (C, G, A and E inside the low A) wavers slowly like the waves;
           // as the drop falls from the star, a falling breath of sound; where it meets the water, a bell with its deep bass
           const s12 = zone("_s12", t12 > -1 && t12 < 62, ()=>{ const o = { tones: [130.81, 196.0, 220.0, 261.63, 329.63].map((fr, i)=> soft(fr, i, 5)) };
@@ -3520,10 +3535,10 @@ window.addEventListener("error", function(e){
             o.ng = ctx.createGain(); o.ng.gain.value = 0; o.ns.connect(o.bp); o.bp.connect(o.ng); o.ng.connect(f.lp); o.ng.connect(verb); o.ns.start(); return o; });
           if (s12){ const env = SS(RR(0.5, 4, t12))*(1 - SS(RR(58, 60.5, t12))), now = ctx.currentTime;
             const wave = 0.55 + 0.45*Math.sin(now*0.8), wave2 = 0.6 + 0.4*Math.sin(now*0.8*1.37 + 1.3);
-            s12.tones.forEach((g, i)=> g.gain.setTargetAtTime(0.05*env*(i % 2 ? wave2 : wave)*k, t, 0.25));
+            s12.tones.forEach((g, i)=> ST(g.gain, 0.05*env*(i % 2 ? wave2 : wave)*k, t, 0.25));
             const fall = t12 > 44 && t12 < 48.05 ? (t12 - 44)/4 : -1;
-            s12.bp.frequency.setTargetAtTime(fall >= 0 ? 2600*Math.pow(0.12, fall) : 2400, t, 0.05);
-            s12.ng.gain.setTargetAtTime(fall >= 0 ? 0.5*(0.3 + 0.7*fall)*k : 0, t, fall >= 0 ? 0.08 : 0.02); }
+            ST(s12.bp.frequency, fall >= 0 ? 2600*Math.pow(0.12, fall) : 2400, t, 0.05);
+            ST(s12.ng.gain, fall >= 0 ? 0.5*(0.3 + 0.7*fall)*k : 0, t, fall >= 0 ? 0.08 : 0.02); }
           // (Doug, Dec 11, approved 11:08 a.m.) scene 13, Tension, Attention, Intention: before choice, a low taut tone, muffled;
           // with attention the muffling lifts and the tone turns clear; with intention a fifth joins it as the bow takes its aim;
           // at the release a rising breath goes up with the arrow (and a bell rings)
@@ -3536,12 +3551,12 @@ window.addEventListener("error", function(e){
             o.ns = ctx.createBufferSource(); o.ns.buffer = nb; o.ns.loop = true; o.bp = ctx.createBiquadFilter(); o.bp.type = "bandpass"; o.bp.Q.value = 5; o.bp.frequency.value = 400;
             o.ng = ctx.createGain(); o.ng.gain.value = 0; o.ns.connect(o.bp); o.bp.connect(o.ng); o.ng.connect(f.lp); o.ng.connect(verb); o.ns.start(); return o; });
           if (s13){ const env = SS(RR(3, 7, t13))*(1 - SS(RR(50, 55, t13))), att = SS(RR(21, 25, t13)), inten = SS(RR(31, 36, t13));
-            s13.out.gain.setTargetAtTime(0.13*env*k, t, 0.4);
-            s13.lp.frequency.setTargetAtTime(300 + 1500*att, t, 0.5);
-            s13.fifth.gain.setTargetAtTime(0.4*inten, t, 0.6);
+            ST(s13.out.gain, 0.13*env*k, t, 0.4);
+            ST(s13.lp.frequency, 300 + 1500*att, t, 0.5);
+            ST(s13.fifth.gain, 0.4*inten, t, 0.6);
             const up = t13 > 46 && t13 < 50 ? (t13 - 46)/3.5 : -1;
-            s13.bp.frequency.setTargetAtTime(up >= 0 ? 400*Math.pow(8, Math.min(1, up)) : 400, t, 0.06);
-            s13.ng.gain.setTargetAtTime(up >= 0 ? 0.32*Math.sin(Math.PI*Math.min(1, up))*k : 0, t, 0.08); }
+            ST(s13.bp.frequency, up >= 0 ? 400*Math.pow(8, Math.min(1, up)) : 400, t, 0.06);
+            ST(s13.ng.gain, up >= 0 ? 0.32*Math.sin(Math.PI*Math.min(1, up))*k : 0, t, 0.08); }
           // scene 14, Advent: the reconciling G, held open and breathing, from the start; as the two forces press, C on the left and
           // D on the right, rubbing; at "an immaculate womb ... Marian" the D rises to E and the chord opens into a warm C major
           // (with the C below); at Luke 1:38 one high, held E, the star; then a slow fade to silence
@@ -3550,12 +3565,12 @@ window.addEventListener("error", function(e){
             return o; });
           if (s14){ const fin = 1 - SS(RR(88, 97, t14)), now = ctx.currentTime, br = 0.75 + 0.25*Math.sin(now*0.9);
             const press = SS(RR(29, 36, t14)), womb = SS(RR(52, 58, t14));
-            s14.G.gain.setTargetAtTime(0.07*SS(RR(1, 6, t14))*br*fin*k, t, 0.4);
-            s14.C.gain.setTargetAtTime(0.06*press*fin*k, t, 0.4);
-            s14.D.gain.setTargetAtTime(0.055*press*fin*k, t, 0.4);
-            s14.D.oscs.forEach(o=> o.frequency.setTargetAtTime((146.83 + (164.81 - 146.83)*womb)*o.r, t, 0.3));
-            s14.C2.gain.setTargetAtTime(0.09*womb*fin*k, t, 0.6);
-            s14.E.gain.setTargetAtTime(0.035*SS(RR(76, 79, t14))*(0.85 + 0.15*Math.sin(now*3.1))*fin*k, t, 0.5); }
+            ST(s14.G.gain, 0.07*SS(RR(1, 6, t14))*br*fin*k, t, 0.4);
+            ST(s14.C.gain, 0.06*press*fin*k, t, 0.4);
+            ST(s14.D.gain, 0.055*press*fin*k, t, 0.4);
+            s14.D.oscs.forEach(o=> ST(o.frequency, (146.83 + (164.81 - 146.83)*womb)*o.r, t, 0.3));
+            ST(s14.C2.gain, 0.09*womb*fin*k, t, 0.6);
+            ST(s14.E.gain, 0.035*SS(RR(76, 79, t14))*(0.85 + 0.15*Math.sin(now*3.1))*fin*k, t, 0.5); }
         }
         // (Doug, Dec 10, 7:56 p.m.) the bow (scene 5; viewing time 138-166): as the string is drawn, a low bowed tone tightens and
         // rises; as the vortex is born between bow and string it swirls, its whirl quickening and narrowing as the cone draws to its
@@ -3572,12 +3587,12 @@ window.addEventListener("error", function(e){
           b.ph = 0; return b; });
         if (this._b){ const b = this._b, lb = tr - 138, inB = lb > 0 && lb < 16 ? 1 : 0;
           const draw = S(R(141, 151)), vq = S(R(143, 151)), gather = S(R(150.2, 151)), cut = tr >= 151 ? 1 - S(R(151, 151.25)) : 1;
-          b.so.forEach(o=> o.frequency.setTargetAtTime(55*(1 + draw), t, 0.15));
-          b.sbp.frequency.setTargetAtTime(260 + 700*draw, t, 0.15);
-          b.sg.gain.setTargetAtTime(inB*0.8*S(R(141, 143))*(0.6 + 0.4*draw)*(1 + 0.6*gather)*cut*k, t, 0.08);
-          b.vbp.frequency.setTargetAtTime(220 + 1500*vq, t, 0.12); b.vbp.Q.setTargetAtTime(1 + 11*vq, t, 0.12);
-          b.vg.gain.setTargetAtTime(inB*3.2*S(R(143, 144.5))*(0.4 + 0.6*vq)*(1 + 0.8*gather)*cut*k, t, 0.08);
-          if (b.vp){ b.ph += (playing ? 1 : 0)*0.016*(0.4 + 2.2*vq)*6.283; b.vp.pan.setTargetAtTime(0.7*Math.sin(b.ph), t, 0.05); }
+          b.so.forEach(o=> ST(o.frequency, 55*(1 + draw), t, 0.15));
+          ST(b.sbp.frequency, 260 + 700*draw, t, 0.15);
+          ST(b.sg.gain, inB*0.8*S(R(141, 143))*(0.6 + 0.4*draw)*(1 + 0.6*gather)*cut*k, t, 0.08);
+          ST(b.vbp.frequency, 220 + 1500*vq, t, 0.12); ST(b.vbp.Q, 1 + 11*vq, t, 0.12);
+          ST(b.vg.gain, inB*3.2*S(R(143, 144.5))*(0.4 + 0.6*vq)*(1 + 0.8*gather)*cut*k, t, 0.08);
+          if (b.vp){ b.ph += (playing ? 1 : 0)*fdt*(0.4 + 2.2*vq)*6.283; ST(b.vp.pan, 0.7*Math.sin(b.ph), t, 0.05); }
           if (playing && this._lastTrB != null && this._lastTrB < 151.3 && tr >= 151.3 && tr - this._lastTrB < 1){ this.bell(261.63, 0.9); this.whoomp(0.5); }
           this._lastTrB = tr;
         }
@@ -3594,11 +3609,11 @@ window.addEventListener("error", function(e){
         if (this._w){ const W = this._w, sc = S(R(188, 191))*(1 - S(R(229, 232)))*(tr > 186 && tr < 233 ? 1 : 0);
           const rw = 0.5 - 0.5*Math.cos(2*Math.PI*(tr - 188)/12.5), yw = 0.5 - 0.5*Math.cos(2*Math.PI*(tr - 192.5)/7.5);
           const ys = S(R(192.5, 195))*(1 - S(R(229, 232)))*(tr > 191 && tr < 233 ? 1 : 0);
-          W.red.g.gain.setTargetAtTime(0.32*sc*(0.3 + 0.7*rw)*k, t, 0.3); W.red.fl.frequency.setTargetAtTime(W.red.fq*(0.8 + 0.6*rw), t, 0.3);
-          W.yel.g.gain.setTargetAtTime(0.16*ys*(0.3 + 0.7*yw)*k, t, 0.3); W.yel.fl.frequency.setTargetAtTime(W.yel.fq*(0.8 + 0.5*yw), t, 0.3);
+          ST(W.red.g.gain, 0.32*sc*(0.3 + 0.7*rw)*k, t, 0.3); ST(W.red.fl.frequency, W.red.fq*(0.8 + 0.6*rw), t, 0.3);
+          ST(W.yel.g.gain, 0.16*ys*(0.3 + 0.7*yw)*k, t, 0.3); ST(W.yel.fl.frequency, W.yel.fq*(0.8 + 0.5*yw), t, 0.3);
         }
         // while the chord sounds, the low drone steps back so the harmony is heard
-        if (aC + aD > 0.01) { bed.gain.setTargetAtTime(0.05*k, t, 0.6); noiseG.gain.setTargetAtTime(0.03*k, t, 0.6); }
+        if (aC + aD > 0.01) { ST(bed.gain, 0.05*k, t, 0.6); ST(noiseG.gain, 0.03*k, t, 0.6); }
       }
     };
   })();
