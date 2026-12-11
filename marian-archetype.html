@@ -3245,7 +3245,7 @@ window.addEventListener("error", function(e){
     function build(){
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-      verb = ctx.createConvolver(); verb.buffer = impulse(4.5); const vg = ctx.createGain(); vg.gain.value = 0.55; verb.connect(vg); vg.connect(master);
+      verb = ctx.createConvolver(); verb.buffer = impulse(3.2); const vg = ctx.createGain(); vg.gain.value = 0.55; verb.connect(vg); vg.connect(master);
       // the bed: a low open fifth, slowly beating, through a breathing filter
       filt = ctx.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = 320; filt.Q.value = 0.8;
       bed = ctx.createGain(); bed.gain.value = 0.16; filt.connect(bed); bed.connect(master); bed.connect(verb);
@@ -3306,38 +3306,51 @@ window.addEventListener("error", function(e){
       // high (center), and the D bends slowly up to E, so the dissonance opens into a full C major chord
       forces(tr, playing){
         if (!live()) return;
+        // (Dec 11) each scene's instruments exist only while that scene plays: built on entering, stopped on leaving. Left
+        // running silently they overloaded phones (crackling, and the narration breaking up)
+        const zone = (name, on, build)=>{
+          if (on && !this[name]){ const list = [], co = ctx.createOscillator, cb = ctx.createBufferSource;
+            ctx.createOscillator = function(){ const o = co.call(ctx); list.push(o); return o; };
+            ctx.createBufferSource = function(){ const o = cb.call(ctx); list.push(o); return o; };
+            try { this[name] = build(); } finally { delete ctx.createOscillator; delete ctx.createBufferSource; }
+            this[name].__src = list; }
+          else if (!on && this[name]){ const tt = ctx.currentTime; this[name].__src.forEach(o=>{ try { o.stop(tt + 2); } catch (e){} }); this[name] = null; }
+          return this[name]; };
         if (!this._f){
           const f = { out: ctx.createGain(), lp: ctx.createBiquadFilter() };
           f.lp.type = "lowpass"; f.lp.frequency.value = 2600; f.out.gain.value = 1; f.lp.connect(f.out); f.out.connect(master); f.out.connect(verb);
+          this._f = f;
+        }
+        const f = this._f, t = ctx.currentTime, k = playing ? 1 : 0.6;
+        const R = (a, b)=> Math.max(0, Math.min(1, (tr - a)/(b - a))), S = x=> x*x*(3 - 2*x);
+        const la = tr - LAWD - ANK0, ANK_END = typeof EPI0 === "undefined" ? 1e9 : EPI0;
+        const fc = zone("_fc", (tr > 50 && tr < 95) || (la > 14 && tr < LAWD + ANK_END + 3), ()=>{ const f = {};
           const voice = (freq, pan, parts)=>{ const g = ctx.createGain(); g.gain.value = 0; const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
             const oscs = parts.map(([r, a, type])=>{ const o = ctx.createOscillator(); o.type = type; o.frequency.value = freq*r; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(); return o; });
             const vib = ctx.createOscillator(); vib.frequency.value = 4.6 + Math.random()*0.8; const vg = ctx.createGain(); vg.gain.value = freq*0.0025; vib.connect(vg); oscs.forEach(o=> vg.connect(o.detune ? o.frequency : o.frequency)); vib.start();
-            if (p){ p.pan.value = pan; g.connect(p); p.connect(f.lp); } else g.connect(f.lp);
+            if (p){ p.pan.value = pan; g.connect(p); p.connect(this._f.lp); } else g.connect(this._f.lp);
             return { g, oscs, freq }; };
           const soft = [[1, 1, "sine"], [2, 0.35, "sine"], [3, 0.15, "sine"], [4, 0.06, "sine"]];
           f.C = voice(261.63, -0.45, soft);
           f.D = voice(293.66, 0.45, [[1, 1, "triangle"], [2, 0.3, "sine"], [3, 0.1, "sine"]]);
           f.G = [[98.0, 0.0], [196.0, 0.0], [392.0, 0.0], [784.0, 0.0]].map(([fr, pn], i)=> voice(fr, (i - 1.5)*0.15, soft));
-          this._f = f;
-        }
-        const f = this._f, t = ctx.currentTime, k = playing ? 1 : 0.6;
-        const R = (a, b)=> Math.max(0, Math.min(1, (tr - a)/(b - a))), S = x=> x*x*(3 - 2*x);
+          return f; });
         const out = 1 - S(R(90.0, 92.5)), inS = tr > 52 && tr < 93 ? 1 : 0;
         const aC = S(R(55.0, 58.5))*out*inS, aD = S(R(63.5, 67.0))*out*inS, gk = [S(R(74.5, 80)), S(R(75.5, 82)), S(R(77, 84)), S(R(79, 86))].map(x=> x*out*inS);
         // (Doug, Dec 10, 7:56 p.m.) the ankh: the three forces' chord returns. As the field draws into the loop and the core
         // lengthens into the staff, the reconciling G gathers at the center; as the crossbar's helices stretch, C sounds to the
         // left and D to the right, the D bending up to E; and as the ankh turns to gold the chord stands full, then rests softly
-        const la = tr - LAWD - ANK0;
         const aKG = la > 0 ? S(R(LAWD + ANK0 + 17, LAWD + ANK0 + 30)) : 0, aKC = la > 0 ? S(R(LAWD + ANK0 + 30, LAWD + ANK0 + 33)) : 0, aKD = la > 0 ? S(R(LAWD + ANK0 + 33, LAWD + ANK0 + 37)) : 0;
         // (Doug, Dec 10, 9:32 p.m.) no resting down now: after the full chord it widens; and the music stops with the ankh scene
         // (in MAP the scenes that follow are silent: the whole chord fades over the scene's last 2.5 seconds)
-        const ANK_END = typeof EPI0 === "undefined" ? 1e9 : EPI0;
         const aKrest = la > 0 ? 1 - S(R(LAWD + ANK_END - 2.5, LAWD + ANK_END)) : 0;
-        f.C.g.gain.setTargetAtTime(0.30*Math.max(aC, aKC*aKrest)*k, t, 0.25);
-        f.D.g.gain.setTargetAtTime(0.24*Math.max(aD, aKD*aKrest)*k, t, 0.25);
+        if (fc){
+        fc.C.g.gain.setTargetAtTime(0.30*Math.max(aC, aKC*aKrest)*k, t, 0.25);
+        fc.D.g.gain.setTargetAtTime(0.24*Math.max(aD, aKD*aKrest)*k, t, 0.25);
         const bend = la > 0 ? S(R(LAWD + ANK0 + 38, LAWD + ANK0 + 46)) : S(R(76, 86)), dF = 293.66 + (329.63 - 293.66)*bend;
-        f.D.oscs.forEach((o, i)=> o.frequency.setTargetAtTime(dF*(i ? 2 : 1), t, 0.2));
-        [0.26, 0.22, 0.18, 0.10].forEach((a, i)=> f.G[i].g.gain.setTargetAtTime(a*Math.max(gk[i], aKG*aKrest*(i === 3 ? S(R(LAWD + ANK0 + 44, LAWD + ANK0 + 51)) : 1))*k, t, 0.3));
+        fc.D.oscs.forEach((o, i)=> o.frequency.setTargetAtTime(dF*(i ? 2 : 1), t, 0.2));
+        [0.26, 0.22, 0.18, 0.10].forEach((a, i)=> fc.G[i].g.gain.setTargetAtTime(a*Math.max(gk[i], aKG*aKrest*(i === 3 ? S(R(LAWD + ANK0 + 44, LAWD + ANK0 + 51)) : 1))*k, t, 0.3));
+        }
         // (Doug, Dec 10) two sung phrases, soft and drone-like (slow swells, the notes held and overlapping), over the drone,
         // which stays fully present beneath them:
         // "Who am I?" on E, G and the lower C: the search for the self, first when the streams turn inward as yellow (scenes 6-8,
@@ -3361,12 +3374,12 @@ window.addEventListener("error", function(e){
         const IAM_H = [[[], [], []], [[261.63], [246.94], [261.63]], [[130.81, 196.0, 261.63], [196.0, 246.94, 392.0], [130.81, 196.0, 261.63]]];
         const grow = (notes, H)=>{ const out = notes.slice(); notes.forEach((n, i)=> H[i].forEach((fr, j)=> out.push([fr, n[1] + 0.05*(j + 1), n[2], n[3] + (j - 1)*0.25, n[4], n[5], 0.55/Math.sqrt(H[i].length)]))); return out; };
         // the red drone grows fuller with each octave: an A minor colour inside the open fifth on A (C, then C, E, G and A above)
-        if (!f.dh){ f.dh = [[130.81, 1], [261.63, 1], [196.0, 2], [220.0, 2], [329.63, 2]].map(([fr, lvl])=>{ const g = ctx.createGain(); g.gain.value = 0; const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900;
+        const dh = zone("_dh", tr > 237 && tr < 377, ()=> [[130.81, 1], [261.63, 1], [196.0, 2], [220.0, 2], [329.63, 2]].map(([fr, lvl])=>{ const g = ctx.createGain(); g.gain.value = 0; const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900;
             [[1, 1, "triangle"], [1, 0.5, "sine"]].forEach(([r, a, ty], i)=>{ const o = ctx.createOscillator(); o.type = ty; o.frequency.value = fr*r; o.detune.value = i ? 6 : -4; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(); });
-            g.connect(lp); lp.connect(f.lp); lp.connect(verb); return { g, lvl }; }); }
+            g.connect(lp); lp.connect(f.lp); lp.connect(verb); return { g, lvl }; }));
         { const oc = tr >= 239.2 && tr < 239.2 + 3*44.8 ? Math.floor((tr - 239.2)/44.8) : -1, ph = oc >= 0 ? (tr - 239.2 - oc*44.8) : 0;
           const swell = oc >= 0 ? S(R(239.2 + oc*44.8, 239.2 + oc*44.8 + 4))*(1 - S(R(239.2 + (oc + 1)*44.8 - 3, 239.2 + (oc + 1)*44.8))) : 0;
-          f.dh.forEach(d=> d.g.gain.setTargetAtTime((oc >= d.lvl ? 0.07 : 0)*swell*k*(this._g || 0), t, 0.8)); }
+          if (dh) dh.forEach(d=> d.g.gain.setTargetAtTime((oc >= d.lvl ? 0.07 : 0)*swell*k*(this._g || 0), t, 0.8)); }
         if (playing && tr > 193.4 && tr < 209.5){ if (!this._wNext || t >= this._wNext){ sing(WHO, 0.45*(1 - S(R(206, 209.5)))); this._wNext = t + 10; } }
         else this._wNext = 0;
         if (playing && tr > 212.5 && tr < 229){ if (!this._iNext || t >= this._iNext){ sing(IAM, 0.42*(1 - S(R(226, 229)))); this._iNext = t + 14; } }
@@ -3383,7 +3396,7 @@ window.addEventListener("error", function(e){
         // (Doug, Dec 10) Mereology (scene 4): a crowd of voices, each wandering and fluttering on its own pitch, all vying to
         // be heard; then a low C rises beneath them, the voices are drawn one by one onto the tones of C (its overtones), the
         // flutter stills, and at "the new arising" a slow call rises on C, G, C: many parts finding the one pattern of the whole
-        if (!this._m){
+        zone("_m", tr > 93 && tr < 120, ()=>{
           const m = { out: ctx.createGain(), voices: [] }; m.out.gain.value = 0; m.out.connect(f.lp);
           const targets = [130.81, 196.0, 261.63, 329.63, 392.0, 523.25, 659.26, 783.99];
           for (let i = 0; i < 22; i++){
@@ -3397,9 +3410,8 @@ window.addEventListener("error", function(e){
             m.voices.push({ o, g, base, tg, ws: 0.07 + Math.random()*0.25, wp: Math.random()*6.3, fs: 2.5 + Math.random()*6, fp: Math.random()*6.3, conv: 104 + Math.random()*7 });
           }
           m.ped = [65.41, 130.81, 261.63].map((fr, i)=>{ const o = ctx.createOscillator(); o.type = i ? "triangle" : "sine"; o.frequency.value = fr; const g = ctx.createGain(); g.gain.value = 0; o.connect(g); g.connect(f.lp); g.connect(verb); o.start(); return g; });
-          this._m = m;
-        }
-        { const m = this._m, now = performance.now()/1000;
+          return m; });
+        if (this._m){ const m = this._m, now = performance.now()/1000;
           const inM = tr > 94.3 && tr < 118.5 ? 1 : 0, env = S(R(94.5, 96.0))*(1 - S(R(115.5, 118.3)))*inM;   // (Doug, Dec 10) begins with the unfolding
           m.out.gain.setTargetAtTime(1.0*env*k, t, 0.3);
           m.voices.forEach(v=>{
@@ -3422,16 +3434,16 @@ window.addEventListener("error", function(e){
         }
         // (Doug, Dec 10, 9:32 p.m.) after the full major chord, the chord slowly expands through every octave: the C major
         // tones enter one by one, spreading outward from the middle, down to a deep bass on C (like the drone) and up to the high C
-        if (!this._ax){
+        zone("_ax", la > 48 && tr < LAWD + ANK_END + 3, ()=>{
           const tones = [[130.81, 52], [523.25, 53.5], [164.81, 55], [659.26, 56.5], [65.41, 58], [783.99, 59.5], [98.0, 61], [1046.5, 62.5], [32.70, 64]];
-          this._ax = tones.map(([fr, at], i)=>{ const g = ctx.createGain(); g.gain.value = 0; const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+          const ax = tones.map(([fr, at], i)=>{ const g = ctx.createGain(); g.gain.value = 0; const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
             const parts = fr < 70 ? [[1, 1, "sine"], [2, 0.5, "triangle"], [3, 0.12, "sine"]] : [[1, 1, "sine"], [2, 0.25, "sine"], [3, 0.08, "sine"]];
             parts.forEach(([r, a, ty], j)=>{ const o = ctx.createOscillator(); o.type = ty; o.frequency.value = fr*r; o.detune.value = j ? 4 : (i % 2 ? -3 : 3); const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(); });
             if (p){ p.pan.value = (i % 2 ? 1 : -1)*Math.min(0.7, 0.1 + i*0.07); g.connect(p); p.connect(f.lp); } else g.connect(f.lp); g.connect(verb);
             const amp = fr < 40 ? 0.42 : fr < 70 ? 0.30 : fr > 900 ? 0.05 : fr > 600 ? 0.08 : 0.15;
             return { g, at, amp }; });
-        }
-        { const ankh = la > 0 && la < (typeof EPI0 === "undefined" ? 1e9 : EPI0 - ANK0) + 1 ? 1 : 0;
+          return ax; });
+        if (this._ax){ const ankh = la > 0 && la < (typeof EPI0 === "undefined" ? 1e9 : EPI0 - ANK0) + 1 ? 1 : 0;
           this._ax.forEach(x=> x.g.gain.setTargetAtTime(ankh*x.amp*S(R(LAWD + ANK0 + x.at, LAWD + ANK0 + x.at + 6))*aKrest*k, t, 0.4));
           // the A drone steps back while the ankh's chord sounds, so the C below carries the bass
           if (ankh && aKG > 0.01){ bed.gain.setTargetAtTime(0.05*k*(1 - S(R(LAWD + ANK0 + 52, LAWD + ANK0 + 60))), t, 0.6); noiseG.gain.setTargetAtTime(0.03*k, t, 0.6); }
@@ -3439,7 +3451,7 @@ window.addEventListener("error", function(e){
         // (Doug, Dec 10, 7:56 p.m.) the bow (scene 5; viewing time 138-166): as the string is drawn, a low bowed tone tightens and
         // rises; as the vortex is born between bow and string it swirls, its whirl quickening and narrowing as the cone draws to its
         // point; the sound gathers in on itself, falls silent for an instant, and the singularity rings (a bell, with its boom)
-        if (!this._b){
+        zone("_b", tr > 136 && tr < 168, ()=>{
           const b = { out: ctx.createGain() }; b.out.gain.value = 1; b.out.connect(f.lp);
           b.sg = ctx.createGain(); b.sg.gain.value = 0; b.sbp = ctx.createBiquadFilter(); b.sbp.type = "bandpass"; b.sbp.Q.value = 3; b.sbp.frequency.value = 300;
           b.so = [0, 7].map(c=>{ const o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.value = 55; o.detune.value = c; o.connect(b.sbp); o.start(); return o; });
@@ -3448,9 +3460,8 @@ window.addEventListener("error", function(e){
           b.ns = ctx.createBufferSource(); b.ns.buffer = nb; b.ns.loop = true; b.vbp = ctx.createBiquadFilter(); b.vbp.type = "bandpass"; b.vbp.frequency.value = 300; b.vbp.Q.value = 1;
           b.vg = ctx.createGain(); b.vg.gain.value = 0; b.vp = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
           b.ns.connect(b.vbp); b.vbp.connect(b.vg); if (b.vp){ b.vg.connect(b.vp); b.vp.connect(b.out); b.vp.connect(verb); } else b.vg.connect(b.out); b.ns.start();
-          b.ph = 0; this._b = b;
-        }
-        { const b = this._b, lb = tr - 138, inB = lb > 0 && lb < 16 ? 1 : 0;
+          b.ph = 0; return b; });
+        if (this._b){ const b = this._b, lb = tr - 138, inB = lb > 0 && lb < 16 ? 1 : 0;
           const draw = S(R(141, 151)), vq = S(R(143, 151)), gather = S(R(150.2, 151)), cut = tr >= 151 ? 1 - S(R(151, 151.25)) : 1;
           b.so.forEach(o=> o.frequency.setTargetAtTime(55*(1 + draw), t, 0.15));
           b.sbp.frequency.setTargetAtTime(260 + 700*draw, t, 0.15);
@@ -3463,16 +3474,15 @@ window.addEventListener("error", function(e){
         }
         // (Doug, Dec 10, 7:56 p.m.) scenes 7 and 8: the red and yellow streams as waves of sound, each slowly swelling and
         // ebbing but never gone; the red, outward, slower and deeper; the yellow, inward, quicker and brighter
-        if (!this._w){
+        zone("_w", tr > 185 && tr < 235, ()=>{
           const mk = (type, fq, q, tone)=>{ const n = ctx.sampleRate*5, nb = ctx.createBuffer(1, n, ctx.sampleRate), d = nb.getChannelData(0); let last = 0;
             for (let i=0;i<n;i++){ last = (last + 0.04*(Math.random()*2 - 1))/1.04; d[i] = last*3; }
             const src = ctx.createBufferSource(); src.buffer = nb; src.loop = true; const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = fq; fl.Q.value = q;
             const g = ctx.createGain(); g.gain.value = 0; src.connect(fl); fl.connect(g); g.connect(f.lp); g.connect(verb); src.start();
             const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = tone; const og = ctx.createGain(); og.gain.value = 0.25; o.connect(og); og.connect(g); o.start();
             return { g, fl, fq }; };
-          this._w = { red: mk("lowpass", 380, 0.7, 110), yel: mk("bandpass", 1100, 1.1, 329.63) };
-        }
-        { const W = this._w, sc = S(R(188, 191))*(1 - S(R(229, 232)))*(tr > 186 && tr < 233 ? 1 : 0);
+          return { red: mk("lowpass", 380, 0.7, 110), yel: mk("bandpass", 1100, 1.1, 329.63) }; });
+        if (this._w){ const W = this._w, sc = S(R(188, 191))*(1 - S(R(229, 232)))*(tr > 186 && tr < 233 ? 1 : 0);
           const rw = 0.5 - 0.5*Math.cos(2*Math.PI*(tr - 188)/12.5), yw = 0.5 - 0.5*Math.cos(2*Math.PI*(tr - 192.5)/7.5);
           const ys = S(R(192.5, 195))*(1 - S(R(229, 232)))*(tr > 191 && tr < 233 ? 1 : 0);
           W.red.g.gain.setTargetAtTime(0.32*sc*(0.3 + 0.7*rw)*k, t, 0.3); W.red.fl.frequency.setTargetAtTime(W.red.fq*(0.8 + 0.6*rw), t, 0.3);
@@ -3492,6 +3502,8 @@ window.addEventListener("error", function(e){
     function load(key){ if (cur === key) return; cur = key; want = false; try { el.pause(); } catch(e){} el.src = FILES[key]; try { el.load(); } catch(e){} }
     el.addEventListener("loadedmetadata", ()=>{ if (pendingSeek != null){ try { el.currentTime = pendingSeek; } catch(e){} pendingSeek = null; } if (want){ const p = el.play(); if (p) p.catch(()=>{}); } });
     const ready = ()=> el.readyState >= 1;
+    let stallAt = null;
+    const t0Stall = st=>{ const now = performance.now(); if (!st){ stallAt = null; return false; } if (stallAt == null) stallAt = now; return now - stallAt < 6000; };
     function seek(t){ if (ready()){ try { el.currentTime = t; } catch(e){} } else pendingSeek = t; }
     function play(){ want = true; el.muted = false; if (!ready()) return; if (el.paused){ const p = el.play(); if (p) p.catch(()=>{}); announce(); } }
     function stop(){ want = false; if (!el.paused) el.pause(); }
@@ -3511,6 +3523,9 @@ window.addEventListener("error", function(e){
       lead(TRnow, proOnNow, pausedNow){
         if (!on || !unlocked || proOnNow || cur !== "main") { lastTR = TRnow; return null; }
         if (lastTR >= 0 && Math.abs(TRnow - lastTR) > 1e-6){ seek(aOf(TRnow)); lastTR = TRnow; return null; }
+        // (Dec 11) while the narration is still loading or catching up (slow connection), the picture waits for it, up to
+        // 6 seconds, instead of running ahead and forcing the voice to skip again and again
+        if (!pausedNow && want && t0Stall(el.seeking || el.readyState < 3)) return TRnow;
         if (!pausedNow && !el.paused && !el.seeking && el.readyState >= 2){ const t = trOf(el.currentTime); if (t > TRnow - 0.5 && t < TRnow + 2) return t; }
         return null;
       },
