@@ -3274,15 +3274,31 @@ window.addEventListener("error", function(e){
       setTension(x, playing){ if (!live()) return; tension += (x - tension)*0.02; this._g = (this._g == null ? 0 : this._g) + ((this._gT == null ? 0 : this._gT) - (this._g || 0))*0.02; const t = ctx.currentTime, k = (playing ? 1 : 0.55)*this._g;
         filt.frequency.setTargetAtTime(220 + 900*tension, t, 0.5); bed.gain.setTargetAtTime((0.11 + 0.12*tension)*k, t, 0.6);
         noiseG.gain.setTargetAtTime((0.05 + 0.14*tension)*k, t, 0.6); lfo.frequency.setTargetAtTime(0.05 + 0.25*tension, t, 1); },
-      bell(f, amt){ if (!live()) return; const t = ctx.currentTime; f = f || 392; amt = amt == null ? 1 : amt;   // a soft struck bell: inharmonic partials, long decay
+      bell(f, amt, boom){ if (!live()) return; const t = ctx.currentTime; f = f || 392; amt = amt == null ? 1 : amt;   // a soft struck bell: inharmonic partials, long decay
+        if (boom !== false) this.boom(f, amt);
         [[1, 0.5], [2.76, 0.22], [5.4, 0.1], [8.93, 0.05], [0.5, 0.18]].forEach(([r, a])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f*r;
           const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a*0.22*amt, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 6/(0.6 + r*0.4));
           o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 9); }); },
+      // (Doug, Dec 10, 7:56 p.m.) with each Tibetan bell: a strong, very low boom on the bell's own note (brought down into
+      // the lowest octave, 40-80 Hz), and over it a low kettle drum struck once
+      boom(f, amt){ if (!live()) return; const t = ctx.currentTime; amt = amt == null ? 1 : amt; let b = f; while (b > 80) b /= 2;
+        const o = ctx.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(b*1.04, t); o.frequency.exponentialRampToValueAtTime(b, t + 0.25);
+        const o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = b*2;
+        const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.75*amt, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 5.5);
+        const g2 = ctx.createGain(); g2.gain.value = 0.18; o2.connect(g2); g2.connect(g); o.connect(g); g.connect(master); o.start(t); o2.start(t); o.stop(t + 6); o2.stop(t + 6);
+        let d = b; if (d < 70) d *= 2;   // the drum, a little above the boom: a tuned membrane, its partials, and the felt of the mallet
+        [[1, 0.55, 2.4], [1.5, 0.22, 1.4], [1.98, 0.12, 1.0], [2.44, 0.06, 0.7]].forEach(([r, a, dec])=>{ const od = ctx.createOscillator(); od.type = "sine";
+          od.frequency.setValueAtTime(d*r*1.08, t); od.frequency.exponentialRampToValueAtTime(d*r, t + 0.12);
+          const gd = ctx.createGain(); gd.gain.setValueAtTime(0, t); gd.gain.linearRampToValueAtTime(a*amt, t + 0.006); gd.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+          od.connect(gd); gd.connect(master); gd.connect(verb); od.start(t); od.stop(t + dec + 0.1); });
+        const n = Math.floor(ctx.sampleRate*0.12), nb = ctx.createBuffer(1, n, ctx.sampleRate), nd = nb.getChannelData(0); for (let i=0;i<n;i++) nd[i] = (Math.random()*2 - 1)*Math.pow(1 - i/n, 4);
+        const ns = ctx.createBufferSource(); ns.buffer = nb; const nl = ctx.createBiquadFilter(); nl.type = "lowpass"; nl.frequency.value = 500; const ng = ctx.createGain(); ng.gain.value = 0.5*amt;
+        ns.connect(nl); nl.connect(ng); ng.connect(master); ng.connect(verb); ns.start(t); },
       whoomp(amt){ if (!live()) return; const t = ctx.currentTime; amt = amt == null ? 1 : amt;   // the singularity opening: a deep falling breath
         const o = ctx.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(36, t + 2.2);
         const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5*amt, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 3);
         o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 3.2); },
-      chime(amt){ this.bell(1174.7, 0.35*(amt == null ? 1 : amt)); },
+      chime(amt){ this.bell(1174.7, 0.35*(amt == null ? 1 : amt), false); },
       hold(p){ if (!ctx) return; try { if (p) ctx.suspend(); else if (on) ctx.resume(); } catch(e){} },
       duck(x){ if (!live()) return; master.gain.setTargetAtTime(0.4*(1 - 0.6*x), ctx.currentTime, 0.4); },
       // (Doug, Dec 10) scene 3: the three forces as harmony: the affirming force a soft C (left), the denying
@@ -3308,11 +3324,17 @@ window.addEventListener("error", function(e){
         const R = (a, b)=> Math.max(0, Math.min(1, (tr - a)/(b - a))), S = x=> x*x*(3 - 2*x);
         const out = 1 - S(R(90.0, 92.5)), inS = tr > 52 && tr < 93 ? 1 : 0;
         const aC = S(R(55.0, 58.5))*out*inS, aD = S(R(63.5, 67.0))*out*inS, gk = [S(R(74.5, 80)), S(R(75.5, 82)), S(R(77, 84)), S(R(79, 86))].map(x=> x*out*inS);
-        f.C.g.gain.setTargetAtTime(0.30*aC*k, t, 0.25);
-        f.D.g.gain.setTargetAtTime(0.24*aD*k, t, 0.25);
-        const bend = S(R(76, 86)), dF = 293.66 + (329.63 - 293.66)*bend;
+        // (Doug, Dec 10, 7:56 p.m.) the ankh: the three forces' chord returns. As the field draws into the loop and the core
+        // lengthens into the staff, the reconciling G gathers at the center; as the crossbar's helices stretch, C sounds to the
+        // left and D to the right, the D bending up to E; and as the ankh turns to gold the chord stands full, then rests softly
+        const la = tr - LAWD - ANK0;
+        const aKG = la > 0 ? S(R(LAWD + ANK0 + 17, LAWD + ANK0 + 30)) : 0, aKC = la > 0 ? S(R(LAWD + ANK0 + 30, LAWD + ANK0 + 33)) : 0, aKD = la > 0 ? S(R(LAWD + ANK0 + 33, LAWD + ANK0 + 37)) : 0;
+        const aKrest = la > 0 ? 1 - 0.5*S(R(LAWD + ANK0 + 56, LAWD + ANK0 + 66)) : 0;
+        f.C.g.gain.setTargetAtTime(0.30*Math.max(aC, aKC*aKrest)*k, t, 0.25);
+        f.D.g.gain.setTargetAtTime(0.24*Math.max(aD, aKD*aKrest)*k, t, 0.25);
+        const bend = la > 0 ? S(R(LAWD + ANK0 + 38, LAWD + ANK0 + 46)) : S(R(76, 86)), dF = 293.66 + (329.63 - 293.66)*bend;
         f.D.oscs.forEach((o, i)=> o.frequency.setTargetAtTime(dF*(i ? 2 : 1), t, 0.2));
-        [0.26, 0.22, 0.18, 0.10].forEach((a, i)=> f.G[i].g.gain.setTargetAtTime(a*gk[i]*k, t, 0.3));
+        [0.26, 0.22, 0.18, 0.10].forEach((a, i)=> f.G[i].g.gain.setTargetAtTime(a*Math.max(gk[i], aKG*aKrest*(i === 3 ? S(R(LAWD + ANK0 + 44, LAWD + ANK0 + 51)) : 1))*k, t, 0.3));
         // (Doug, Dec 10) two sung phrases, soft and drone-like (slow swells, the notes held and overlapping), over the drone,
         // which stays fully present beneath them:
         // "Who am I?" on E, G and the lower C: the search for the self, first when the streams turn inward as yellow (scenes 6-8,
@@ -3348,8 +3370,11 @@ window.addEventListener("error", function(e){
         else this._iNext = 0;
         if (playing && this._lastTr != null && tr - this._lastTr < 1){
           [245.2, 290.0, 334.8].forEach((b, k)=>{ if (this._lastTr < b && tr >= b) sing(grow(WHO, WHO_H[k]), 0.45); });
-          if (this._lastTr < 219.35 && tr >= 219.35) { this.bell(196.0, 0.9); this.bell(392.0, 0.3); }   // (Doug, Dec 10, 7:34 p.m.) scenes 6-8: a Tibetan bell as "Self-awareness coalesces toward a single bright point" ends
+          if (this._lastTr < 219.35 && tr >= 219.35) { this.bell(196.0, 0.9); this.bell(392.0, 0.3, false); }   // (Doug, Dec 10, 7:34 p.m.) scenes 6-8: a Tibetan bell as "Self-awareness coalesces toward a single bright point" ends
           [253.2, 298.0, 342.8].forEach((b, k)=>{ if (this._lastTr < b && tr >= b) sing(grow(IAM, IAM_H[k]), 0.42); });
+          // (Doug, Dec 10, 7:56 p.m.) as the poloidal core rises: "I am that"; the yellow asks again, "Who am I?"; and the answer comes, "I am that"
+          [258.2, 303.0, 347.8].forEach((b, k)=>{ if (this._lastTr < b && tr >= b) sing(grow(WHO, WHO_H[k]), 0.4); });
+          [263.4, 308.2, 353.0].forEach((b, k)=>{ if (this._lastTr < b && tr >= b) sing(grow(IAM, IAM_H[k]), 0.44); });
         }
         this._lastTr = tr;
         // (Doug, Dec 10) Mereology (scene 4): a crowd of voices, each wandering and fluttering on its own pitch, all vying to
@@ -3391,6 +3416,48 @@ window.addEventListener("error", function(e){
             });
           }
           this._lastTrM = tr;
+        }
+        // (Doug, Dec 10, 7:56 p.m.) the bow (scene 5; viewing time 138-166): as the string is drawn, a low bowed tone tightens and
+        // rises; as the vortex is born between bow and string it swirls, its whirl quickening and narrowing as the cone draws to its
+        // point; the sound gathers in on itself, falls silent for an instant, and the singularity rings (a bell, with its boom)
+        if (!this._b){
+          const b = { out: ctx.createGain() }; b.out.gain.value = 1; b.out.connect(f.lp);
+          b.sg = ctx.createGain(); b.sg.gain.value = 0; b.sbp = ctx.createBiquadFilter(); b.sbp.type = "bandpass"; b.sbp.Q.value = 3; b.sbp.frequency.value = 300;
+          b.so = [0, 7].map(c=>{ const o = ctx.createOscillator(); o.type = "sawtooth"; o.frequency.value = 55; o.detune.value = c; o.connect(b.sbp); o.start(); return o; });
+          b.sbp.connect(b.sg); b.sg.connect(b.out); b.sg.connect(verb);
+          const n = ctx.sampleRate*4, nb = ctx.createBuffer(1, n, ctx.sampleRate), d = nb.getChannelData(0); for (let i=0;i<n;i++) d[i] = Math.random()*2 - 1;
+          b.ns = ctx.createBufferSource(); b.ns.buffer = nb; b.ns.loop = true; b.vbp = ctx.createBiquadFilter(); b.vbp.type = "bandpass"; b.vbp.frequency.value = 300; b.vbp.Q.value = 1;
+          b.vg = ctx.createGain(); b.vg.gain.value = 0; b.vp = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+          b.ns.connect(b.vbp); b.vbp.connect(b.vg); if (b.vp){ b.vg.connect(b.vp); b.vp.connect(b.out); b.vp.connect(verb); } else b.vg.connect(b.out); b.ns.start();
+          b.ph = 0; this._b = b;
+        }
+        { const b = this._b, lb = tr - 138, inB = lb > 0 && lb < 16 ? 1 : 0;
+          const draw = S(R(141, 151)), vq = S(R(143, 151)), gather = S(R(150.2, 151)), cut = tr >= 151 ? 1 - S(R(151, 151.25)) : 1;
+          b.so.forEach(o=> o.frequency.setTargetAtTime(55*(1 + draw), t, 0.15));
+          b.sbp.frequency.setTargetAtTime(260 + 700*draw, t, 0.15);
+          b.sg.gain.setTargetAtTime(inB*0.8*S(R(141, 143))*(0.6 + 0.4*draw)*(1 + 0.6*gather)*cut*k, t, 0.08);
+          b.vbp.frequency.setTargetAtTime(220 + 1500*vq, t, 0.12); b.vbp.Q.setTargetAtTime(1 + 11*vq, t, 0.12);
+          b.vg.gain.setTargetAtTime(inB*3.2*S(R(143, 144.5))*(0.4 + 0.6*vq)*(1 + 0.8*gather)*cut*k, t, 0.08);
+          if (b.vp){ b.ph += (playing ? 1 : 0)*0.016*(0.4 + 2.2*vq)*6.283; b.vp.pan.setTargetAtTime(0.7*Math.sin(b.ph), t, 0.05); }
+          if (playing && this._lastTrB != null && this._lastTrB < 151.3 && tr >= 151.3 && tr - this._lastTrB < 1){ this.bell(261.63, 0.9); this.whoomp(0.5); }
+          this._lastTrB = tr;
+        }
+        // (Doug, Dec 10, 7:56 p.m.) scenes 7 and 8: the red and yellow streams as waves of sound, each slowly swelling and
+        // ebbing but never gone; the red, outward, slower and deeper; the yellow, inward, quicker and brighter
+        if (!this._w){
+          const mk = (type, fq, q, tone)=>{ const n = ctx.sampleRate*5, nb = ctx.createBuffer(1, n, ctx.sampleRate), d = nb.getChannelData(0); let last = 0;
+            for (let i=0;i<n;i++){ last = (last + 0.04*(Math.random()*2 - 1))/1.04; d[i] = last*3; }
+            const src = ctx.createBufferSource(); src.buffer = nb; src.loop = true; const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = fq; fl.Q.value = q;
+            const g = ctx.createGain(); g.gain.value = 0; src.connect(fl); fl.connect(g); g.connect(f.lp); g.connect(verb); src.start();
+            const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = tone; const og = ctx.createGain(); og.gain.value = 0.25; o.connect(og); og.connect(g); o.start();
+            return { g, fl, fq }; };
+          this._w = { red: mk("lowpass", 380, 0.7, 110), yel: mk("bandpass", 1100, 1.1, 329.63) };
+        }
+        { const W = this._w, sc = S(R(188, 191))*(1 - S(R(229, 232)))*(tr > 186 && tr < 233 ? 1 : 0);
+          const rw = 0.5 - 0.5*Math.cos(2*Math.PI*(tr - 188)/12.5), yw = 0.5 - 0.5*Math.cos(2*Math.PI*(tr - 192.5)/7.5);
+          const ys = S(R(192.5, 195))*(1 - S(R(229, 232)))*(tr > 191 && tr < 233 ? 1 : 0);
+          W.red.g.gain.setTargetAtTime(0.32*sc*(0.3 + 0.7*rw)*k, t, 0.3); W.red.fl.frequency.setTargetAtTime(W.red.fq*(0.8 + 0.6*rw), t, 0.3);
+          W.yel.g.gain.setTargetAtTime(0.16*ys*(0.3 + 0.7*yw)*k, t, 0.3); W.yel.fl.frequency.setTargetAtTime(W.yel.fq*(0.8 + 0.5*yw), t, 0.3);
         }
         // while the chord sounds, the low drone steps back so the harmony is heard
         if (aC + aD > 0.01) { bed.gain.setTargetAtTime(0.05*k, t, 0.6); noiseG.gain.setTargetAtTime(0.03*k, t, 0.6); }
@@ -3454,7 +3521,7 @@ window.addEventListener("error", function(e){
     const jump = sndLastT < 0 || T < sndLastT || T - sndLastT > 1;
     const crossed = x=> !jump && sndLastT < x && T >= x;
     if (playing){
-      if (crossed(148.6)) { SND.bell(523.25, 1.0); SND.bell(1046.5, 0.35); }   // (Doug, Dec 10, 7:25 p.m.) scene 7: the bell of epiphany, as the edge flashes and finity is discovered (EF_AT, aT = T - 126)
+      if (crossed(148.6)) { SND.bell(523.25, 1.0); SND.bell(1046.5, 0.35, false); }   // (Doug, Dec 10, 7:25 p.m.) scene 7: the bell of epiphany, as the edge flashes and finity is discovered (EF_AT, aT = T - 126)
       if (crossed(71.54)) SND.bell(261.6, 0.9);                                   // (Doug, Dec 10, 7:13 p.m.) scene 4: the bell rings just after he says "the new arising"
       if (crossed(88.3)) SND.bell(330, 0.6);                                      // the pattern's new arising, at the cone's point
       if (crossed(126.05)) { SND.whoomp(0.8); SND.bell(261.6, 0.8); }             // infinity becomes aware
