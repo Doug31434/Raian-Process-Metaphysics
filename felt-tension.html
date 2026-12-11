@@ -2814,7 +2814,7 @@ window.addEventListener("error", function(e){
       merParts.forEach((m,i)=>{ const k = ramp(lt, 11.5 + i*0.25, 14.5 + i*0.25); m.position.copy(merWhole.position).lerp(m.userData.home, k); fade(m, k); });
       merG.rotation.y = Math.sin(now*0.12)*0.35;
     }
-    if (s === 2){ layoutSets(now); const lp = Math.max(0, lt - 8.6)*18/17.4; SETS.forEach((S, k)=> updateExample(S, k, lp)); }   // (Doug, Dec 9, 10:10 a.m.) the drawings wait until the opening paragraph has been read   // (Dec 4) one slow cycle beneath the mereology words
+    if (s === 2){ layoutSets(now); const lp = lt < 2.5 ? 0 : lt < 8.6 ? 0.4*(lt - 2.5)/6.1 : 0.4 + (lt - 8.6)*17.6/17.4;   /* (Doug, Dec 10, 7:04 p.m.) the drawings begin to unfold about three seconds after the paragraph appears, slowly while it is read */ SETS.forEach((S, k)=> updateExample(S, k, lp)); }   // (Doug, Dec 9, 10:10 a.m.) the drawings wait until the opening paragraph has been read   // (Dec 4) one slow cycle beneath the mereology words
     if (s === 3){ layoutSets(now); SETS.forEach((S, k)=> updateExample(S, k, lt)); }
     if (s === 4){ updateBow(lt, paused ? 0 : 0.016); bowG.rotation.y = Math.sin(now*0.12)*0.25; }
     setBeat(sceneAt(T) >= 6 && !inAnkh ? T - 190 : -1);   // in scene 8 the field flows steadily, all lit      // (Dec 3, 4:22 p.m.) set before the streams are colored, so scene 7's first frame is already dark
@@ -3003,14 +3003,14 @@ window.addEventListener("error", function(e){
           this._m = m;
         }
         { const m = this._m, now = performance.now()/1000;
-          const inM = tr > 92 && tr < 118.5 ? 1 : 0, env = S(R(92.2, 95.5))*(1 - S(R(115.5, 118.3)))*inM;
+          const inM = tr > 94.3 && tr < 118.5 ? 1 : 0, env = S(R(94.5, 96.0))*(1 - S(R(115.5, 118.3)))*inM;   // (Doug, Dec 10) begins with the unfolding
           m.out.gain.setTargetAtTime(1.0*env*k, t, 0.3);
           m.voices.forEach(v=>{
             const c = S(R(v.conv - 2, v.conv + 4));
             const wander = Math.pow(2, (Math.sin(now*v.ws*6.28 + v.wp)*0.9 + Math.sin(now*v.ws*2.3 + v.wp*2)*0.5)*(1 - c)/12*3);
             v.o.frequency.setTargetAtTime(v.base*wander*(1 - c) + v.tg*c, t, 0.12);
             const flutter = 0.55 + 0.45*Math.sin(now*v.fs*6.28 + v.fp);
-            v.g.gain.setTargetAtTime(1.1*(flutter*(1 - c) + c*0.8), t, 0.05);
+            v.g.gain.setTargetAtTime(0.45*flutter*(1 - c) + 0.88*c, t, 0.05);   // (Doug, Dec 10) the chaos softer, under the voice; the chorus as it was
           });
           const pd = S(R(101.5, 108))*env;
           [0.22, 0.26, 0.10].forEach((a, i)=> m.ped[i].gain.setTargetAtTime(a*pd*k, t, 0.6));
