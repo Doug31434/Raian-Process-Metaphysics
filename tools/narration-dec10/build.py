@@ -27,7 +27,7 @@ INS_T=508.83
 def build(cuts,name):
     global SUNG
     import wave as _w
-    sw=_w.open('/home/claude/audio10/sung_who.wav'); sung=np.frombuffer(sw.readframes(sw.getnframes()),dtype=np.int16).astype(np.float32)/32768*1.0
+    sw=_w.open('/home/claude/audio10/sung_who2.wav'); sung=np.frombuffer(sw.readframes(sw.getnframes()),dtype=np.int16).astype(np.float32)/32768*1.0
     ins_done=False
     cuts=sorted(cuts); keep=[]; t0=cutpoint(0)-0.4
     for a,b in cuts:
@@ -64,11 +64,11 @@ def e(tmap,t):
         if s0<=t<s1: return e0+min(t-s0,e1-e0)
     return None
 items=json.load(open('located.json'))
-RESTARTS=[(755,777),(796,809)]
+RESTARTS=[(755,777),(796,809),(946,948)]   # (946,948): scene 11, the false start "That which, that which" (Doug, Dec 11)
 N=len(words)
 mapcuts=RESTARTS+[(906,917)]
 spans_M=[(541,552),(675,688),(700,708),(731,748),(809,848),(897,906),(943,N)]
-ftcuts=RESTARTS+spans_M
+ftcuts=RESTARTS[:2]+spans_M   # the scene 11 cut lies inside the MAP-only span
 out={}
 for name,cuts,tags,END in [('map',mapcuts,('','M'),723.6),('ft',ftcuts,('','F'),None)]:
     y,tmap,keep=build(cuts,name)
