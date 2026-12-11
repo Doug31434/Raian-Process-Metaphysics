@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TEST (low A in the drone) · Felt Tension-Bearing-Resolution: The Fundamentum</title>
+<title>TEST (Mereology voices; low A in the drone) · Felt Tension-Bearing-Resolution: The Fundamentum</title>
 <meta name="claude:search" content="An animated 3-D model in ten scenes that moves from the question of what an archetype is, through the Law of Three and a pattern of braided vortices, to a toroidal flow and a golden ankh. A single narrating line guides the viewer, with a quiet ambient soundtrack, with playback controls to pause, skip and move between scenes. Dark, contemplative, metaphysical visualization in red, yellow, blue and gold.">
 <meta name="description" content="An animated 3-D model in ten scenes: the one pattern beneath all things, from tension to the ankh.">
 <meta property="og:type" content="website">
@@ -2847,7 +2847,9 @@ window.addEventListener("error", function(e){
 
   // ---------- controls ----------
   const playBtn = document.getElementById("btn-play");
-  function setPaused(p){ paused = p; playBtn.textContent = p ? "Play" : "Pause"; playBtn.setAttribute("aria-label", p ? "Play" : "Pause"); }
+  function setPaused(p){ paused = p; playBtn.textContent = p ? "Play" : "Pause"; playBtn.setAttribute("aria-label", p ? "Play" : "Pause");
+    if (window.NARR_AUDIO && NARR_AUDIO.hold) NARR_AUDIO.hold(p);   // (Doug, Dec 10) Pause stops everything at once: voice, music, notes
+    if (window.SND_HOLD) SND_HOLD(p); }
   playBtn.addEventListener("click", ()=> setPaused(!paused));
   document.getElementById("btn-next").addEventListener("click", ()=>{ const s = rsceneAt(TR); if (s < RSCENES.length-1) TR = RSCENES[s+1].t0; });
   document.getElementById("btn-rew").addEventListener("click", ()=> skip(-5));
@@ -2906,7 +2908,7 @@ window.addEventListener("error", function(e){
     function start(){ if (!on) return; try { if (!ctx) build(); if (ctx.state === "suspended") ctx.resume(); master.gain.setTargetAtTime(0.4, ctx.currentTime, 1.5); started = true; } catch(e){} }
     function stop(){ if (ctx) master.gain.setTargetAtTime(0, ctx.currentTime, 0.3); }
     // (Dec 10) an iPhone allows sound only from a completed tap (not the first touch): try on every tap until it runs
-    const kick = ()=>{ if (on && (!started || (ctx && ctx.state !== "running"))) { started = false; start(); } };
+    const kick = ()=>{ if (on && !paused && (!started || (ctx && ctx.state !== "running"))) { started = false; start(); } };
     ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(ev=> window.addEventListener(ev, kick, { passive:true, capture:true }));
     btn.addEventListener("click", e=>{ e.stopPropagation(); on = !on; try { localStorage.setItem("ftSound", on ? "on" : "off"); } catch(err){} show(); if (on){ started = false; start(); } else stop(); if (window.NARR_AUDIO) NARR_AUDIO.setOn(on); });
     window.addEventListener("keydown", e=>{ if ((e.key === "s" || e.key === "S") && !e.metaKey && !e.ctrlKey) btn.click(); });
@@ -2927,6 +2929,7 @@ window.addEventListener("error", function(e){
         const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5*amt, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 3);
         o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 3.2); },
       chime(amt){ this.bell(1174.7, 0.35*(amt == null ? 1 : amt)); },
+      hold(p){ if (!ctx) return; try { if (p) ctx.suspend(); else if (on) ctx.resume(); } catch(e){} },
       duck(x){ if (!live()) return; master.gain.setTargetAtTime(0.4*(1 - 0.6*x), ctx.currentTime, 0.4); },
       // (Doug, Dec 10) scene 3: the three forces as harmony: the affirming force a soft C (left), the denying
       // force a D a step above it (right), rubbing against it; as the reconciling force rises, a G in every octave from low to
@@ -2960,7 +2963,7 @@ window.addEventListener("error", function(e){
         // (scenes 6-8, slowly repeated until they gather in the heart), then each time the red becomes yellow at the equator in
         // the toroidal flow (scene 9, once in each octave). While it sounds, the drone steps back.
         const phrase = (amt)=>{
-          [[329.63, 0, 1.1, -0.2], [392.0, 1.25, 1.1, 0.0], [523.25, 2.5, 3.0, 0.2]].forEach(([fr, at, dur, pn])=>{
+          [[329.63, 0, 1.1, -0.2], [392.0, 1.25, 1.1, 0.0], [261.63, 2.5, 3.0, 0.2]].forEach(([fr, at, dur, pn])=>{
             const g = ctx.createGain(), t0 = t + at; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt, t0 + 0.12); g.gain.setTargetAtTime(amt*0.75, t0 + 0.18, 0.5); g.gain.setTargetAtTime(0, t0 + dur, 0.4);
             const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p){ p.pan.value = pn; g.connect(p); p.connect(f.lp); } else g.connect(f.lp);
             [[1, 1], [2, 0.3], [3, 0.12], [4, 0.05]].forEach(([r, a])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr*r; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 2.5); });
@@ -2972,6 +2975,46 @@ window.addEventListener("error", function(e){
         if (playing && this._lastTr != null && tr - this._lastTr < 1){ [245.2, 290.0, 334.8].forEach(b=>{ if (this._lastTr < b && tr >= b) phrase(0.6); }); }
         this._lastTr = tr;
         if (this._quiet && t < this._quiet){ bed.gain.setTargetAtTime(0.04*k, t, 0.4); noiseG.gain.setTargetAtTime(0.025*k, t, 0.4); }
+        // (Doug, Dec 10, test) Mereology (scene 4): a crowd of voices, each wandering and fluttering on its own pitch, all vying to
+        // be heard; then a low C rises beneath them, the voices are drawn one by one onto the tones of C (its overtones), the
+        // flutter stills, and at "the new arising" a slow call rises on C, G, C: many parts finding the one pattern of the whole
+        if (!this._m){
+          const m = { out: ctx.createGain(), voices: [] }; m.out.gain.value = 0; m.out.connect(f.lp);
+          const targets = [130.81, 196.0, 261.63, 329.63, 392.0, 523.25, 659.26, 783.99];
+          for (let i = 0; i < 22; i++){
+            const o = ctx.createOscillator(); o.type = "sawtooth"; const base = 110*Math.pow(2, Math.random()*2.6);
+            const f1 = ctx.createBiquadFilter(); f1.type = "bandpass"; f1.frequency.value = 600 + Math.random()*300; f1.Q.value = 6;
+            const f2 = ctx.createBiquadFilter(); f2.type = "bandpass"; f2.frequency.value = 1050 + Math.random()*350; f2.Q.value = 8;
+            const g = ctx.createGain(); g.gain.value = 0; const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+            o.connect(f1); o.connect(f2); f1.connect(g); f2.connect(g); if (p){ p.pan.value = Math.random()*1.8 - 0.9; g.connect(p); p.connect(m.out); } else g.connect(m.out);
+            o.frequency.value = base; o.start();
+            let tg = targets[0]; targets.forEach(x=>{ if (Math.abs(Math.log(x/base)) < Math.abs(Math.log(tg/base))) tg = x; });
+            m.voices.push({ o, g, base, tg, ws: 0.07 + Math.random()*0.25, wp: Math.random()*6.3, fs: 2.5 + Math.random()*6, fp: Math.random()*6.3, conv: 104 + Math.random()*7 });
+          }
+          m.ped = [32.70, 65.41, 130.81].map((fr, i)=>{ const o = ctx.createOscillator(); o.type = i ? "triangle" : "sine"; o.frequency.value = fr; const g = ctx.createGain(); g.gain.value = 0; o.connect(g); g.connect(f.lp); g.connect(verb); o.start(); return g; });
+          this._m = m;
+        }
+        { const m = this._m, now = performance.now()/1000;
+          const inM = tr > 92 && tr < 118.5 ? 1 : 0, env = S(R(92.2, 95.5))*(1 - S(R(115.5, 118.3)))*inM;
+          m.out.gain.setTargetAtTime(0.5*env*k, t, 0.3);
+          m.voices.forEach(v=>{
+            const c = S(R(v.conv - 2, v.conv + 4));
+            const wander = Math.pow(2, (Math.sin(now*v.ws*6.28 + v.wp)*0.9 + Math.sin(now*v.ws*2.3 + v.wp*2)*0.5)*(1 - c)/12*3);
+            v.o.frequency.setTargetAtTime(v.base*wander*(1 - c) + v.tg*c, t, 0.12);
+            const flutter = 0.55 + 0.45*Math.sin(now*v.fs*6.28 + v.fp);
+            v.g.gain.setTargetAtTime(0.09*(flutter*(1 - c) + c*0.8), t, 0.05);
+          });
+          const pd = S(R(101.5, 108))*env;
+          [0.35, 0.28, 0.12].forEach((a, i)=> m.ped[i].gain.setTargetAtTime(a*pd*k, t, 0.6));
+          if (playing && this._lastTrM != null && this._lastTrM < 111 && tr >= 111 && tr - this._lastTrM < 1){
+            [[130.81, 0], [196.0, 1.6], [261.63, 3.2]].forEach(([fr, at], j)=>{
+              const t0 = t + at, dur = j === 2 ? 4.5 : 1.7, g = ctx.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.22, t0 + 0.35); g.gain.setTargetAtTime(0, t0 + dur, 0.6);
+              const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; g.connect(lp); lp.connect(f.lp); lp.connect(verb);
+              [[1, "sawtooth", 0.5], [1.003, "sawtooth", 0.5], [2, "triangle", 0.3]].forEach(([r, ty, a])=>{ const o = ctx.createOscillator(); o.type = ty; o.frequency.value = fr*r; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 3); });
+            });
+          }
+          this._lastTrM = tr;
+        }
         // while the chord sounds, the low drone steps back so the harmony is heard
         if (aC + aD > 0.01) { bed.gain.setTargetAtTime(0.05*k, t, 0.6); noiseG.gain.setTargetAtTime(0.03*k, t, 0.6); }
       }
@@ -2997,7 +3040,8 @@ window.addEventListener("error", function(e){
     function announce(){ if (chan) try { chan.postMessage(me); } catch(e){} }
     if (chan) chan.onmessage = ev=>{ if (ev.data !== me && !el.paused){ stop(); setPaused(true); } };
     document.addEventListener("visibilitychange", ()=>{ if (document.hidden && !el.paused){ stop(); setPaused(true); } });
-    window.NARR_AUDIO = { setOn(v){ on = v; if (!v) stop(); } };
+    window.NARR_AUDIO = { setOn(v){ on = v; if (!v) stop(); }, hold(p){ if (p) stop(); } };
+    window.SND_HOLD = p=> SND.hold(p);
     return {
       // before the clock advances: if the narration is playing, the picture follows it; if the viewer moved the picture, the narration follows
       lead(TRnow, pausedNow){
