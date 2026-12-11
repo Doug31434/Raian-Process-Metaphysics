@@ -3026,7 +3026,7 @@ window.addEventListener("error", function(e){
   // (Doug, Dec 9; re-timed Dec 10 to his slow, contemplative read of the whole script) the whole timeline paced to Doug's own reading: pairs of [viewing time, narration seconds],
   // one at the start of every line he reads. Between two pairs the picture runs at whatever pace lets his voice and
   // the line arrive together; where the picture needs longer than his voice, the narration holds a silence instead.
-  const WARP = [[0.0,0.0],[1.75,1.75],[9.75,9.75],[22.25,37.13],[31.0,45.88],[34.0,49.85],[37.0,68.01],[41.5,73.82],[46.75,79.07],[47.75,84.72],[48.5,98.74],[49.25,118.94],[50.0,123.83],[52.25,140.14],[53.0,142.86],[55.25,145.72],[63.75,160.49],[74.75,182.56],[92.5,223.48],[93.75,225.65],[101.75,256.88],[103.25,267.38],[103.75,276.89],[107.25,285.35],[111.0,305.26],[113.0,310.86],[119.25,317.11],[120.0,324.46],[128.25,340.71],[133.25,350.39],[138.5,365.07],[139.25,367.6],[143.0,372.0],[158.5,387.5],[166.5,395.59],[167.5,399.96],[169.25,415.57],[170.75,419.49],[173.25,433.01],[176.25,443.35],[178.25,453.25],[180.5,461.92],[184.75,475.8],[188.5,488.26],[189.75,493.71],[190.75,501.64],[191.75,506.61],[192.2,516.84],[193.5,521.969],[197.25,537.869],[198.75,544.549],[200.0,551.119],[201.5,557.139],[203.5,567.169],[206.0,575.809],[210.75,584.309],[212.75,590.859],[215.5,601.299],[220.0,606.849],[225.0,615.399],[226.6,623.039],[230.5,635.549],[231.75,643.339],[245.75,659.689],[264.75,678.689],[274.5,692.849],[278.5,698.409],[279.75,702.239],[319.25,741.739],[323.25,747.659],[324.5,750.389],[364.0,789.889],[372.5,798.389],[375.25,803.369],[378.25,813.819],[413.0,848.569],[426.5,862.069],[429.5,865.069],[434.5,872.999],[439.5,882.059],[446.75,889.309],[449.0,891.989],[458.0,907.939],[466.0,920.849],[474.0,931.979],[477.0,936.499],[483.5,943.259],[487.5,949.039],[491.5,954.149],[500.0,964.949],[503.0,967.959],[510.75,980.799],[513.0,983.049],[519.0,989.049],[522.5,997.249],[528.0,1010.539],[536.0,1022.119],[539.0,1031.059],[541.5,1036.829],[544.0,1044.599],[553.5,1059.239],[556.0,1062.859],[562.5,1069.359],[565.5,1079.969],[570.75,1086.399],[573.0,1091.549],[576.0,1094.549],[583.0,1101.549],[591.0,1109.549],[595.5,1116.039],[601.0,1121.539],[610.0,1133.919],[618.0,1149.209],[626.75,1157.959],[629.0,1162.839],[631.5,1166.809],[638.0,1173.309],[642.0,1179.729],[647.0,1184.729],[655.0,1192.729],[658.0,1196.599],[663.0,1201.599],[665.5,1204.069],[670.0,1208.569],[673.5,1212.769],[678.0,1217.269],[682.5,1223.979],[690.0,1231.479],[694.5,1237.829],[697.5,1248.159],[702.0,1254.909],[711.0,1266.339],[714.0,1269.339],[723.6,1278.939]];
+  const WARP = [[0.0,0.0],[1.75,1.75],[9.75,9.75],[22.25,37.13],[31.0,45.88],[34.0,49.85],[37.0,68.01],[41.5,73.82],[46.75,79.07],[47.75,84.72],[48.5,98.74],[49.25,118.94],[50.0,123.83],[52.25,140.14],[53.0,142.86],[55.25,145.72],[63.75,160.49],[74.75,182.56],[92.5,223.48],[93.75,225.65],[101.75,256.88],[103.25,267.38],[103.75,276.89],[107.25,285.35],[111.0,305.26],[113.0,310.86],[119.25,317.11],[120.0,324.46],[128.25,340.71],[133.25,350.39],[138.5,365.07],[139.25,367.6],[143.0,372.0],[158.5,387.5],[166.5,395.59],[167.5,399.96],[169.25,415.57],[170.75,419.49],[173.25,433.01],[176.25,443.35],[178.25,453.25],[180.5,461.92],[184.75,475.8],[188.5,488.26],[189.75,493.71],[190.75,501.64],[191.75,506.61],[192.2,516.84],[193.5,524.26],[197.25,540.16],[198.75,546.84],[200.0,553.41],[201.5,559.43],[203.5,569.46],[206.0,578.1],[210.75,586.6],[212.75,593.15],[215.5,603.59],[220.0,609.14],[225.0,617.69],[226.6,625.33],[230.5,637.84],[231.75,645.63],[245.75,661.98],[264.75,680.98],[274.5,695.14],[278.5,700.7],[279.75,704.53],[319.25,744.03],[323.25,749.95],[324.5,752.68],[364.0,792.18],[372.5,800.68],[375.25,805.66],[378.25,816.11],[413.0,850.86],[426.5,864.36],[429.5,867.36],[434.5,875.29],[439.5,884.35],[446.75,891.6],[449.0,894.28],[458.0,910.23],[466.0,923.14],[474.0,934.27],[477.0,938.79],[483.5,945.55],[487.5,951.33],[491.5,956.44],[500.0,967.24],[503.0,970.25],[510.75,983.09],[513.0,985.34],[519.0,991.34],[522.5,999.54],[528.0,1012.83],[536.0,1024.41],[539.0,1033.35],[541.5,1039.12],[544.0,1046.89],[553.5,1061.53],[556.0,1065.15],[562.5,1071.65],[565.5,1082.26],[570.75,1088.69],[573.0,1093.84],[576.0,1096.84],[583.0,1103.84],[591.0,1111.84],[595.5,1118.33],[601.0,1123.83],[610.0,1136.21],[618.0,1151.5],[626.75,1160.25],[629.0,1165.13],[631.5,1169.1],[638.0,1175.6],[642.0,1182.02],[647.0,1187.02],[655.0,1195.02],[658.0,1198.89],[663.0,1203.89],[665.5,1206.36],[670.0,1210.86],[673.5,1215.06],[678.0,1219.56],[682.5,1226.27],[690.0,1233.77],[694.5,1240.12],[697.5,1250.45],[702.0,1257.2],[711.0,1268.63],[714.0,1271.63],[723.6,1281.23]];
   function warpSeg(tr){ let lo = 0, hi = WARP.length - 2; while (lo < hi){ const m = (lo + hi + 1) >> 1; if (WARP[m][0] <= tr) lo = m; else hi = m - 1; } return lo; }
   function aOf(tr){ if (tr <= 0) return 0; if (tr >= WARP[WARP.length-1][0]) return WARP[WARP.length-1][1]; const i = warpSeg(tr), [t0, a0] = WARP[i], [t1, a1] = WARP[i+1]; return a0 + (tr - t0)*(a1 - a0)/(t1 - t0); }
   function trOf(a){ let lo = 0, hi = WARP.length - 2; while (lo < hi){ const m = (lo + hi + 1) >> 1; if (WARP[m][1] <= a) lo = m; else hi = m - 1; } const [t0, a0] = WARP[lo], [t1, a1] = WARP[lo+1]; return a1 > a0 ? t0 + (a - a0)*(t1 - t0)/(a1 - a0) : t0; }
@@ -3320,8 +3320,8 @@ window.addEventListener("error", function(e){
         // "I am that" on E, D, E (quarter, quarter, whole; the "am" dips, "that" returns and is held): the blue, the coalescing,
         // in the heart in scenes 6-8 and each time the blue column forms in the toroidal flow (scene 9).
         const sing = (notes, amt)=>{
-          notes.forEach(([fr, at, dur, pn, rel = 0.9, att])=>{
-            const g = ctx.createGain(), t0 = t + at; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt, t0 + (att || Math.min(0.7, dur*0.45))); g.gain.setTargetAtTime(0, t0 + dur, rel);
+          notes.forEach(([fr, at, dur, pn, rel = 0.9, att, sc = 1])=>{
+            const g = ctx.createGain(), t0 = t + at; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt*sc, t0 + (att || Math.min(0.7, dur*0.45))); g.gain.setTargetAtTime(0, t0 + dur, rel);
             const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; g.connect(lp);
             const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p){ p.pan.value = pn; lp.connect(p); p.connect(f.lp); p.connect(verb); } else lp.connect(f.lp);
             [[1, 1, 0], [1, 0.6, 5], [2, 0.12, 0], [0.5, 0.25, 0]].forEach(([r, a, cents])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr*r; o.detune.value = cents; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 5); });
@@ -3329,13 +3329,26 @@ window.addEventListener("error", function(e){
         };
         const WHO = [[329.63, 0, 2.4, -0.2], [392.0, 1.7, 2.4, 0.0], [261.63, 3.4, 4.8, 0.2]];
         const IAM = [[329.63, 0, 0.75, -0.15, 0.18, 0.25], [293.66, 0.95, 0.75, 0.0, 0.18, 0.25], [329.63, 2.55, 4.5, 0.15, 2.2, 0.45]];   // I · am — (breath) — that, ringing out
+        // (Doug, Dec 10, 7:20 p.m.) the three octaves of scene 9 complexify: the first sings the simple notes; in the second
+        // each note finds a harmonic pair beneath it; in the third each note rests on a full chord. Each list below gives, note by
+        // note, the frequencies added beneath the melody in that octave.
+        const WHO_H = [[[], [], []], [[261.63], [329.63], [164.81]], [[130.81, 196.0, 261.63], [164.81, 246.94, 329.63], [130.81, 164.81, 196.0]]];
+        const IAM_H = [[[], [], []], [[261.63], [246.94], [261.63]], [[130.81, 196.0, 261.63], [196.0, 246.94, 392.0], [130.81, 196.0, 261.63]]];
+        const grow = (notes, H)=>{ const out = notes.slice(); notes.forEach((n, i)=> H[i].forEach((fr, j)=> out.push([fr, n[1] + 0.05*(j + 1), n[2], n[3] + (j - 1)*0.25, n[4], n[5], 0.55/Math.sqrt(H[i].length)]))); return out; };
+        // the red drone grows fuller with each octave: an A minor colour inside the open fifth on A (C, then C, E, G and A above)
+        if (!f.dh){ f.dh = [[130.81, 1], [261.63, 1], [196.0, 2], [220.0, 2], [329.63, 2]].map(([fr, lvl])=>{ const g = ctx.createGain(); g.gain.value = 0; const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900;
+            [[1, 1, "triangle"], [1, 0.5, "sine"]].forEach(([r, a, ty], i)=>{ const o = ctx.createOscillator(); o.type = ty; o.frequency.value = fr*r; o.detune.value = i ? 6 : -4; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(); });
+            g.connect(lp); lp.connect(f.lp); lp.connect(verb); return { g, lvl }; }); }
+        { const oc = tr >= 239.2 && tr < 239.2 + 3*44.8 ? Math.floor((tr - 239.2)/44.8) : -1, ph = oc >= 0 ? (tr - 239.2 - oc*44.8) : 0;
+          const swell = oc >= 0 ? S(R(239.2 + oc*44.8, 239.2 + oc*44.8 + 4))*(1 - S(R(239.2 + (oc + 1)*44.8 - 3, 239.2 + (oc + 1)*44.8))) : 0;
+          f.dh.forEach(d=> d.g.gain.setTargetAtTime((oc >= d.lvl ? 0.07 : 0)*swell*k*(this._g || 0), t, 0.8)); }
         if (playing && tr > 193.4 && tr < 209.5){ if (!this._wNext || t >= this._wNext){ sing(WHO, 0.45*(1 - S(R(206, 209.5)))); this._wNext = t + 10; } }
         else this._wNext = 0;
         if (playing && tr > 212.5 && tr < 229){ if (!this._iNext || t >= this._iNext){ sing(IAM, 0.42*(1 - S(R(226, 229)))); this._iNext = t + 14; } }
         else this._iNext = 0;
         if (playing && this._lastTr != null && tr - this._lastTr < 1){
-          [245.2, 290.0, 334.8].forEach(b=>{ if (this._lastTr < b && tr >= b) sing(WHO, 0.45); });
-          [253.2, 298.0, 342.8].forEach(b=>{ if (this._lastTr < b && tr >= b) sing(IAM, 0.42); });
+          [245.2, 290.0, 334.8].forEach((b, k)=>{ if (this._lastTr < b && tr >= b) sing(grow(WHO, WHO_H[k]), 0.45); });
+          [253.2, 298.0, 342.8].forEach((b, k)=>{ if (this._lastTr < b && tr >= b) sing(grow(IAM, IAM_H[k]), 0.42); });
         }
         this._lastTr = tr;
         // (Doug, Dec 10) Mereology (scene 4): a crowd of voices, each wandering and fluttering on its own pitch, all vying to
@@ -3387,7 +3400,7 @@ window.addEventListener("error", function(e){
   // The sound button turns it off with the music. While it plays, its clock leads the picture. ----------
   const NARRATION = (()=>{
     // one player for all four recordings, so two voices can never sound at once
-    const el = document.getElementById("narrAudio"), FILES = { main:"narr-main.mp3?v=5", p0:"narr-title.mp3?v=4", p1:"narr-feast.mp3?v=4", p2:"narr-sources.mp3?v=4" }, MAIN_DUR = 1278.9;
+    const el = document.getElementById("narrAudio"), FILES = { main:"narr-main.mp3?v=6", p0:"narr-title.mp3?v=4", p1:"narr-feast.mp3?v=4", p2:"narr-sources.mp3?v=4" }, MAIN_DUR = 1281.2;
     let on = SND.on, unlocked = false, lastTR = -1, cur = "", pendingSeek = null, want = false, proPlaying = -1;
     function load(key){ if (cur === key) return; cur = key; want = false; try { el.pause(); } catch(e){} el.src = FILES[key]; try { el.load(); } catch(e){} }
     el.addEventListener("loadedmetadata", ()=>{ if (pendingSeek != null){ try { el.currentTime = pendingSeek; } catch(e){} pendingSeek = null; } if (want){ const p = el.play(); if (p) p.catch(()=>{}); } });
@@ -3440,6 +3453,7 @@ window.addEventListener("error", function(e){
     const jump = sndLastT < 0 || T < sndLastT || T - sndLastT > 1;
     const crossed = x=> !jump && sndLastT < x && T >= x;
     if (playing){
+      if (crossed(148.6)) { SND.bell(523.25, 1.0); SND.bell(1046.5, 0.35); }   // (Doug, Dec 10, 7:25 p.m.) scene 7: the bell of epiphany, as the edge flashes and finity is discovered (EF_AT, aT = T - 126)
       if (crossed(71.54)) SND.bell(261.6, 0.9);                                   // (Doug, Dec 10, 7:13 p.m.) scene 4: the bell rings just after he says "the new arising"
       if (crossed(88.3)) SND.bell(330, 0.6);                                      // the pattern's new arising, at the cone's point
       if (crossed(126.05)) { SND.whoomp(0.8); SND.bell(261.6, 0.8); }             // infinity becomes aware
