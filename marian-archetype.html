@@ -3501,8 +3501,8 @@ window.addEventListener("error", function(e){
           const E0 = LAWD + EPI0, t11 = tr - E0, t12 = tr - E0 - EPI_OFF[1];
           const RR = (a, b, x)=> Math.max(0, Math.min(1, (x - a)/(b - a))), SS = x=> x*x*(3 - 2*x);
           const soft = (fr, i, n)=>{ const g = ctx.createGain(); g.gain.value = 0; const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
-            [[1, 1, "sine"], [2, 0.22, "sine"], [1, 0.4, "triangle"]].forEach(([r, a, ty], j)=>{ const o = ctx.createOscillator(); o.type = ty; o.frequency.value = fr*r; o.detune.value = j === 2 ? 5 : 0;
-              const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(); });
+            g.oscs = [[1, 1, "sine"], [2, 0.22, "sine"], [1, 0.4, "triangle"]].map(([r, a, ty], j)=>{ const o = ctx.createOscillator(); o.type = ty; o.frequency.value = fr*r; o.detune.value = j === 2 ? 5 : 0;
+              const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(); o.r = r; return o; });
             if (p){ p.pan.value = n > 1 ? (i/(n - 1) - 0.5)*0.8 : 0; g.connect(p); p.connect(f.lp); p.connect(verb); } else { g.connect(f.lp); g.connect(verb); } return g; };
           // scene 11, Reaching and Awaiting: as the Potentiator's beam reaches for the Matrix, a soft C chord; as the Matrix reaches
           // back, a soft G chord that grows as it moves toward the Potentiator and connects at Cana; the C chord drops away slowly
@@ -3524,6 +3524,38 @@ window.addEventListener("error", function(e){
             const fall = t12 > 44 && t12 < 48.05 ? (t12 - 44)/4 : -1;
             s12.bp.frequency.setTargetAtTime(fall >= 0 ? 2600*Math.pow(0.12, fall) : 2400, t, 0.05);
             s12.ng.gain.setTargetAtTime(fall >= 0 ? 0.5*(0.3 + 0.7*fall)*k : 0, t, fall >= 0 ? 0.08 : 0.02); }
+          // (Doug, Dec 11, approved 11:08 a.m.) scene 13, Tension, Attention, Intention: before choice, a low taut tone, muffled;
+          // with attention the muffling lifts and the tone turns clear; with intention a fifth joins it as the bow takes its aim;
+          // at the release a rising breath goes up with the arrow (and a bell rings)
+          const t13 = tr - E0 - EPI_OFF[2], t14 = tr - E0 - EPI_OFF[3];
+          const s13 = zone("_s13", t13 > -1 && t13 < 58, ()=>{ const o = { out: ctx.createGain(), lp: ctx.createBiquadFilter() }; o.out.gain.value = 0; o.lp.type = "lowpass"; o.lp.frequency.value = 300; o.lp.Q.value = 0.7;
+            o.lp.connect(o.out); o.out.connect(f.lp); o.out.connect(verb);
+            o.root = [98.0, 98.4].map((fr, i)=>{ const x = ctx.createOscillator(); x.type = "sawtooth"; x.frequency.value = fr; const g = ctx.createGain(); g.gain.value = 0.5; x.connect(g); g.connect(o.lp); x.start(); return x; });
+            o.fifth = ctx.createGain(); o.fifth.gain.value = 0; [146.83, 147.2].forEach(fr=>{ const x = ctx.createOscillator(); x.type = "sawtooth"; x.frequency.value = fr; x.connect(o.fifth); x.start(); }); o.fifth.connect(o.lp);
+            const n = ctx.sampleRate*4, nb = ctx.createBuffer(1, n, ctx.sampleRate), d = nb.getChannelData(0); for (let i=0;i<n;i++) d[i] = Math.random()*2 - 1;
+            o.ns = ctx.createBufferSource(); o.ns.buffer = nb; o.ns.loop = true; o.bp = ctx.createBiquadFilter(); o.bp.type = "bandpass"; o.bp.Q.value = 5; o.bp.frequency.value = 400;
+            o.ng = ctx.createGain(); o.ng.gain.value = 0; o.ns.connect(o.bp); o.bp.connect(o.ng); o.ng.connect(f.lp); o.ng.connect(verb); o.ns.start(); return o; });
+          if (s13){ const env = SS(RR(3, 7, t13))*(1 - SS(RR(50, 55, t13))), att = SS(RR(21, 25, t13)), inten = SS(RR(31, 36, t13));
+            s13.out.gain.setTargetAtTime(0.13*env*k, t, 0.4);
+            s13.lp.frequency.setTargetAtTime(300 + 1500*att, t, 0.5);
+            s13.fifth.gain.setTargetAtTime(0.4*inten, t, 0.6);
+            const up = t13 > 46 && t13 < 50 ? (t13 - 46)/3.5 : -1;
+            s13.bp.frequency.setTargetAtTime(up >= 0 ? 400*Math.pow(8, Math.min(1, up)) : 400, t, 0.06);
+            s13.ng.gain.setTargetAtTime(up >= 0 ? 0.32*Math.sin(Math.PI*Math.min(1, up))*k : 0, t, 0.08); }
+          // scene 14, Advent: the reconciling G, held open and breathing, from the start; as the two forces press, C on the left and
+          // D on the right, rubbing; at "an immaculate womb ... Marian" the D rises to E and the chord opens into a warm C major
+          // (with the C below); at Luke 1:38 one high, held E, the star; then a slow fade to silence
+          const s14 = zone("_s14", t14 > -1 && t14 < 100, ()=>{ const o = {};
+            o.G = soft(196.0, 1, 3); o.C = soft(130.81, 0, 3); o.D = soft(146.83, 2, 3); o.C2 = soft(65.41, 1, 3); o.E = soft(659.26, 1, 3);
+            return o; });
+          if (s14){ const fin = 1 - SS(RR(88, 97, t14)), now = ctx.currentTime, br = 0.75 + 0.25*Math.sin(now*0.9);
+            const press = SS(RR(29, 36, t14)), womb = SS(RR(52, 58, t14));
+            s14.G.gain.setTargetAtTime(0.07*SS(RR(1, 6, t14))*br*fin*k, t, 0.4);
+            s14.C.gain.setTargetAtTime(0.06*press*fin*k, t, 0.4);
+            s14.D.gain.setTargetAtTime(0.055*press*fin*k, t, 0.4);
+            s14.D.oscs.forEach(o=> o.frequency.setTargetAtTime((146.83 + (164.81 - 146.83)*womb)*o.r, t, 0.3));
+            s14.C2.gain.setTargetAtTime(0.09*womb*fin*k, t, 0.6);
+            s14.E.gain.setTargetAtTime(0.035*SS(RR(76, 79, t14))*(0.85 + 0.15*Math.sin(now*3.1))*fin*k, t, 0.5); }
         }
         // (Doug, Dec 10, 7:56 p.m.) the bow (scene 5; viewing time 138-166): as the string is drawn, a low bowed tone tightens and
         // rises; as the vortex is born between bow and string it swirls, its whirl quickening and narrowing as the cone draws to its
@@ -3652,7 +3684,9 @@ window.addEventListener("error", function(e){
     if (playing){
       if (k === 0){ if (crossed(25.8)) SND.chime(1.4); if (crossed(54.5)) { SND.bell(311.1, 0.9); SND.whoomp(0.5); }
         if (t > 26) for (let n=0;n<14;n++){ const x = 26 + 2.2 + n*2.3; if (crossed(x)) SND.cpulse(0.8); } }
-      if (k === 1 && crossed(48)) { SND.bell(220, 0.85); SND.whoomp(0.35); }   // (Doug, Dec 11) scene 12: the drop meets the sea: a bell, with its deep bass
+      if (k === 1 && crossed(48)) { SND.bell(220, 0.85); SND.whoomp(0.35); }
+      if (k === 2 && crossed(25.5)) SND.chime(1.2);                       // (Doug, Dec 11) scene 13: "Infinity became aware"
+      if (k === 2 && crossed(48)) SND.bell(392, 0.8);                      // scene 13: the release   // (Doug, Dec 11) scene 12: the drop meets the sea: a bell, with its deep bass
       if (k === 3 && crossed(64.2)) SND.bell(392, 0.8);
     }
     SND.setTension(k === 0 ? 0.3 : 0.2, playing);
