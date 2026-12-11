@@ -2959,22 +2959,31 @@ window.addEventListener("error", function(e){
         const bend = S(R(76, 86)), dF = 293.66 + (329.63 - 293.66)*bend;
         f.D.oscs.forEach((o, i)=> o.frequency.setTargetAtTime(dF*(i ? 2 : 1), t, 0.2));
         [0.26, 0.22, 0.18, 0.10].forEach((a, i)=> f.G[i].g.gain.setTargetAtTime(a*gk[i]*k, t, 0.3));
-        // (Doug, Dec 10) the search for the self: "Who am I?" sung on E, G, C, first when the streams turn inward as yellow
-        // (scenes 6-8, slowly repeated until they gather in the heart), then each time the red becomes yellow at the equator in
-        // the toroidal flow (scene 9, once in each octave). While it sounds, the drone steps back.
-        const phrase = (amt)=>{
-          [[329.63, 0, 1.1, -0.2], [392.0, 1.25, 1.1, 0.0], [261.63, 2.5, 3.0, 0.2]].forEach(([fr, at, dur, pn])=>{
-            const g = ctx.createGain(), t0 = t + at; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt, t0 + 0.12); g.gain.setTargetAtTime(amt*0.75, t0 + 0.18, 0.5); g.gain.setTargetAtTime(0, t0 + dur, 0.4);
-            const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p){ p.pan.value = pn; g.connect(p); p.connect(f.lp); } else g.connect(f.lp);
-            [[1, 1], [2, 0.3], [3, 0.12], [4, 0.05]].forEach(([r, a])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr*r; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 2.5); });
+        // (Doug, Dec 10) two sung phrases, soft and drone-like (slow swells, the notes held and overlapping), over the drone,
+        // which stays fully present beneath them:
+        // "Who am I?" on E, G and the lower C: the search for the self, first when the streams turn inward as yellow (scenes 6-8,
+        // repeated slowly until they gather in the heart), then each time the red becomes yellow at the equator (scene 9).
+        // "I am that" on E, D, E (quarter, quarter, whole; the "am" dips, "that" returns and is held): the blue, the coalescing,
+        // in the heart in scenes 6-8 and each time the blue column forms in the toroidal flow (scene 9).
+        const sing = (notes, amt)=>{
+          notes.forEach(([fr, at, dur, pn])=>{
+            const g = ctx.createGain(), t0 = t + at; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt, t0 + Math.min(0.7, dur*0.45)); g.gain.setTargetAtTime(0, t0 + dur, 0.9);
+            const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; g.connect(lp);
+            const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p){ p.pan.value = pn; lp.connect(p); p.connect(f.lp); p.connect(verb); } else lp.connect(f.lp);
+            [[1, 1, 0], [1, 0.6, 5], [2, 0.12, 0], [0.5, 0.25, 0]].forEach(([r, a, cents])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr*r; o.detune.value = cents; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 5); });
           });
-          this._quiet = t + 6.5;
         };
-        if (playing && tr > 190.5 && tr < 209.5){ if (!this._wNext || t >= this._wNext){ phrase(0.6*(1 - S(R(206, 209.5)))); this._wNext = t + 9; } }
+        const WHO = [[329.63, 0, 2.4, -0.2], [392.0, 1.7, 2.4, 0.0], [261.63, 3.4, 4.8, 0.2]];
+        const IAM = [[329.63, 0, 1.6, -0.15], [293.66, 1.1, 1.6, 0.0], [329.63, 2.2, 5.6, 0.15]];
+        if (playing && tr > 192.5 && tr < 209.5){ if (!this._wNext || t >= this._wNext){ sing(WHO, 0.45*(1 - S(R(206, 209.5)))); this._wNext = t + 10; } }
         else this._wNext = 0;
-        if (playing && this._lastTr != null && tr - this._lastTr < 1){ [245.2, 290.0, 334.8].forEach(b=>{ if (this._lastTr < b && tr >= b) phrase(0.6); }); }
+        if (playing && tr > 212.5 && tr < 229){ if (!this._iNext || t >= this._iNext){ sing(IAM, 0.42*(1 - S(R(226, 229)))); this._iNext = t + 10; } }
+        else this._iNext = 0;
+        if (playing && this._lastTr != null && tr - this._lastTr < 1){
+          [245.2, 290.0, 334.8].forEach(b=>{ if (this._lastTr < b && tr >= b) sing(WHO, 0.45); });
+          [253.2, 298.0, 342.8].forEach(b=>{ if (this._lastTr < b && tr >= b) sing(IAM, 0.42); });
+        }
         this._lastTr = tr;
-        if (this._quiet && t < this._quiet){ bed.gain.setTargetAtTime(0.04*k, t, 0.4); noiseG.gain.setTargetAtTime(0.025*k, t, 0.4); }
         // (Doug, Dec 10, test) Mereology (scene 4): a crowd of voices, each wandering and fluttering on its own pitch, all vying to
         // be heard; then a low C rises beneath them, the voices are drawn one by one onto the tones of C (its overtones), the
         // flutter stills, and at "the new arising" a slow call rises on C, G, C: many parts finding the one pattern of the whole
