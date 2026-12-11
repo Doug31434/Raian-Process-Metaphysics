@@ -3271,11 +3271,19 @@ window.addEventListener("error", function(e){
     try { on = localStorage.getItem("mapSound") !== "off"; } catch(e){}
     const btn = document.getElementById("btn-sound");
     const show = ()=>{ btn.textContent = on ? "Sound: on" : "Sound: off"; btn.setAttribute("aria-pressed", on ? "true" : "false"); };
+    // (Dec 11) a looping noise must join its own beginning without a step, or it clicks each time it comes round
+    // (every 5 or 6 seconds): the last half second is generated past the end and folded back over the start
+    function SEAM(d, next){ const n = d.length, F = Math.min(n >> 2, 22050), x = new Float32Array(n + F); for (let i=0;i<n + F;i++) x[i] = next();
+      for (let i=0;i<n;i++) d[i] = x[i]; for (let i=0;i<F;i++){ const w = i/F; d[i] = x[i]*w + x[n + i]*(1 - w); } }
     function impulse(sec){ const n = Math.floor(ctx.sampleRate*sec), b = ctx.createBuffer(2, n, ctx.sampleRate);
       for (let c=0;c<2;c++){ const d = b.getChannelData(c); for (let i=0;i<n;i++) d[i] = (Math.random()*2 - 1)*Math.pow(1 - i/n, 3); } return b; }
     function build(){
       ctx = new (window.AudioContext || window.webkitAudioContext)();
-      master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+      master = ctx.createGain(); master.gain.value = 0;
+      // (Dec 11) a gentle limiter before the speakers: when bells, booms and chords stack up they are held under the ceiling
+      // instead of overloading (small speakers crackle and rattle)
+      { const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.003; lim.release.value = 0.25;
+        master.connect(lim); lim.connect(ctx.destination); }
       verb = ctx.createConvolver(); verb.buffer = impulse(3.2); const vg = ctx.createGain(); vg.gain.value = 0.55; verb.connect(vg); vg.connect(master);
       // the bed: a low open fifth, slowly beating, through a breathing filter
       filt = ctx.createBiquadFilter(); filt.type = "lowpass"; filt.frequency.value = 320; filt.Q.value = 0.8;
@@ -3285,7 +3293,7 @@ window.addEventListener("error", function(e){
       lfo = ctx.createOscillator(); lfo.frequency.value = 0.06; const lg = ctx.createGain(); lg.gain.value = 140; lfo.connect(lg); lg.connect(filt.frequency); lfo.start();
       // the churning: brown noise in a slowly moving band, like deep water turning
       const n = ctx.sampleRate*6, nb = ctx.createBuffer(1, n, ctx.sampleRate), d = nb.getChannelData(0); let last = 0;
-      for (let i=0;i<n;i++){ last = (last + 0.02*(Math.random()*2 - 1))/1.02; d[i] = last*3.2; }
+      SEAM(d, ()=>{ last = (last + 0.02*(Math.random()*2 - 1))/1.02; return last*3.2; });
       const ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true; const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 260; bp.Q.value = 0.6;
       noiseG = ctx.createGain(); noiseG.gain.value = 0.09; ns.connect(bp); bp.connect(noiseG); noiseG.connect(master); noiseG.connect(verb); ns.start();
       const l2 = ctx.createOscillator(); l2.frequency.value = 0.045; const l2g = ctx.createGain(); l2g.gain.value = 120; l2.connect(l2g); l2g.connect(bp.frequency); l2.start();
@@ -3312,10 +3320,10 @@ window.addEventListener("error", function(e){
           o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 9); }); },
       // (Doug, Dec 10, 7:56 p.m.) with each Tibetan bell: a strong, very low boom on the bell's own note (brought down into
       // the lowest octave, 40-80 Hz), and over it a low kettle drum struck once
-      boom(f, amt){ if (!live()) return; const t = ctx.currentTime; amt = amt == null ? 1 : amt; let b = f; while (b > 80) b /= 2;
+      boom(f, amt){ if (!live()) return; const t = ctx.currentTime; amt = amt == null ? 1 : amt; let b = f; while (b > 90) b /= 2; if (b < 45) b *= 2;
         const o = ctx.createOscillator(); o.type = "sine"; o.frequency.setValueAtTime(b*1.04, t); o.frequency.exponentialRampToValueAtTime(b, t + 0.25);
         const o2 = ctx.createOscillator(); o2.type = "sine"; o2.frequency.value = b*2;
-        const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.75*amt, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 5.5);
+        const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5*amt, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 5.5);
         const g2 = ctx.createGain(); g2.gain.value = 0.18; o2.connect(g2); g2.connect(g); o.connect(g); g.connect(master); o.start(t); o2.start(t); o.stop(t + 6); o2.stop(t + 6);
         let d = b; if (d < 70) d *= 2;   // the drum, a little above the boom: a tuned membrane, its partials, and the felt of the mallet
         [[1, 0.55, 2.4], [1.5, 0.22, 1.4], [1.98, 0.12, 1.0], [2.44, 0.06, 0.7]].forEach(([r, a, dec])=>{ const od = ctx.createOscillator(); od.type = "sine";
@@ -3388,12 +3396,14 @@ window.addEventListener("error", function(e){
         // repeated slowly until they gather in the heart), then each time the red becomes yellow at the equator (scene 9).
         // "I am that" on E, D, E (quarter, quarter, whole; the "am" dips, "that" returns and is held): the blue, the coalescing,
         // in the heart in scenes 6-8 and each time the blue column forms in the toroidal flow (scene 9).
+        // (Dec 11) lighter on a phone: one filter for the whole phrase, and fewer partials for the harmony notes beneath
         const sing = (notes, amt)=>{
+          const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.connect(f.lp); lp.connect(verb);
           notes.forEach(([fr, at, dur, pn, rel = 0.9, att, sc = 1])=>{
-            const g = ctx.createGain(), t0 = t + at; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt*sc, t0 + (att || Math.min(0.7, dur*0.45))); g.gain.setTargetAtTime(0, t0 + dur, rel);
-            const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; g.connect(lp);
-            const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p){ p.pan.value = pn; lp.connect(p); p.connect(f.lp); p.connect(verb); } else lp.connect(f.lp);
-            [[1, 1, 0], [1, 0.6, 5], [2, 0.12, 0], [0.5, 0.25, 0]].forEach(([r, a, cents])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr*r; o.detune.value = cents; const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); o.start(t0); o.stop(t0 + dur + 5); });
+            const g = ctx.createGain(), t0 = t + at, end = t0 + dur + rel*6 + 0.2; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(amt*sc, t0 + (att || Math.min(0.7, dur*0.45))); g.gain.setTargetAtTime(0, t0 + dur, rel);
+            const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p){ p.pan.value = pn; g.connect(p); p.connect(lp); } else g.connect(lp);
+            (sc === 1 ? [[1, 1, 0], [1, 0.6, 5], [2, 0.12, 0], [0.5, 0.25, 0]] : [[1, 1, 0], [1, 0.6, 5]]).forEach(([r, a, cents])=>{ const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = fr*r; o.detune.value = cents;
+              if (a === 1) o.connect(g); else { const og = ctx.createGain(); og.gain.value = a; o.connect(og); og.connect(g); } o.start(t0); o.stop(end); });
           });
         };
         const WHO = [[329.63, 0, 2.4, -0.2], [392.0, 1.7, 2.4, 0.0], [261.63, 3.4, 4.8, 0.2]];
@@ -3507,7 +3517,7 @@ window.addEventListener("error", function(e){
         // ebbing but never gone; the red, outward, slower and deeper; the yellow, inward, quicker and brighter
         zone("_w", tr > 185 && tr < 235, ()=>{
           const mk = (type, fq, q, tone)=>{ const n = ctx.sampleRate*5, nb = ctx.createBuffer(1, n, ctx.sampleRate), d = nb.getChannelData(0); let last = 0;
-            for (let i=0;i<n;i++){ last = (last + 0.04*(Math.random()*2 - 1))/1.04; d[i] = last*3; }
+            SEAM(d, ()=>{ last = (last + 0.04*(Math.random()*2 - 1))/1.04; return last*3; });
             const src = ctx.createBufferSource(); src.buffer = nb; src.loop = true; const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.value = fq; fl.Q.value = q;
             const g = ctx.createGain(); g.gain.value = 0; src.connect(fl); fl.connect(g); g.connect(f.lp); g.connect(verb); src.start();
             const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = tone; const og = ctx.createGain(); og.gain.value = 0.25; o.connect(og); og.connect(g); o.start();
@@ -3556,8 +3566,8 @@ window.addEventListener("error", function(e){
         if (lastTR >= 0 && Math.abs(TRnow - lastTR) > 1e-6){ seek(aOf(TRnow)); lastTR = TRnow; return null; }
         // (Dec 11) while the narration is still loading or catching up (slow connection), the picture waits for it, up to
         // 6 seconds, instead of running ahead and forcing the voice to skip again and again
-        if (!pausedNow && want && t0Stall(el.seeking || el.readyState < 3)) return TRnow;
-        if (!pausedNow && !el.paused && !el.seeking && el.readyState >= 2){ const t = trOf(el.currentTime); if (t > TRnow - 0.5 && t < TRnow + 2) return t; }
+        if (!pausedNow && !el.paused && !el.seeking && el.readyState >= 2){ stallAt = null; const t = trOf(el.currentTime); if (t > TRnow - 0.5 && t < TRnow + 2) return t; return null; }
+        if (!pausedNow && want && t0Stall(el.seeking || el.readyState < 2 || el.paused)) return TRnow;
         return null;
       },
       // after the clock: start, stop and correct
