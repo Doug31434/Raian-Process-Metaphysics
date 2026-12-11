@@ -3235,6 +3235,11 @@ window.addEventListener("error", function(e){
     clearTimeout(proHideT); proHideT = setTimeout(()=>{ if (!proOn) proEl.style.display = "none"; }, 1300); }
   document.getElementById("btn-back").addEventListener("click", ()=>{ if (proOn){ if (proStep > 0) showPro(proStep - 1); return; } if (rsceneAt(TR) === 0 && TR < 3){ showPro(2); return; } const s = rsceneAt(TR); const sc = RSCENES[s]; TR = (TR - sc.t0 > 3 || s === 0) ? sc.t0 : RSCENES[s-1].t0; });
   document.getElementById("btn-replay").addEventListener("click", ()=>{ showPro(); setPaused(false); });
+  // (Dec 11) each opening step moves on by itself when its recording ends (a viewer on the blog was left at the title,
+  // not knowing to press Next); Next still moves on at once, and a paused viewer is left where they are
+  { const na = document.getElementById("narrAudio"); let advT = 0;
+    na.addEventListener("ended", ()=>{ if (!proOn || paused) return; const st = proStep; clearTimeout(advT);
+      advT = setTimeout(()=>{ if (proOn && !paused && proStep === st) document.getElementById("btn-next").click(); }, 1800); }); }
   // (Dec 8) the scene counter sits just above the control bar, whatever its height
   const playbarEl = document.querySelector(".playbar");
   function seatSceneNum(){ const sn = document.getElementById("scene-num");
