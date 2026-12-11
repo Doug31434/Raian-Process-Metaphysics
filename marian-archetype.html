@@ -157,14 +157,15 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 
 /* the opening: our sources (MAP, Dec 7) */
 #prologue{position:fixed;inset:0;z-index:5;background:var(--ink);overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:calc(64px + env(safe-area-inset-top,0px)) 18px calc(96px + env(safe-area-inset-bottom,0px));box-sizing:border-box;transition:opacity 1.2s;}
-#prologue.off{opacity:0;pointer-events:none;}
+/* (Dec 11) once faded, the opening is truly hidden: Safari could leave its last picture on screen over scene 1 */
+#prologue.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s;}
 #prologue .pin[hidden]{display:none;}
 #prologue.titled{background:#05060a url("mary-title.jpg") 30% 50%/cover no-repeat;}
 /* (Doug, Dec 11) the opening's Press Play, just to the right of Mary's belly: the tap that lets the voice and music begin */
 #pro-play{position:fixed;z-index:6;transform:translateY(-50%);display:flex;align-items:center;gap:.55em;padding:.55em .95em .55em .8em;border-radius:999px;border:1px solid rgba(216,166,72,.85);background:rgba(8,8,14,.62);color:var(--gold);font-family:var(--f-body);font-size:clamp(14px,1.3vw,17px);letter-spacing:.04em;white-space:nowrap;cursor:pointer;box-shadow:0 0 18px rgba(255,190,90,.35),inset 0 0 12px rgba(255,190,90,.12);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:proPulse 3.2s ease-in-out infinite;transition:opacity .8s;}
 #pro-play .tri{width:0;height:0;border-left:.75em solid var(--gold);border-top:.45em solid transparent;border-bottom:.45em solid transparent;}
 #pro-play:hover,#pro-play:focus-visible{background:rgba(40,28,10,.75);outline:none;}
-#pro-play.gone{opacity:0;pointer-events:none;}
+#pro-play.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .8s,visibility 0s .8s;}
 @keyframes proPulse{0%,100%{box-shadow:0 0 14px rgba(255,190,90,.28),inset 0 0 10px rgba(255,190,90,.10);}50%{box-shadow:0 0 30px rgba(255,190,90,.6),inset 0 0 14px rgba(255,190,90,.2);}}
 @media (prefers-reduced-motion:reduce){#pro-play{animation:none;}}
 #prologue #pro-title{align-self:flex-end;width:min(560px,42vw);margin:auto 3vw auto 0;padding:34px 38px;text-align:left;text-shadow:0 0 10px #000,0 0 24px #000;background:radial-gradient(ellipse 70% 62% at 45% 50%,rgba(4,6,12,.82),rgba(4,6,12,.55) 55%,rgba(4,6,12,0) 100%);}
@@ -3206,7 +3207,7 @@ window.addEventListener("error", function(e){
   document.getElementById("btn-fwd").addEventListener("click", ()=> skip(5));
   const proEl = document.getElementById("prologue");
   let proStep = 0; const proPins = [document.getElementById("pro-title"), document.getElementById("pro-feast"), document.getElementById("pro-src")];
-  function showPro(step){ proOn = true; TR = 0; proStep = step || 0; proPins.forEach((el, i)=> el.hidden = i !== proStep); proEl.classList.toggle("titled", proStep === 0);
+  function showPro(step){ clearTimeout(proHideT); proEl.style.display = ""; proOn = true; TR = 0; proStep = step || 0; proPins.forEach((el, i)=> el.hidden = i !== proStep); proEl.classList.toggle("titled", proStep === 0);
     proEl.classList.remove("off"); proEl.classList.remove("on"); proEl.scrollTop = 0; void proEl.offsetWidth; proEl.classList.add("on"); }
   // (Doug, Dec 11) Press Play sits just right of Mary's belly in the title picture: it follows the picture as the window
   // changes size (the picture is 1600 by 899, laid out as "cover" at 30% 50%; her belly's right edge is near x 625, y 388)
@@ -3228,7 +3229,9 @@ window.addEventListener("error", function(e){
     setPaused(false);
   });
   addEventListener("resize", placeProPlay);
-  function hidePro(){ proOn = false; TR = 0; proEl.classList.add("off"); setPaused(false); }
+  let proHideT = 0;
+  function hidePro(){ proOn = false; TR = 0; proEl.classList.add("off"); setPaused(false);
+    clearTimeout(proHideT); proHideT = setTimeout(()=>{ if (!proOn) proEl.style.display = "none"; }, 1300); }
   document.getElementById("btn-back").addEventListener("click", ()=>{ if (proOn){ if (proStep > 0) showPro(proStep - 1); return; } if (rsceneAt(TR) === 0 && TR < 3){ showPro(2); return; } const s = rsceneAt(TR); const sc = RSCENES[s]; TR = (TR - sc.t0 > 3 || s === 0) ? sc.t0 : RSCENES[s-1].t0; });
   document.getElementById("btn-replay").addEventListener("click", ()=>{ showPro(); setPaused(false); });
   // (Dec 8) the scene counter sits just above the control bar, whatever its height
