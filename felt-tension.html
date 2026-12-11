@@ -2691,7 +2691,7 @@ window.addEventListener("error", function(e){
   // (Doug, Dec 10) the whole model paced to Doug's own slow, contemplative reading: pairs of [viewing time, narration seconds],
   // one at the start of every line he reads. Between two pairs the picture runs at whatever pace lets his voice and the line
   // arrive together; where the picture needs longer than his voice, the narration holds a silence instead. After the last pair, normal pace.
-  const WARP = [[0.0,0.0],[1.75,1.75],[9.75,9.75],[22.25,37.13],[31.0,45.88],[34.0,49.85],[37.0,68.01],[41.5,73.82],[46.75,79.07],[47.75,84.72],[48.5,98.74],[49.25,118.94],[50.0,123.83],[52.25,140.14],[53.0,142.86],[55.25,145.72],[63.75,160.49],[74.75,182.56],[92.5,223.48],[93.75,225.65],[101.75,256.88],[103.25,267.38],[103.75,276.89],[107.25,285.35],[111.0,305.26],[113.0,310.86],[119.25,317.11],[120.0,324.46],[128.25,340.71],[133.25,350.39],[138.5,365.07],[139.25,367.6],[143.0,372.0],[158.5,387.5],[166.5,395.59],[167.5,399.96],[169.25,415.57],[170.75,419.49],[173.25,433.01],[176.25,443.35],[180.5,453.25],[184.75,467.13],[188.5,479.59],[189.75,485.04],[190.75,492.97],[191.75,497.94],[192.2,508.17],[193.5,515.59],[197.25,531.49],[198.75,538.17],[200.0,544.74],[201.5,550.76],[206.0,560.6],[210.75,569.1],[215.5,575.65],[220.0,581.2],[225.0,589.75],[230.5,597.38],[231.75,605.17],[274.5,647.92],[278.5,653.48],[279.75,657.31],[319.25,696.81],[323.25,702.73],[324.5,705.46],[364.0,744.96],[372.5,753.46],[375.25,758.44],[378.25,768.89],[413.0,803.64],[426.5,817.14],[429.5,820.14],[434.5,828.07],[439.5,837.13],[446.46,844.09]];
+  const WARP = [[0.0,0.0],[1.75,1.75],[9.75,9.75],[22.25,37.13],[31.0,45.88],[34.0,49.85],[37.0,68.01],[41.5,73.82],[46.75,79.07],[47.75,84.72],[48.5,98.74],[49.25,118.94],[50.0,123.83],[52.25,140.14],[53.0,142.86],[55.25,145.72],[63.75,160.49],[74.75,182.56],[92.5,223.48],[93.75,225.65],[101.75,256.88],[103.25,267.38],[103.75,276.89],[107.25,285.35],[111.0,305.26],[113.0,310.86],[119.25,317.11],[120.0,324.46],[128.25,340.71],[133.25,350.39],[138.5,365.07],[139.25,367.6],[143.0,372.0],[158.5,387.5],[166.5,395.59],[167.5,399.96],[169.25,415.57],[170.75,419.49],[173.25,433.01],[176.25,443.35],[180.5,453.25],[184.75,467.13],[188.5,479.59],[189.75,485.04],[190.75,492.97],[191.75,497.94],[192.2,508.17],[193.5,521.605],[197.25,537.505],[198.75,544.185],[200.0,550.755],[201.5,556.775],[206.0,566.615],[210.75,575.115],[215.5,581.665],[220.0,587.215],[225.0,595.765],[230.5,603.395],[231.75,611.185],[274.5,653.935],[278.5,659.495],[279.75,663.325],[319.25,702.825],[323.25,708.745],[324.5,711.475],[364.0,750.975],[372.5,759.475],[375.25,764.455],[378.25,774.905],[413.0,809.655],[426.5,823.155],[429.5,826.155],[434.5,834.085],[439.5,843.145],[446.46,850.105]];
   function warpSeg(tr){ let lo = 0, hi = WARP.length - 2; while (lo < hi){ const m = (lo + hi + 1) >> 1; if (WARP[m][0] <= tr) lo = m; else hi = m - 1; } return lo; }
   function aOf(tr){ if (tr <= 0) return 0; if (tr >= WARP[WARP.length-1][0]) return WARP[WARP.length-1][1] + (tr - WARP[WARP.length-1][0]); const i = warpSeg(tr), [t0, a0] = WARP[i], [t1, a1] = WARP[i+1]; return a0 + (tr - t0)*(a1 - a0)/(t1 - t0); }
   function trOf(a){ if (a >= WARP[WARP.length-1][1]) return WARP[WARP.length-1][0] + (a - WARP[WARP.length-1][1]); let lo = 0, hi = WARP.length - 2; while (lo < hi){ const m = (lo + hi + 1) >> 1; if (WARP[m][1] <= a) lo = m; else hi = m - 1; } const [t0, a0] = WARP[lo], [t1, a1] = WARP[lo+1]; return a1 > a0 ? t0 + (a - a0)*(t1 - t0)/(a1 - a0) : t0; }
@@ -2994,6 +2994,7 @@ window.addEventListener("error", function(e){
         else this._iNext = 0;
         if (playing && this._lastTr != null && tr - this._lastTr < 1){
           [245.2, 290.0, 334.8].forEach((b, k)=>{ if (this._lastTr < b && tr >= b) sing(grow(WHO, WHO_H[k]), 0.45); });
+          if (this._lastTr < 219.35 && tr >= 219.35) { this.bell(196.0, 0.9); this.bell(392.0, 0.3); }   // (Doug, Dec 10, 7:34 p.m.) scenes 6-8: a Tibetan bell as "Self-awareness coalesces toward a single bright point" ends
           [253.2, 298.0, 342.8].forEach((b, k)=>{ if (this._lastTr < b && tr >= b) sing(grow(IAM, IAM_H[k]), 0.42); });
         }
         this._lastTr = tr;
@@ -3045,7 +3046,7 @@ window.addEventListener("error", function(e){
   // ---------- Doug's narration (Dec 10): his own voice, from his slow read of the whole script (the Marian lines left out).
   // The sound button (or S) turns it off with the music. While it plays, its clock leads the picture. ----------
   const NARRATION = (()=>{
-    const el = document.getElementById("narrAudio"), SRC = "narr-ft.mp3?v=3", MAIN_DUR = 844.1;
+    const el = document.getElementById("narrAudio"), SRC = "narr-ft.mp3?v=4", MAIN_DUR = 850.1;
     let on = SND.on, unlocked = false, lastTR = -1, loaded = false, pendingSeek = null, want = false;
     function load(){ if (loaded) return; loaded = true; el.src = SRC; try { el.load(); } catch(e){} }
     el.addEventListener("loadedmetadata", ()=>{ if (pendingSeek != null){ try { el.currentTime = pendingSeek; } catch(e){} pendingSeek = null; } if (want){ const p = el.play(); if (p) p.catch(()=>{}); } });
