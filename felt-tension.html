@@ -3015,7 +3015,7 @@ window.addEventListener("error", function(e){
           });
           const pd = S(R(101.5, 108))*env;
           [0.22, 0.26, 0.10].forEach((a, i)=> m.ped[i].gain.setTargetAtTime(a*pd*k, t, 0.6));
-          if (playing && this._lastTrM != null && this._lastTrM < 111 && tr >= 111 && tr - this._lastTrM < 1){
+          if (playing && this._lastTrM != null && this._lastTrM < 111.75 && tr >= 111.75 && tr - this._lastTrM < 1){
             [[130.81, 0], [196.0, 1.6], [261.63, 3.2]].forEach(([fr, at], j)=>{
               const t0 = t + at, dur = j === 2 ? 4.5 : 1.7, g = ctx.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.45, t0 + 0.35); g.gain.setTargetAtTime(0, t0 + dur, 0.6);
               const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; g.connect(lp); lp.connect(f.lp); lp.connect(verb);
@@ -3077,7 +3077,8 @@ window.addEventListener("error", function(e){
     const jump = sndLastT < 0 || T < sndLastT || T - sndLastT > 1;
     const crossed = x=> !jump && sndLastT < x && T >= x;
     if (playing){
-      if (crossed(70.56) || crossed(88.3)) SND.bell(330, 0.6);                    // the pattern's new arising, at the cone's point
+      if (crossed(71.54)) SND.bell(261.6, 0.9);                                   // (Doug, Dec 10, 7:13 p.m.) scene 4: the bell rings just after he says "the new arising"
+      if (crossed(88.3)) SND.bell(330, 0.6);                                      // the pattern's new arising, at the cone's point
       if (crossed(126.05)) { SND.whoomp(0.8); SND.bell(261.6, 0.8); }             // infinity becomes aware
       for (let k=0;k<3;k++){ const b = 190 + CY_START + k*CYC; if (crossed(b)){ SND.whoomp(1); SND.bell([293.7, 349.2, 392][k], 1); } }   // each octave bursts from the singularity
       if (crossed(ANK0 + 0.5)) SND.bell(220, 0.7);
