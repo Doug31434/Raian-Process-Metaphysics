@@ -3046,7 +3046,7 @@ window.addEventListener("error", function(e){
   // ---------- Doug's narration (Dec 10): his own voice, from his slow read of the whole script (the Marian lines left out).
   // The sound button (or S) turns it off with the music. While it plays, its clock leads the picture. ----------
   const NARRATION = (()=>{
-    const el = document.getElementById("narrAudio"), SRC = "narr-ft.mp3?v=5", MAIN_DUR = 850.7;
+    const el = document.getElementById("narrAudio"), SRC = "narr-ft.mp3?v=6", MAIN_DUR = 850.7;
     let on = SND.on, unlocked = false, lastTR = -1, loaded = false, pendingSeek = null, want = false;
     function load(){ if (loaded) return; loaded = true; el.src = SRC; try { el.load(); } catch(e){} }
     el.addEventListener("loadedmetadata", ()=>{ if (pendingSeek != null){ try { el.currentTime = pendingSeek; } catch(e){} pendingSeek = null; } if (want){ const p = el.play(); if (p) p.catch(()=>{}); } });

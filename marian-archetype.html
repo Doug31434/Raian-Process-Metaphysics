@@ -3401,7 +3401,7 @@ window.addEventListener("error", function(e){
   // The sound button turns it off with the music. While it plays, its clock leads the picture. ----------
   const NARRATION = (()=>{
     // one player for all four recordings, so two voices can never sound at once
-    const el = document.getElementById("narrAudio"), FILES = { main:"narr-main.mp3?v=8", p0:"narr-title.mp3?v=4", p1:"narr-feast.mp3?v=4", p2:"narr-sources.mp3?v=4" }, MAIN_DUR = 1287.8;
+    const el = document.getElementById("narrAudio"), FILES = { main:"narr-main.mp3?v=9", p0:"narr-title.mp3?v=4", p1:"narr-feast.mp3?v=4", p2:"narr-sources.mp3?v=4" }, MAIN_DUR = 1287.8;
     let on = SND.on, unlocked = false, lastTR = -1, cur = "", pendingSeek = null, want = false, proPlaying = -1;
     function load(key){ if (cur === key) return; cur = key; want = false; try { el.pause(); } catch(e){} el.src = FILES[key]; try { el.load(); } catch(e){} }
     el.addEventListener("loadedmetadata", ()=>{ if (pendingSeek != null){ try { el.currentTime = pendingSeek; } catch(e){} pendingSeek = null; } if (want){ const p = el.play(); if (p) p.catch(()=>{}); } });
