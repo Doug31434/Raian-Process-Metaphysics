@@ -3396,13 +3396,16 @@ window.addEventListener("error", function(e){
 #opening h1{font-family:var(--f-display);font-weight:400;color:var(--gold);font-size:clamp(34px,5vw,64px);line-height:1.04;margin:.25em 0 .2em;text-wrap:balance;}
 #opening .os{font-family:var(--f-display);color:var(--ring);font-size:clamp(20px,2.4vw,30px);margin:0 0 .6em;}
 #opening .oc{font-size:clamp(15px,1.35vw,18px);line-height:1.45;margin:0 0 1.1em;color:var(--text);max-width:34em;}
-#opening button{font-family:var(--f-display);font-size:19px;letter-spacing:.04em;color:var(--gold);background:rgba(13,14,20,.7);border:1px solid var(--gold);border-radius:3px;padding:10px 22px;min-height:44px;cursor:pointer;box-shadow:0 0 16px rgba(216,166,72,.35);}
-#opening button:hover{background:rgba(216,166,72,.15);}
-#opening button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
-#opening.shot button{visibility:hidden;}
+#obegin{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.55em;padding:.55em .95em .55em .8em;min-height:44px;border-radius:999px;border:1px solid rgba(216,166,72,.85);background:rgba(8,8,14,.62);color:var(--gold);font-family:var(--f-body);font-size:clamp(15px,1.4vw,18px);letter-spacing:.04em;white-space:nowrap;cursor:pointer;box-shadow:0 0 18px rgba(255,190,90,.35),inset 0 0 12px rgba(255,190,90,.12);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:oPulse 3.2s ease-in-out infinite;opacity:0;transition:opacity 1.2s;}
+#obegin.on{opacity:1;}
+#obegin .tri{width:0;height:0;border-left:.75em solid var(--gold);border-top:.45em solid transparent;border-bottom:.45em solid transparent;}
+#obegin:hover,#obegin:focus-visible{background:rgba(40,28,10,.75);outline:none;}
+#obegin:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+@keyframes oPulse{0%,100%{box-shadow:0 0 14px rgba(255,190,90,.28),inset 0 0 10px rgba(255,190,90,.10);}50%{box-shadow:0 0 30px rgba(255,190,90,.6),inset 0 0 14px rgba(255,190,90,.2);}}
+@media (prefers-reduced-motion:reduce){#obegin{animation:none;}}
 @media (max-aspect-ratio:1/1){#opening .otxt{left:0;right:0;max-width:none;padding:0 20px;text-align:center;top:calc(16px + env(safe-area-inset-top,0px));}
  #opening .oc{margin-left:auto;margin-right:auto;}
- #opening .ob{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(28px + env(safe-area-inset-bottom,0px));}}
+}
 @media (prefers-reduced-motion:reduce){#opening{transition:none;}}
 </style>
 <div id="opening" role="dialog" aria-label="Felt Tension-Bearing-Resolution: opening">
@@ -3412,8 +3415,8 @@ window.addEventListener("error", function(e){
     <h1>Felt Tension-Bearing-Resolution</h1>
     <p class="os">The Fundamentum</p>
     <p class="oc">Two forces stretched apart, and a hidden third that holds them, bears them, and carries them toward a new arising: the one pattern beneath all things, at every scale.</p>
-    <button class="ob" id="obegin">Begin ›</button>
   </div>
+  <button id="obegin" aria-label="Press Play: begin the model, with its narration and music"><span class="tri" aria-hidden="true"></span>Press Play</button>
 </div>
 <script>
 {
@@ -3488,7 +3491,7 @@ else{
   MG.scale.setScalar(sc*(portrait?0.72:1.0));MG.position.set(portrait?-0.35:visW*0.1,portrait?0.9:1.0,-4.5);MG.rotation.z=portrait?-0.72:0.12;
   G.scale.setScalar(sc*(portrait?0.78:0.72));}
  addEventListener('resize',size);size();
- let t=0,spin=0,last=performance.now(),run=true,shotT=null;
+ let t=0,spin=0,last=performance.now(),run=true,shotT=null;const pb=document.getElementById('obegin');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(reduce)t=24;
  function draw(now){if(!run)return;requestAnimationFrame(draw);
@@ -3525,6 +3528,7 @@ else{
   flash.material.opacity=0;
   child.material.opacity=0;
   F.visible=G.visible;
+  {const pv=new THREE.Vector3();MG.getWorldPosition(pv);pv.project(C);const bx=(pv.x*0.5+0.5)*W,by=(-pv.y*0.5+0.5)*H;pb.style.left=bx+'px';pb.style.top=by+'px';pb.classList.toggle('on',t>2.2||shotT!=null);}
   R.render(S,C);}
  requestAnimationFrame(draw);
  function begin(){if(ov.classList.contains('gone'))return;ov.classList.add('gone');try{ft&&(ft.T=0);ft&&ft.setPaused(false);}catch(e){}
@@ -3532,7 +3536,7 @@ else{
  document.getElementById('obegin').addEventListener('click',begin);
  addEventListener('keydown',e=>{if(!document.body.contains(ov)||ov.classList.contains('gone'))return;if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();e.stopImmediatePropagation();begin();}else{e.stopImmediatePropagation();}},true);
  document.getElementById('obegin').focus({preventScroll:true});
- window.__opening={begin,shot(tt){shotT=tt;ov.classList.add('shot');}};
+ window.__opening={begin,shot(tt){shotT=tt;}};
 }
 }
 </script>
