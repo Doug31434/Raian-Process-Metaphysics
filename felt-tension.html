@@ -3084,13 +3084,13 @@ window.addEventListener("error", function(e){
           return m; });
         if (this._m){ const m = this._m, now = performance.now()/1000;
           const inM = tr > 94.3 && tr < 118.5 ? 1 : 0, env = S(R(94.5, 96.0))*(1 - S(R(115.5, 118.3)))*inM;   // (Doug, Dec 10) begins with the unfolding
-          ST(m.out.gain, 1.0*env*k, t, 0.3);
+          ST(m.out.gain, 0.75*env*k, t, 0.3);   // (Dec 12) the whole scene a little quieter
           m.voices.forEach(v=>{
             const c = S(R(v.conv - 2, v.conv + 4));
             const wander = Math.pow(2, (Math.sin(now*v.ws*6.28 + v.wp)*0.9 + Math.sin(now*v.ws*2.3 + v.wp*2)*0.5)*(1 - c)/12*3);
             ST(v.o.frequency, v.base*wander*(1 - c) + v.tg*c, t, 0.12);
             const flutter = 0.55 + 0.45*Math.sin(now*v.fs*6.28 + v.fp);
-            ST(v.g.gain, 0.45*flutter*(1 - c) + 0.88*c, t, 0.05);   // (Doug, Dec 10) the chaos softer, under the voice; the chorus as it was
+            ST(v.g.gain, 0.17*flutter*(1 - c) + 0.88*c, t, 0.05);   // (Doug, Dec 10) the chaos softer, under the voice; (Dec 12) the chaos softer again, about a third as loud
           });
           const pd = S(R(101.5, 108))*env;
           [0.22, 0.26, 0.10].forEach((a, i)=> ST(m.ped[i].gain, a*pd*k, t, 0.6));
