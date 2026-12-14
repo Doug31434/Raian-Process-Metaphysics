@@ -2849,7 +2849,7 @@ window.addEventListener("error", function(e){
     bvG.position.y = -(3.66 + KC_COL + Z4_D)*COL_S*torK;                   // the blue center moves down and becomes the swirl at the separatrix that begins the upward flow   // the heart and its blue sphere give way to the rising column
     if (colF < 1){ bvG.scale.multiplyScalar(colF); bvG.position.y = TOR_HT + (bvG.position.y - TOR_HT)*colF; }   // the blue swirl falls into the Central Sun with the rest
     updateAnkh(la, paused ? 0 : 0.016);
-    splitOn += ((s >= 5 && !inAnkh ? 1 : 0) - splitOn)*0.05;
+    splitOn += ((s >= 5 && !inAnkh && !EMBED ? 1 : 0) - splitOn)*0.05;   // (Dec 14) embedded as the evening-two recap: the side view alone
     document.getElementById("divider").style.opacity = splitOn*(1 - lift6);   // (Dec 7) in scenes 6-8 the narration takes the divider's place
     const blankK = sceneAt(T) === 5 ? ramp(aT, AW_SING - 0.2, AW_SING + 0.6) : 1;   // (Dec 7) scene 6 opens on a blank screen
     document.getElementById("paneltitle").style.opacity = blankK*splitOn*0.9*(Wd < 640 ? 1 - splitT : 1);   // on a phone the left title gives way once the panel divides
