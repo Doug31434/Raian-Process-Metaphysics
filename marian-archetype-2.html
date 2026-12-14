@@ -58,6 +58,17 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 @media (max-width:640px){#panel{bottom:calc(86px + env(safe-area-inset-bottom,0px));max-height:50%;}#panel p{font-size:15px;line-height:1.36;}#panel p.big{font-size:17px;}}
 body.hidepanel #panel{display:none;}
 </style>
+<style>
+#narrPill{position:fixed;z-index:5;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:none;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--gold-dim);background:rgba(13,14,20,.82);font-family:var(--f-display);font-size:16px;color:var(--ring);pointer-events:none;}
+#narrPill i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:np 2.4s ease-in-out infinite;}
+@keyframes np{0%,100%{opacity:.35}50%{opacity:1}}
+body.readon #narrPill{display:flex;}
+@media (max-width:899px){#narrPill{top:calc(58px + env(safe-area-inset-top,0px));font-size:14px;}}
+#ftv{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2;visibility:hidden;background:#05070f;}
+body.fton #ftv{visibility:visible;}
+</style>
+<div id="narrPill" aria-hidden="true"><i></i><span>Reading aloud</span></div>
+<iframe id="ftv" title="The Fundamentum seen from the side: three octaves of the toroidal flow" allow="autoplay" src="felt-tension.html#t=230&embed"></iframe>
 <div id="panel" aria-live="polite"><div class="badge" id="badge"></div><h2 id="ptitle"></h2><div id="plines"></div></div>
 
 <style>
@@ -209,7 +220,11 @@ const STEPS=[
   'That hidden third, the pregnant center where each new arising gestates, is Marian.',
   'And the bow: <em>tension, attention, intention</em>.',
   '<p class="big">Tonight the path begins where we left off: with the choice.</p>']},
- {name:'Reading · part one',badge:'Reading · part one · 42:2–8',title:'A tree within',fx:'read1',dur:236,cam:{y:9.6,d:40},
+ {name:'Seen from the side',badge:'Last week',title:'The pattern, seen from the side',fx:'ft',dur:144,cam:{y:9.6,d:40},dimAll:0.08,lines:[
+  'The same pattern, seen from the side: three octaves of the toroidal flow.',
+  'Each octave is harvested as the Original Thought, and the Original Thought complexifies.',
+  '<a href="felt-tension.html#t=230" target="_blank" rel="noopener" style="color:var(--gold);pointer-events:auto">Open it on its own page</a>']},
+ {name:'Reading · part one',badge:'Narrated reading · part one · 42:2–8',title:'A tree within',fx:'read1',dur:236,cam:{y:9.6,d:40},
   camAt:[[0,9.6,40],[10,2.0,20],[26,7.0,30],[54,9.6,38],[94,2.3,15],[136,4.2,15],[176,6.2,15],[216,5.0,26]],
   caps:[[1.5,TL+'Miryam is shown a tree within her.'],[12,TL+'Its roots are in “the earth, which is your body.”'],[28,TL+'Its trunk rises through the five regions of humanity.'],
    [56,TL+'Eight boughs, and between each a gate, with a guardian at the gate.'],[76,TL+'Low down the leaves are thick; the way moves upward, into increasing light.'],
@@ -242,7 +257,7 @@ const STEPS=[
   'The roots, the choice, <em>who am I</em>, and the self among others.',
   'Three gates, three guardians: wrath, ignorance, and “not worthy.”',
   'Each gate gives what has been earned.']},
- {name:'Reading · part two',badge:'Reading · part two · 42:9–10',title:'The heart: two gates',fx:'read2',dur:60,cam:{y:8.4,d:15},
+ {name:'Reading · part two',badge:'Narrated reading · part two · 42:9–10',title:'The heart: two gates',fx:'read2',dur:60,cam:{y:8.4,d:15},
   camAt:[[0,8.4,15],[24,9.4,17],[50,9.2,19]],
   caps:[[1,TL+'The fourth bough: strength and courage.'],[7,TL+'At the fourth gate, the master of the world claims her.'],[18,TL+'She denies him. The gate opens.'],
    [26,TL+'Then, “the hardest gate of all.”'],[38,TL+'She knows herself “a child of the living spirit.”'],[48,TL+'And the voice of the world falls silent.']]},
@@ -265,7 +280,7 @@ const STEPS=[
   '“The power of the Most High will overshadow you” '+BIB('Luke 1:35')+'. The Greek is <em>episkiazō</em>.',
   'One shadow over three moments: the Annunciation, Cana, the cross.',
   'The womb-third, hidden and holding, at every turning of the path.']},
- {name:'Reading · part three',badge:'Reading · part three · 42:11–13',title:'Toward the crown',fx:'read3',dur:118,cam:{y:12,d:15},
+ {name:'Reading · part three',badge:'Narrated reading · part three · 42:11–13',title:'Toward the crown',fx:'read3',dur:118,cam:{y:12,d:15},
   camAt:[[0,12.0,15],[22,13.9,15],[44,15.8,15],[62,17.6,13.5],[92,9.6,40]],
   caps:[[1,TL+'The sixth bough: power and healing, the power to heal her own soul.'],[24,TL+'The seventh bough: light and goodness.'],[46,TL+'The eighth bough: grace and beauty of the spirit.'],
    [64,TL+'At the crown, a woman in white.'],[80,TL+'“The fetter of forgetfulness was temporary.”'],[94,TL+'She is named <em>migdalalah</em>: the Tower.'],[108,TL+'The completion of completions.']]},
@@ -676,7 +691,7 @@ function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkit
  master.gain.setValueAtTime(0,now);master.gain.linearRampToValueAtTime(soundOn?0.6:0,now+1.5);}
 function chime(freqs,lvl){if(!AC||!soundOn)return;const now=AC.currentTime+0.03;
  freqs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,now+i*0.18);g.gain.linearRampToValueAtTime(lvl,now+i*0.18+0.02);g.gain.exponentialRampToValueAtTime(0.0001,now+i*0.18+3.2);o.connect(g);g.connect(master);o.start(now+i*0.18);o.stop(now+i*0.18+3.4);});}
-function setSound(on){soundOn=on;$('btn-sound').textContent='Sound: '+(on?'on':'off');$('btn-sound').setAttribute('aria-pressed',on);if(AC&&master){const n=AC.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(on?0.6:0,n+0.8);}}
+function setSound(on){soundOn=on;try{if(ftWas&&ftWin){const S=ftWin.__ft.sound();on?S.begin():S.end();}}catch(e){}$('btn-sound').textContent='Sound: '+(on?'on':'off');$('btn-sound').setAttribute('aria-pressed',on);if(AC&&master){const n=AC.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(on?0.6:0,n+0.8);}}
 addEventListener('pointerdown',()=>{audioInit();if(AC&&AC.state==='suspended')AC.resume();},{capture:true});
 addEventListener('keydown',()=>{audioInit();if(AC&&AC.state==='suspended')AC.resume();},{capture:true});
 
@@ -686,7 +701,11 @@ function go(n,fromHash){n=Math.max(0,Math.min(STEPS.length-1,n));cur=n;tS=0;cons
  document.body.classList.toggle('titleon',S.fx==='title');
  document.body.classList.toggle('l3don',S.fx==='l3d');
  document.body.classList.toggle('breathon',S.fx==='breath');
- document.body.classList.toggle('hidepanel',S.fx==='title'||S.fx==='l3d');
+ const ftLive=S.fx==='ft'&&ftOK();
+ document.body.classList.toggle('hidepanel',S.fx==='title'||S.fx==='l3d'||ftLive);
+ document.body.classList.toggle('fton',ftLive);
+ document.body.classList.toggle('readon',!!(S.fx&&S.fx.startsWith('read')));
+ ftDrive(ftLive);
  $('l3dcard').style.opacity=0;
  $('badge').textContent=S.badge||'';$('ptitle').innerHTML=S.title||'';
  const L=S.lines||[];lineTimes=[];let t=1.4;
@@ -694,7 +713,7 @@ function go(n,fromHash){n=Math.max(0,Math.min(STEPS.length-1,n));cur=n;tS=0;cons
  lineEls=[...$('plines').children];
  L.forEach(h=>{lineTimes.push(t);t+=Math.min(9,Math.max(3,1.6+wordsOf(h)*0.3));});
  holdAt=(S.fx==='l3d')?3:(L.length?lineTimes[lineTimes.length-1]+1.5:2);
- if(S.caps){holdAt=S.dur;capIdx=-1;}
+ if(S.caps||S.fx==='ft'){holdAt=S.dur;capIdx=-1;}
  prevRT=0;
  $('btn-next').classList.remove('wait');
  $('scene-name').textContent=(n+1)+' / '+STEPS.length+' · '+S.name;
@@ -702,6 +721,15 @@ function go(n,fromHash){n=Math.max(0,Math.min(STEPS.length-1,n));cur=n;tS=0;cons
  if(!fromHash){try{history.replaceState(null,'','#s'+(n+1));}catch(e){}}
  if(n>0)chime(S.sac!=null?[392,587.3]:[523.25,783.99],0.05);
 }
+// (Doug, Dec 14) the recap: last week's model, scene 9, three octaves seen from the side, with its sung voices
+const ftv=$('ftv');let ftWin=null;
+function ftOK(){try{ftWin=ftv.contentWindow;return !!(ftWin&&ftWin.__ft);}catch(e){return false;}}
+ftv.addEventListener('load',()=>{if(ftOK()){try{ftWin.__ft.setPaused(true);}catch(e){}if(STEPS[cur].fx==='ft')go(cur,true);}});
+let ftWas=false;
+function ftDrive(on){if(!ftOK())return;const F=ftWin.__ft;try{
+ if(on&&!ftWas){F.T=230;F.setPaused(false);const S=F.sound&&F.sound();if(S&&soundOn)S.begin();}
+ if(!on&&ftWas){F.setPaused(true);const S=F.sound&&F.sound();if(S)S.end();}}catch(e){}ftWas=on;
+ if(AC&&master){const n=AC.currentTime;master.gain.cancelScheduledValues(n);master.gain.setTargetAtTime(on?0:(soundOn?0.6:0),n,0.6);}}
 function showAll(){lineEls.forEach(e=>e.classList.add('on'));}
 
 const clock=new THREE.Clock();let anT=0;
