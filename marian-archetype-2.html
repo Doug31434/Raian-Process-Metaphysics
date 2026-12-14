@@ -45,6 +45,8 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 #panel h2{font-family:var(--f-display);font-weight:400;color:var(--gold);font-size:clamp(22px,2.6vw,32px);line-height:1.12;margin:0 0 10px;text-wrap:balance;}
 #panel p{margin:0 0 .62em;font-size:clamp(16px,1.45vw,19.5px);line-height:1.42;opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform .9s ease;text-wrap:pretty;}
 #panel p.on{opacity:1;transform:none;}
+.rl{position:absolute;white-space:nowrap;font-family:var(--f-display);font-size:clamp(13px,1.5vw,18px);color:#f1cf7e;text-shadow:0 0 6px #000,0 0 12px #000;opacity:0;text-align:center;line-height:1.2;}
+@media (max-width:640px){.rl{font-size:11.5px;}}
 #panel p.cap{font-family:var(--f-display);font-size:clamp(19px,1.9vw,25px);line-height:1.34;color:var(--ring);}
 #panel p.src{font-size:13.5px;color:var(--muted);font-style:italic;}
 #panel p.big{font-family:var(--f-display);font-size:clamp(19px,1.9vw,25px);line-height:1.3;color:var(--ring);}
@@ -68,7 +70,6 @@ body.readon #narrPill{display:flex;}
 body.fton #ftv{visibility:visible;}
 </style>
 <div id="narrPill" aria-hidden="true"><i></i><span>Reading aloud</span></div>
-<iframe id="ftv" title="The Fundamentum seen from the side: three octaves of the toroidal flow" allow="autoplay" src="felt-tension.html#t=230&embed"></iframe>
 <div id="panel" aria-live="polite"><div class="badge" id="badge"></div><h2 id="ptitle"></h2><div id="plines"></div></div>
 
 <style>
@@ -214,16 +215,14 @@ const GBC='<p class="src">The Gospel of the Beloved Companion, ch. 42 · a witne
 
 const STEPS=[
  {name:'Title',fx:'title',cam:{y:9.6,d:40},dimAll:0.32},
- {name:'Recap',badge:'Last week',title:'The headwaters',dimAll:0.32,cam:{y:9.6,d:40},lines:[
+ {name:'Recap',badge:'Last week',title:'The headwaters',fx:'recap',dur:182,dimAll:0.8,cam:{y:10.6,d:40},at:[1.4,5,21,44,84,150,166],lines:[
   'Last week we stood at the headwaters.',
   'The Fundamentum: <em>Felt Tension-Bearing-Resolution</em> — two forces, stretched toward each other, held and carried by a hidden third: a felt tension pregnant with its resolution.',
   'That hidden third, the pregnant center where each new arising gestates, is Marian.',
+  'Seen from the side, the same pattern beats as one heartbeat in three forces: outward, inward, coalescing.',
+  'Each octave is harvested at the apex as the Original Thought, and the Original Thought complexifies.',
   'And the bow: <em>tension, attention, intention</em>.',
   '<p class="big">Tonight the path begins where we left off: with the choice.</p>']},
- {name:'Seen from the side',badge:'Last week',title:'The pattern, seen from the side',fx:'ft',dur:144,cam:{y:9.6,d:40},dimAll:0.08,lines:[
-  'The same pattern, seen from the side: three octaves of the toroidal flow.',
-  'Each octave is harvested as the Original Thought, and the Original Thought complexifies.',
-  '<a href="felt-tension.html#t=230" target="_blank" rel="noopener" style="color:var(--gold);pointer-events:auto">Open it on its own page</a>']},
  {name:'Reading · part one',badge:'Narrated reading · part one · 42:2–8',title:'A tree within',fx:'read1',dur:236,cam:{y:9.6,d:40},
   camAt:[[0,9.6,40],[10,2.0,20],[26,7.0,30],[54,9.6,38],[94,2.3,15],[136,4.2,15],[176,6.2,15],[216,5.0,26]],
   caps:[[1.5,TL+'Miryam is shown a tree within her.'],[12,TL+'Its roots are in “the earth, which is your body.”'],[28,TL+'Its trunk rises through the five regions of humanity.'],
@@ -664,6 +663,200 @@ function readFrame(S,t,dt){const isR=S.fx&&S.fx.startsWith('read'),r=R01,crossed
  const tw=S.fx==='read3'?r(t,94,108):0;tower.forEach((s,k)=>{s.material.opacity=S.fx==='read3'?0.55*r(tw*20,k,k+1.5)*(0.85+0.15*Math.sin(anT*1.2+k)):0;});
  if(crossed(94))chime([392,523.25,659.25,783.99],0.05);if(crossed(64))chime([659.25,987.77],0.045);
  prevRT=t;}
+// everything built so far is the tree: one group, so the recap can draw it aside
+const treeRoot=new THREE.Group();
+[...scene.children].forEach(o=>{if(o.isLight||(o.isPoints&&o.material&&o.material.sizeAttenuation===false))return;treeRoot.add(o);});scene.add(treeRoot);
+// ---------- the recap (Doug, Dec 14): the tree draws aside; the Fundamentum grows beside it; then the same pattern
+// seen from the side, three octaves, each harvested at the apex as the Original Thought, the Original Thought complexifying
+const KN=(()=>{const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x),ramp=(t,a,b)=>sm((t-a)/(b-a)),cl=(x,a,b)=>Math.max(a===undefined?0:a,Math.min(b===undefined?1:b,x));
+ const ptsMat=(color,size,op)=>new THREE.PointsMaterial({color,size,map:dotTex,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending});
+ function makeLine(n,color,op){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));const l=new THREE.Line(g,new THREE.LineBasicMaterial({color,transparent:true,opacity:op,depthWrite:false}));l.frustumCulled=false;return l;}
+  const CONE_DIR = new THREE.Vector3(0.45, -0.5, 0.74).normalize();
+  const CP1 = new THREE.Vector3(1, 0, 0), CP2 = new THREE.Vector3(0, 1, 0);
+  let GAP = 0;                                        // the half-width of the space between the helices: the rim's radius
+  const CONE_LEN = 0.8,   // shorter (Doug, Dec 2, 8:11 p.m.): as wide at the rim, less reach
+        SEED_R = 0.3, TWISTS = 4.5, COILS = 8, NL = 160;
+  function armPoint(l, u, ang, r, out){
+    if (l === 1){ const a = u*CONE_LEN, c = Math.cos(ang)*r, d = Math.sin(ang)*r;
+      return out.set(CONE_DIR.x*a + CP1.x*c + CP2.x*d, CONE_DIR.y*a + CP1.y*c + CP2.y*d, CONE_DIR.z*a + CP1.z*c + CP2.z*d); }
+    if (l === 3){ const st = Math.sqrt(Math.max(0, 1 - u*u)); return out.set(st*Math.cos(ang)*r, st*Math.sin(ang)*r, u*r); }   // u is the height on the sphere here
+    return out.set((l === 0 ? 1 : -1)*(GAP + u), Math.cos(ang)*r, Math.sin(ang)*r);   // each helix begins at the rim's edge
+  }
+  function makeKnot(nPer, size, colors){
+    const K = { g:new THREE.Group(), n:nPer, seeds:[], cols:colors, spin:0, lines:[] };
+    const N = nPer*7;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N*3), 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(N*3), 3));
+    for (let i=0;i<N;i++){ const b = Math.floor(i/nPer);                 // two blocks each for the side arms, two for the cone, one for the seed
+      const lobe = b < 2 ? 0 : b < 4 ? 2 : b < 6 ? 1 : 3, half = b % 2;
+      K.seeds.push({ lobe, half, u:lobe === 3 ? Math.random()*2 - 1 : Math.random(), ang:Math.random()*Math.PI*2, j:0.85 + 0.15*Math.random(), vol:Math.cbrt(Math.random()) }); }
+    const m = ptsMat(0xffffff, size, 0.95); m.vertexColors = true;
+    K.pts = new THREE.Points(geo, m); K.pts.frustumCulled = false; K.geo = geo; K.g.add(K.pts);
+    for (const [l, h] of [[0,0],[0,1],[2,0],[2,1],[1,0],[3,0]]){ const ln = makeLine(NL, colors[Math.min(l, 2)], 0.7); ln.userData = { l, h }; K.lines.push(ln); K.g.add(ln); }
+    return K;
+  }
+  const kP = new THREE.Vector3();
+  // grow: 0..1 (the three vortices at one pace, out of the seed); R0: their width; op: opacity; dt: time step
+  // st (optional), the order of growth (Doug, Dec 2, 8:11 p.m.): the seed begins hollow and fills (st.fill), the helices
+  // stretch out (st.arm), and the cone grows from its rim to its point last of all (st.cone): the point is the singularity
+  // (Doug, Dec 3, 4:11 p.m.) each braided helix ends in a point, like an arrowhead aimed outward along its arm:
+  // the braid flares a little, then closes to a point at its far end
+  const arrowTip = u=> u < 0.76 ? 1 : u < 0.83 ? 1 + 0.9*(u - 0.76)/0.07 : 1.9*Math.max(0, 1 - (u - 0.83)/0.17);
+  function updateKnot(K, grow, R0, op, dt, st){
+    // (Doug, Dec 4, 3:31 p.m.) in scene 4 the seed stays still until the arms begin to unwind
+    const go = K.calm && st ? Math.min(1, st.arm*25) : 1;
+    K.spin += dt*(2.2 + 2*grow)*go;
+    const pa = K.geo.attributes.position.array, ca = K.geo.attributes.color.array, g = Math.max(0.002, st ? st.arm : grow);
+    const gc = st ? Math.max(0.002, st.cone) : g, fill = st ? st.fill : 1;
+    const Rh = 0.6*R0, Rc = 2.9*R0, sR = SEED_R*(1 - 0.25*grow)*(st && st.seedS !== undefined ? st.seedS : 1), sOp = 1 - 0.2*grow;
+    GAP = Rc;                                          // the space between the helices is the rim
+    for (let i=0;i<K.seeds.length;i++){ const S = K.seeds[i]; let br;
+      if (S.lobe === 3){                                                 // the seed: a swirling sphere
+        armPoint(3, S.u, S.ang + K.spin*1.6 + S.u*4, sR*S.j*(1 - fill*(1 - S.vol)), kP); br = op*sOp*(0.55 + 0.45*(1 - Math.abs(S.u)))*(0.65 + 0.35*fill);   // hollow, then filling
+      } else if (S.lobe === 1){                                          // the cone: wide at the center, coiling tighter toward its point
+        const u = S.u*gc; armPoint(1, u, S.u*COILS*2*Math.PI - K.spin*1.5 + S.half*0.25, Rc*(1 - 0.9*S.u)*S.j, kP); br = op*(0.55 + 0.45*S.u);
+      } else {                                                           // the side arms: braided double helices flowing outward
+        const gg = st && st.armL !== undefined ? Math.max(0.002, S.lobe === 2 ? st.armL : st.armR) : g;   // (Dec 7) the two arms may grow one at a time
+        const u = S.u*gg; armPoint(S.lobe, u, S.half*Math.PI + S.u*TWISTS*2*Math.PI*gg - K.spin, Rh*S.j*arrowTip(S.u), kP); br = op*(0.45 + 0.4*(1 - S.u))*(gg > 0.004 ? 1 : 0);
+      }
+      pa[i*3] = kP.x; pa[i*3+1] = kP.y; pa[i*3+2] = kP.z;
+      const c = new THREE.Color(K.cols[Math.min(S.lobe, 2)]);
+      ca[i*3] = c.r*br; ca[i*3+1] = c.g*br; ca[i*3+2] = c.b*br;
+    }
+    K.geo.attributes.position.needsUpdate = true; K.geo.attributes.color.needsUpdate = true;
+    K.pts.visible = op > 0.01;
+    for (const ln of K.lines){ const { l, h } = ln.userData, p = ln.geometry.attributes.position.array;
+      for (let i=0;i<NL;i++){ const v = i/(NL-1);
+        if (l === 3) armPoint(3, 2*v - 1, v*6*2*Math.PI + K.spin*1.6, sR, kP);
+        else if (l === 1) armPoint(1, v*gc, v*COILS*2*Math.PI - K.spin*1.5, Rc*(1 - 0.9*v), kP);
+        else { const gg = st && st.armL !== undefined ? Math.max(0.002, l === 2 ? st.armL : st.armR) : g; armPoint(l, v*gg, h*Math.PI + v*TWISTS*2*Math.PI*gg - K.spin, Rh*arrowTip(v), kP); }
+        p[i*3] = kP.x; p[i*3+1] = kP.y; p[i*3+2] = kP.z; }
+      ln.geometry.attributes.position.needsUpdate = true; ln.material.opacity = (l === 3 ? 0.5*sOp : 0.6)*op;
+      const lg = st && st.armL !== undefined && (l === 0 || l === 2) ? (l === 2 ? st.armL : st.armR) : 1;
+      ln.visible = op > 0.01 && lg > 0.004 && !(l === 1 && st && st.cone < 0.004); }
+  }
+  // grow a figure in order from p = 0 (a hollow seed) to p = 1 (the cone's point reached: the singularity, the new arising)
+  const stageOf = p=> ({ fill:ramp(p, 0.03, 0.3), arm:ramp(p, 0.18, 0.62), cone:ramp(p, 0.34, 1) });
+  function growFig(K, p, op, dt, w0, w1){ const st = stageOf(p); updateKnot(K, st.arm, (w0 + w1*st.arm)*vS, op, dt, st); }
+  const knotTip = (l, out)=> l === 1 ? out.copy(CONE_DIR).multiplyScalar(CONE_LEN) : out.set(l === 0 ? 1.34 : -1.34, 0, 0);
+  const vS = 0.31;                                    // the vortices' width in figure units
+
+ return {makeKnot,updateKnot,growFig,knotTip,vS,CONE_DIR,CONE_LEN};})();
+const recG=new THREE.Group();scene.add(recG);
+const PALE_=0xdfe2e8;
+const figG=new THREE.Group();recG.add(figG);
+const figK=KN.makeKnot(300,0.055,[PALE_,0xffffff,0xb9bdc6]),figC=KN.makeKnot(140,0.04,[PALE_,0xffffff,0xb9bdc6]);
+figG.add(figK.g);figK.g.add(figC.g);figC.g.position.copy(KN.knotTip(1,new THREE.Vector3()));figC.g.scale.setScalar(0.42);figK.g.rotation.set(-0.08,0,0);
+const figFlash=glowSprite(0xffffff,1,0);figFlash.position.copy(KN.knotTip(1,new THREE.Vector3()));figK.g.add(figFlash);
+const figSing=glowSprite(0xffffff,0.35,0);figK.g.add(figSing);
+// the side view: an oval toroidal field (red out from the apex to the equator, yellow in beneath to the separatrix),
+// the blue column rising up the center, a burst at the apex and a singularity at the separatrix
+const torG=new THREE.Group();recG.add(torG);
+const TR_R=5.2,TR_HT=3.3,TR_HB=3.6,NMER=34,NPM=30;
+const torPts=(()=>{const n=NMER*NPM,pos=new Float32Array(n*3),col=new Float32Array(n*3),P=[];
+ for(let m=0;m<NMER;m++)for(let k=0;k<NPM;k++)P.push({phi:m/NMER*6.283+0.05*k,s:k/NPM,sp:0.035+0.01*Math.random()});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const pts=new THREE.Points(g,new THREE.PointsMaterial({size:0.32,map:dotTex,vertexColors:true,transparent:true,opacity:1,depthWrite:false,blending:THREE.AdditiveBlending}));torG.add(pts);return {P,pos,col,g,pts};})();
+const colPts=(()=>{const n=220,pos=new Float32Array(n*3),col=new Float32Array(n*3),P=[];for(let i=0;i<n;i++)P.push({u:Math.random(),a:Math.random()*6.283,r:0.15+0.35*Math.random()});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const pts=new THREE.Points(g,new THREE.PointsMaterial({size:0.3,map:dotTex,vertexColors:true,transparent:true,opacity:1,depthWrite:false,blending:THREE.AdditiveBlending}));torG.add(pts);return {P,pos,col,g,pts};})();
+const apexBurst=glowSprite(0xffd0a0,3,0);apexBurst.position.y=TR_HT;torG.add(apexBurst);
+const sepSing=glowSprite(0xfff0c0,2,0);sepSing.position.y=-TR_HB;torG.add(sepSing);
+// the harvests: a triangular pyramid in its sphere; then within a cube; then all three in an upward four-sided pyramid
+const HV_C=0xe8ecf6;
+function edgesOf(geo,op){return new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:HV_C,transparent:true,opacity:op,depthWrite:false}));}
+function faceOf(geo,op){return new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x9fb0d8,transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));}
+const forms=[0,1,2].map(k=>{const G=new THREE.Group(),inner=new THREE.Group();G.add(inner);
+ const tet=new THREE.TetrahedronGeometry(0.5);inner.add(edgesOf(tet,0.95),faceOf(tet,0.18));
+ const sph=new THREE.SphereGeometry(0.52,14,10);inner.add(new THREE.LineSegments(new THREE.WireframeGeometry(sph),new THREE.LineBasicMaterial({color:HV_C,transparent:true,opacity:0.22,depthWrite:false})),faceOf(sph,0.05));
+ if(k>=1){const cb=new THREE.BoxGeometry(1.04,1.04,1.04);inner.add(edgesOf(cb,0.85),faceOf(cb,0.07));}
+ if(k===2){inner.scale.setScalar(0.62);inner.position.y=-0.18;const py=new THREE.ConeGeometry(1.25,1.5,4,1);py.rotateY(Math.PI/4);const e=edgesOf(py,0.95);e.position.y=0.2;const f=faceOf(py,0.08);f.position.y=0.2;G.add(e,f);}
+ G.visible=false;torG.add(G);return G;});
+forms.forEach(G=>{G.traverse(o=>{if(o.material)o.userData.b=o.material.opacity;});});
+function fadeForm(G,f){G.visible=f>0.01;G.traverse(o=>{if(o.material)o.material.opacity=o.userData.b*f;});}
+const hvK=KN.makeKnot(220,0.045,[HV_C,0xffffff,HV_C]);const hvKG=new THREE.Group();hvKG.add(hvK.g);torG.add(hvKG);hvKG.visible=false;
+// words on the 3-D: projected HTML labels
+const rlab={};const rlBox=document.createElement('div');rlBox.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:3';document.body.appendChild(rlBox);
+function rl(id,cls){const d=document.createElement('div');d.className='rl '+(cls||'');rlBox.appendChild(d);rlab[id]={el:d,pos:new THREE.Vector3(),op:0,html:''};return rlab[id];}
+['ot','cap','iam','who','fa','fd','fr','fn'].forEach(k=>rl(k));
+const OTSVG='<svg width="16" height="30" viewBox="0 0 16 30" style="display:block;margin:3px auto 0" aria-hidden="true"><path d="M8 1 V26 M2 19 L8 27 L14 19" fill="none" stroke="#f1cf7e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const HV_OT=['Original Thought','Original Thought complexifies','Original Thought complexifies'];
+const HV_CAP=['Diversity within unity','The original thought, complexified','The eternal Creator, eternally processing and becoming'];
+function placeRL(){for(const k in rlab){const L=rlab[k];if(L.op<0.01){L.el.style.opacity=0;continue;}pv2.copy(L.pos).project(camera);
+ L.el.style.left=((pv2.x+1)/2*W)+'px';L.el.style.top=((1-pv2.y)/2*Hh)+'px';L.el.style.opacity=L.op;}}
+const pv2=new THREE.Vector3();
+function setRL(k,html,op,world,tf){const L=rlab[k];if(L.html!==html){L.html=html;L.el.innerHTML=html;}L.op=op;if(world)L.pos.copy(world);if(tf)L.el.style.transform=tf;}
+// the sung voices: "Who am I?" on E, G and the lower C; "I am that" on E, D, E; fuller with each octave
+function sing(notes,amt){if(!AC||!soundOn||!master)return;const t=AC.currentTime+0.05;
+ notes.forEach(([fr,at,dur,sc])=>{const g=AC.createGain(),t0=t+at;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(amt*(sc||1),t0+Math.min(0.7,dur*0.45));g.gain.setTargetAtTime(0,t0+dur,0.9);
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;g.connect(lp);lp.connect(master);
+  [[1,1,0],[1,0.6,5],[2,0.12,0],[0.5,0.22,0]].forEach(([r,a,c])=>{const o=AC.createOscillator();o.type='sine';o.frequency.value=fr*r;o.detune.value=c;const og=AC.createGain();og.gain.value=a;o.connect(og);og.connect(g);o.start(t0);o.stop(t0+dur+6);});});}
+const WHO=[[329.63,0,2.4],[392.0,1.7,2.4],[261.63,3.4,4.8]],IAM=[[329.63,0,0.75],[293.66,0.95,0.75],[329.63,2.55,4.5]];
+const WHO_H=[[[],[],[]],[[261.63],[329.63],[164.81]],[[130.81,196,261.63],[164.81,246.94,329.63],[130.81,164.81,196]]];
+const IAM_H=[[[],[],[]],[[261.63],[246.94],[261.63]],[[130.81,196,261.63],[196,246.94,392],[130.81,196,261.63]]];
+const growN=(N,H)=>{const o=N.slice();N.forEach((n,i)=>H[i].forEach((fr,j)=>o.push([fr,n[1]+0.05*(j+1),n[2],0.55/Math.sqrt(H[i].length)])));return o;};
+const OCT0=44,OCT=44;
+let recK=0,prevRec=0;
+function recapLayout(){const n=W<900;return n?{tx:-5.6,ty:9.2,ts:0.36,fx:3.4,fy:18.4,fs:2.0,ox:3.4,oy:10.6,os:0.8}:{tx:-12.5,ty:3.2,ts:0.5,fx:4.5,fy:16.4,fs:3.6,ox:5,oy:4.2,os:1.3};}
+function recapFrame(S,t,dt){const on=S.fx==='recap',r=R01,cr=a=>on&&prevRec<a&&t>=a;
+ recK=lerp(recK,on?r(t,0,3.5):0,1-Math.exp(-dt*3));const L=recapLayout();
+ treeRoot.scale.setScalar(lerp(1,L.ts,recK));treeRoot.position.set(lerp(0,L.tx,recK),lerp(0,L.ty,recK),0);
+ recG.visible=recK>0.01||on;if(!recG.visible){for(const k in rlab)rlab[k].op=0;placeRL();prevRec=0;return;}
+ // the Fundamentum
+ figG.position.set(L.fx,L.fy,0);figG.scale.setScalar(L.fs);
+ const figOp=r(t,3.5,5)*(1-0.55*r(t,40,46))*recK;
+ { const p=r(t,4.5,28),st={fill:r(p,0.03,0.3),armL:r(t,7,15),armR:r(t,12,20),cone:r(t,18,28),seedS:0.04+0.36*r(t,7,15)+0.6*r(t,12,20)};st.arm=Math.max(st.armL,st.armR);
+  KN.updateKnot(figK,st.arm,(0.08+0.3*st.arm)*KN.vS,figOp,dt,st);
+  figSing.material.opacity=figOp*r(t,4,5)*(1-r(t,9,13));
+  const d=t-28,fk=d>-0.8&&d<3?Math.exp(-Math.pow(d/(d<0?0.25:0.6),2)):0;figFlash.material.opacity=Math.min(1,1.5*fk)*recK;figFlash.scale.setScalar(0.2+1.2*fk);
+  KN.growFig(figC,r(t,28.5,40),figOp*r(t,28,29),dt,0.06,0.3);
+  const w=new THREE.Vector3();
+  figK.g.updateMatrixWorld(true);
+  figK.g.localToWorld(w.set(-(0.9+st.armL),0.32,0));setRL('fa','Affirming',figOp*r(t,8,9)*(1-r(t,38,40)),w,'translate(-50%,-100%)');
+  figK.g.localToWorld(w.set(0.9+st.armR,0.32,0));setRL('fd','Denying',figOp*r(t,13,14)*(1-r(t,38,40)),w,'translate(-50%,-100%)');
+  figK.g.localToWorld(w.set(0.15,-0.55,0.3));setRL('fr','<i>Reconciling: the pregnant center</i>',figOp*r(t,19,20)*(1-r(t,27,28)),w,'translate(0,0)');
+  figC.g.localToWorld(w.set(0,-0.9,0));setRL('fn','The new arising',figOp*r(t,30,31)*(1-r(t,40,42)),w,'translate(-50%,0)');}
+ // the side view
+ torG.position.set(L.ox,L.oy,0);torG.scale.setScalar(L.os);torG.rotation.y+=dt*0.04;
+ const k=t<OCT0?-1:Math.min(2,Math.floor((t-OCT0)/OCT)),c=k<0?-1:t-OCT0-k*OCT,last=k===2&&c>OCT;
+ const tv=on?r(t,OCT0-6,OCT0-1):0;
+ { const fr=c<0?0:Math.PI/2*r(c,0.2,12)+Math.PI/2*r(c,12,20),fd=c<0?0:Math.PI*r(c,30,34)*(last?0:1);
+  const P=torPts.P,pos=torPts.pos,col=torPts.col;
+  for(let i=0;i<P.length;i++){const p=P[i];p.s=(p.s+dt*p.sp)%1;const th=p.s*Math.PI,ph=p.phi+1.1*Math.sin(th)*p.s;
+   const R=0.06+TR_R*Math.sin(th),y=(th<Math.PI/2?TR_HT:TR_HB)*Math.cos(th);pos[i*3]=R*Math.cos(ph);pos[i*3+1]=y;pos[i*3+2]=R*Math.sin(ph);
+   let b=(th<=fr&&th>=fd)?1:0;if(last)b=0;b*=0.55+0.45*Math.sin(p.s*30+t*0.8);b*=1.5*tv*recK;
+   const m=Math.min(1,Math.max(0,(th-Math.PI*0.42)/(Math.PI*0.18)));col[i*3]=b;col[i*3+1]=b*(0.33+0.52*m);col[i*3+2]=b*(0.27+0.03*m);}
+  torPts.g.attributes.position.needsUpdate=true;torPts.g.attributes.color.needsUpdate=true;
+  const top=c<0?0:r(c,21,27),bot=c<0?0:r(c,30,35);
+  for(let i=0;i<colPts.P.length;i++){const p=colPts.P[i];p.u=(p.u+dt*0.12)%1;p.a+=dt*1.6;const y=-TR_HB+(TR_HB+TR_HT)*p.u,rr=p.r*(1-0.6*p.u);
+   colPts.pos[i*3]=rr*Math.cos(p.a+p.u*9);colPts.pos[i*3+1]=y;colPts.pos[i*3+2]=rr*Math.sin(p.a+p.u*9);
+   const vis=(p.u<=top&&p.u>=bot&&!last)?1:0,b=vis*tv*recK*(0.6+0.4*Math.sin(p.u*20-t*2));colPts.col[i*3]=0.25*b;colPts.col[i*3+1]=0.55*b;colPts.col[i*3+2]=1.0*b;}
+  colPts.g.attributes.position.needsUpdate=true;colPts.g.attributes.color.needsUpdate=true;
+  apexBurst.material.opacity=c<0||last?0:tv*recK*Math.max(Math.exp(-Math.pow(c/0.6,2))*1.2*(c>=0?1:0),0.9*r(c,32,35)*(1-r(c,36,38)));
+  sepSing.material.opacity=c<0||last?0:tv*recK*(r(c,18,20)*(1-r(c,20.3,22.5)));}
+ // the harvest at the apex
+ const apex=new THREE.Vector3(0,TR_HT+0.9,0);
+ forms.forEach((G,j)=>{let f=0;if(k===j&&c>=0){f=r(c,33,35)*(j<2?1-r(c,36.5,38):1);}else if(j===2&&k===2&&c>OCT)f=1;
+  fadeForm(G,f*recK);G.position.copy(apex);G.rotation.y=-torG.rotation.y+t*0.3;});
+ const kf=k>=0?Math.min(k,2):0,fOn=c>=0&&(k<2||!last)?r(c,33.6,35)*(k<2?1-r(c,36.5,37.5):1):(k===2&&c>OCT?1:0);
+ { const w=new THREE.Vector3(),T=torG;T.updateMatrixWorld(true);
+  T.localToWorld(w.copy(apex).add(new THREE.Vector3(0,k===2?1.3:0.75,0)));setRL('ot',HV_OT[kf]+OTSVG,fOn*recK*(on?1:0),w,'translate(-50%,-100%)');
+  T.localToWorld(w.copy(apex).add(new THREE.Vector3(0,-0.85,0)));setRL('cap','<i>'+HV_CAP[kf]+'</i>',fOn*recK*(on?1:0)*(k===2&&c>OCT?1:r(c,34.5,35.5)),w,'translate(-50%,0)');}
+ // after octaves 1 and 2: the Fundamentum above the apex, "I am that" (affirming, left), "Who am I?" (denying, right); its cone touches the apex
+ { const hc=k>=0&&k<2?c:(k>=1&&c<1.6?c+OCT:-1),ho=hc<0?0:r(hc,37,38.2)*(hc>OCT?1-r(hc,OCT,OCT+1.4):1)*recK;
+  hvKG.visible=ho>0.01;
+  if(hvKG.visible){const st={fill:r(hc,37.4,39),armL:r(hc,38.2,40.6),armR:r(hc,39.4,41.8),cone:r(hc,40.6,OCT-0.4),seedS:1};st.arm=Math.max(st.armL,st.armR);
+   const sc=1.3,tip=KN.CONE_DIR.clone().multiplyScalar(KN.CONE_LEN*sc);hvKG.scale.setScalar(sc);hvKG.position.set(0,TR_HT+0.1,0).sub(tip);hvKG.rotation.y=-torG.rotation.y;
+   KN.updateKnot(hvK,st.arm,(0.08+0.3*st.arm)*KN.vS,ho,dt,st);
+   const w=new THREE.Vector3();hvKG.updateMatrixWorld(true);
+   hvK.g.localToWorld(w.set(-(0.9+st.armL),0.35,0));setRL('iam','I am that',ho*r(hc,38.8,39.5),w,'translate(-50%,-100%)');
+   hvK.g.localToWorld(w.set(0.9+st.armR,0.35,0));setRL('who','Who am I?',ho*r(hc,40,40.7),w,'translate(-50%,-100%)');}
+  else{rlab.iam.op=0;rlab.who.op=0;}}
+ // the voices
+ if(on)for(let j=0;j<3;j++){const b=OCT0+j*OCT;if(cr(b+12))sing(growN(WHO,WHO_H[j]),0.16);if(cr(b+22))sing(growN(IAM,IAM_H[j]),0.15);if(j<2&&cr(b+38.8))sing(IAM,0.11);if(j<2&&cr(b+40))sing(WHO,0.11);}
+ placeRL();prevRec=on?t:0;}
+
 const cam={y:9.6,d:40,x:0,yaw:0.0,pitch:0.08};
 const camT={y:9.6,d:40,x:0};
 let yawOff=0,pitchOff=0,zoomMul=1;
@@ -712,8 +905,9 @@ function go(n,fromHash){n=Math.max(0,Math.min(STEPS.length-1,n));cur=n;tS=0;cons
  $('plines').innerHTML=L.map(h=>h.startsWith('<p')?h:'<p>'+h+'</p>').join('');
  lineEls=[...$('plines').children];
  L.forEach(h=>{lineTimes.push(t);t+=Math.min(9,Math.max(3,1.6+wordsOf(h)*0.3));});
+ if(S.at)lineTimes=S.at.slice();
  holdAt=(S.fx==='l3d')?3:(L.length?lineTimes[lineTimes.length-1]+1.5:2);
- if(S.caps||S.fx==='ft'){holdAt=S.dur;capIdx=-1;}
+ if(S.caps||S.fx==='ft'||S.fx==='recap'){holdAt=S.dur;capIdx=-1;}
  prevRT=0;
  $('btn-next').classList.remove('wait');
  $('scene-name').textContent=(n+1)+' / '+STEPS.length+' · '+S.name;
@@ -724,7 +918,7 @@ function go(n,fromHash){n=Math.max(0,Math.min(STEPS.length-1,n));cur=n;tS=0;cons
 // (Doug, Dec 14) the recap: last week's model, scene 9, three octaves seen from the side, with its sung voices
 const ftv=$('ftv');let ftWin=null;
 function ftOK(){try{ftWin=ftv.contentWindow;return !!(ftWin&&ftWin.__ft);}catch(e){return false;}}
-ftv.addEventListener('load',()=>{if(ftOK()){try{ftWin.__ft.setPaused(true);}catch(e){}if(STEPS[cur].fx==='ft')go(cur,true);}});
+if(ftv)ftv.addEventListener('load',()=>{if(ftOK()){try{ftWin.__ft.setPaused(true);}catch(e){}if(STEPS[cur].fx==='ft')go(cur,true);}});
 let ftWas=false;
 function ftDrive(on){if(!ftOK())return;const F=ftWin.__ft;try{
  if(on&&!ftWas){F.T=230;F.setPaused(false);const S=F.sound&&F.sound();if(S&&soundOn)S.begin();}
@@ -797,6 +991,7 @@ function frame(){requestAnimationFrame(frame);
  rayGeo.attributes.position.needsUpdate=true;rayMat.opacity=sacState.crack*sacE.f*(0.45+0.25*breathe);
  if(S.fx==='breath'){const ph=(t%12)<6;$('bw').textContent=ph?'OUT-BREATH':'IN-BREATH';$('bt').textContent=ph?'I wish you well-being and peace.':'I wish for myself well-being and peace.';}
  readFrame(S,t,dt);
+ recapFrame(S,t,dt);
  ticks.forEach(f=>f(dt));
  const km=1-Math.exp(-dt*0.85);const narrow=W<900;
  cam.y=lerp(cam.y,camT.y,km);cam.d=lerp(cam.d,camT.d*(narrow?(camT.d<25?1.6:1.3):1)*zoomMul,km);cam.x=lerp(cam.x,camT.x,km);
