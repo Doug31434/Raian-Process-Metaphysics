@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Path: The Tree of Mary the Tower (MAP, Evening Two)</title>
-<meta name="claude:search" content="A guided 3-D tour up a glowing tree of eight boughs and seven gold gates, one level at a time, for a contemplative talk on the Marian archetype and the spiritual path. Each step builds a few lines of text and holds for discussion; it ends with a guided practice and a Law of Three diagram. Deep-space background, Three.js.">
+<meta name="claude:search" content="A guided 3-D tour up a glowing tree of eight boughs and seven gold gates, one level at a time, for a contemplative talk on the Marian archetype and the spiritual path. Each step builds a few lines of text and holds for discussion, and three read-aloud passages are accompanied by animations of shadows at the gates, rising light and a tower of light; it ends with a guided practice and a Law of Three diagram. Deep-space background, Three.js.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -45,6 +45,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 #panel h2{font-family:var(--f-display);font-weight:400;color:var(--gold);font-size:clamp(22px,2.6vw,32px);line-height:1.12;margin:0 0 10px;text-wrap:balance;}
 #panel p{margin:0 0 .62em;font-size:clamp(16px,1.45vw,19.5px);line-height:1.42;opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform .9s ease;text-wrap:pretty;}
 #panel p.on{opacity:1;transform:none;}
+#panel p.cap{font-family:var(--f-display);font-size:clamp(19px,1.9vw,25px);line-height:1.34;color:var(--ring);}
 #panel p.src{font-size:13.5px;color:var(--muted);font-style:italic;}
 #panel p.big{font-family:var(--f-display);font-size:clamp(19px,1.9vw,25px);line-height:1.3;color:var(--ring);}
 #panel em{color:var(--ring);}
@@ -147,6 +148,7 @@ body.breathon #breath{display:block;}
   <h2>About this tour</h2>
   <p>Last week we stood at the headwaters: the Marian archetype at the very origin of things, the hidden womb-third that holds the two forces of Felt Tension-Bearing-Resolution and carries them toward a new arising. Tonight we come down from the headwaters and walk the path — the practical one, the one that leads, level by level, toward harvestability and the movement into fourth density.</p>
   <p>The tree comes from chapter 42 of <em>The Gospel of the Beloved Companion</em>, a witness I read alongside the Ra material (never as Ra). I've laid its eight boughs over the energy centers: the first bough is the choice, then orange, yellow, the one heart with its two gates, blue, indigo and violet, with red as the roots under all of it. That overlay is my reading — the text itself names fruits and guardians, never colors.</p>
+  <p>While the chapter is read aloud, in three parts, the tree answers it: the roots and trunk rising, each bough lighting as it's reached, a shadow standing at each of the first four gates and dissolving as she passes, the noise of the world swirling and then falling silent, and at the crown the woman in white and the whole tree becoming a tower of light. The words on screen during the readings are short paraphrases, so the reader's voice carries the text.</p>
   <p>Each step builds a few lines and then waits. Press Next when we're ready to climb. Drag to turn the tree; scroll or pinch to come closer.</p>
   <p style="color:var(--muted);font-size:13px">Keys: → next · ← back · space pause · H hide controls · S sound. <a style="color:var(--gold)" href="marian-archetype.html" target="_blank" rel="noopener">Evening one</a>.</p>
 </div>
@@ -207,28 +209,31 @@ const STEPS=[
   'That hidden third, the pregnant center where each new arising gestates, is Marian.',
   'And the bow: <em>tension, attention, intention</em>.',
   '<p class="big">Tonight the path begins where we left off: with the choice.</p>']},
- {name:'A tree within',badge:'Reading · part one · 42:2–8',title:'A tree within',fx:'grow',cam:{y:9.6,d:38},lines:[
-  TL+'Miryam is shown a tree within her.',
-  TL+'Its roots are in “the earth, which is your body”; its trunk rises through the five regions of humanity.',
-  TL+'Eight boughs — and between each, a gate, and a guardian at the gate.',
-  TL+'Low down the leaves are thick; the way moves upward into increasing light.',GBC]},
- {name:'The roots',badge:'Reading · part one',title:'The roots: red, the foundation',focus:[],roots:1,cam:{y:1.4,d:15},lines:[
+ {name:'Reading · part one',badge:'Reading · part one · 42:2–8',title:'A tree within',fx:'read1',dur:236,cam:{y:9.6,d:40},
+  camAt:[[0,9.6,40],[10,2.0,20],[26,7.0,30],[54,9.6,38],[94,2.3,15],[136,4.2,15],[176,6.2,15],[216,5.0,26]],
+  caps:[[1.5,TL+'Miryam is shown a tree within her.'],[12,TL+'Its roots are in “the earth, which is your body.”'],[28,TL+'Its trunk rises through the five regions of humanity.'],
+   [56,TL+'Eight boughs, and between each a gate, with a guardian at the gate.'],[76,TL+'Low down the leaves are thick; the way moves upward, into increasing light.'],
+   [98,TL+'The first bough: love and compassion.'],[108,TL+'At the first gate, the Lord of wrath.'],[121,TL+'She denies him. The gate opens.'],
+   [138,TL+'The second bough: wisdom and understanding.'],[148,TL+'At the second gate, the voice of ignorance.'],[161,TL+'She passes through. The gate opens.'],
+   [178,TL+'The third bough: honor and humility.'],[190,TL+'At the third gate, arrogance: “You are not worthy. Go back.”'],[203,TL+'She passes through. The gate opens.'],
+   [218,TL+'Onward and upward, into increasing light.']]},
+ {name:'The roots',badge:'Part one',title:'The roots: red, the foundation',focus:[],roots:1,cam:{y:1.4,d:15},lines:[
   'Red is no single bough. It is the ground under all of them.',
   'Ra calls red “the foundation ray” '+RA('39.10')+'.',
   'Before the choice there is an innocent phase '+RA('30.1')+' — the body, survival, the instinct to go on living.']},
- {name:'Bough 1 · the choice',badge:'Reading · part one',title:'Bough 1 · The choice, uncounted',focus:[0],gates:1,cam:{y:2.3,d:14},lines:[
+ {name:'Bough 1 · the choice',badge:'Part one',title:'Bough 1 · The choice, uncounted',focus:[0],gates:1,cam:{y:2.3,d:14},lines:[
   TL+'Love and compassion, free of judgment and wrath.',
   'This first bough is the choice of the positive path: the declaration of service to others.',
   '<span class="q">“The call begins with one. This call is equal to infinity and is not, as you would say, counted. It is the cornerstone.”</span> '+RA('10.13'),
   'Gate 1 · its guardian: '+TL+'the Lord of wrath, denied.',
   'Acceptance is the key to positively polarized use of catalyst; control, to the negative '+RA('46.9')+'.']},
- {name:'Bough 2 · orange',badge:'Reading · part one',title:'Bough 2 · Orange · Wisdom and understanding',focus:[1],gates:2,tether:0.7,cam:{y:4.2,d:14},lines:[
+ {name:'Bough 2 · orange',badge:'Part one',title:'Bough 2 · Orange · Wisdom and understanding',focus:[1],gates:2,tether:0.7,cam:{y:4.2,d:14},lines:[
   TL+'Free of ignorance and intolerance.',
   'Orange asks, <em>Who am I?</em> — the self in relation to the self '+RA('41.14')+'.',
   'Its blockage: “distortions with regard to self-conscious understanding, or acceptance, of self” '+RA('15.12')+'.',
   'Gate 2 · its guardian: '+TL+'the voice of ignorance.',
   'A dotted thread runs from here up to indigo: <em>who am I</em> will be answered by <em>what am I worth</em>.']},
- {name:'Bough 3 · yellow',badge:'Reading · part one',title:'Bough 3 · Yellow · Honor and humility',focus:[2],gates:3,cam:{y:6.2,d:14},lines:[
+ {name:'Bough 3 · yellow',badge:'Part one',title:'Bough 3 · Yellow · Honor and humility',focus:[2],gates:3,cam:{y:6.2,d:14},lines:[
   TL+'Free of duplicity and arrogance.',
   'Yellow’s blockage “resembles most closely that which you have called ego” '+RA('15.12')+'.',
   'Gate 3 · its guardian says, “You are not worthy, go back.”',
@@ -237,13 +242,17 @@ const STEPS=[
   'The roots, the choice, <em>who am I</em>, and the self among others.',
   'Three gates, three guardians: wrath, ignorance, and “not worthy.”',
   'Each gate gives what has been earned.']},
- {name:'Bough 4 · green entered',badge:'Reading · part two · 42:9–10',title:'Bough 4 · Green entered · Strength and courage',focus:[3],gates:4,cam:{y:8.4,d:14.5},lines:[
+ {name:'Reading · part two',badge:'Reading · part two · 42:9–10',title:'The heart: two gates',fx:'read2',dur:60,cam:{y:8.4,d:15},
+  camAt:[[0,8.4,15],[24,9.4,17],[50,9.2,19]],
+  caps:[[1,TL+'The fourth bough: strength and courage.'],[7,TL+'At the fourth gate, the master of the world claims her.'],[18,TL+'She denies him. The gate opens.'],
+   [26,TL+'Then, “the hardest gate of all.”'],[38,TL+'She knows herself “a child of the living spirit.”'],[48,TL+'And the voice of the world falls silent.']]},
+ {name:'Bough 4 · green entered',badge:'Part two',title:'Bough 4 · Green entered · Strength and courage',focus:[3],gates:4,cam:{y:8.4,d:14.5},lines:[
   TL+'Free of the weakness of the flesh and the illusion of fears.',
   TL+'The master of the world claims her; she refuses him. He is the guardian of gate 4.',
   'Here the heart asks a dying: to die before we die.',
   'Ra calls green “the great turning point” '+RA('32.5')+'.',
   '<span class="q">“It is absolutely necessary that an entity consciously realize it does not understand in order for it to be harvestable.”</span> '+RA('16.39')]},
- {name:'Bough 5 · green deepened',badge:'Reading · part two',title:'Bough 5 · Green deepened · Clarity and truth',focus:[3,4],gates:5,cam:{y:9.4,d:14.5},lines:[
+ {name:'Bough 5 · green deepened',badge:'Part two',title:'Bough 5 · Green deepened · Clarity and truth',focus:[3,4],gates:5,cam:{y:9.4,d:14.5},lines:[
   TL+'“The hardest gate of all.”',
   TL+'She knows herself as “a child of the living spirit,” and the voice of the world falls silent.',
   'One heart, two gates: the outward flow turns at the heart’s equator into an inner counterflow.',
@@ -256,13 +265,17 @@ const STEPS=[
   '“The power of the Most High will overshadow you” '+BIB('Luke 1:35')+'. The Greek is <em>episkiazō</em>.',
   'One shadow over three moments: the Annunciation, Cana, the cross.',
   'The womb-third, hidden and holding, at every turning of the path.']},
- {name:'Bough 6 · blue',badge:'Reading · part three · 42:11–13',title:'Bough 6 · Blue · Power and healing',focus:[5],gates:6,cam:{y:12.0,d:14},lines:[
+ {name:'Reading · part three',badge:'Reading · part three · 42:11–13',title:'Toward the crown',fx:'read3',dur:118,cam:{y:12,d:15},
+  camAt:[[0,12.0,15],[22,13.9,15],[44,15.8,15],[62,17.6,13.5],[92,9.6,40]],
+  caps:[[1,TL+'The sixth bough: power and healing, the power to heal her own soul.'],[24,TL+'The seventh bough: light and goodness.'],[46,TL+'The eighth bough: grace and beauty of the spirit.'],
+   [64,TL+'At the crown, a woman in white.'],[80,TL+'“The fetter of forgetfulness was temporary.”'],[94,TL+'She is named <em>migdalalah</em>: the Tower.'],[108,TL+'The completion of completions.']]},
+ {name:'Bough 6 · blue',badge:'Part three',title:'Bough 6 · Blue · Power and healing',focus:[5],gates:6,cam:{y:12.0,d:14},lines:[
   TL+'The power to heal one’s own soul.',
   'What has been seen clearly within is now spoken and radiated outward.']},
- {name:'Bough 7 · indigo',badge:'Reading · part three',title:'Bough 7 · Indigo · Light and goodness',focus:[6],gates:7,tether:1,cam:{y:13.9,d:15},lines:[
+ {name:'Bough 7 · indigo',badge:'Part three',title:'Bough 7 · Indigo · Light and goodness',focus:[6],gates:7,tether:1,cam:{y:13.9,d:15},lines:[
   'Ra calls indigo “the gateway to intelligent infinity” '+RA('39.10')+'.',
   'The dotted thread arrives: <em>who am I</em>, answered by <em>what am I worth</em>.']},
- {name:'Bough 8 · violet',badge:'Reading · part three',title:'Bough 8 · Violet · Grace and beauty of the spirit',focus:[7],gates:7,cam:{y:15.8,d:14},lines:[
+ {name:'Bough 8 · violet',badge:'Part three',title:'Bough 8 · Violet · Grace and beauty of the spirit',focus:[7],gates:7,cam:{y:15.8,d:14},lines:[
   'No gate above it, and no guardian.',
   'Violet is constant: the crown already upon the head '+RA('~39.10')+'.']},
  {name:'The woman in white',badge:'Dialogue · pause three',title:'Pause three · The woman in white',fx:'crown',focus:[7],gates:7,cam:{y:17.6,d:13},lines:[
@@ -575,6 +588,67 @@ const drop=glowSprite(0xffd060,0.7,0);scene.add(drop);
 const wave=new THREE.Mesh(new THREE.TorusGeometry(2.2,0.06,10,80),new THREE.MeshBasicMaterial({color:0xffd774,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));wave.rotation.x=Math.PI/2;scene.add(wave);
 const waveGlow=glowSprite(0xffe2a0,6,0);scene.add(waveGlow);
 
+
+// ---------- the three readings (Doug, Dec 14): images that follow the reader's voice ----------
+const R01=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+const shadowTex=(()=>{const w=96,h=192,d=new Uint8Array(w*h*4);const sm=(e0,e1,x)=>{const k=Math.max(0,Math.min(1,(x-e0)/(e1-e0)));return k*k*(3-2*k);};
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const dx=x-47.5,yy=y;
+  const head=1-sm(14,22,Math.hypot(dx,(yy-150)*0.95));
+  const hw=yy<138?10+(138-yy)*0.25:0,robe=yy<140&&yy>4?1-sm(hw-6,hw+4,Math.abs(dx)):0;
+  const a=Math.min(1,Math.max(head,robe))*(0.55+0.45*sm(0,60,yy));const i=(y*w+x)*4;d[i]=10;d[i+1]=7;d[i+2]=18;d[i+3]=Math.round(a*235);}
+ const t=new THREE.DataTexture(d,w,h,THREE.RGBAFormat);t.needsUpdate=true;t.magFilter=t.minFilter=THREE.LinearFilter;return t;})();
+const edgeTex=(()=>{const w=96,h=192,src=shadowTex.image.data,d=new Uint8Array(w*h*4);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const A=(xx,yy)=>xx<0||yy<0||xx>=w||yy>=h?0:src[(yy*w+xx)*4+3]/235;let mx=0;const a0=A(x,y);
+  for(const [dx,dy] of [[3,0],[-3,0],[0,3],[0,-3],[2,2],[-2,2],[2,-2],[-2,-2]])mx=Math.max(mx,Math.abs(A(x+dx,y+dy)-a0));
+  const i=(y*w+x)*4;d[i]=d[i+1]=d[i+2]=255;d[i+3]=Math.round(Math.min(1,mx*1.6)*255);}
+ const t=new THREE.DataTexture(d,w,h,THREE.RGBAFormat);t.needsUpdate=true;t.magFilter=t.minFilter=THREE.LinearFilter;return t;})();
+const shadows=[0,1,2,3].map(i=>{const G=new THREE.Group();scene.add(G);G.visible=false;
+ const body=new THREE.Sprite(new THREE.SpriteMaterial({map:shadowTex,transparent:true,opacity:0,depthWrite:false,depthTest:false}));body.scale.set(1.5,3.0,1);body.renderOrder=21;
+ const edge=new THREE.Sprite(new THREE.SpriteMaterial({map:edgeTex,color:0xffffff,transparent:true,opacity:0,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending}));edge.scale.set(1.5,3.0,1);edge.renderOrder=22;
+ const rim=glowSprite(0xffffff,1,0);rim.scale.set(3.0,4.4,1);rim.material.depthTest=false;rim.renderOrder=20;G.add(rim,body,edge);
+ const g=gates[i];G.position.set(0,g.y+0.7,trunkR(g.y)+2.4);return {G,body,rim,edge};});
+const regions=[2,5,8,11,14].map(y=>{const m=new THREE.MeshBasicMaterial({color:0xffe2a0,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+ const r=new THREE.Mesh(new THREE.TorusGeometry(trunkR(y)+0.3,0.05,10,72),m);r.rotation.x=Math.PI/2;r.position.y=y;scene.add(r);return {r,m,y};});
+const riser=glowSprite(0xfff0c8,2.6,0);scene.add(riser);
+function partPts(n,fn,size){const pos=new Float32Array(n*3),col=new Float32Array(n*3),P=[];for(let i=0;i<n;i++){const p=fn(i);P.push(p);col[i*3]=p.c.r;col[i*3+1]=p.c.g;col[i*3+2]=p.c.b;}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const m=new THREE.PointsMaterial({size,map:dotTex,vertexColors:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});const pts=new THREE.Points(g,m);scene.add(pts);return {P,pos,g,m,pts};}
+const leaves=partPts(420,()=>({a:rand()*6.283,r:1.6+rand()*3.6,y:0.6+Math.pow(rand(),1.6)*6.5,sp:0.05+rand()*0.12,c:new THREE.Color().setHSL(0.22+rand()*0.12,0.7,0.35+rand()*0.25)}),0.22);
+const noise=partPts(520,()=>({a:rand()*6.283,r:2.8+rand()*3.8,y:7.2+rand()*4.6,sp:0.7+rand()*1.3,c:new THREE.Color().setHSL(0.68+rand()*0.08,0.3,0.6+rand()*0.2)}),0.3);
+let noiseSpin=1;
+function drawPts(S,dt,spin){for(let i=0;i<S.P.length;i++){const p=S.P[i];p.a+=dt*p.sp*spin;S.pos[i*3]=p.r*Math.cos(p.a);S.pos[i*3+1]=p.y+0.15*Math.sin(p.a*2+i);S.pos[i*3+2]=p.r*Math.sin(p.a);}S.g.attributes.position.needsUpdate=true;}
+const healRing=new THREE.Mesh(new THREE.TorusGeometry(1,0.05,10,80),new THREE.MeshBasicMaterial({color:0x8cc4ff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));healRing.rotation.x=Math.PI/2;healRing.position.y=boughY[5];scene.add(healRing);
+const tower=[];for(let k=0;k<20;k++){const s=glowSprite(0xfff4d8,3.2,0);s.position.y=k*1.0;scene.add(s);tower.push(s);}
+const GUARD={read1:[[0,108,121,0xff4a30,1],[1,148,161,0x8a9ac0,1],[2,190,203,0xc8a040,1.1]],read2:[[3,7,18,0x9a5ad0,1.55]]};
+let prevRT=0;
+function readTargets(S,t,T){const r=R01;
+ if(S.fx==='read1'){T.roots=0.15+0.85*r(t,10,18);T.trunk=0.15+0.85*r(t,28,40);T.crown=0.15+0.2*r(t,70,74);T.tether=0.15;
+  T.b=B.map((v,i)=>{let f=0.12+0.33*r(t,56+i*2,58+i*2);const on=[98,138,178][i];if(on!=null)f=Math.max(f,0.45+0.55*r(t,on,on+5));return f;});
+  T.gates=(t>121?1:0)+(t>161?1:0)+(t>203?1:0);}
+ if(S.fx==='read2'){T.roots=0.45;T.trunk=0.7;T.crown=0.3;T.tether=0.3;
+  T.b=B.map((v,i)=>i<3?0.55:i===3?0.25+0.75*r(t,0.5,4):i===4?0.25+0.75*r(t,38,44):0.2);T.gates=3+(t>18?1:0)+(t>38?1:0);}
+ if(S.fx==='read3'){const tw=r(t,94,106);T.roots=0.45+0.55*tw;T.trunk=0.7+0.4*tw;T.tether=0.3+0.7*r(t,24,28);
+  T.b=B.map((v,i)=>{let f=i<5?0.5:0.2;if(i===5)f=0.25+0.75*r(t,0.5,4);if(i===6)f=0.25+0.75*r(t,24,29);if(i===7)f=0.25+0.75*r(t,46,51);return Math.max(f,tw);});
+  T.gates=5+(t>22?1:0)+(t>44?1:0);T.crown=0.3+1.3*r(t,62,70);T.white=0.6*r(t,64,74)*(1-0.4*tw);}
+}
+function readFrame(S,t,dt){const isR=S.fx&&S.fx.startsWith('read'),r=R01,crossed=a=>isR&&prevRT<a&&t>=a;
+ const G=isR?(GUARD[S.fx]||[]):[];
+ shadows.forEach((sh,i)=>{const q=G.find(x=>x[0]===i);if(!q){sh.G.visible=false;sh.body.material.opacity=0;sh.rim.material.opacity=0;sh.edge.material.opacity=0;return;}
+  const [, a, b, col, sc]=q,inn=r(t,a,a+3),out=r(t,b-2.5,b+0.5),loom=r(t,a,b-2.5);sh.G.visible=inn>0&&out<1;
+  sh.body.material.opacity=0.95*inn*(1-out);sh.edge.material.color.setHex(col);sh.edge.material.opacity=(0.75+0.25*Math.sin(anT*2.3))*inn*(1-out)+Math.sin(Math.PI*out)*(out<1?1:0);sh.rim.material.color.setHex(col);sh.rim.material.opacity=(0.22+0.12*Math.sin(anT*1.7))*inn*(1-out)+0.7*Math.sin(Math.PI*out)*(out<1?1:0);
+  const k=sc*(1+0.18*loom+0.6*out);sh.G.scale.setScalar(k);
+  if(crossed(a))chime([130.81,196],0.045);if(crossed(b-2))chime([523.25,659.25,783.99],0.04);});
+ regions.forEach((g,i)=>{g.m.opacity=S.fx==='read1'?0.75*Math.sin(Math.PI*r(t,38+i*3,44+i*3))+0.18*r(t,38+i*3,40+i*3)*(1-r(t,90,96)):0;});
+ if(S.fx==='read1'){const a=r(t,78,96),b=r(t,218,234);const y=b>0?lerp(6.5,17,b):lerp(0.5,17,a);riser.position.set(0,y,0.6);
+  riser.material.opacity=((a>0&&a<1)||(b>0&&b<1))?0.85:0;}
+ else if(S.fx==='read3'){const a=r(t,94,108);riser.position.set(0,lerp(0,crownY+1,a),0.6);riser.material.opacity=a>0&&a<1?0.9:0;}
+ else riser.material.opacity=0;
+ leaves.m.opacity=S.fx==='read1'?0.8*r(t,76,84):0;if(leaves.m.opacity>0)drawPts(leaves,dt,1);
+ if(S.fx==='read2'){noiseSpin=lerp(2.2,0,r(t,38,50));noise.m.opacity=r(t,24,30)*(1-r(t,44,52));drawPts(noise,dt,noiseSpin);}else noise.m.opacity=0;
+ if(S.fx==='read3'){const p=((t-6)%6)/6,on=t>6&&t<22;healRing.scale.setScalar(0.6+4*p);healRing.material.opacity=on?0.7*(1-p):0;}else healRing.material.opacity=0;
+ const tw=S.fx==='read3'?r(t,94,108):0;tower.forEach((s,k)=>{s.material.opacity=S.fx==='read3'?0.55*r(tw*20,k,k+1.5)*(0.85+0.15*Math.sin(anT*1.2+k)):0;});
+ if(crossed(94))chime([392,523.25,659.25,783.99],0.05);if(crossed(64))chime([659.25,987.77],0.045);
+ prevRT=t;}
 const cam={y:9.6,d:40,x:0,yaw:0.0,pitch:0.08};
 const camT={y:9.6,d:40,x:0};
 let yawOff=0,pitchOff=0,zoomMul=1;
@@ -606,7 +680,7 @@ function setSound(on){soundOn=on;$('btn-sound').textContent='Sound: '+(on?'on':'
 addEventListener('pointerdown',()=>{audioInit();if(AC&&AC.state==='suspended')AC.resume();},{capture:true});
 addEventListener('keydown',()=>{audioInit();if(AC&&AC.state==='suspended')AC.resume();},{capture:true});
 
-let cur=0,tS=0,playing=true,lineTimes=[],lineEls=[],holdAt=0;
+let cur=0,tS=0,playing=true,lineTimes=[],lineEls=[],holdAt=0,capIdx=-1;
 function wordsOf(h){return h.replace(/<[^>]+>/g,' ').trim().split(/\s+/).length;}
 function go(n,fromHash){n=Math.max(0,Math.min(STEPS.length-1,n));cur=n;tS=0;const S=STEPS[n];
  document.body.classList.toggle('titleon',S.fx==='title');
@@ -620,6 +694,8 @@ function go(n,fromHash){n=Math.max(0,Math.min(STEPS.length-1,n));cur=n;tS=0;cons
  lineEls=[...$('plines').children];
  L.forEach(h=>{lineTimes.push(t);t+=Math.min(9,Math.max(3,1.6+wordsOf(h)*0.3));});
  holdAt=(S.fx==='l3d')?3:(L.length?lineTimes[lineTimes.length-1]+1.5:2);
+ if(S.caps){holdAt=S.dur;capIdx=-1;}
+ prevRT=0;
  $('btn-next').classList.remove('wait');
  $('scene-name').textContent=(n+1)+' / '+STEPS.length+' · '+S.name;
  camT.y=S.cam.y;camT.d=S.cam.d;camT.x=(S.cam.x||0);
@@ -639,6 +715,7 @@ function targets(S,t){
  if(S.fx==='crown'){T.crown=1.6;T.white=0.5;}
  if(S.fx==='guardians'){T.gates=Math.max(0,Math.min(7,Math.floor((t-1)/1.2)+1));}
  if(S.fx==='anoint'){T.roots=T.trunk=T.crown=0.85;T.b=T.b.map(()=>0.85);T.gates=7;T.white=0.25;}
+ if(S.fx&&S.fx.startsWith('read'))readTargets(S,t,T);
  if(S.sac!=null)T.sac=1;
  return T;}
 function lerp(a,b,k){return a+(b-a)*k;}
@@ -647,6 +724,9 @@ function frame(){requestAnimationFrame(frame);
  const dt=Math.min(0.05,clock.getDelta());anT+=dt;TIME.value+=dt;
  const S=STEPS[cur];if(playing)tS+=dt;const t=tS;
  lineEls.forEach((e,i)=>{if(t>=lineTimes[i])e.classList.add('on');});
+ if(S.caps){let ci=-1;S.caps.forEach((c,i)=>{if(t>=c[0])ci=i;});if(ci!==capIdx){capIdx=ci;$('plines').innerHTML=ci<0?'':'<p class="cap">'+S.caps[ci][1]+'</p>'+GBC;
+   const ps=[...$('plines').children];requestAnimationFrame(()=>ps.forEach(p=>p.classList.add('on')));}}
+ if(S.camAt){let c=S.camAt[0];for(const q of S.camAt)if(t>=q[0])c=q;camT.y=c[1];camT.d=c[2];}
  if(S.fx==='l3d'&&t>0.8)$('l3dcard').style.opacity=1;
  if(t>=holdAt)$('btn-next').classList.add('wait');
  const T=targets(S,t),k=1-Math.exp(-dt*2.2);
@@ -688,6 +768,7 @@ function frame(){requestAnimationFrame(frame);
  for(let i=0;i<rayN;i++){const d=rayDirs[i],o=new THREE.Vector3(0,crownY+1.1,0);rayPos[i*6]=o.x+d.x*0.6;rayPos[i*6+1]=o.y+d.y*0.6;rayPos[i*6+2]=o.z+d.z*0.6;rayPos[i*6+3]=o.x+d.x*(0.6+rl*(0.7+0.3*Math.sin(i*1.7+anT)));rayPos[i*6+4]=o.y+d.y*(0.6+rl*(0.7+0.3*Math.sin(i*1.7+anT)));rayPos[i*6+5]=o.z+d.z*(0.6+rl*(0.7+0.3*Math.sin(i*1.7+anT)));}
  rayGeo.attributes.position.needsUpdate=true;rayMat.opacity=sacState.crack*sacE.f*(0.45+0.25*breathe);
  if(S.fx==='breath'){const ph=(t%12)<6;$('bw').textContent=ph?'OUT-BREATH':'IN-BREATH';$('bt').textContent=ph?'I wish you well-being and peace.':'I wish for myself well-being and peace.';}
+ readFrame(S,t,dt);
  ticks.forEach(f=>f(dt));
  const km=1-Math.exp(-dt*0.85);const narrow=W<900;
  cam.y=lerp(cam.y,camT.y,km);cam.d=lerp(cam.d,camT.d*(narrow?(camT.d<25?1.6:1.3):1)*zoomMul,km);cam.x=lerp(cam.x,camT.x,km);
