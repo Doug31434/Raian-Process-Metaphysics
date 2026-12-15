@@ -50,6 +50,8 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 #panel p.cap{font-family:var(--f-display);font-size:clamp(19px,1.9vw,25px);line-height:1.34;color:var(--ring);}
 #panel p.src{font-size:13.5px;color:var(--muted);font-style:italic;}
 #panel p.big{font-family:var(--f-display);font-size:clamp(19px,1.9vw,25px);line-height:1.3;color:var(--ring);}
+#panel p.refl{border-left:2px solid var(--gold-dim);padding-left:10px;margin-top:.5em;color:var(--pale);font-size:clamp(15px,1.3vw,17.5px);}
+#panel p.refl b{font-family:var(--f-mono);font-weight:400;font-size:11.5px;letter-spacing:.06em;color:var(--gold);display:block;margin-bottom:2px;}
 #panel em{color:var(--ring);}
 #panel .q{color:var(--pale);font-style:italic;}
 .cite{font-family:var(--f-mono);font-size:.72em;color:var(--gold);font-style:normal;white-space:nowrap;}
@@ -57,7 +59,7 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 @media (min-width:900px){#panel{left:28px;top:calc(24px + env(safe-area-inset-top,0px));bottom:76px;width:min(36vw,520px);justify-content:center;padding:18px 22px;background:linear-gradient(90deg,rgba(7,8,12,.86),rgba(7,8,12,.62) 80%,rgba(7,8,12,0));border-radius:6px;}}
 @media (max-width:899px){#panel{left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-height:47%;overflow:hidden;justify-content:flex-end;padding:14px 18px 6px;background:linear-gradient(0deg,rgba(7,8,12,.92) 70%,rgba(7,8,12,0));}
 #panel h2{font-size:21px;margin-bottom:6px;}#panel p{font-size:15.5px;margin-bottom:.45em;}}
-@media (max-width:640px){#panel{bottom:calc(86px + env(safe-area-inset-bottom,0px));max-height:50%;}#panel p{font-size:15px;line-height:1.36;}#panel p.big{font-size:17px;}}
+@media (max-width:640px){#panel{bottom:calc(86px + env(safe-area-inset-bottom,0px));max-height:50%;}#panel p{font-size:15px;line-height:1.36;}#panel p.big{font-size:17px;}#panel{max-height:56%;}#panel p.refl{font-size:14px;}}
 body.hidepanel #panel{display:none;}
 </style>
 <style>
@@ -87,7 +89,7 @@ body.titleon #titlecard{display:flex;}
   <div class="k">MAP · THE MARIAN ARCHETYPE PRESENTATION · EVENING TWO</div>
   <h1>The Path</h1>
   <div class="s">The Tree of Mary the Tower</div>
-  <div class="b">Building 4th · Tuesday, December 15, 2026<br>Doug Scott, with his co-presenter<br><a href="marian-archetype.html" target="_blank" rel="noopener">Evening one: the Marian archetype at the headwaters</a></div>
+  <div class="b">Building 4th · Tuesday, December 15, 2026<br>Doug Scott and Danny Niece<br><a href="marian-archetype.html" target="_blank" rel="noopener">Evening one: the Marian archetype at the headwaters</a></div>
 </div>
 
 <style>
@@ -162,6 +164,7 @@ body.breathon #breath{display:block;}
   <p>Last week we stood at the headwaters: the Marian archetype at the very origin of things, the hidden womb-third that holds the two forces of Felt Tension-Bearing-Resolution and carries them toward a new arising. Tonight we come down from the headwaters and walk the path — the practical one, the one that leads, level by level, toward harvestability and the movement into fourth density.</p>
   <p>The tree comes from chapter 42 of <em>The Gospel of the Beloved Companion</em>, a witness I read alongside the Ra material (never as Ra). I've laid its eight boughs over the energy centers: the first bough is the choice, then orange, yellow, the one heart with its two gates, blue, indigo and violet, with red as the roots under all of it. That overlay is my reading — the text itself names fruits and guardians, never colors.</p>
   <p>While the chapter is read aloud, in three parts, the tree answers it: the roots and trunk rising, each bough lighting as it's reached, a shadow standing at each of the first four gates and dissolving as she passes, the noise of the world swirling and then falling silent, and at the crown the woman in white and the whole tree becoming a tower of light. The words on screen during the readings are short paraphrases, so the reader's voice carries the text.</p>
+  <p>At each level my co-presenter, Danny Niece, offers a short reflection on how it has shown up in his own life; those words are his, spoken live.</p>
   <p>Each step builds a few lines and then waits. Press Next when we're ready to climb. Drag to turn the tree; scroll or pinch to come closer.</p>
   <p style="color:var(--muted);font-size:13px">Keys: → next · ← back · space pause · H hide controls · S sound. <a style="color:var(--gold)" href="marian-archetype.html" target="_blank" rel="noopener">Evening one</a>.</p>
 </div>
@@ -212,18 +215,26 @@ const $=id=>document.getElementById(id);
 const RA=s=>`<span class="cite">(The Ra Contact, ${s})</span>`;
 const BIB=s=>`<span class="cite">(${s})</span>`;
 const TL='<span class="tl">~</span>';
+const DR=s=>'<p class="refl"><b>DANNY REFLECTS</b>'+(s||'How this level has shown up in my own life.')+'</p>';
 const GBC='<p class="src">The Gospel of the Beloved Companion, ch. 42 · a witness, paraphrased</p>';
 
 const STEPS=[
  {name:'Title',fx:'title',cam:{y:9.6,d:40},dimAll:0.32},
+ {name:'Opening prayer',badge:'8:05 · Doug',title:'Opening prayer',dimAll:0.45,cam:{y:9.6,d:40},lines:[
+  'Let us begin in prayer.']},
  {name:'Recap',badge:'Last week',title:'The headwaters',fx:'recap',dur:188,dimAll:0.8,cam:{y:10.6,d:40},at:[1.4,5,21,44,84,150,166],lines:[
   'Last week we stood at the headwaters.',
   'The Fundamentum: <em>Felt Tension-Bearing-Resolution</em> — two forces, stretched toward each other, held and carried by a hidden third: a felt tension pregnant with its resolution.',
   'That hidden third, the pregnant center where each new arising gestates, is Marian.',
   'Seen from the side, the same pattern beats as one heartbeat in three forces: outward, inward, coalescing.',
   'Each octave is harvested at the apex as the Original Thought, and the Original Thought complexifies.',
-  'And the bow: <em>tension, attention, intention</em>.',
+  'And the bow: <em>tension, attention, intention</em> (the triad is Danny Niece’s).',
   '<p class="big">Tonight the path begins where we left off: with the choice.</p>']},
+ {name:'Tonight',badge:'Tonight',title:'The path in third density',dimAll:0.8,cam:{y:9.6,d:40},lines:[
+  'Last week was cosmological: the Marian archetype at the origin of all things.',
+  'Tonight is practical: what it is like to walk through third density, veiled, one level at a time.',
+  'Mary the Tower walks it before us. She is anointed for us: the one we look toward, follow and emulate.',
+  'The seven she passed through were guardians at the gates of her own tree, the same gates each of us meets.']},
  {name:'Reading · part one',badge:'Narrated reading · part one · 42:2–8',title:'A tree within',fx:'read1',dur:236,cam:{y:9.6,d:40},
   camAt:[[0,9.6,40],[10,2.0,20],[26,7.0,30],[54,9.6,38],[94,2.3,15],[136,4.2,15],[176,6.2,15],[216,5.0,26]],
   caps:[[1.5,TL+'Miryam is shown a tree within her.'],[12,TL+'Its roots are in “the earth, which is your body.”'],[28,TL+'Its trunk rises through the five regions of humanity.'],
@@ -235,25 +246,29 @@ const STEPS=[
  {name:'The roots',badge:'Part one',title:'The roots: red, the foundation',focus:[],roots:1,cam:{y:1.4,d:15},lines:[
   'Red is no single bough. It is the ground under all of them.',
   'Ra calls red “the foundation ray” '+RA('39.10')+'.',
-  'Before the choice there is an innocent phase '+RA('30.1')+' — the body, survival, the instinct to go on living.']},
+  'Before the choice there is an innocent phase '+RA('30.1')+' — the body, survival, the instinct to go on living.',
+  DR('The first experience under the veil: separation, isolation, loss.')]},
  {name:'Bough 1 · the choice',badge:'Part one',title:'Bough 1 · The choice, uncounted',focus:[0],gates:1,cam:{y:2.3,d:14},lines:[
   TL+'Love and compassion, free of judgment and wrath.',
   'This first bough is the choice of the positive path: the declaration of service to others.',
   '<span class="q">“The call begins with one. This call is equal to infinity and is not, as you would say, counted. It is the cornerstone.”</span> '+RA('10.13'),
   'Gate 1 · its guardian: '+TL+'the Lord of wrath, denied.',
-  'Acceptance is the key to positively polarized use of catalyst; control, to the negative '+RA('46.9')+'.']},
+  'Acceptance is the key to positively polarized use of catalyst; control, to the negative '+RA('46.9')+'.',
+  DR('Here we choose, again and again: service to self, or service to others.')]},
  {name:'Bough 2 · orange',badge:'Part one',title:'Bough 2 · Orange · Wisdom and understanding',focus:[1],gates:2,tether:0.7,cam:{y:4.2,d:14},lines:[
   TL+'Free of ignorance and intolerance.',
   'Orange asks, <em>Who am I?</em> — the self in relation to the self '+RA('41.14')+'.',
   'Its blockage: “distortions with regard to self-conscious understanding, or acceptance, of self” '+RA('15.12')+'.',
   'Gate 2 · its guardian: '+TL+'the voice of ignorance.',
-  'A dotted thread runs from here up to indigo: <em>who am I</em> will be answered by <em>what am I worth</em>.']},
+  'A dotted thread runs from here up to indigo: <em>who am I</em> will be answered by <em>what am I worth</em>.',
+  DR()]},
  {name:'Bough 3 · yellow',badge:'Part one',title:'Bough 3 · Yellow · Honor and humility',focus:[2],gates:3,cam:{y:6.2,d:14},lines:[
   TL+'Free of duplicity and arrogance.',
   'Yellow’s blockage “resembles most closely that which you have called ego” '+RA('15.12')+'.',
   'Gate 3 · its guardian says, “You are not worthy, go back.”',
-  '“The strong red/orange/yellow triad springboards the entity into the center ray of green” '+RA('39.10')+'.']},
- {name:'Pause one',badge:'Dialogue',title:'Pause one · The lower triad',fx:'pause',focus:[0,1,2],roots:1,gates:3,cam:{y:4.2,d:20},lines:[
+  '“The strong red/orange/yellow triad springboards the entity into the center ray of green” '+RA('39.10')+'.',
+  DR()]},
+ {name:'Pause one',badge:'Dialogue · Doug and Danny',title:'Pause one · The lower triad',fx:'pause',focus:[0,1,2],roots:1,gates:3,cam:{y:4.2,d:20},lines:[
   'The roots, the choice, <em>who am I</em>, and the self among others.',
   'Three gates, three guardians: wrath, ignorance, and “not worthy.”',
   'Each gate gives what has been earned.']},
@@ -266,17 +281,19 @@ const STEPS=[
   TL+'The master of the world claims her; she refuses him. He is the guardian of gate 4.',
   'Here the heart asks a dying: to die before we die.',
   'Ra calls green “the great turning point” '+RA('32.5')+'.',
-  '<span class="q">“It is absolutely necessary that an entity consciously realize it does not understand in order for it to be harvestable.”</span> '+RA('16.39')]},
+  '<span class="q">“It is absolutely necessary that an entity consciously realize it does not understand in order for it to be harvestable.”</span> '+RA('16.39'),
+  DR()]},
  {name:'Bough 5 · green deepened',badge:'Part two',title:'Bough 5 · Green deepened · Clarity and truth',focus:[3,4],gates:5,cam:{y:9.4,d:14.5},lines:[
   TL+'“The hardest gate of all.”',
   TL+'She knows herself as “a child of the living spirit,” and the voice of the world falls silent.',
   'One heart, two gates: the outward flow turns at the heart’s equator into an inner counterflow.',
-  'Right seeing — self, other and creation, all of it the Creator.']},
- {name:'Mary at the cross',badge:'Dialogue',title:'Mary at the foot of the cross',fx:'cross',focus:[3,4],gates:5,cam:{y:9.0,d:18},lines:[
+  'Right seeing — self, other and creation, all of it the Creator.',
+  DR()]},
+ {name:'Mary at the cross',badge:'Dialogue · Doug and Danny',title:'Mary at the foot of the cross',fx:'cross',focus:[3,4],gates:5,cam:{y:9.0,d:18},lines:[
   'Mary Magdalene stands near the cross '+BIB('John 19:25')+': the compassionate witness.',
   'Mary of Bethany — Mary the Tower — is <em>the anointing one</em>: she anoints Jesus “for the day of my burial” '+BIB('John 12:3, 7')+'.',
   'If they are one Mary, she accompanies the whole passage through death: anointing before, witnessing at the cross, sent after.']},
- {name:'The overshadowing',badge:'Dialogue · pause two',title:'Pause two · The overshadowing',fx:'shadow',focus:[3,4],gates:5,cam:{y:9.6,d:20},lines:[
+ {name:'The overshadowing',badge:'Dialogue · Doug and Danny · pause two',title:'Pause two · The overshadowing',fx:'shadow',focus:[3,4],gates:5,cam:{y:9.6,d:20},lines:[
   '“The power of the Most High will overshadow you” '+BIB('Luke 1:35')+'. The Greek is <em>episkiazō</em>.',
   'One shadow over three moments: the Annunciation, Cana, the cross.',
   'The womb-third, hidden and holding, at every turning of the path.']},
@@ -286,24 +303,29 @@ const STEPS=[
    [64,TL+'At the crown, a woman in white.'],[80,TL+'“The fetter of forgetfulness was temporary.”'],[94,TL+'She is named <em>migdalalah</em>: the Tower.'],[108,TL+'The completion of completions.']]},
  {name:'Bough 6 · blue',badge:'Part three',title:'Bough 6 · Blue · Power and healing',focus:[5],gates:6,cam:{y:12.0,d:14},lines:[
   TL+'The power to heal one’s own soul.',
-  'What has been seen clearly within is now spoken and radiated outward.']},
+  'What has been seen clearly within is now spoken and radiated outward.',
+  DR()]},
  {name:'Bough 7 · indigo',badge:'Part three',title:'Bough 7 · Indigo · Light and goodness',focus:[6],gates:7,tether:1,cam:{y:13.9,d:15},lines:[
   'Ra calls indigo “the gateway to intelligent infinity” '+RA('39.10')+'.',
-  'The dotted thread arrives: <em>who am I</em>, answered by <em>what am I worth</em>.']},
+  'The dotted thread arrives: <em>who am I</em>, answered by <em>what am I worth</em>.',
+  DR()]},
  {name:'Bough 8 · violet',badge:'Part three',title:'Bough 8 · Violet · Grace and beauty of the spirit',focus:[7],gates:7,cam:{y:15.8,d:14},lines:[
   'No gate above it, and no guardian.',
-  'Violet is constant: the crown already upon the head '+RA('~39.10')+'.']},
- {name:'The woman in white',badge:'Dialogue · pause three',title:'Pause three · The woman in white',fx:'crown',focus:[7],gates:7,cam:{y:17.6,d:13},lines:[
+  'Violet is constant: the crown already upon the head '+RA('~39.10')+'.',
+  DR()]},
+ {name:'The woman in white',badge:'Dialogue · Doug and Danny · pause three',title:'Pause three · The woman in white',fx:'crown',focus:[7],gates:7,cam:{y:17.6,d:13},lines:[
   TL+'At the crown, Miryam meets a woman in white: her higher self, the Archetype of Homecoming.',
   TL+'“The fetter of forgetfulness was temporary.”',
   TL+'And she is named <em>migdalalah</em>: the Tower.',
+  TL+'In this gospel Miryam is the disciple who understands. She works the teaching through with Yeshua, and this vision is its summit.',
   'The veiling is “the single door against which the higher self must stand awaiting entry” '+RA('83.3')+'.',GBC]},
  {name:'The seven guardians',badge:'The path',title:'The seven guardians',fx:'guardians',gates:7,cam:{y:9.6,d:34},lines:[
   '“Mary, called Magdalene, from whom seven demons had gone out” '+BIB('Luke 8:2')+'.',
   'I don’t read the seven literally. The prostitute label isn’t in the gospels; it came later, with Gregory the Great (c. 591).',
   'Greek <em>daimōn</em> likely comes from <em>daiomai</em>, “to apportion”: a guiding power that gives each one their lot.',
   'So the seven demons are the seven guardians of the tree: the necessary trials at each energy center.',
-  'Blockages “must needs be cleared seriatim from red upwards” '+RA('74.6')+'.']},
+  'Blockages “must needs be cleared seriatim from red upwards” '+RA('74.6')+'.',
+  '<p class="refl"><b>DANNY’S READING</b>What meets us at each gate is our own wrath, fear and pain. Cast out as demons, it stays unmet; the work is relationship and integration.</p>']},
  {name:'The Law of Three',fx:'l3d',dimAll:0.22,cam:{y:9.6,d:40}},
  {name:'Practice · begin',badge:'Practice · the Sacrament of Solidarity',title:'The Sacrament of Solidarity',sac:0,dimAll:0.55,cam:{y:9.6,d:30},lines:[
   'Everything here rests on free will. You can stop at any threshold.',
@@ -345,7 +367,11 @@ const STEPS=[
   'To take home: when sadness or anger rises this week, notice the tension, turn toward it, and choose. Then carry someone with you.']},
  {name:'The anointing',badge:'The last word',title:'Mary the Tower',fx:'anoint',cam:{y:9.6,d:36},lines:[
   '<p class="big">In gratitude for all who live the Marian archetype to its fullest, we reaffirm the anointing of Mary the Tower: apostle to the apostles, the one we look toward and follow, through transformational, full, open-hearted love into fourth density.</p>',
-  '“I have seen the Lord” '+BIB('John 20:18')+'.']},
+  '“I have seen the Lord” '+BIB('John 20:18')+'.',
+  'The Marys have stood at the heart of the story all along, and tonight is part of reclaiming them.',
+  '<p class="big">Jesus is the masculine principle of the Marian archetype; the Marian is the feminine principle of the Christic archetype. It goes either way.</p>']},
+ {name:'Closing prayer',badge:'Danny',title:'Closing prayer',dimAll:0.55,cam:{y:9.6,d:40},lines:[
+  'Danny Niece closes us in prayer.']},
 ];
 
 const B=[
