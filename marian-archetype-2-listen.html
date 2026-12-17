@@ -1077,12 +1077,18 @@ frame();
 #wbar .tm{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
 #wbar select{font-family:var(--f-body);font-size:13px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:3px;max-width:34%;min-height:34px}
 #wplay{min-width:72px}
-#wstart{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(5,7,15,.35)}
-#wstart button{font-family:var(--f-display);font-size:22px;padding:14px 28px;border-color:var(--gold);color:var(--gold)}
+#wstart{position:fixed;inset:0;z-index:10;background:#05070f;overflow:hidden}
+#wstart::before{content:"";position:absolute;inset:-40px;background:url("marian-archetype-2-poster.jpg") center/cover no-repeat;filter:blur(22px) brightness(.5)}
+#wstart .wimg{position:absolute;inset:0;background:url("marian-archetype-2-poster.jpg") center/contain no-repeat}
+#wgo{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);white-space:nowrap;z-index:1;display:flex;align-items:center;gap:14px;font-family:var(--f-display);font-size:clamp(20px,2.6vw,28px);letter-spacing:.02em;color:#f6e7c1;background:rgba(10,12,20,.62);border:1.5px solid var(--gold);border-radius:999px;padding:14px 30px 14px 24px;min-height:56px;box-shadow:0 0 24px rgba(216,166,72,.45),0 6px 24px rgba(0,0,0,.5);backdrop-filter:blur(3px);cursor:pointer;animation:wglow 2.6s ease-in-out infinite}
+#wgo:hover{background:rgba(10,12,20,.78)}
+#wgo .tri{width:0;height:0;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--gold)}
+#wgo .sub{display:block;font-family:var(--f-body);font-size:13px;color:var(--muted);letter-spacing:.04em;margin-top:2px}
+@keyframes wglow{0%,100%{box-shadow:0 0 16px rgba(216,166,72,.35),0 6px 24px rgba(0,0,0,.5)}50%{box-shadow:0 0 34px rgba(216,166,72,.7),0 6px 24px rgba(0,0,0,.5)}}
 @media (max-width:640px){#wbar{flex-wrap:wrap}#wbar select{max-width:none;flex-basis:100%;order:-1}#panel{bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}}
 body.clean #wbar{display:none}
 </style>
-<div id="wstart"><button id="wgo">▶ Play Part II</button></div>
+<div id="wstart"><div class="wimg" role="img" aria-label="A woman in dark blue robes climbing a great tree, a crowd below looking up to her"></div><button id="wgo" aria-label="Press Play: begin Part II with the recording"><span class="tri" aria-hidden="true"></span><span>Press Play<span class="sub">The Path · Part II · 47 min</span></span></button></div>
 <div id="wbar" role="group" aria-label="Recording controls">
   <button id="wplay">Play</button>
   <span class="tm" id="wtm">0:00</span>
