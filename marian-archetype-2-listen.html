@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Path: The Tree of Mary the Tower (Part II, recorded)</title>
+<meta name="description" content="A self-playing 3-D tour up a glowing tree of eight boughs and seven gold gates, moving scene by scene with the recorded talk: part two of the Marian Archetype Presentation, on the path through third density.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07080c;--panel:rgba(13,14,20,.88);--line:#2b2a33;--text:#ebe4d2;--muted:#a0977f;--gold:#d8a648;--gold-dim:#8a6a2c;--pale:#dfe2e8;--ring:#e9d9b4;
+--f-display:"Marcellus","Cinzel",Georgia,serif;--f-body:"Alegreya Sans","Gill Sans","Segoe UI",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html,body{height:100%;margin:0;}
+body{background:var(--ink);color:var(--text);font-family:var(--f-body);font-size:15px;overflow:hidden;}
+#stage{position:fixed;inset:0;}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;}
+button{font-family:var(--f-body);font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:6px 11px;cursor:pointer;min-height:34px;}
+button:hover{border-color:var(--gold-dim);}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+button[aria-expanded="true"]{border-color:var(--gold);color:var(--gold);}
+#btn-next.wait{border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px rgba(216,166,72,.45);}
+.topbar{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:6px;z-index:6;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 24px);}
+.drawer{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:12px;width:min(460px,calc(100% - 24px));max-height:calc(100% - 150px);overflow-y:auto;background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:4px;padding:12px 14px;z-index:7;}
+.drawer h2{font-family:var(--f-display);font-weight:400;font-size:18px;margin:0 0 6px;color:var(--gold);}
+.drawer h3{font-family:var(--f-display);font-weight:400;font-size:15.5px;margin:12px 0 4px;}
+.drawer p,.drawer li{margin:.5em 0;line-height:1.55;font-size:14.5px;}
+.drawer ul{padding-left:18px;margin:.3em 0;}
+.krow{display:flex;align-items:center;gap:9px;margin:5px 0;font-size:14px;}
+.krow i{width:11px;height:11px;border-radius:50%;flex:none;}
+.playbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 8px;z-index:6;max-width:calc(100% - 24px);}
+.playbar .scene{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:32ch;padding:0 4px;}
+@media (max-width:640px){.playbar{left:10px;right:10px;transform:none;flex-wrap:wrap;justify-content:center;row-gap:4px;}.playbar .scene{order:-1;flex-basis:100%;max-width:none;}.playbar button{flex:1;}}
+#show-ui{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:8;opacity:.35;font-size:12px;padding:4px 9px;display:none;}
+body.clean #show-ui{display:block;}
+body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important;}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="cv" aria-label="The Tree of Mary the Tower, a 3-D tree of eight boughs and seven gates"></canvas></div>
+
+<style>
+#panel{position:fixed;z-index:3;pointer-events:none;display:flex;flex-direction:column;gap:2px;}
+#panel .badge{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.05em;color:var(--muted);text-transform:none;margin-bottom:4px;min-height:1em;}
+#panel h2{font-family:var(--f-display);font-weight:400;color:var(--gold);font-size:clamp(22px,2.6vw,32px);line-height:1.12;margin:0 0 10px;text-wrap:balance;}
+#panel p{margin:0 0 .62em;font-size:clamp(16px,1.45vw,19.5px);line-height:1.42;opacity:0;transform:translateY(6px);transition:opacity .9s ease,transform .9s ease;text-wrap:pretty;}
+#panel p.on{opacity:1;transform:none;}
+.rl{position:absolute;white-space:nowrap;font-family:var(--f-display);font-size:clamp(13px,1.5vw,18px);color:#f1cf7e;text-shadow:0 0 6px #000,0 0 12px #000;opacity:0;text-align:center;line-height:1.2;}
+@media (max-width:640px){.rl{font-size:11.5px;}}
+#panel p.cap{font-family:var(--f-display);font-size:clamp(19px,1.9vw,25px);line-height:1.34;color:var(--ring);}
+#panel p.src{font-size:13.5px;color:var(--muted);font-style:italic;}
+#panel p.big{font-family:var(--f-display);font-size:clamp(19px,1.9vw,25px);line-height:1.3;color:var(--ring);}
+#panel p.refl{border-left:2px solid var(--gold-dim);padding-left:10px;margin-top:.5em;color:var(--pale);font-size:clamp(15px,1.3vw,17.5px);}
+#panel p.refl b{font-family:var(--f-mono);font-weight:400;font-size:11.5px;letter-spacing:.06em;color:var(--gold);display:block;margin-bottom:2px;}
+#panel em{color:var(--ring);}
+#panel .q{color:var(--pale);font-style:italic;}
+.cite{font-family:var(--f-mono);font-size:.72em;color:var(--gold);font-style:normal;white-space:nowrap;}
+.tl{color:var(--gold-dim);font-family:var(--f-mono);margin-right:.3em;}
+@media (min-width:900px){#panel{left:28px;top:calc(24px + env(safe-area-inset-top,0px));bottom:76px;width:min(36vw,520px);justify-content:center;padding:18px 22px;background:linear-gradient(90deg,rgba(7,8,12,.86),rgba(7,8,12,.62) 80%,rgba(7,8,12,0));border-radius:6px;}}
+@media (max-width:899px){#panel{left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-height:47%;overflow:hidden;justify-content:flex-end;padding:14px 18px 6px;background:linear-gradient(0deg,rgba(7,8,12,.92) 70%,rgba(7,8,12,0));}
+#panel h2{font-size:21px;margin-bottom:6px;}#panel p{font-size:15.5px;margin-bottom:.45em;}}
+@media (max-width:640px){#panel{bottom:calc(86px + env(safe-area-inset-bottom,0px));max-height:50%;}#panel p{font-size:15px;line-height:1.36;}#panel p.big{font-size:17px;}#panel{max-height:56%;}#panel p.refl{font-size:14px;}}
+body.hidepanel #panel{display:none;}
+</style>
+<style>
+#narrPill{position:fixed;z-index:5;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:none;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--gold-dim);background:rgba(13,14,20,.82);font-family:var(--f-display);font-size:16px;color:var(--ring);pointer-events:none;}
+#narrPill i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:np 2.4s ease-in-out infinite;}
+@keyframes np{0%,100%{opacity:.35}50%{opacity:1}}
+body.readon #narrPill{display:flex;}
+@media (max-width:899px){#narrPill{top:calc(58px + env(safe-area-inset-top,0px));font-size:14px;}}
+#ftv{position:fixed;border:0;z-index:2;opacity:0;pointer-events:none;background:#05070f;transition:opacity 1.6s ease;}
+body.fton #ftv{opacity:1;pointer-events:auto;}
+</style>
+<div id="narrPill" aria-hidden="true"><i></i><span>Reading aloud</span></div>
+<iframe id="ftv" title="Last week's model, seen from the side: three octaves of the toroidal flow" allow="autoplay" data-src="felt-tension.html#t=230&embed"></iframe>
+<div id="panel" aria-live="polite"><div class="badge" id="badge"></div><h2 id="ptitle"></h2><div id="plines"></div></div>
+
+<style>
+#titlecard{text-shadow:0 0 18px #05070f,0 0 6px #05070f;position:fixed;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 18px 80px;}
+body.titleon #titlecard{display:flex;}
+#titlecard .k{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--muted);}
+#titlecard h1{font-family:var(--f-display);font-weight:400;color:var(--gold);font-size:clamp(48px,9vw,104px);line-height:1;margin:.15em 0 .1em;}
+#titlecard .s{font-family:var(--f-display);font-size:clamp(22px,3.4vw,36px);color:var(--ring);}
+#titlecard .b{margin-top:1.2em;font-size:clamp(15px,1.6vw,18px);color:var(--text);line-height:1.5;}
+#titlecard a{pointer-events:auto;color:var(--gold);}
+@media (min-width:900px){#titlecard{right:auto;width:50vw;padding-left:3vw;box-sizing:border-box;}}
+</style>
+<div id="titlecard">
+  <div class="k">THE MARIAN ARCHETYPE PRESENTATION · PART II</div>
+  <h1>The Path</h1>
+  <div class="s">The Tree of Mary the Tower</div>
+  <div class="b">Building 4th<br>Doug Scott and Danny Neese<br><a href="marian-archetype.html" target="_blank" rel="noopener">Part I: the Marian archetype at the headwaters</a></div>
+</div>
+
+<style>
+#l3d{position:fixed;z-index:4;left:50%;top:46%;transform:translate(-50%,-50%);width:min(860px,94vw);max-height:78vh;display:none;flex-direction:column;align-items:center;gap:8px;pointer-events:none;}
+body.l3don #l3d{display:flex;}
+#l3d .card{background:#fff;border-radius:6px;padding:6px;box-shadow:0 10px 40px rgba(0,0,0,.6);width:100%;box-sizing:border-box;opacity:0;transition:opacity 1.2s ease;}
+#l3d .card svg{display:block;width:100%;height:auto;max-height:70vh;}
+#l3d .cap{font-family:var(--f-display);color:var(--ring);font-size:clamp(15px,1.6vw,19px);text-align:center;}
+#breath{position:fixed;z-index:4;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);text-align:center;display:none;pointer-events:none;width:min(720px,92vw);}
+body.breathon #breath{display:block;}
+#breath .w{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.08em;}
+#breath .t{font-family:var(--f-display);font-size:clamp(22px,3.2vw,36px);color:var(--ring);transition:opacity 1.4s ease;}
+@media (min-width:900px){#breath{left:calc(50% + 18vw);width:min(560px,56vw);}}
+</style>
+<div id="l3d"><div class="card" id="l3dcard"><svg role="img" aria-label="Law of Three diagram: the Sacrament of Solidarity" viewBox="0 0 1050 884" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="1050" height="884" fill="#ffffff"/>
+  <text x="525" y="28" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#2d3748">PART II</text>
+  <text x="525" y="50" text-anchor="middle" font-family="Arial" font-size="16" font-style="italic" fill="#2d3748">The Sacrament of Solidarity</text>
+  <g transform="translate(0,64)">
+  <rect x="190" y="50" width="220" height="150" fill="none" stroke="#DAA520" stroke-width="4" rx="3"/>
+  <text x="300" y="88" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#2d3748"><tspan x="300" dy="0">Open hands, one heart:</tspan><tspan x="300" dy="19">I will help you carry</tspan><tspan x="300" dy="19">this. Pain as blessing</tspan></text>
+  <line x1="200" y1="138" x2="400" y2="138" stroke="#2d3748" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="300" y="154" text-anchor="middle" font-family="Arial" font-size="13" font-style="italic" fill="#2d3748"><tspan x="300" dy="0">Intention: open hands;</tspan><tspan x="300" dy="16">acceptance is key (46.9)</tspan></text>
+  <text x="300" y="220" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#2d3748">HIGHER-GRADE RESOLUTION</text>
+  <rect x="190" y="310" width="220" height="150" fill="none" stroke="#2d3748" stroke-width="2" rx="3"/>
+  <text x="300" y="348" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#2d3748"><tspan x="300" dy="0">Turn toward the pain,</tspan><tspan x="300" dy="19">or grip it and push</tspan><tspan x="300" dy="19">it away?</tspan></text>
+  <line x1="200" y1="398" x2="400" y2="398" stroke="#2d3748" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="300" y="414" text-anchor="middle" font-family="Arial" font-size="13" font-style="italic" fill="#2d3748"><tspan x="300" dy="0">Attention: awareness comes</tspan><tspan x="300" dy="16">down to meet the tension</tspan></text>
+  <text x="300" y="478" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#2d3748">TENSION</text>
+  <rect x="510" y="310" width="220" height="150" fill="none" stroke="#dc2626" stroke-width="2" rx="3" stroke-dasharray="5,5"/>
+  <text x="620" y="348" text-anchor="middle" font-family="Arial" font-size="16" font-weight="bold" fill="#dc2626"><tspan x="620" dy="0">Grip, control, blame;</tspan><tspan x="620" dy="19">react, don't grieve;</tspan><tspan x="620" dy="19">alone again</tspan></text>
+  <line x1="520" y1="398" x2="720" y2="398" stroke="#dc2626" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="620" y="414" text-anchor="middle" font-family="Arial" font-size="13" font-style="italic" fill="#dc2626"><tspan x="620" dy="0">Intention: grip; the logjam</tspan><tspan x="620" dy="16">loops back as next force</tspan></text>
+  <text x="620" y="478" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#dc2626">STATUS-QUO RESOLUTION</text>
+  <rect x="10" y="565" width="220" height="150" fill="none" stroke="#2d3748" stroke-width="2" rx="3"/>
+  <text x="120" y="603" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#2d3748"><tspan x="120" dy="0">Sadness, anger,</tspan><tspan x="120" dy="20">nervousness held</tspan><tspan x="120" dy="20">low and alone</tspan></text>
+  <line x1="20" y1="655" x2="220" y2="655" stroke="#2d3748" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="120" y="671" text-anchor="middle" font-family="Arial" font-size="13" font-style="italic" fill="#2d3748"><tspan x="120" dy="0">Undirected energy (46.9):</tspan><tspan x="120" dy="16">tension not yet seen</tspan></text>
+  <rect x="410" y="565" width="220" height="150" fill="none" stroke="#2d3748" stroke-width="2" rx="3"/>
+  <text x="520" y="603" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#2d3748"><tspan x="520" dy="0">The world's heartache</tspan><tspan x="520" dy="20">and the call to help</tspan><tspan x="520" dy="20">carry its cross</tspan></text>
+  <line x1="420" y1="655" x2="620" y2="655" stroke="#2d3748" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="520" y="671" text-anchor="middle" font-family="Arial" font-size="13" font-style="italic" fill="#2d3748"><tspan x="520" dy="0">The quiet horror (17.23):</tspan><tspan x="520" dy="16">felt, not yet faced</tspan></text>
+  <text x="320" y="640" text-anchor="middle" font-family="Arial" font-size="14" font-weight="bold" fill="#2d3748">CONTRASTING FORCES</text>
+  <line x1="120" y1="565" x2="210" y2="460" stroke="#2d3748" stroke-width="3"/>
+  <line x1="520" y1="565" x2="390" y2="460" stroke="#2d3748" stroke-width="3"/>
+  <line x1="300" y1="310" x2="300" y2="240" stroke="#2d3748" stroke-width="3"/>
+  <polygon points="290,240 300,220 310,240" fill="#2d3748"/>
+  <line x1="410" y1="385" x2="500" y2="385" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,5"/>
+  <polygon points="500,375 520,385 500,395" fill="#dc2626"/>
+  <line x1="660" y1="490" x2="660" y2="760" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,5"/>
+  <line x1="660" y1="760" x2="300" y2="760" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,5"/>
+  <line x1="300" y1="760" x2="300" y2="725" stroke="#dc2626" stroke-width="3" stroke-dasharray="5,5"/>
+  <polygon points="290,725 300,705 310,725" fill="#dc2626"/>
+  <text x="0" y="782" text-anchor="start" font-family="Arial" font-size="14" font-style="italic" fill="#2c5aa0">
+    <tspan x="0" dy="0">Contrasting forces potentiate Tension, Tension potentiates Resolution, and Resolution can either</tspan>
+    <tspan x="0" dy="16">potentiate 1) an intensification of the status-quo patterns; or 2) an arising of true transformation.</tspan>
+  </text>
+  </g>
+</svg></div><div class="cap">The sacrament, read through the Law of Three</div></div>
+<div id="breath"><div class="w" id="bw">OUT-BREATH</div><div class="t" id="bt">I wish you well-being and peace.</div></div>
+
+<div class="topbar">
+  <button id="btn-about" aria-expanded="false" aria-controls="d-about">About</button>
+  <button id="btn-src" aria-expanded="false" aria-controls="d-src">Sources</button>
+  <button id="btn-key" aria-expanded="false" aria-controls="d-key">Key</button>
+  <button id="btn-sound" aria-pressed="true" title="Sound on or off (S)">Sound: on</button>
+  <button id="btn-hide" title="Hide the controls (H)">Hide</button>
+</div>
+
+<div class="drawer" id="d-about" hidden>
+  <h2>About this tour</h2>
+  <p>Last week we stood at the headwaters: the Marian archetype at the very origin of things, the hidden womb-third that holds the two forces of Felt Tension-Bearing-Resolution and carries them toward a new arising. Tonight we come down from the headwaters and walk the path — the practical one, the one that leads, level by level, toward harvestability and the movement into fourth density.</p>
+  <p>The tree comes from chapter 42 of <em>The Gospel of the Beloved Companion</em>, a witness I read alongside the Ra material (never as Ra). I've laid its eight boughs over the energy centers: the first bough is the choice, then orange, yellow, the one heart with its two gates, blue, indigo and violet, with red as the roots under all of it. That overlay is my reading — the text itself names fruits and guardians, never colors.</p>
+  <p>While the chapter is read aloud, in three parts, the tree answers it: the roots and trunk rising, each bough lighting as it's reached, a shadow standing at each of the first four gates and dissolving as she passes, the noise of the world swirling and then falling silent, and at the crown the woman in white and the whole tree becoming a tower of light. The words on screen during the readings are short paraphrases, so the reader's voice carries the text.</p>
+  <p>At each level my co-presenter, Danny Neese, offers a short reflection on how it has shown up in his own life; those words are his, spoken live.</p>
+  <p>Each step builds a few lines and then waits. Press Next when we're ready to climb. Drag to turn the tree; scroll or pinch to come closer.</p>
+  <p style="color:var(--muted);font-size:13px">Keys: → next · ← back · space pause · H hide controls · S sound. <a style="color:var(--gold)" href="marian-archetype.html" target="_blank" rel="noopener">Part I</a>.</p>
+</div>
+<div class="drawer" id="d-src" hidden>
+  <h2>Sources</h2>
+  <h3>The Ra Contact (L/L Research), verified against the volumes</h3>
+  <ul>
+    <li>10.13 — the call begins with one; not counted; the cornerstone</li>
+    <li>15.12 — orange and yellow blockages</li>
+    <li>16.39 — realizing one does not understand</li>
+    <li>17.23 — the quiet horror of the positively oriented</li>
+    <li>30.1 — the innocent phase before the choice</li>
+    <li>32.5 — the great turning point (green)</li>
+    <li>39.10 — red the foundation; the triad springboards into green; indigo the gateway</li>
+    <li>41.14 — orange, the self in relation to the self</li>
+    <li>46.9 — undirected energy; acceptance and control</li>
+    <li>74.6 — cleared seriatim from red upwards</li>
+    <li>83.3 — the single door</li>
+  </ul>
+  <h3>Bible (NRSVue)</h3>
+  <ul><li>Luke 1:35; Luke 8:2; John 12:3, 7; John 19:25; John 20:18</li></ul>
+  <h3>Witnesses</h3>
+  <ul>
+    <li><em>The Gospel of the Beloved Companion</em>, ch. 42 (paraphrased; short phrases quoted)</li>
+    <li>Gregory the Great, Homily 33 (c. 591), on the seven demons and the merger of the Marys</li>
+    <li>Elizabeth Schrader Polczer on Mary and Martha in John 11</li>
+    <li>“The Tears of Things — and a Sacrament of Solidarity,” cosmicchrist.net (July 18, 2026)</li>
+  </ul>
+  <p style="color:var(--muted);font-size:13px">A tilde (~) marks a paraphrase. The bough colors, the guardians as the seven demons, and the Law of Three reading are my own proposals, not Ra's.</p>
+</div>
+<div class="drawer" id="d-key" hidden>
+  <h2>Key</h2>
+  <div id="keyrows"></div>
+</div>
+
+<div class="playbar" role="group" aria-label="Tour controls">
+  <span class="scene" id="scene-name"></span>
+  <button id="btn-back" aria-label="Previous step">‹ Back</button>
+  <button id="btn-play" aria-label="Pause">Pause</button>
+  <button id="btn-next" aria-label="Next step">Next ›</button>
+</div>
+<button id="show-ui" title="Show the controls (H)">Show controls</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const RA=s=>`<span class="cite">(The Ra Contact, ${s})</span>`;
+const BIB=s=>`<span class="cite">(${s})</span>`;
+const TL='<span class="tl">~</span>';
+const DR=s=>'<p class="refl"><b>DANNY REFLECTS</b>'+(s||'How this level has shown up in my own life.')+'</p>';
+const GBC='<p class="src">The Gospel of the Beloved Companion, ch. 42 · a witness, paraphrased</p>';
+
+const STEPS=[
+ {name:'Title',fx:'title',cam:{y:9.6,d:40},dimAll:0.32},
+ {name:'Opening prayer',badge:'8:05 · Doug',title:'Opening prayer',dimAll:0.45,cam:{y:9.6,d:40},lines:[
+  'Let us begin in prayer.']},
+ {name:'Recap',badge:'Last week',title:'The headwaters',fx:'recap',dur:188,dimAll:0.8,cam:{y:10.6,d:40},at:[1.4,5,21,44,84,150,186.5],lines:[
+  'Last week we stood at the headwaters.',
+  'The Fundamentum: <em>Felt Tension-Bearing-Resolution</em> — two forces, stretched toward each other, held and carried by a hidden third: a felt tension pregnant with its resolution.',
+  'That hidden third, the pregnant center where each new arising gestates, is Marian.',
+  'Seen from the side, the same pattern beats as one heartbeat in three forces: outward, inward, coalescing.',
+  'Each octave is harvested at the apex as the Original Thought, and the Original Thought complexifies.',
+  'And the bow: <em>tension, attention, intention</em> (the triad is Danny Neese’s).',
+  '<p class="big">Tonight the path begins where we left off: with the choice.</p>']},
+ {name:'Tonight',badge:'Tonight',title:'The path in third density',dimAll:0.8,cam:{y:9.6,d:40},lines:[
+  'Last week was cosmological: the Marian archetype at the origin of all things.',
+  'Tonight is practical: what it is like to walk through third density, veiled, one level at a time.',
+  'Mary the Tower walks it before us. She is anointed for us: the one we look toward, follow and emulate.',
+  'The seven she passed through were guardians at the gates of her own tree, the same gates each of us meets.']},
+ {name:'Reading · part one',badge:'Narrated reading · part one · 42:2–8',title:'A tree within',fx:'read1',dur:236,cam:{y:9.6,d:40},
+  camAt:[[0,9.6,40],[10,2.0,20],[26,7.0,30],[54,9.6,38],[94,2.3,15],[136,4.2,15],[176,6.2,15],[216,5.0,26]],
+  caps:[[1.5,TL+'Miryam is shown a tree within her.'],[12,TL+'Its roots are in “the earth, which is your body.”'],[28,TL+'Its trunk rises through the five regions of humanity.'],
+   [56,TL+'Eight boughs, and between each a gate, with a guardian at the gate.'],[76,TL+'Low down the leaves are thick; the way moves upward, into increasing light.'],
+   [98,TL+'The first bough: love and compassion.'],[108,TL+'At the first gate, the Lord of wrath.'],[121,TL+'She denies him. The gate opens.'],
+   [138,TL+'The second bough: wisdom and understanding.'],[148,TL+'At the second gate, the voice of ignorance.'],[161,TL+'She passes through. The gate opens.'],
+   [178,TL+'The third bough: honor and humility.'],[190,TL+'At the third gate, arrogance: “You are not worthy. Go back.”'],[203,TL+'She passes through. The gate opens.'],
+   [218,TL+'Onward and upward, into increasing light.']]},
+ {name:'The roots',badge:'Part one',title:'The roots: red, the foundation',focus:[],roots:1,cam:{y:1.4,d:15},lines:[
+  'Red is no single bough. It is the ground under all of them.',
+  'Ra calls red “the foundation ray” '+RA('39.10')+'.',
+  'Before the choice there is an innocent phase '+RA('30.1')+' — the body, survival, the instinct to go on living.',
+  DR('The first experience under the veil: separation, isolation, loss.')]},
+ {name:'Bough 1 · the choice',badge:'Part one',title:'Bough 1 · The choice, uncounted',focus:[0],gates:1,cam:{y:2.3,d:14},lines:[
+  TL+'Love and compassion, free of judgment and wrath.',
+  'This first bough is the choice of the positive path: the declaration of service to others.',
+  '<span class="q">“The call begins with one. This call is equal to infinity and is not, as you would say, counted. It is the cornerstone.”</span> '+RA('10.13'),
+  'Gate 1 · its guardian: '+TL+'the Lord of wrath, denied.',
+  'Acceptance is the key to positively polarized use of catalyst; control, to the negative '+RA('46.9')+'.',
+  DR('Here we choose, again and again: service to self, or service to others.')]},
+ {name:'Bough 2 · orange',badge:'Part one',title:'Bough 2 · Orange · Wisdom and understanding',focus:[1],gates:2,tether:0.7,cam:{y:4.2,d:14},lines:[
+  TL+'Free of ignorance and intolerance.',
+  'Orange asks, <em>Who am I?</em> — the self in relation to the self '+RA('41.14')+'.',
+  'Its blockage: “distortions with regard to self-conscious understanding, or acceptance, of self” '+RA('15.12')+'.',
+  'Gate 2 · its guardian: '+TL+'the voice of ignorance.',
+  'A dotted thread runs from here up to indigo: <em>who am I</em> will be answered by <em>what am I worth</em>.',
+  DR()]},
+ {name:'Bough 3 · yellow',badge:'Part one',title:'Bough 3 · Yellow · Honor and humility',focus:[2],gates:3,cam:{y:6.2,d:14},lines:[
+  TL+'Free of duplicity and arrogance.',
+  'Yellow’s blockage “resembles most closely that which you have called ego” '+RA('15.12')+'.',
+  'Gate 3 · its guardian says, “You are not worthy, go back.”',
+  '“The strong red/orange/yellow triad springboards the entity into the center ray of green” '+RA('39.10')+'.',
+  DR()]},
+ {name:'Pause one',badge:'Dialogue · Doug and Danny',title:'Pause one · The lower triad',fx:'pause',focus:[0,1,2],roots:1,gates:3,cam:{y:4.2,d:20},lines:[
+  'The roots, the choice, <em>who am I</em>, and the self among others.',
+  'Three gates, three guardians: wrath, ignorance, and “not worthy.”',
+  'Each gate gives what has been earned.']},
+ {name:'Reading · part two',badge:'Narrated reading · part two · 42:9–10',title:'The heart: two gates',fx:'read2',dur:60,cam:{y:8.4,d:15},
+  camAt:[[0,8.4,15],[24,9.4,17],[50,9.2,19]],
+  caps:[[1,TL+'The fourth bough: strength and courage.'],[7,TL+'At the fourth gate, the master of the world claims her.'],[18,TL+'She denies him. The gate opens.'],
+   [26,TL+'Then, “the hardest gate of all.”'],[38,TL+'She knows herself “a child of the living spirit.”'],[48,TL+'And the voice of the world falls silent.']]},
+ {name:'Bough 4 · green entered',badge:'Part two',title:'Bough 4 · Green entered · Strength and courage',focus:[3],gates:4,cam:{y:8.4,d:14.5},lines:[
+  TL+'Free of the weakness of the flesh and the illusion of fears.',
+  TL+'The master of the world claims her; she refuses him. He is the guardian of gate 4.',
+  'Here the heart asks a dying: to die before we die.',
+  'Ra calls green “the great turning point” '+RA('32.5')+'.',
+  '<span class="q">“It is absolutely necessary that an entity consciously realize it does not understand in order for it to be harvestable.”</span> '+RA('16.39'),
+  DR()]},
+ {name:'Bough 5 · green deepened',badge:'Part two',title:'Bough 5 · Green deepened · Clarity and truth',focus:[3,4],gates:5,cam:{y:9.4,d:14.5},lines:[
+  TL+'“The hardest gate of all.”',
+  TL+'She knows herself as “a child of the living spirit,” and the voice of the world falls silent.',
+  'One heart, two gates: the outward flow turns at the heart’s equator into an inner counterflow.',
+  'Right seeing — self, other and creation, all of it the Creator.',
+  DR()]},
+ {name:'Mary at the cross',badge:'Dialogue · Doug and Danny',title:'Mary at the foot of the cross',fx:'cross',focus:[3,4],gates:5,cam:{y:9.0,d:18},lines:[
+  'Mary Magdalene stands near the cross '+BIB('John 19:25')+': the compassionate witness.',
+  'Mary of Bethany — Mary the Tower — is <em>the anointing one</em>: she anoints Jesus “for the day of my burial” '+BIB('John 12:3, 7')+'.',
+  'If they are one Mary, she accompanies the whole passage through death: anointing before, witnessing at the cross, sent after.']},
+ {name:'The overshadowing',badge:'Dialogue · Doug and Danny · pause two',title:'Pause two · The overshadowing',fx:'shadow',focus:[3,4],gates:5,cam:{y:9.6,d:20},lines:[
+  '“The power of the Most High will overshadow you” '+BIB('Luke 1:35')+'. The Greek is <em>episkiazō</em>.',
+  'One shadow over three moments: the Annunciation, Cana, the cross.',
+  'The womb-third, hidden and holding, at every turning of the path.']},
+ {name:'Reading · part three',badge:'Narrated reading · part three · 42:11–13',title:'Toward the crown',fx:'read3',dur:118,cam:{y:12,d:15},
+  camAt:[[0,12.0,15],[22,13.9,15],[44,15.8,15],[62,17.6,13.5],[92,9.6,40]],
+  caps:[[1,TL+'The sixth bough: power and healing, the power to heal her own soul.'],[24,TL+'The seventh bough: light and goodness.'],[46,TL+'The eighth bough: grace and beauty of the spirit.'],
+   [64,TL+'At the crown, a woman in white.'],[80,TL+'“The fetter of forgetfulness was temporary.”'],[94,TL+'She is named <em>migdalalah</em>: the Tower.'],[108,TL+'The completion of completions.']]},
+ {name:'Bough 6 · blue',badge:'Part three',title:'Bough 6 · Blue · Power and healing',focus:[5],gates:6,cam:{y:12.0,d:14},lines:[
+  TL+'The power to heal one’s own soul.',
+  'What has been seen clearly within is now spoken and radiated outward.',
+  DR()]},
+ {name:'Bough 7 · indigo',badge:'Part three',title:'Bough 7 · Indigo · Light and goodness',focus:[6],gates:7,tether:1,cam:{y:13.9,d:15},lines:[
+  'Ra calls indigo “the gateway to intelligent infinity” '+RA('39.10')+'.',
+  'The dotted thread arrives: <em>who am I</em>, answered by <em>what am I worth</em>.',
+  DR()]},
+ {name:'Bough 8 · violet',badge:'Part three',title:'Bough 8 · Violet · Grace and beauty of the spirit',focus:[7],gates:7,cam:{y:15.8,d:14},lines:[
+  'No gate above it, and no guardian.',
+  'Violet is constant: the crown already upon the head '+RA('~39.10')+'.',
+  DR()]},
+ {name:'The woman in white',badge:'Dialogue · Doug and Danny · pause three',title:'Pause three · The woman in white',fx:'crown',focus:[7],gates:7,cam:{y:17.6,d:13},lines:[
+  TL+'At the crown, Miryam meets a woman in white: her higher self, the Archetype of Homecoming.',
+  TL+'“The fetter of forgetfulness was temporary.”',
+  TL+'And she is named <em>migdalalah</em>: the Tower.',
+  TL+'In this gospel Miryam is the disciple who understands. She works the teaching through with Yeshua, and this vision is its summit.',
+  'The veiling is “the single door against which the higher self must stand awaiting entry” '+RA('83.3')+'.',GBC]},
+ {name:'The seven guardians',badge:'The path',title:'The seven guardians',fx:'guardians',gates:7,cam:{y:9.6,d:34},lines:[
+  '“Mary, called Magdalene, from whom seven demons had gone out” '+BIB('Luke 8:2')+'.',
+  'I don’t read the seven literally. The prostitute label isn’t in the gospels; it came later, with Gregory the Great (c. 591).',
+  'Greek <em>daimōn</em> likely comes from <em>daiomai</em>, “to apportion”: a guiding power that gives each one their lot.',
+  'So the seven demons are the seven guardians of the tree: the necessary trials at each energy center.',
+  'Blockages “must needs be cleared seriatim from red upwards” '+RA('74.6')+'.',
+  '<p class="refl"><b>DANNY’S READING</b>What meets us at each gate is our own wrath, fear and pain. Cast out as demons, it stays unmet; the work is relationship and integration.</p>']},
+ {name:'The Law of Three',fx:'l3d',dimAll:0.22,cam:{y:9.6,d:40}},
+ {name:'Practice · begin',badge:'Practice · the Sacrament of Solidarity',title:'The Sacrament of Solidarity',sac:0,dimAll:0.55,cam:{y:9.6,d:30},lines:[
+  'Everything here rests on free will. You can stop at any threshold.',
+  'Unite your heart with the others. Say yes to sharing one another’s sadness — to helping carry the other’s cross of sorrow.',
+  '<p class="big">You are not alone.</p>']},
+ {name:'Practice · tension',badge:'Practice · tension',title:'Find the energy',sac:1,dimAll:0.55,cam:{y:4.2,d:16},lines:[
+  'About three fingers below the navel, a sphere: swirling, orange and red. Sadness, sometimes anger, sometimes nervousness.',
+  'Ra calls it “the undirected, or random, energy” '+RA('46.9')+'.',
+  'It’s heavy, and it tells us we’re alone.']},
+ {name:'Practice · attention',badge:'Practice · attention',title:'Turn toward it',sac:2,dimAll:0.55,cam:{y:6.0,d:16},lines:[
+  'Attention: <em>ad-tendere</em>, to stretch toward.',
+  'Don’t push it away, and don’t try to fix it. Feel it.',
+  'Let it rise, until it meets a membrane just below the heart.']},
+ {name:'Practice · the gate',badge:'Practice · attention',title:'The gate: open hands',sac:3,dimAll:0.55,gateGlow:3,cam:{y:7.0,d:14},lines:[
+  'The only way through is open hands.',
+  '<p class="big">I surrender my need to control the outcome.</p>',
+  'Acceptance is the key '+RA('46.9')+'. Let it be.']},
+ {name:'Practice · the heart',badge:'Practice · attention',title:'Into the one heart',sac:4,dimAll:0.55,cam:{y:8.8,d:15},lines:[
+  'Passing through, the sphere turns emerald, shining like a gem, and rises into the heart.',
+  'It is all one heart; yours is a fraction and a fractal of it. Here the tension is held, and borne.']},
+ {name:'Practice · intention',badge:'Practice · intention',title:'The choice',sac:5,dimAll:0.55,cam:{y:11.2,d:16},lines:[
+  'Freely given:',
+  '<p class="big">Do you wish to use your pain to bless others?</p>',
+  'If your answer is yes — <em>in-tendere</em>, to stretch into, to aim — let it settle behind the throat: a message of love, ready to be spoken.']},
+ {name:'Practice · the inner eye',badge:'Practice · intention',title:'The inner eye',sac:6,dimAll:0.55,cam:{y:13.6,d:16},lines:[
+  'It rises into the forehead and turns a deep indigo.',
+  'See those carrying heartache right now: parents in places of war; a young person whose world has just ended.',
+  'And our own circle — those present, and those absent.']},
+ {name:'Practice · the crown',badge:'Practice · intention',title:'The crown opens',sac:7,dimAll:0.55,cam:{y:16.2,d:22},lines:[
+  'The sphere cracks open like an egg, and a violet ray pours out, directed with your will, your intention and your faith:',
+  '<p class="big">You are not alone. I am here with you. Your pain is understood. I will help you carry this.</p>']},
+ {name:'Practice · breathe',badge:'Practice · two minutes',title:'Breathe',sac:8,fx:'breath',dimAll:0.55,cam:{y:12,d:30},lines:[
+  'For two minutes, breathe.',
+  'On the out-breath, silently: <em>I wish you well-being and peace.</em>',
+  'On the in-breath: <em>I wish for myself well-being and peace.</em>']},
+ {name:'Practice · return',badge:'Practice · resolution',title:'Return, with gratitude',sac:9,dimAll:0.8,cam:{y:9.6,d:34},lines:[
+  'Come back to the body, with gratitude.',
+  'Tension, attention, intention — and the tension, borne together, resolves into blessing.',
+  'To take home: when sadness or anger rises this week, notice the tension, turn toward it, and choose. Then carry someone with you.']},
+ {name:'The anointing',badge:'The last word',title:'Mary the Tower',fx:'anoint',cam:{y:9.6,d:36},lines:[
+  '<p class="big">In gratitude for all who live the Marian archetype to its fullest, we reaffirm the anointing of Mary the Tower: apostle to the apostles, the one we look toward and follow, through transformational, full, open-hearted love into fourth density.</p>',
+  '“I have seen the Lord” '+BIB('John 20:18')+'.',
+  'The Marys have stood at the heart of the story all along, and tonight is part of reclaiming them.',
+  '<p class="big">Jesus is the masculine principle of the Marian archetype; the Marian is the feminine principle of the Christic archetype. It goes either way.</p>']},
+ {name:'Closing prayer',badge:'Danny',title:'Closing prayer',dimAll:0.55,cam:{y:9.6,d:40},lines:[
+  'Danny Neese closes us in prayer.']},
+];
+
+const B=[
+ {c:0xe8d08a,css:'#e8d08a',k:'1 · the choice (uncounted)'},
+ {c:0xff9a2a,css:'#ff7a1a',k:'2 · orange · understanding',form:'orange'},
+ {c:0xe2c830,css:'#ffd23a',k:'3 · yellow · humility',form:'yellow'},
+ {c:0x2fb45e,css:'#2ee06a',k:'4 · heart · outward flow',form:'heart'},
+ {c:0x7fe8a8,css:'#9affbe',k:'5 · heart · inner counterflow'},
+ {c:0x2f78d8,css:'#3a8cff',k:'6 · blue · healing',form:'blue'},
+ {c:0x5a48c8,css:'#8a74ff',k:'7 · indigo · worth answered',form:'indigo'},
+ {c:0x9050c0,css:'#c86bff',k:'8 · violet · constant',form:'violet'},
+];
+$('keyrows').innerHTML=[['roots · red · foundation','#ff5544']].concat(B.map(b=>[b.k,b.css])).concat([['gold rings · seven gates, each with its guardian','#e9c05a'],['dotted thread · orange to indigo','#c0a0ff'],['crown · Miryam, the Tower','#ffffff']]).map(r=>`<div class="krow"><i style="background:${r[1]}"></i>${r[0]}</div>`).join('');
+
+const canvas=$('cv');
+let W=innerWidth,Hh=innerHeight;
+const DPR=Math.min(devicePixelRatio||1,2);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(DPR); renderer.setSize(W,Hh,false); renderer.setClearColor(0x05070f);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(46,W/Hh,0.05,600);
+scene.add(new THREE.AmbientLight(0xffffff,0.6));
+{const dl=new THREE.DirectionalLight(0xffffff,0.5); dl.position.set(5,10,7); scene.add(dl);}
+const TIME={value:0};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const rand=mulberry32(11);
+const dotTex=(()=>{const n=64,data=new Uint8Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const d=Math.hypot(x-31.5,y-31.5)/32;let a=d>=1?0:(d<0.35?1-(d/0.35)*0.5:0.5*(1-(d-0.35)/0.65));a=Math.max(0,a);const i=(y*n+x)*4;data[i]=data[i+1]=data[i+2]=255;data[i+3]=Math.round(a*255);}const t=new THREE.DataTexture(data,n,n,THREE.RGBAFormat);t.needsUpdate=true;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearFilter;return t;})();
+const glowSprite=(color,size,op)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));s.scale.setScalar(size);return s;};
+const pointsMat=(size)=>new THREE.PointsMaterial({size,map:dotTex,vertexColors:true,transparent:true,opacity:1,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
+const lmat=(c,o)=>new THREE.LineBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,blending:THREE.AdditiveBlending});
+const FRES_VS='varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }';
+const fres=(c,h,a0,a1)=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{c:{value:c},h:{value:h},uF:{value:1}},vertexShader:FRES_VS,
+ fragmentShader:'uniform vec3 c; uniform vec3 h; uniform float uF; varying vec3 vN; varying vec3 vV; void main(){ float f=1.0-max(dot(vN,vV),0.0); gl_FragColor=vec4(mix(h,c,f),('+a0.toFixed(2)+'+pow(f,1.4)*'+a1.toFixed(2)+')*uF); }'});
+const segLines=(G,segs,c,o)=>{G.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segs),lmat(c,o)));};
+const sprAt=(G,pos,size,c,o)=>{const sp=glowSprite(c,size,o);sp.position.copy(pos);G.add(sp);};
+const fibDirs=(n)=>{const d=[];for(let i=0;i<n;i++){const y=1-(i+0.5)/n*2,r=Math.sqrt(1-y*y),th=i*Math.PI*(3-Math.sqrt(5));d.push(new THREE.Vector3(Math.cos(th)*r,y,Math.sin(th)*r));}return d;};
+const sphereOf=(G,glow,r,ring)=>{
+ const hm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{c:{value:new THREE.Color(glow)},uF:{value:1}},vertexShader:FRES_VS,
+  fragmentShader:'uniform vec3 c; uniform float uF; varying vec3 vN; varying vec3 vV; void main(){ float f=1.0-max(dot(vN,vV),0.0); gl_FragColor=vec4(c,(pow(f,2.2)*0.6+0.03)*uF); }'});
+ G.add(new THREE.Mesh(new THREE.SphereGeometry(r,48,32),hm));
+ const ticks=[];fibDirs(90).forEach(d=>ticks.push(d.clone().multiplyScalar(r*1.3/1.42),d.clone().multiplyScalar(r*1.41/1.42)));
+ segLines(G,ticks,new THREE.Color(glow),0.4);
+ if(ring){const pts=[];for(let k=0;k<=128;k++){const a=k/128*Math.PI*2;pts.push(new THREE.Vector3(r*Math.cos(a),0,r*Math.sin(a)));}G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lmat(new THREE.Color(glow),0.5)));}};
+
+function buildRed(){const G=new THREE.Group(),col=new THREE.Color('#C8352B'),hot=col.clone().lerp(new THREE.Color('#ff5a3c'),0.45);
+ const dirs=fibDirs(72),R0=0.30,Rin=0.33,Rout=0.94,spokes=[],tips=[],inner=[];
+ dirs.forEach(d=>spokes.push(d.clone().multiplyScalar(R0*0.92),d.clone().multiplyScalar(Rout)));
+ const edges=new Set();for(let i=0;i<dirs.length;i++){const near=dirs.map((d,j)=>[d.distanceTo(dirs[i]),j]).filter(x=>x[1]!==i).sort((a,b)=>a[0]-b[0]).slice(0,5);near.forEach(([d,j])=>{if(d<near[0][0]*1.45)edges.add(i<j?i+'-'+j:j+'-'+i);});}
+ edges.forEach(e=>{const [a,b]=e.split('-').map(Number);tips.push(dirs[a].clone().multiplyScalar(Rout),dirs[b].clone().multiplyScalar(Rout));inner.push(dirs[a].clone().multiplyScalar(Rin),dirs[b].clone().multiplyScalar(Rin));});
+ segLines(G,spokes,hot,0.75);segLines(G,tips,hot,0.6);segLines(G,inner,hot,0.35);
+ dirs.forEach(d=>sprAt(G,d.clone().multiplyScalar(Rout),0.09,hot,0.8));
+ G.add(new THREE.Mesh(new THREE.SphereGeometry(R0,40,28),fres(col,hot,0.10,0.75)));
+ sprAt(G,new THREE.Vector3(),1.2,col,0.35);sprAt(G,new THREE.Vector3(),0.6,hot,0.55);sprAt(G,new THREE.Vector3(),0.24,hot,0.9);
+ sphereOf(G,'#E2574C',1.42/1.45,true);G.rotation.set(0.35,0.5,0.1);return G;}
+function knot(G,pts,col,hot,ow){for(const [sc,turn,str] of [[0.30,-0.66,0.50],[0.47,-0.44,0.64],[0.68,-0.22,0.80],[1.0,0.0,1.0]]){const cs=Math.cos(turn),sn=Math.sin(turn),w=Math.pow(sc,0.6);
+ const cv=new THREE.CatmullRomCurve3(pts.map(q=>new THREE.Vector3((q.x*cs-q.y*sn)*sc,(q.x*sn+q.y*cs)*sc,q.z*sc)),true,'centripetal');
+ for(const [r,c,o] of [[0.03,hot,ow?0.75:0.9],[0.08,col,ow?0.35:0.22]])G.add(new THREE.Mesh(new THREE.TubeGeometry(cv,300,r*w,8,true),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o*str,depthWrite:false,blending:THREE.AdditiveBlending})));}}
+function knotShell(G,col,hot,glow,lineCol,core){G.add(new THREE.Mesh(new THREE.SphereGeometry(0.24,40,28),fres(col,core||hot,0.10,0.75)));
+ sprAt(G,new THREE.Vector3(),1.0,col,0.35);sprAt(G,new THREE.Vector3(),0.5,core||hot,0.55);sprAt(G,new THREE.Vector3(),0.2,core||hot,0.9);
+ sphereOf(G,glow,1.42,false);
+ for(const [R0,b,n,o] of [[0.69,0.69,16,0.3],[0.66,0.42,10,0.18]]){const segs=[];for(let i=0;i<n;i++){const phi0=i*2*Math.PI/n;let prev=null;for(let k=0;k<=120;k++){const t=k/120*2*Math.PI,phi=phi0+t,rr=R0+b*Math.cos(t),v=new THREE.Vector3(rr*Math.cos(phi),rr*Math.sin(phi),b*Math.sin(t));if(prev)segs.push(prev,v);prev=v;}}segLines(G,segs,new THREE.Color(lineCol),o);}}
+function buildOrange(){const G=new THREE.Group(),col=new THREE.Color('#E85A00'),hot=new THREE.Color('#FF7A10'),core=new THREE.Color('#C84A00'),pts=[];
+ for(let k=0;k<3;k++){const ca=THREE.MathUtils.degToRad(-90+240*k),cx=0.6798*Math.cos(ca),cy=0.6798*Math.sin(ca),a0=THREE.MathUtils.degToRad(-120*k);
+  for(let n=0;n<200;n++){const u=n/200,a=a0+Math.PI*u;pts.push(new THREE.Vector3(cx+1.1775*Math.cos(a),cy+1.1775*Math.sin(a),0.62*Math.sin(2*Math.PI*u)));}}
+ knot(G,pts,col,hot,true);knotShell(G,col,hot,'#FF6A10','#FF8A30',core);G.rotation.set(-0.42,0,0);return G;}
+function buildIndigo(){const G=new THREE.Group(),col=new THREE.Color('#5546C0'),hot=col.clone().lerp(new THREE.Color('#CFC8FF'),0.5);
+ const RT=1.3596,APX=0.4977,ZA=0.62,T=[0,180,270];
+ const v2=d=>new THREE.Vector2(Math.cos(d*Math.PI/180),Math.sin(d*Math.PI/180));
+ const circ3=(a,b,c)=>{const d=2*(a.x*(b.y-c.y)+b.x*(c.y-a.y)+c.x*(a.y-b.y));return new THREE.Vector2((a.lengthSq()*(b.y-c.y)+b.lengthSq()*(c.y-a.y)+c.lengthSq()*(a.y-b.y))/d,(a.lengthSq()*(c.x-b.x)+b.lengthSq()*(a.x-c.x)+c.lengthSq()*(b.x-a.x))/d);};
+ const norm=x=>((x%(2*Math.PI))+2*Math.PI)%(2*Math.PI),pts=[];
+ for(let k=0;k<3;k++){const A=v2(T[k]).multiplyScalar(RT),Bq=v2(T[(k+1)%3]).multiplyScalar(RT),M=v2(T[(k+2)%3]).multiplyScalar(APX),O=circ3(A,M,Bq),r=A.distanceTo(O);
+  const ang=p=>Math.atan2(p.y-O.y,p.x-O.x);const a0=ang(A);let sweep=norm(ang(Bq)-a0);if(norm(ang(M)-a0)>sweep)sweep-=2*Math.PI;
+  for(let i=0;i<200;i++){const s=i/200,a=a0+sweep*s;pts.push(new THREE.Vector3(O.x+r*Math.cos(a),O.y+r*Math.sin(a),ZA*Math.sin(2*Math.PI*s)));}}
+ knot(G,pts,col,hot,false);knotShell(G,col,hot,'#7C6EE0','#C9C2FF');G.rotation.set(-0.42,0,0);return G;}
+function buildYellow(){const G=new THREE.Group(),hot=new THREE.Color('#F2B514'),glw=new THREE.Color('#F5CF5A'),line=new THREE.Color('#C9900A');
+ const uniq=g=>{const a=g.attributes.position,out=[];for(let i=0;i<a.count;i++){const v=new THREE.Vector3().fromBufferAttribute(a,i).normalize();if(!out.some(w=>w.distanceTo(v)<1e-4))out.push(v);}return out;};
+ const V=uniq(new THREE.IcosahedronGeometry(1,1)),P12=uniq(new THREE.IcosahedronGeometry(1,0));
+ let dmin=Infinity;for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++)dmin=Math.min(dmin,V[i].distanceTo(V[j]));
+ const E=[];for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++)if(V[i].distanceTo(V[j])<dmin*1.05)E.push([i,j]);
+ const RL=0.86,RT=1.38,axis=new THREE.Vector3(0.3,1,0.2).normalize();
+ for(const [sc,turn,st] of [[0.34,-0.9,0.5],[0.6,-0.45,0.72],[1.0,0.0,1.0]]){const T=v=>v.clone().applyAxisAngle(axis,turn).multiplyScalar(sc),k=Math.pow(sc,0.55);const net=[],rays=[];
+  for(const [i,j] of E)net.push(T(V[i].clone().multiplyScalar(RL)),T(V[j].clone().multiplyScalar(RL)));
+  for(const d of P12){const base=T(d.clone().multiplyScalar(RL)),tip=T(d.clone().multiplyScalar(RT));rays.push(base,tip);
+   for(const v of V.filter(v=>v.distanceTo(d)>1e-4&&v.distanceTo(d)<dmin*1.05))rays.push(T(v.clone().multiplyScalar(RL)),T(d.clone().multiplyScalar(RL+(RT-RL)*0.34)));
+   sprAt(G,tip,0.14*k,hot,0.9*st);sprAt(G,tip,0.3*k,glw,0.4*st);}
+  segLines(G,net,hot,0.55*st);segLines(G,rays,hot,0.8*st);}
+ G.add(new THREE.Mesh(new THREE.SphereGeometry(0.3,40,28),fres(line,hot,0.03,0.35)));
+ sprAt(G,new THREE.Vector3(),2.1,glw,0.4);sprAt(G,new THREE.Vector3(),1.1,hot,0.55);sprAt(G,new THREE.Vector3(),0.5,hot,0.8);sprAt(G,new THREE.Vector3(),0.22,new THREE.Color('#FFF1B8'),1.0);
+ sphereOf(G,'#E9C850',1.42,true);G.rotation.set(0.32,0.55,0.08);return G;}
+const ticks=[];
+function buildHeart(){const G=new THREE.Group(),petals=[];
+ const R=0.52,RR=0.40,RV=1.0,OUT=new THREE.Color(0x2ee06a),INN=new THREE.Color(0xb8ffd8);
+ const loopPt=(phi,th)=>new THREE.Vector3((R+RR*Math.cos(th))*Math.cos(phi),RV*Math.sin(th),(R+RR*Math.cos(th))*Math.sin(phi));
+ const lpO=[],lpI=[];
+ for(let i=0;i<32;i++){const phi=i/32*Math.PI*2;let prev=null;for(let k=0;k<=96;k++){const th=-Math.PI+k/96*2*Math.PI,p=loopPt(phi,th);if(prev){(Math.cos(th)>=0?lpO:lpI).push(prev,p);}prev=p;}}
+ G.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lpO),lmat(0x34d070,0.36)));
+ G.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lpI),lmat(0xa8f5c8,0.30)));
+ const shape=(L,Wd)=>{const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(Wd,L*0.25,Wd*0.9,L*0.7,0,L);s.bezierCurveTo(-Wd*0.9,L*0.7,-Wd,L*0.25,0,0);return new THREE.ShapeGeometry(s,16);};
+ const ring=(n,L,Wd,off,colA,colB,r0)=>{for(let i=0;i<n;i++){const az=off+i/n*Math.PI*2,geo=shape(L,Wd),cols=[],pa=geo.attributes.position,c=new THREE.Color();
+  for(let j=0;j<pa.count;j++){c.copy(new THREE.Color(colA)).lerp(new THREE.Color(colB),pa.getY(j)/L);cols.push(c.r,c.g,c.b);}
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+  const pivot=new THREE.Group();pivot.rotation.y=-az;const hinge=new THREE.Group();hinge.position.x=r0;pivot.add(hinge);
+  hinge.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:0.7,depthWrite:false})));G.add(pivot);petals.push(hinge);}};
+ ring(8,0.55,0.18,0,0x12804b,0x6fd3a2,0.2);ring(8,0.66,0.22,Math.PI/8,0x1f8f58,0xb0f5d0,0.24);
+ G.add(new THREE.Mesh(new THREE.SphereGeometry(0.1,32,24),new THREE.MeshBasicMaterial({color:0x0fb85e,transparent:true})));
+ G.add(glowSprite(0x2ee06a,1.1,0.55));
+ const N=900,pos=new Float32Array(N*3),col=new Float32Array(N*3),P=[];
+ for(let i=0;i<N;i++)P.push({phi:rand()*6.283,th:rand()*6.283,j:0.85+0.3*rand(),sp:0.5+0.3*rand(),b:0.6+0.4*rand()});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));G.add(new THREE.Points(g,pointsMat(0.07)));
+ const c=new THREE.Color();let t=0;
+ const tick=(dt)=>{t+=dt;petals.forEach((h,i)=>{h.rotation.z=-1.12-(i>=8?0.12:0)-0.03*Math.sin(t*0.8+i);});
+  for(let i=0;i<N;i++){const p=P[i];p.th=(p.th+dt*p.sp)%6.283;p.phi+=dt*0.12;
+   const v=loopPt(p.phi,p.th);v.x*=p.j;v.z*=p.j;pos[i*3]=v.x;pos[i*3+1]=v.y;pos[i*3+2]=v.z;
+   const k=(Math.cos(p.th)+1)/2;c.copy(INN).lerp(OUT,k).multiplyScalar(p.b);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;}
+  g.attributes.position.needsUpdate=true;g.attributes.color.needsUpdate=true;};
+ tick(0.01);ticks.push(tick);return G;}
+function buildBlue(){const G=new THREE.Group(),hot=new THREE.Color('#4E9BEA'),glw=new THREE.Color('#9CC8F5'),white=new THREE.Color('#EAF4FF'),line=new THREE.Color('#2E72C8');
+ const geo=new THREE.IcosahedronGeometry(1,2),pa=geo.attributes.position,verts=[],vid=new Map(),tris=[],key=v=>v.toArray().map(x=>x.toFixed(4)).join(',');
+ for(let i=0;i<pa.count;i+=3){const t=[];for(let j=0;j<3;j++){const v=new THREE.Vector3().fromBufferAttribute(pa,i+j).normalize(),k=key(v);if(!vid.has(k)){vid.set(k,verts.length);verts.push(v);}t.push(vid.get(k));}tris.push(t);}
+ const cents=tris.map(t=>verts[t[0]].clone().add(verts[t[1]]).add(verts[t[2]]).normalize());
+ const em=new Map();tris.forEach((t,ti)=>{for(let j=0;j<3;j++){const a=Math.min(t[j],t[(j+1)%3]),b=Math.max(t[j],t[(j+1)%3]),k=a+'_'+b;if(!em.has(k))em.set(k,[]);em.get(k).push(ti);}});
+ const dual=[...em.values()].filter(v=>v.length===2),RL=1.40,axis=new THREE.Vector3(0.25,1,0.15).normalize();
+ for(const [sc,turn,st] of [[0.34,-0.8,0.3],[0.62,-0.4,0.5],[1.0,0,1.0]]){const T=v=>v.clone().applyAxisAngle(axis,turn).multiplyScalar(sc*RL);const segs=[];
+  for(const [a,b] of dual)segs.push(T(cents[a]),T(cents[b]));segLines(G,segs,hot,0.7*st);
+  if(sc===1.0){const FP=[],FC=[];let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+   verts.forEach((v,vi)=>{const ts=[];tris.forEach((t,ti)=>{if(t.includes(vi))ts.push(ti);});const u=Math.abs(v.y)>0.9?new THREE.Vector3(1,0,0):new THREE.Vector3(0,1,0);const e1=u.clone().cross(v).normalize(),e2=v.clone().cross(e1);
+    ts.sort((a,b)=>{const qa=cents[a].clone().sub(v),qb=cents[b].clone().sub(v);return Math.atan2(qa.dot(e2),qa.dot(e1))-Math.atan2(qb.dot(e2),qb.dot(e1));});
+    const ctr=T(v.clone().multiplyScalar(0.985)),pts=ts.map(ti=>T(cents[ti])),lit=rnd(),c=lit>0.8?white:(lit>0.5?glw:hot),a=0.06+0.1*lit;
+    for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];FP.push(ctr.x,ctr.y,ctr.z,p.x,p.y,p.z,q.x,q.y,q.z);for(let r=0;r<3;r++)FC.push(c.r*a,c.g*a,c.b*a);}
+    if(rnd()<0.25)sprAt(G,T(v),0.18,white,0.7);});
+   const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(FP,3));fg.setAttribute('color',new THREE.Float32BufferAttribute(FC,3));
+   G.add(new THREE.Mesh(fg,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending})));}}
+ G.add(new THREE.Mesh(new THREE.SphereGeometry(0.34,32,24),fres(line,hot,0.06,0.45)));
+ sprAt(G,new THREE.Vector3(),1.0,glw,0.3);sprAt(G,new THREE.Vector3(),0.4,white,0.8);
+ sphereOf(G,'#9CC8F5',1.42,false);G.rotation.set(0.3,0.45,0.06);return G;}
+function buildViolet(){const G=new THREE.Group(),line=new THREE.Color('#7A3FA8'),hot=new THREE.Color('#A86BD8'),glw=new THREE.Color('#D2B2F0'),white=new THREE.Color('#F7EEFF');
+ const pw=64,ph=160,pd=new Uint8Array(pw*ph*4);
+ for(let y=0;y<ph;y++)for(let x=0;x<pw;x++){const v=y/ph,half=Math.sin(Math.PI*Math.min(1,Math.max(0,v)))*26*(0.55+0.45*v),dx=Math.abs(x-31.5),inside=dx<half,edge=inside&&dx>half-3,i=(y*pw+x)*4;pd[i]=pd[i+1]=pd[i+2]=255;pd[i+3]=inside?(edge?245:Math.round((0.25+0.6*v)*255)):0;}
+ const ptex=new THREE.DataTexture(pd,pw,ph,THREE.RGBAFormat);ptex.needsUpdate=true;ptex.magFilter=THREE.LinearFilter;ptex.minFilter=THREE.LinearFilter;
+ const pgeo=new THREE.PlaneGeometry(1,1);pgeo.translate(0,0.5,0);const dummy=new THREE.Object3D(),yAx=new THREE.Vector3(0,1,0);
+ [[0.40,70,0.16,0.055,white],[0.66,160,0.19,0.06,white.clone().lerp(glw,0.5)],[0.93,290,0.21,0.064,glw],[1.18,480,0.22,0.066,hot]].forEach(([R,N,L,Wd,c],ci)=>{
+  const inst=new THREE.InstancedMesh(pgeo,new THREE.MeshBasicMaterial({map:ptex,transparent:true,opacity:0.85,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}),N);
+  for(let i=0;i<N;i++){const y=1-(i+0.5)/N*2,r=Math.sqrt(1-y*y),th=i*Math.PI*(3-Math.sqrt(5))+ci*0.37,d=new THREE.Vector3(Math.cos(th)*r,y,Math.sin(th)*r);
+   dummy.position.copy(d.clone().multiplyScalar(R));dummy.quaternion.setFromUnitVectors(yAx,d);dummy.rotateY((i*2.399)%Math.PI);dummy.scale.set(Wd,L,1);dummy.updateMatrix();inst.setMatrixAt(i,dummy.matrix);inst.setColorAt(i,c.clone().multiplyScalar(0.75));}
+  G.add(inst);});
+ G.add(new THREE.Mesh(new THREE.SphereGeometry(0.26,40,28),fres(line,white,0.3,0.6)));
+ sprAt(G,new THREE.Vector3(),2.6,glw,0.4);sprAt(G,new THREE.Vector3(),1.3,white,0.5);sprAt(G,new THREE.Vector3(),0.55,white,0.85);
+ sphereOf(G,'#B07AD6',1.42,false);return G;}
+
+const VS='varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv=uv; vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }';
+const FS='uniform float uTime; uniform float uSwap; uniform float uAround; uniform float uTwist; uniform float uLen; uniform float uSpeed; uniform float uOpacity; uniform float uRim; uniform vec3 uColor;'+
+ ' varying vec2 vUv; varying vec3 vN; varying vec3 vV; float band(float x,float w){ float f=abs(fract(x)-0.5); return smoothstep(0.5-w,0.5,f); }'+
+ ' void main(){ float L=mix(vUv.x,vUv.y,uSwap), A=mix(vUv.y,vUv.x,uSwap); float rim=pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.0);'+
+ ' float h1=band(A*uAround+L*uTwist-uTime*uSpeed,0.07); float h2=0.55*band(A*uAround-L*uTwist*0.7-uTime*uSpeed*0.55,0.05); float rg=0.5*band(L*uLen-uTime*uSpeed*1.4,0.06);'+
+ ' float m=max(max(h1,h2),rg); float a=(0.02+uRim*rim+0.5*m*(0.35+0.65*rim))*uOpacity; gl_FragColor=vec4(uColor*(0.75+0.7*m),a); }';
+function energyMat(color,o){return new THREE.ShaderMaterial({uniforms:{uTime:TIME,uColor:{value:new THREE.Color(color)},uSwap:{value:o.swap||0},uAround:{value:o.around||8},uTwist:{value:o.twist||2},uLen:{value:o.len||6},uSpeed:{value:o.speed||0.6},uOpacity:{value:o.opacity==null?1:o.opacity},uRim:{value:o.rim==null?0.3:o.rim}},vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});}
+function taperTube(curve,r0,r1,seg,rad){const geo=new THREE.TubeGeometry(curve,seg,1,rad,false);const P=geo.attributes.position,c=new THREE.Vector3(),v=new THREE.Vector3();
+ for(let i=0;i<=seg;i++){curve.getPointAt(i/seg,c);const r=r0+(r1-r0)*(i/seg);for(let j=0;j<=rad;j++){const k=i*(rad+1)+j;v.fromBufferAttribute(P,k).sub(c).multiplyScalar(r).add(c);P.setXYZ(k,v.x,v.y,v.z);}}
+ geo.computeVertexNormals();return geo;}
+
+function fadeEntry(G){const mats=[];G.traverse(o=>{if(!o.material)return;const m=o.material;if(m.uniforms&&m.uniforms.uOpacity)mats.push({m,k:'u',b:m.uniforms.uOpacity.value});else if(m.uniforms&&m.uniforms.uF)mats.push({m,k:'f',b:1});else mats.push({m,k:'o',b:m.opacity});});return {G,mats,f:1,t:1};}
+function applyFade(e){for(const x of e.mats){if(x.k==='u')x.m.uniforms.uOpacity.value=x.b*e.f;else if(x.k==='f')x.m.uniforms.uF.value=e.f;else x.m.opacity=Math.min(1,x.b*e.f);}e.G.visible=e.f>0.003;}
+
+{const n=1100,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const u=rand()*1.8-0.8,th=rand()*6.283,s=Math.sqrt(1-u*u),r=220;pos[i*3]=r*s*Math.cos(th);pos[i*3+1]=r*u;pos[i*3+2]=r*s*Math.sin(th);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xd6dcf0,size:1.5,sizeAttenuation:false,transparent:true,opacity:0.55,depthWrite:false})));}
+{const GR=8,disk=new THREE.Mesh(new THREE.CircleGeometry(GR,96),new THREE.MeshBasicMaterial({color:0x8a5a4a,transparent:true,opacity:0.10,side:THREE.DoubleSide,depthWrite:false}));disk.rotation.x=-Math.PI/2;scene.add(disk);
+ const pts=[];for(let k=1;k<=6;k++){const r=GR*k/6;for(let i=0;i<96;i++){const a0=i/96*6.283,a1=(i+1)/96*6.283;pts.push(new THREE.Vector3(r*Math.cos(a0),0.01,r*Math.sin(a0)),new THREE.Vector3(r*Math.cos(a1),0.01,r*Math.sin(a1)));}}
+ scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0xc89a88,transparent:true,opacity:0.16,depthWrite:false})));}
+
+const H=17;
+const rootsG=new THREE.Group();scene.add(rootsG);
+{const r=buildRed();const s=new THREE.Group();s.add(r);s.position.y=0.35;s.scale.setScalar(1.45*0.56);rootsG.add(s);
+ const rr=mulberry32(23);for(let k=0;k<7;k++){const az=k/7*6.283+0.2,c=Math.cos(az),sn=Math.sin(az);
+  const st=new THREE.Vector3(0.9*c,0.05,0.9*sn),mid=new THREE.Vector3((2.6+rr()*0.5)*c,-1.4-rr()*0.3,(2.6+rr()*0.5)*sn);
+  rootsG.add(new THREE.Mesh(taperTube(new THREE.QuadraticBezierCurve3(st,new THREE.Vector3(1.8*c,-0.2,1.8*sn),mid),0.26,0.12,20,10),energyMat(0xff3a24,{around:6,twist:3,len:6,speed:0.5,opacity:1.6,rim:0.4})));
+  for(let j=0;j<2;j++){const a2=az+(j?1:-1)*(0.25+rr()*0.15),end=new THREE.Vector3((4.2+rr())*Math.cos(a2),-2.8-rr()*0.6,(4.2+rr())*Math.sin(a2));
+   rootsG.add(new THREE.Mesh(taperTube(new THREE.QuadraticBezierCurve3(mid.clone(),mid.clone().lerp(end,0.5).add(new THREE.Vector3(0,0.3,0)),end),0.12,0.04,16,8),energyMat(0xff3a24,{around:5,twist:2,len:5,speed:0.5,opacity:1.4,rim:0.4})));}}}
+function trunkR(y){return 1.0+0.75*Math.exp(-Math.max(0,y)*1.4)-0.08*(y/H);}
+const trunkG=new THREE.Group();scene.add(trunkG);
+{const prof=[];for(let j=0;j<=80;j++){const y=H*j/80;prof.push(new THREE.Vector2(trunkR(y),y));}
+ trunkG.add(new THREE.Mesh(new THREE.LatheGeometry(prof,80),energyMat(0xe9c98a,{swap:1,around:12,twist:3,len:14,speed:0.45,rim:0.35,opacity:0.9})));}
+const FSC=0.56,boughY=[],tipPos=[],BG=[],gates=[];
+function place(P,G,y,scale){const s=new THREE.Group();s.add(G);s.position.y=y;s.scale.setScalar(scale);P.add(s);}
+B.forEach((b,i)=>{
+ const G=new THREE.Group();scene.add(G);
+ const y=1.9+i*1.95,side=i%2?-1:1,el=(28+3*i)*Math.PI/180,zoff=(i%4<2?0.18:-0.18);boughY.push(y);
+ const dir=new THREE.Vector3(side*Math.cos(el),Math.sin(el),zoff).normalize(),len=4.0-i*0.25,r0=0.55-i*0.03;
+ const start=new THREE.Vector3(side*trunkR(y)*0.6,y,0),ctrl=start.clone().addScaledVector(dir,len*0.5);ctrl.y-=0.25;
+ const end=start.clone().addScaledVector(dir,len).add(new THREE.Vector3(0,0.5,0));
+ const cv=new THREE.QuadraticBezierCurve3(start,ctrl,end);
+ G.add(new THREE.Mesh(taperTube(cv,r0,r0*0.45,24,12),energyMat(b.c,{around:7,twist:3,len:6,speed:0.6,opacity:1.6,rim:0.45})));
+ const T=cv.getTangentAt(1),lp=[],lc=[],col=new THREE.Color(b.c);
+ for(let k=0;k<3;k++){const a=k/3*6.283+rand();const p1=new THREE.Vector3().crossVectors(T,new THREE.Vector3(0,1,0)).normalize(),p2=new THREE.Vector3().crossVectors(T,p1);
+  const d=T.clone().multiplyScalar(0.7).addScaledVector(p1,Math.cos(a)*0.6).addScaledVector(p2,Math.sin(a)*0.6).add(new THREE.Vector3(0,0.3,0)).normalize();
+  const e2=end.clone().addScaledVector(d,1.1+rand()*0.4),tw=new THREE.QuadraticBezierCurve3(end.clone(),end.clone().addScaledVector(d,0.5),e2);
+  G.add(new THREE.Mesh(taperTube(tw,r0*0.45,r0*0.12,10,6),energyMat(b.c,{around:5,twist:2,len:4,speed:0.6,opacity:1.4,rim:0.4})));
+  for(let q=0;q<16;q++){const p=e2.clone().add(new THREE.Vector3((rand()-0.5)*1.2,(rand()-0.3)*0.9,(rand()-0.5)*1.2));lp.push(p.x,p.y,p.z);lc.push(col.r,col.g,col.b);}}
+ const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));lg.setAttribute('color',new THREE.Float32BufferAttribute(lc,3));
+ G.add(new THREE.Points(lg,new THREE.PointsMaterial({size:0.4,map:dotTex,vertexColors:true,transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending})));
+ tipPos.push(end.clone());
+ if(b.form==='orange')place(G,buildOrange(),y,FSC);
+ if(b.form==='yellow')place(G,buildYellow(),y,FSC);
+ if(b.form==='heart')place(G,buildHeart(),y+0.975,1.0);
+ if(b.form==='blue')place(G,buildBlue(),y,FSC);
+ if(b.form==='indigo')place(G,buildIndigo(),y,FSC);
+ if(b.form==='violet')place(G,buildViolet(),y,FSC*0.98);
+ if(i===0){const s=glowSprite(0xe8d08a,1.4,0.5);s.position.set(0,y,0);G.add(s);}
+ BG.push(fadeEntry(G));
+ if(i<7){const gy=y+0.98,gr=trunkR(gy)+0.08;
+  const m=new THREE.MeshBasicMaterial({color:0x8a6a2c,transparent:true,opacity:0.5});
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(gr,0.05,10,64),m);ring.rotation.x=Math.PI/2;ring.position.y=gy;scene.add(ring);
+  const keeper=glowSprite(0xffd774,1,0);keeper.scale.set(0.5,1.25,1);keeper.position.set(0,gy+0.25,gr+0.05);scene.add(keeper);
+  const halo=glowSprite(0xffe9a8,2.6,0);halo.position.set(0,gy,0);scene.add(halo);
+  gates.push({ring,m,keeper,halo,y:gy,lit:0,glow:0,base:new THREE.Color(0x8a6a2c),hi:new THREE.Color(0xffd774)});}
+});
+const rootsE=fadeEntry(rootsG),trunkE=fadeEntry(trunkG);
+let tetherMat;
+{const a=tipPos[1],b=tipPos[6],m=a.clone().add(b).multiplyScalar(0.5);m.z+=5.5;m.y+=0.5;
+ const arc=new THREE.QuadraticBezierCurve3(a,m,b);tetherMat=new THREE.LineDashedMaterial({color:0xd8c4ff,dashSize:0.35,gapSize:0.18,transparent:true,opacity:0.6});
+ const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(arc.getPoints(80)),tetherMat);line.computeLineDistances();scene.add(line);}
+const crownY=H+1.0,crown=new THREE.Group();crown.position.y=crownY;scene.add(crown);
+{const head=new THREE.Mesh(new THREE.SphereGeometry(0.42,24,24),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true}));head.position.y=1.15;crown.add(head);
+ crown.add(new THREE.Mesh(new THREE.LatheGeometry([0,0.2,0.4,0.6,0.8,1].map(t=>new THREE.Vector2(0.24+0.6*Math.pow(1-t,1.3),t*0.95-0.1)),48),energyMat(0xffffff,{swap:1,around:10,twist:1.5,len:5,speed:0.35,opacity:1.6,rim:0.5})));
+ const aura=glowSprite(0xffffff,3.4,0.5);aura.position.y=0.75;crown.add(aura);
+ const chalo=new THREE.Mesh(new THREE.TorusGeometry(0.66,0.035,10,48),new THREE.MeshBasicMaterial({color:0xe9c05a,transparent:true}));chalo.position.y=1.15;crown.add(chalo);}
+const crownE=fadeEntry(crown);
+const whiteAura=glowSprite(0xffffff,9,0);whiteAura.position.y=crownY+0.9;scene.add(whiteAura);
+
+const crossG=new THREE.Group();scene.add(crossG);
+{const gm=()=>new THREE.MeshBasicMaterial({color:0xffe2a0,transparent:true,opacity:0.55,depthWrite:false,blending:THREE.AdditiveBlending});
+ const v=new THREE.Mesh(new THREE.BoxGeometry(0.16,8.2,0.16),gm());v.position.set(0,9.6,-2.6);crossG.add(v);
+ const h=new THREE.Mesh(new THREE.BoxGeometry(5.0,0.16,0.16),gm());h.position.set(0,11.9,-2.6);crossG.add(h);
+ for(let k=0;k<9;k++){const s=glowSprite(0xffd48a,1.6,0.25);s.position.set(0,5.8+k*0.95,-2.6);crossG.add(s);}
+ const mary=glowSprite(0xf3f0ff,1.5,0.9);mary.position.set(1.15,5.9,-2.2);crossG.add(mary);
+ const mary2=glowSprite(0xdfe6ff,0.6,1);mary2.position.set(1.15,6.0,-2.2);crossG.add(mary2);}
+const crossE=fadeEntry(crossG);crossE.f=0;applyFade(crossE);
+const cloud=new THREE.Group();scene.add(cloud);
+{for(let k=0;k<14;k++){const s=glowSprite(0xf4f1ff,5+rand()*4,0.09);s.position.set((rand()-0.5)*6,(rand()-0.5)*1.6,(rand()-0.5)*3);cloud.add(s);}}
+const cloudE=fadeEntry(cloud);cloudE.f=0;applyFade(cloudE);
+
+const sacG=new THREE.Group();scene.add(sacG);
+const sacGlow=glowSprite(0xff6a30,3.4,0.9),sacCore=glowSprite(0xffffff,1.0,1),sacHalo=glowSprite(0xff6a30,7,0.28);
+sacG.add(sacHalo,sacGlow,sacCore);
+const sacBall=new THREE.Mesh(new THREE.SphereGeometry(0.42,32,24),fres(new THREE.Color(0xff6a30),new THREE.Color(0xffd0a0),0.12,0.8));sacG.add(sacBall);
+const sacE=fadeEntry(sacG);sacE.f=0;applyFade(sacE);
+const rayN=72,rayPos=new Float32Array(rayN*6),rayDirs=fibDirs(rayN);
+const rayGeo=new THREE.BufferGeometry();rayGeo.setAttribute('position',new THREE.BufferAttribute(rayPos,3));
+const rayMat=new THREE.LineBasicMaterial({color:0xc88aff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+scene.add(new THREE.LineSegments(rayGeo,rayMat));
+const SAC=[
+ {y:3.0,c:0xff5a28,s:0.9},{y:3.0,c:0xff5a28,s:1},{y:6.35,c:0xff6a30,s:1},{y:6.78,c:0xff8040,s:1},
+ {y:8.72,c:0x2ee06a,s:1.1},{y:11.65,c:0x4e9bea,s:1},{y:13.6,c:0x6a58e0,s:1},{y:17.3,c:0xb070ff,s:1.3},{y:17.3,c:0xb070ff,s:1},{y:8.72,c:0x2ee06a,s:0.8}];
+const sacState={y:3,col:new THREE.Color(0xff5a28),s:1,crack:0};
+
+const drop=glowSprite(0xffd060,0.7,0);scene.add(drop);
+const wave=new THREE.Mesh(new THREE.TorusGeometry(2.2,0.06,10,80),new THREE.MeshBasicMaterial({color:0xffd774,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));wave.rotation.x=Math.PI/2;scene.add(wave);
+const waveGlow=glowSprite(0xffe2a0,6,0);scene.add(waveGlow);
+
+
+// ---------- the three readings (Doug, Dec 14): images that follow the reader's voice ----------
+const R01=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a)));
+const shadowTex=(()=>{const w=96,h=192,d=new Uint8Array(w*h*4);const sm=(e0,e1,x)=>{const k=Math.max(0,Math.min(1,(x-e0)/(e1-e0)));return k*k*(3-2*k);};
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const dx=x-47.5,yy=y;
+  const head=1-sm(14,22,Math.hypot(dx,(yy-150)*0.95));
+  const hw=yy<138?10+(138-yy)*0.25:0,robe=yy<140&&yy>4?1-sm(hw-6,hw+4,Math.abs(dx)):0;
+  const a=Math.min(1,Math.max(head,robe))*(0.55+0.45*sm(0,60,yy));const i=(y*w+x)*4;d[i]=10;d[i+1]=7;d[i+2]=18;d[i+3]=Math.round(a*235);}
+ const t=new THREE.DataTexture(d,w,h,THREE.RGBAFormat);t.needsUpdate=true;t.magFilter=t.minFilter=THREE.LinearFilter;return t;})();
+const edgeTex=(()=>{const w=96,h=192,src=shadowTex.image.data,d=new Uint8Array(w*h*4);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const A=(xx,yy)=>xx<0||yy<0||xx>=w||yy>=h?0:src[(yy*w+xx)*4+3]/235;let mx=0;const a0=A(x,y);
+  for(const [dx,dy] of [[3,0],[-3,0],[0,3],[0,-3],[2,2],[-2,2],[2,-2],[-2,-2]])mx=Math.max(mx,Math.abs(A(x+dx,y+dy)-a0));
+  const i=(y*w+x)*4;d[i]=d[i+1]=d[i+2]=255;d[i+3]=Math.round(Math.min(1,mx*1.6)*255);}
+ const t=new THREE.DataTexture(d,w,h,THREE.RGBAFormat);t.needsUpdate=true;t.magFilter=t.minFilter=THREE.LinearFilter;return t;})();
+const shadows=[0,1,2,3].map(i=>{const G=new THREE.Group();scene.add(G);G.visible=false;
+ const body=new THREE.Sprite(new THREE.SpriteMaterial({map:shadowTex,transparent:true,opacity:0,depthWrite:false,depthTest:false}));body.scale.set(1.5,3.0,1);body.renderOrder=21;
+ const edge=new THREE.Sprite(new THREE.SpriteMaterial({map:edgeTex,color:0xffffff,transparent:true,opacity:0,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending}));edge.scale.set(1.5,3.0,1);edge.renderOrder=22;
+ const rim=glowSprite(0xffffff,1,0);rim.scale.set(3.0,4.4,1);rim.material.depthTest=false;rim.renderOrder=20;G.add(rim,body,edge);
+ const g=gates[i];G.position.set(0,g.y+0.7,trunkR(g.y)+2.4);return {G,body,rim,edge};});
+const regions=[2,5,8,11,14].map(y=>{const m=new THREE.MeshBasicMaterial({color:0xffe2a0,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});
+ const r=new THREE.Mesh(new THREE.TorusGeometry(trunkR(y)+0.3,0.05,10,72),m);r.rotation.x=Math.PI/2;r.position.y=y;scene.add(r);return {r,m,y};});
+const riser=glowSprite(0xfff0c8,2.6,0);scene.add(riser);
+function partPts(n,fn,size){const pos=new Float32Array(n*3),col=new Float32Array(n*3),P=[];for(let i=0;i<n;i++){const p=fn(i);P.push(p);col[i*3]=p.c.r;col[i*3+1]=p.c.g;col[i*3+2]=p.c.b;}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const m=new THREE.PointsMaterial({size,map:dotTex,vertexColors:true,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending});const pts=new THREE.Points(g,m);scene.add(pts);return {P,pos,g,m,pts};}
+const leaves=partPts(420,()=>({a:rand()*6.283,r:1.6+rand()*3.6,y:0.6+Math.pow(rand(),1.6)*6.5,sp:0.05+rand()*0.12,c:new THREE.Color().setHSL(0.22+rand()*0.12,0.7,0.35+rand()*0.25)}),0.22);
+const noise=partPts(520,()=>({a:rand()*6.283,r:2.8+rand()*3.8,y:7.2+rand()*4.6,sp:0.7+rand()*1.3,c:new THREE.Color().setHSL(0.68+rand()*0.08,0.3,0.6+rand()*0.2)}),0.3);
+let noiseSpin=1;
+function drawPts(S,dt,spin){for(let i=0;i<S.P.length;i++){const p=S.P[i];p.a+=dt*p.sp*spin;S.pos[i*3]=p.r*Math.cos(p.a);S.pos[i*3+1]=p.y+0.15*Math.sin(p.a*2+i);S.pos[i*3+2]=p.r*Math.sin(p.a);}S.g.attributes.position.needsUpdate=true;}
+const healRing=new THREE.Mesh(new THREE.TorusGeometry(1,0.05,10,80),new THREE.MeshBasicMaterial({color:0x8cc4ff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));healRing.rotation.x=Math.PI/2;healRing.position.y=boughY[5];scene.add(healRing);
+const tower=[];for(let k=0;k<20;k++){const s=glowSprite(0xfff4d8,3.2,0);s.position.y=k*1.0;scene.add(s);tower.push(s);}
+const GUARD={read1:[[0,108,121,0xff4a30,1],[1,148,161,0x8a9ac0,1],[2,190,203,0xc8a040,1.1]],read2:[[3,7,18,0x9a5ad0,1.55]]};
+let prevRT=0;
+function readTargets(S,t,T){const r=R01;
+ if(S.fx==='read1'){T.roots=0.15+0.85*r(t,10,18);T.trunk=0.15+0.85*r(t,28,40);T.crown=0.15+0.2*r(t,70,74);T.tether=0.15;
+  T.b=B.map((v,i)=>{let f=0.12+0.33*r(t,56+i*2,58+i*2);const on=[98,138,178][i];if(on!=null)f=Math.max(f,0.45+0.55*r(t,on,on+5));return f;});
+  T.gates=(t>121?1:0)+(t>161?1:0)+(t>203?1:0);}
+ if(S.fx==='read2'){T.roots=0.45;T.trunk=0.7;T.crown=0.3;T.tether=0.3;
+  T.b=B.map((v,i)=>i<3?0.55:i===3?0.25+0.75*r(t,0.5,4):i===4?0.25+0.75*r(t,38,44):0.2);T.gates=3+(t>18?1:0)+(t>38?1:0);}
+ if(S.fx==='read3'){const tw=r(t,94,106);T.roots=0.45+0.55*tw;T.trunk=0.7+0.4*tw;T.tether=0.3+0.7*r(t,24,28);
+  T.b=B.map((v,i)=>{let f=i<5?0.5:0.2;if(i===5)f=0.25+0.75*r(t,0.5,4);if(i===6)f=0.25+0.75*r(t,24,29);if(i===7)f=0.25+0.75*r(t,46,51);return Math.max(f,tw);});
+  T.gates=5+(t>22?1:0)+(t>44?1:0);T.crown=0.3+1.3*r(t,62,70);T.white=0.6*r(t,64,74)*(1-0.4*tw);}
+}
+function readFrame(S,t,dt){const isR=S.fx&&S.fx.startsWith('read'),r=R01,crossed=a=>isR&&prevRT<a&&t>=a;
+ const G=isR?(GUARD[S.fx]||[]):[];
+ shadows.forEach((sh,i)=>{const q=G.find(x=>x[0]===i);if(!q){sh.G.visible=false;sh.body.material.opacity=0;sh.rim.material.opacity=0;sh.edge.material.opacity=0;return;}
+  const [, a, b, col, sc]=q,inn=r(t,a,a+3),out=r(t,b-2.5,b+0.5),loom=r(t,a,b-2.5);sh.G.visible=inn>0&&out<1;
+  sh.body.material.opacity=0.95*inn*(1-out);sh.edge.material.color.setHex(col);sh.edge.material.opacity=(0.75+0.25*Math.sin(anT*2.3))*inn*(1-out)+Math.sin(Math.PI*out)*(out<1?1:0);sh.rim.material.color.setHex(col);sh.rim.material.opacity=(0.22+0.12*Math.sin(anT*1.7))*inn*(1-out)+0.7*Math.sin(Math.PI*out)*(out<1?1:0);
+  const k=sc*(1+0.18*loom+0.6*out);sh.G.scale.setScalar(k);
+  if(crossed(a))chime([130.81,196],0.045);if(crossed(b-2))chime([523.25,659.25,783.99],0.04);});
+ regions.forEach((g,i)=>{g.m.opacity=S.fx==='read1'?0.75*Math.sin(Math.PI*r(t,38+i*3,44+i*3))+0.18*r(t,38+i*3,40+i*3)*(1-r(t,90,96)):0;});
+ if(S.fx==='read1'){const a=r(t,78,96),b=r(t,218,234);const y=b>0?lerp(6.5,17,b):lerp(0.5,17,a);riser.position.set(0,y,0.6);
+  riser.material.opacity=((a>0&&a<1)||(b>0&&b<1))?0.85:0;}
+ else if(S.fx==='read3'){const a=r(t,94,108);riser.position.set(0,lerp(0,crownY+1,a),0.6);riser.material.opacity=a>0&&a<1?0.9:0;}
+ else riser.material.opacity=0;
+ leaves.m.opacity=S.fx==='read1'?0.8*r(t,76,84):0;if(leaves.m.opacity>0)drawPts(leaves,dt,1);
+ if(S.fx==='read2'){noiseSpin=lerp(2.2,0,r(t,38,50));noise.m.opacity=r(t,24,30)*(1-r(t,44,52));drawPts(noise,dt,noiseSpin);}else noise.m.opacity=0;
+ if(S.fx==='read3'){const p=((t-6)%6)/6,on=t>6&&t<22;healRing.scale.setScalar(0.6+4*p);healRing.material.opacity=on?0.7*(1-p):0;}else healRing.material.opacity=0;
+ const tw=S.fx==='read3'?r(t,94,108):0;tower.forEach((s,k)=>{s.material.opacity=S.fx==='read3'?0.55*r(tw*20,k,k+1.5)*(0.85+0.15*Math.sin(anT*1.2+k)):0;});
+ if(crossed(94))chime([392,523.25,659.25,783.99],0.05);if(crossed(64))chime([659.25,987.77],0.045);
+ prevRT=t;}
+// everything built so far is the tree: one group, so the recap can draw it aside
+const treeRoot=new THREE.Group();
+[...scene.children].forEach(o=>{if(o.isLight||(o.isPoints&&o.material&&o.material.sizeAttenuation===false))return;treeRoot.add(o);});scene.add(treeRoot);
+// ---------- the recap (Doug, Dec 14): the tree draws aside; the Fundamentum grows beside it; then the same pattern
+// seen from the side, three octaves, each harvested at the apex as the Original Thought, the Original Thought complexifying
+const KN=(()=>{const sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x),ramp=(t,a,b)=>sm((t-a)/(b-a)),cl=(x,a,b)=>Math.max(a===undefined?0:a,Math.min(b===undefined?1:b,x));
+ const ptsMat=(color,size,op)=>new THREE.PointsMaterial({color,size,map:dotTex,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending});
+ function makeLine(n,color,op){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));const l=new THREE.Line(g,new THREE.LineBasicMaterial({color,transparent:true,opacity:op,depthWrite:false}));l.frustumCulled=false;return l;}
+  const CONE_DIR = new THREE.Vector3(0.45, -0.5, 0.74).normalize();
+  const CP1 = new THREE.Vector3(1, 0, 0), CP2 = new THREE.Vector3(0, 1, 0);
+  let GAP = 0;                                        // the half-width of the space between the helices: the rim's radius
+  const CONE_LEN = 0.8,   // shorter (Doug, Dec 2, 8:11 p.m.): as wide at the rim, less reach
+        SEED_R = 0.3, TWISTS = 4.5, COILS = 8, NL = 160;
+  function armPoint(l, u, ang, r, out){
+    if (l === 1){ const a = u*CONE_LEN, c = Math.cos(ang)*r, d = Math.sin(ang)*r;
+      return out.set(CONE_DIR.x*a + CP1.x*c + CP2.x*d, CONE_DIR.y*a + CP1.y*c + CP2.y*d, CONE_DIR.z*a + CP1.z*c + CP2.z*d); }
+    if (l === 3){ const st = Math.sqrt(Math.max(0, 1 - u*u)); return out.set(st*Math.cos(ang)*r, st*Math.sin(ang)*r, u*r); }   // u is the height on the sphere here
+    return out.set((l === 0 ? 1 : -1)*(GAP + u), Math.cos(ang)*r, Math.sin(ang)*r);   // each helix begins at the rim's edge
+  }
+  function makeKnot(nPer, size, colors){
+    const K = { g:new THREE.Group(), n:nPer, seeds:[], cols:colors, spin:0, lines:[] };
+    const N = nPer*7;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(N*3), 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(N*3), 3));
+    for (let i=0;i<N;i++){ const b = Math.floor(i/nPer);                 // two blocks each for the side arms, two for the cone, one for the seed
+      const lobe = b < 2 ? 0 : b < 4 ? 2 : b < 6 ? 1 : 3, half = b % 2;
+      K.seeds.push({ lobe, half, u:lobe === 3 ? Math.random()*2 - 1 : Math.random(), ang:Math.random()*Math.PI*2, j:0.85 + 0.15*Math.random(), vol:Math.cbrt(Math.random()) }); }
+    const m = ptsMat(0xffffff, size, 0.95); m.vertexColors = true;
+    K.pts = new THREE.Points(geo, m); K.pts.frustumCulled = false; K.geo = geo; K.g.add(K.pts);
+    for (const [l, h] of [[0,0],[0,1],[2,0],[2,1],[1,0],[3,0]]){ const ln = makeLine(NL, colors[Math.min(l, 2)], 0.7); ln.userData = { l, h }; K.lines.push(ln); K.g.add(ln); }
+    return K;
+  }
+  const kP = new THREE.Vector3();
+  // grow: 0..1 (the three vortices at one pace, out of the seed); R0: their width; op: opacity; dt: time step
+  // st (optional), the order of growth (Doug, Dec 2, 8:11 p.m.): the seed begins hollow and fills (st.fill), the helices
+  // stretch out (st.arm), and the cone grows from its rim to its point last of all (st.cone): the point is the singularity
+  // (Doug, Dec 3, 4:11 p.m.) each braided helix ends in a point, like an arrowhead aimed outward along its arm:
+  // the braid flares a little, then closes to a point at its far end
+  const arrowTip = u=> u < 0.76 ? 1 : u < 0.83 ? 1 + 0.9*(u - 0.76)/0.07 : 1.9*Math.max(0, 1 - (u - 0.83)/0.17);
+  function updateKnot(K, grow, R0, op, dt, st){
+    // (Doug, Dec 4, 3:31 p.m.) in scene 4 the seed stays still until the arms begin to unwind
+    const go = K.calm && st ? Math.min(1, st.arm*25) : 1;
+    K.spin += dt*(2.2 + 2*grow)*go;
+    const pa = K.geo.attributes.position.array, ca = K.geo.attributes.color.array, g = Math.max(0.002, st ? st.arm : grow);
+    const gc = st ? Math.max(0.002, st.cone) : g, fill = st ? st.fill : 1;
+    const Rh = 0.6*R0, Rc = 2.9*R0, sR = SEED_R*(1 - 0.25*grow)*(st && st.seedS !== undefined ? st.seedS : 1), sOp = 1 - 0.2*grow;
+    GAP = Rc;                                          // the space between the helices is the rim
+    for (let i=0;i<K.seeds.length;i++){ const S = K.seeds[i]; let br;
+      if (S.lobe === 3){                                                 // the seed: a swirling sphere
+        armPoint(3, S.u, S.ang + K.spin*1.6 + S.u*4, sR*S.j*(1 - fill*(1 - S.vol)), kP); br = op*sOp*(0.55 + 0.45*(1 - Math.abs(S.u)))*(0.65 + 0.35*fill);   // hollow, then filling
+      } else if (S.lobe === 1){                                          // the cone: wide at the center, coiling tighter toward its point
+        const u = S.u*gc; armPoint(1, u, S.u*COILS*2*Math.PI - K.spin*1.5 + S.half*0.25, Rc*(1 - 0.9*S.u)*S.j, kP); br = op*(0.55 + 0.45*S.u);
+      } else {                                                           // the side arms: braided double helices flowing outward
+        const gg = st && st.armL !== undefined ? Math.max(0.002, S.lobe === 2 ? st.armL : st.armR) : g;   // (Dec 7) the two arms may grow one at a time
+        const u = S.u*gg; armPoint(S.lobe, u, S.half*Math.PI + S.u*TWISTS*2*Math.PI*gg - K.spin, Rh*S.j*arrowTip(S.u), kP); br = op*(0.45 + 0.4*(1 - S.u))*(gg > 0.004 ? 1 : 0);
+      }
+      pa[i*3] = kP.x; pa[i*3+1] = kP.y; pa[i*3+2] = kP.z;
+      const c = new THREE.Color(K.cols[Math.min(S.lobe, 2)]);
+      ca[i*3] = c.r*br; ca[i*3+1] = c.g*br; ca[i*3+2] = c.b*br;
+    }
+    K.geo.attributes.position.needsUpdate = true; K.geo.attributes.color.needsUpdate = true;
+    K.pts.visible = op > 0.01;
+    for (const ln of K.lines){ const { l, h } = ln.userData, p = ln.geometry.attributes.position.array;
+      for (let i=0;i<NL;i++){ const v = i/(NL-1);
+        if (l === 3) armPoint(3, 2*v - 1, v*6*2*Math.PI + K.spin*1.6, sR, kP);
+        else if (l === 1) armPoint(1, v*gc, v*COILS*2*Math.PI - K.spin*1.5, Rc*(1 - 0.9*v), kP);
+        else { const gg = st && st.armL !== undefined ? Math.max(0.002, l === 2 ? st.armL : st.armR) : g; armPoint(l, v*gg, h*Math.PI + v*TWISTS*2*Math.PI*gg - K.spin, Rh*arrowTip(v), kP); }
+        p[i*3] = kP.x; p[i*3+1] = kP.y; p[i*3+2] = kP.z; }
+      ln.geometry.attributes.position.needsUpdate = true; ln.material.opacity = (l === 3 ? 0.5*sOp : 0.6)*op;
+      const lg = st && st.armL !== undefined && (l === 0 || l === 2) ? (l === 2 ? st.armL : st.armR) : 1;
+      ln.visible = op > 0.01 && lg > 0.004 && !(l === 1 && st && st.cone < 0.004); }
+  }
+  // grow a figure in order from p = 0 (a hollow seed) to p = 1 (the cone's point reached: the singularity, the new arising)
+  const stageOf = p=> ({ fill:ramp(p, 0.03, 0.3), arm:ramp(p, 0.18, 0.62), cone:ramp(p, 0.34, 1) });
+  function growFig(K, p, op, dt, w0, w1){ const st = stageOf(p); updateKnot(K, st.arm, (w0 + w1*st.arm)*vS, op, dt, st); }
+  const knotTip = (l, out)=> l === 1 ? out.copy(CONE_DIR).multiplyScalar(CONE_LEN) : out.set(l === 0 ? 1.34 : -1.34, 0, 0);
+  const vS = 0.31;                                    // the vortices' width in figure units
+
+ return {makeKnot,updateKnot,growFig,knotTip,vS,CONE_DIR,CONE_LEN};})();
+const recG=new THREE.Group();scene.add(recG);
+const PALE_=0xdfe2e8;
+const figG=new THREE.Group();recG.add(figG);
+const figK=KN.makeKnot(300,0.055,[PALE_,0xffffff,0xb9bdc6]),figC=KN.makeKnot(140,0.04,[PALE_,0xffffff,0xb9bdc6]);
+figG.add(figK.g);figK.g.add(figC.g);figC.g.position.copy(KN.knotTip(1,new THREE.Vector3()));figC.g.scale.setScalar(0.42);figK.g.rotation.set(-0.08,0,0);
+const figFlash=glowSprite(0xffffff,1,0);figFlash.position.copy(KN.knotTip(1,new THREE.Vector3()));figK.g.add(figFlash);
+const figSing=glowSprite(0xffffff,0.35,0);figK.g.add(figSing);
+// the side view: an oval toroidal field (red out from the apex to the equator, yellow in beneath to the separatrix),
+// the blue column rising up the center, a burst at the apex and a singularity at the separatrix
+const torG=new THREE.Group();recG.add(torG);
+const TR_R=5.2,TR_HT=3.3,TR_HB=3.6,NMER=34,NPM=30;
+const torPts=(()=>{const n=NMER*NPM,pos=new Float32Array(n*3),col=new Float32Array(n*3),P=[];
+ for(let m=0;m<NMER;m++)for(let k=0;k<NPM;k++)P.push({phi:m/NMER*6.283+0.05*k,s:k/NPM,sp:0.035+0.01*Math.random()});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const pts=new THREE.Points(g,new THREE.PointsMaterial({size:0.32,map:dotTex,vertexColors:true,transparent:true,opacity:1,depthWrite:false,blending:THREE.AdditiveBlending}));torG.add(pts);return {P,pos,col,g,pts};})();
+const colPts=(()=>{const n=220,pos=new Float32Array(n*3),col=new Float32Array(n*3),P=[];for(let i=0;i<n;i++)P.push({u:Math.random(),a:Math.random()*6.283,r:0.15+0.35*Math.random()});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));
+ const pts=new THREE.Points(g,new THREE.PointsMaterial({size:0.3,map:dotTex,vertexColors:true,transparent:true,opacity:1,depthWrite:false,blending:THREE.AdditiveBlending}));torG.add(pts);return {P,pos,col,g,pts};})();
+const apexBurst=glowSprite(0xffd0a0,3,0);apexBurst.position.y=TR_HT;torG.add(apexBurst);
+const sepSing=glowSprite(0xfff0c0,2,0);sepSing.position.y=-TR_HB;torG.add(sepSing);
+// the harvests: a triangular pyramid in its sphere; then within a cube; then all three in an upward four-sided pyramid
+const HV_C=0xe8ecf6;
+function edgesOf(geo,op){return new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:HV_C,transparent:true,opacity:op,depthWrite:false}));}
+function faceOf(geo,op){return new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x9fb0d8,transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));}
+const forms=[0,1,2].map(k=>{const G=new THREE.Group(),inner=new THREE.Group();G.add(inner);
+ const tet=new THREE.TetrahedronGeometry(0.5);inner.add(edgesOf(tet,0.95),faceOf(tet,0.18));
+ const sph=new THREE.SphereGeometry(0.52,14,10);inner.add(new THREE.LineSegments(new THREE.WireframeGeometry(sph),new THREE.LineBasicMaterial({color:HV_C,transparent:true,opacity:0.22,depthWrite:false})),faceOf(sph,0.05));
+ if(k>=1){const cb=new THREE.BoxGeometry(1.04,1.04,1.04);inner.add(edgesOf(cb,0.85),faceOf(cb,0.07));}
+ if(k===2){inner.scale.setScalar(0.62);inner.position.y=-0.18;const py=new THREE.ConeGeometry(1.25,1.5,4,1);py.rotateY(Math.PI/4);const e=edgesOf(py,0.95);e.position.y=0.2;const f=faceOf(py,0.08);f.position.y=0.2;G.add(e,f);}
+ G.visible=false;torG.add(G);return G;});
+forms.forEach(G=>{G.traverse(o=>{if(o.material)o.userData.b=o.material.opacity;});});
+function fadeForm(G,f){G.visible=f>0.01;G.traverse(o=>{if(o.material)o.material.opacity=o.userData.b*f;});}
+const hvK=KN.makeKnot(220,0.045,[HV_C,0xffffff,HV_C]);const hvKG=new THREE.Group();hvKG.add(hvK.g);torG.add(hvKG);hvKG.visible=false;
+// words on the 3-D: projected HTML labels
+const rlab={};const rlBox=document.createElement('div');rlBox.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:3';document.body.appendChild(rlBox);
+function rl(id,cls){const d=document.createElement('div');d.className='rl '+(cls||'');rlBox.appendChild(d);rlab[id]={el:d,pos:new THREE.Vector3(),op:0,html:''};return rlab[id];}
+['ot','cap','iam','who','fa','fd','fr','fn'].forEach(k=>rl(k));
+const OTSVG='<svg width="16" height="30" viewBox="0 0 16 30" style="display:block;margin:3px auto 0" aria-hidden="true"><path d="M8 1 V26 M2 19 L8 27 L14 19" fill="none" stroke="#f1cf7e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const HV_OT=['Original Thought','Original Thought complexifies','Original Thought complexifies'];
+const HV_CAP=['Diversity within unity','The original thought, complexified','The eternal Creator, eternally processing and becoming'];
+function placeRL(){for(const k in rlab){const L=rlab[k];if(L.op<0.01){L.el.style.opacity=0;continue;}pv2.copy(L.pos).project(camera);
+ L.el.style.left=((pv2.x+1)/2*W)+'px';L.el.style.top=((1-pv2.y)/2*Hh)+'px';L.el.style.opacity=L.op;}}
+const pv2=new THREE.Vector3();
+function setRL(k,html,op,world,tf){const L=rlab[k];if(L.html!==html){L.html=html;L.el.innerHTML=html;}L.op=op;if(world)L.pos.copy(world);if(tf)L.el.style.transform=tf;}
+// the sung voices: "Who am I?" on E, G and the lower C; "I am that" on E, D, E; fuller with each octave
+function sing(notes,amt){if(!AC||!soundOn||!master)return;const t=AC.currentTime+0.05;
+ notes.forEach(([fr,at,dur,sc])=>{const g=AC.createGain(),t0=t+at;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(amt*(sc||1),t0+Math.min(0.7,dur*0.45));g.gain.setTargetAtTime(0,t0+dur,0.9);
+  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1400;g.connect(lp);lp.connect(master);
+  [[1,1,0],[1,0.6,5],[2,0.12,0],[0.5,0.22,0]].forEach(([r,a,c])=>{const o=AC.createOscillator();o.type='sine';o.frequency.value=fr*r;o.detune.value=c;const og=AC.createGain();og.gain.value=a;o.connect(og);og.connect(g);o.start(t0);o.stop(t0+dur+6);});});}
+const WHO=[[329.63,0,2.4],[392.0,1.7,2.4],[261.63,3.4,4.8]],IAM=[[329.63,0,0.75],[293.66,0.95,0.75],[329.63,2.55,4.5]];
+const WHO_H=[[[],[],[]],[[261.63],[329.63],[164.81]],[[130.81,196,261.63],[164.81,246.94,329.63],[130.81,164.81,196]]];
+const IAM_H=[[[],[],[]],[[261.63],[246.94],[261.63]],[[130.81,196,261.63],[196,246.94,392],[130.81,196,261.63]]];
+const growN=(N,H)=>{const o=N.slice();N.forEach((n,i)=>H[i].forEach((fr,j)=>o.push([fr,n[1]+0.05*(j+1),n[2],0.55/Math.sqrt(H[i].length)])));return o;};
+const OCT0=44,OCT=44;
+let recK=0,prevRec=0;
+const _v=new THREE.Vector3(),_d=new THREE.Vector3();
+function s2w(x,y){_v.set(x/W*2-1,-(y/Hh)*2+1,0.5).unproject(camera);_d.copy(_v).sub(camera.position).normalize();const k=-camera.position.z/_d.z;return camera.position.clone().addScaledVector(_d,k);}
+let rLay=null;
+function recapSpots(t){const narrow=W<900,pr=$('panel').getBoundingClientRect(),nb=$('btn-next').getBoundingClientRect();
+ let lastOn=null;lineEls.forEach(e=>{if(e.classList.contains('on'))lastOn=e;});
+ const textBot=lastOn?lastOn.getBoundingClientRect().bottom:pr.top+140,barTop=(nb.top>0?nb.top:Hh-70)-14;
+ const wpp=2*camera.position.distanceTo(new THREE.Vector3(camera.position.x,camera.position.y,0))*Math.tan(23*Math.PI/180)/Hh;
+ if(!narrow){const ux=pr.left+pr.width/2,uh=Math.max(90,barTop-textBot-10),uy=textBot+10+uh/2,uw=pr.width*0.92;
+  return {narrow,wpp,under:{x:ux,y:uy,w:uw,h:uh},right:{x:(pr.right+W)/2,y:Hh/2,w:W-pr.right-20,h:Hh-150,l:pr.right+10,tp:64}};}
+ const top=56,h=Math.max(160,pr.top-top-6);return {narrow,wpp,under:{x:W*0.3,y:top+h/2,w:W*0.55,h:h},right:{x:W/2,y:top+h/2,w:W,h:h,l:0,tp:top},treeA:{x:W*0.8,y:top+h/2}};}
+function recapFrame(S,t,dt){const on=S.fx==='recap',r=R01,cr=a=>on&&prevRec<a&&t>=a;
+ recK=lerp(recK,on?r(t,0,3.5):0,1-Math.exp(-dt*3));
+ const Sp=recapSpots(t),bk=on?r(t,38,43):0,live=on&&ftOK();
+ // phase A: the tree to the right (on a phone, top right); phase B: the tree small beneath the words, the side view to the right
+ { const A=Sp.narrow?Sp.treeA:Sp.right,tsA=(Sp.narrow?Sp.right.h*0.8:Sp.right.h*0.72)*Sp.wpp/19,tsB=Sp.narrow?tsA*0.0001:Math.min(Sp.under.h*0.8,Sp.under.w*1.3)*Sp.wpp/19;
+  const PA=s2w(A.x,A.y),PB=s2w(Sp.under.x,Sp.under.y),ts=lerp(tsA,tsB,bk),P=PA.lerp(PB,bk);
+  const tgtS=lerp(1,ts,recK),tgtX=lerp(0,P.x,recK),tgtY=lerp(0,P.y-9.5*ts,recK);
+  treeRoot.scale.setScalar(tgtS);treeRoot.position.set(tgtX,tgtY,0);treeRoot.visible=!(Sp.narrow&&bk>0.95&&on);}
+ const L={};
+ recG.visible=recK>0.01||on;if(!recG.visible){for(const k in rlab)rlab[k].op=0;placeRL();prevRec=0;return;}
+ // the Fundamentum
+ { const U=Sp.under,P=s2w(U.x,U.y),fs=Math.min(U.w*0.85/3.6,U.h*0.95/2.2)*Sp.wpp;figG.position.copy(P);figG.scale.setScalar(fs);}
+ const figOp=r(t,3.5,5)*(1-r(t,37,40))*recK;
+ { const p=r(t,4.5,28),st={fill:r(p,0.03,0.3),armL:r(t,7,15),armR:r(t,12,20),cone:r(t,18,28),seedS:0.04+0.36*r(t,7,15)+0.6*r(t,12,20)};st.arm=Math.max(st.armL,st.armR);
+  KN.updateKnot(figK,st.arm,(0.08+0.3*st.arm)*KN.vS,figOp,dt,st);
+  figSing.material.opacity=figOp*r(t,4,5)*(1-r(t,9,13));
+  const d=t-28,fk=d>-0.8&&d<3?Math.exp(-Math.pow(d/(d<0?0.25:0.6),2)):0;figFlash.material.opacity=Math.min(1,1.5*fk)*recK;figFlash.scale.setScalar(0.2+1.2*fk);
+  KN.growFig(figC,r(t,28.5,40),figOp*r(t,28,29),dt,0.06,0.3);
+  const w=new THREE.Vector3();
+  figK.g.updateMatrixWorld(true);
+  figK.g.localToWorld(w.set(-(0.9+st.armL),0.32,0));setRL('fa','Affirming',figOp*r(t,8,9)*(1-r(t,38,40)),w,'translate(-50%,-100%)');
+  figK.g.localToWorld(w.set(0.9+st.armR,0.32,0));setRL('fd','Denying',figOp*r(t,13,14)*(1-r(t,38,40)),w,'translate(-50%,-100%)');
+  figK.g.localToWorld(w.set(0.15,-0.55,0.3));setRL('fr','<i>Reconciling: the pregnant center</i>',figOp*r(t,19,20)*(1-r(t,27,28)),w,'translate(0,0)');
+  figC.g.localToWorld(w.set(0,-0.9,0));setRL('fn','The new arising',figOp*r(t,30,31)*(1-r(t,40,42)),w,'translate(-50%,0)');}
+ // the side view
+ { const R=Sp.right;ftv.style.left=R.l+'px';ftv.style.top=R.tp+'px';ftv.style.width=(Sp.narrow?W:W-R.l)+'px';ftv.style.height=(Sp.narrow?R.h:Hh-R.tp-70)+'px';
+  document.body.classList.toggle('fton',live&&t>=41);if(on&&live){ftPlay(t>=41.5);
+   if(t>=41.5){try{const F=ftWin.__ft,tgt=230+(t-41.5);F.T=tgt;F.setPaused(!playing);}catch(e){}}}
+  const P=s2w(R.x,R.y);torG.position.copy(P);torG.scale.setScalar(R.h*0.62*Sp.wpp/9.5);torG.position.y-=0.4*torG.scale.x;torG.rotation.y+=dt*0.04;
+  torG.visible=!live;}
+ const k=t<OCT0?-1:Math.min(2,Math.floor((t-OCT0)/OCT)),c=k<0?-1:t-OCT0-k*OCT,last=k===2&&c>OCT;
+ const tv=on?r(t,OCT0-6,OCT0-1):0;
+ { const fr=c<0?0:Math.PI/2*r(c,0.2,12)+Math.PI/2*r(c,12,20),fd=c<0?0:Math.PI*r(c,30,34)*(last?0:1);
+  const P=torPts.P,pos=torPts.pos,col=torPts.col;
+  for(let i=0;i<P.length;i++){const p=P[i];p.s=(p.s+dt*p.sp)%1;const th=p.s*Math.PI,ph=p.phi+1.1*Math.sin(th)*p.s;
+   const R=0.06+TR_R*Math.sin(th),y=(th<Math.PI/2?TR_HT:TR_HB)*Math.cos(th);pos[i*3]=R*Math.cos(ph);pos[i*3+1]=y;pos[i*3+2]=R*Math.sin(ph);
+   let b=(th<=fr&&th>=fd)?1:0;if(last)b=0;b*=0.55+0.45*Math.sin(p.s*30+t*0.8);b*=1.5*tv*recK;
+   const m=Math.min(1,Math.max(0,(th-Math.PI*0.42)/(Math.PI*0.18)));col[i*3]=b;col[i*3+1]=b*(0.33+0.52*m);col[i*3+2]=b*(0.27+0.03*m);}
+  torPts.g.attributes.position.needsUpdate=true;torPts.g.attributes.color.needsUpdate=true;
+  const top=c<0?0:r(c,21,27),bot=c<0?0:r(c,30,35);
+  for(let i=0;i<colPts.P.length;i++){const p=colPts.P[i];p.u=(p.u+dt*0.12)%1;p.a+=dt*1.6;const y=-TR_HB+(TR_HB+TR_HT)*p.u,rr=p.r*(1-0.6*p.u);
+   colPts.pos[i*3]=rr*Math.cos(p.a+p.u*9);colPts.pos[i*3+1]=y;colPts.pos[i*3+2]=rr*Math.sin(p.a+p.u*9);
+   const vis=(p.u<=top&&p.u>=bot&&!last)?1:0,b=vis*tv*recK*(0.6+0.4*Math.sin(p.u*20-t*2));colPts.col[i*3]=0.25*b;colPts.col[i*3+1]=0.55*b;colPts.col[i*3+2]=1.0*b;}
+  colPts.g.attributes.position.needsUpdate=true;colPts.g.attributes.color.needsUpdate=true;
+  apexBurst.material.opacity=c<0||last?0:tv*recK*Math.max(Math.exp(-Math.pow(c/0.6,2))*1.2*(c>=0?1:0),0.9*r(c,32,35)*(1-r(c,36,38)));
+  sepSing.material.opacity=c<0||last?0:tv*recK*(r(c,18,20)*(1-r(c,20.3,22.5)));}
+ // the harvest at the apex
+ const apex=new THREE.Vector3(0,TR_HT+0.9,0);
+ forms.forEach((G,j)=>{let f=0;if(k===j&&c>=0){f=r(c,33,35)*(j<2?1-r(c,36.5,38):1);}else if(j===2&&k===2&&c>OCT)f=1;
+  fadeForm(G,f*recK);G.position.copy(apex);G.rotation.y=-torG.rotation.y+t*0.3;});
+ const kf=k>=0?Math.min(k,2):0,fOn=c>=0&&(k<2||!last)?r(c,33.6,35)*(k<2?1-r(c,36.5,37.5):1):(k===2&&c>OCT?1:0);
+ { const w=new THREE.Vector3(),T=torG;T.updateMatrixWorld(true);
+  T.localToWorld(w.copy(apex).add(new THREE.Vector3(0,k===2?1.3:0.75,0)));setRL('ot',HV_OT[kf]+OTSVG,fOn*recK*(on?1:0),w,'translate(-50%,-100%)');
+  T.localToWorld(w.copy(apex).add(new THREE.Vector3(0,-0.85,0)));setRL('cap','<i>'+HV_CAP[kf]+'</i>',fOn*recK*(on?1:0)*(k===2&&c>OCT?1:r(c,34.5,35.5)),w,'translate(-50%,0)');}
+ // after octaves 1 and 2: the Fundamentum above the apex, "I am that" (affirming, left), "Who am I?" (denying, right); its cone touches the apex
+ { const hc=k>=0&&k<2?c:(k>=1&&c<1.6?c+OCT:-1),ho=hc<0?0:r(hc,37,38.2)*(hc>OCT?1-r(hc,OCT,OCT+1.4):1)*recK;
+  hvKG.visible=ho>0.01;
+  if(hvKG.visible){const st={fill:r(hc,37.4,39),armL:r(hc,38.2,40.6),armR:r(hc,39.4,41.8),cone:r(hc,40.6,OCT-0.4),seedS:1};st.arm=Math.max(st.armL,st.armR);
+   const sc=1.3,tip=KN.CONE_DIR.clone().multiplyScalar(KN.CONE_LEN*sc);hvKG.scale.setScalar(sc);hvKG.position.set(0,TR_HT+0.1,0).sub(tip);hvKG.rotation.y=-torG.rotation.y;
+   KN.updateKnot(hvK,st.arm,(0.08+0.3*st.arm)*KN.vS,ho,dt,st);
+   const w=new THREE.Vector3();hvKG.updateMatrixWorld(true);
+   hvK.g.localToWorld(w.set(-(0.9+st.armL),0.35,0));setRL('iam','I am that',ho*r(hc,38.8,39.5),w,'translate(-50%,-100%)');
+   hvK.g.localToWorld(w.set(0.9+st.armR,0.35,0));setRL('who','Who am I?',ho*r(hc,40,40.7),w,'translate(-50%,-100%)');}
+  else{rlab.iam.op=0;rlab.who.op=0;}}
+ // the voices
+ if(on&&!live)for(let j=0;j<3;j++){const b=OCT0+j*OCT;if(cr(b+12))sing(growN(WHO,WHO_H[j]),0.16);if(cr(b+22))sing(growN(IAM,IAM_H[j]),0.15);if(j<2&&cr(b+38.8))sing(IAM,0.11);if(j<2&&cr(b+40))sing(WHO,0.11);}
+ if(live)['ot','cap','iam','who'].forEach(k=>rlab[k].op=0);
+ placeRL();prevRec=on?t:0;}
+
+const cam={y:9.6,d:40,x:0,yaw:0.0,pitch:0.08};
+const camT={y:9.6,d:40,x:0};
+let yawOff=0,pitchOff=0,zoomMul=1;
+{let drag=null;canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yo:yawOff,po:pitchOff};canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';});
+ canvas.addEventListener('pointermove',e=>{if(!drag)return;yawOff=drag.yo-(e.clientX-drag.x)*0.006;pitchOff=Math.max(-0.5,Math.min(0.9,drag.po+(e.clientY-drag.y)*0.004));});
+ const up=()=>{drag=null;canvas.style.cursor='grab';};canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+ canvas.addEventListener('wheel',e=>{e.preventDefault();zoomMul=Math.max(0.45,Math.min(1.8,zoomMul*Math.exp(e.deltaY*0.001)));},{passive:false});
+ canvas.addEventListener('dblclick',()=>{yawOff=0;pitchOff=0;zoomMul=1;});}
+
+function layout(){W=innerWidth;Hh=innerHeight;renderer.setSize(W,Hh,false);camera.aspect=W/Hh;
+ if(W>=900)camera.setViewOffset(W,Hh,-W*0.17,0,W,Hh);else camera.setViewOffset(W,Hh,0,Hh*0.2,W,Hh);
+ camera.updateProjectionMatrix();}
+addEventListener('resize',layout);layout();
+
+let AC=null,master=null,droneG=null,soundOn=false;
+function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return;}
+ const comp=AC.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=10;comp.attack.value=0.005;comp.connect(AC.destination);
+ master=AC.createGain();master.gain.value=0;master.connect(comp);
+ const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=50;hp.connect(master);
+ droneG=AC.createGain();droneG.gain.value=0.0001;
+ const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;lp.Q.value=0.3;lp.connect(hp);droneG.connect(lp);
+ [[65.41,0.5,'sine'],[98.0,0.35,'sine'],[130.81,0.16,'triangle'],[196.0,0.06,'sine'],[65.6,0.25,'sine']].forEach(([f,a,t])=>{const o=AC.createOscillator();o.type=t;o.frequency.value=f;const g=AC.createGain();g.gain.value=a;o.connect(g);g.connect(droneG);o.start();});
+ const lfo=AC.createOscillator();lfo.frequency.value=0.05;const lg=AC.createGain();lg.gain.value=180;lfo.connect(lg);lg.connect(lp.frequency);lfo.start();
+ const now=AC.currentTime;droneG.gain.setValueAtTime(0.0001,now);droneG.gain.linearRampToValueAtTime(0.11,now+6);
+ master.gain.setValueAtTime(0,now);master.gain.linearRampToValueAtTime(soundOn?0.6:0,now+1.5);}
+function chime(freqs,lvl){if(!AC||!soundOn)return;const now=AC.currentTime+0.03;
+ freqs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,now+i*0.18);g.gain.linearRampToValueAtTime(lvl,now+i*0.18+0.02);g.gain.exponentialRampToValueAtTime(0.0001,now+i*0.18+3.2);o.connect(g);g.connect(master);o.start(now+i*0.18);o.stop(now+i*0.18+3.4);});}
+function setSound(on){soundOn=on;try{if(ftPlaying&&ftWin){const S=ftWin.__ft.sound();on?S.begin():S.end();}}catch(e){}$('btn-sound').textContent='Sound: '+(on?'on':'off');$('btn-sound').setAttribute('aria-pressed',on);if(AC&&master){const n=AC.currentTime;master.gain.cancelScheduledValues(n);master.gain.setValueAtTime(master.gain.value,n);master.gain.linearRampToValueAtTime(on?0.6:0,n+0.8);}}
+addEventListener('pointerdown',()=>{audioInit();if(AC&&AC.state==='suspended')AC.resume();},{capture:true});
+addEventListener('keydown',()=>{audioInit();if(AC&&AC.state==='suspended')AC.resume();},{capture:true});
+
+let cur=0,tS=0,playing=true,lineTimes=[],lineEls=[],holdAt=0,capIdx=-1;
+function wordsOf(h){return h.replace(/<[^>]+>/g,' ').trim().split(/\s+/).length;}
+function go(n,fromHash){n=Math.max(0,Math.min(STEPS.length-1,n));cur=n;tS=0;const S=STEPS[n];
+ document.body.classList.toggle('titleon',S.fx==='title');
+ document.body.classList.toggle('l3don',S.fx==='l3d');
+ document.body.classList.toggle('breathon',S.fx==='breath');
+ document.body.classList.toggle('hidepanel',S.fx==='title'||S.fx==='l3d');
+ if(S.fx==='recap')ftLoad();
+ document.body.classList.toggle('readon',!!(S.fx&&S.fx.startsWith('read')));
+ if(S.fx!=='recap'){ftPlay(false);document.body.classList.remove('fton');}
+ $('l3dcard').style.opacity=0;
+ $('badge').textContent=S.badge||'';$('ptitle').innerHTML=S.title||'';
+ const L=S.lines||[];lineTimes=[];let t=1.4;
+ $('plines').innerHTML=L.map(h=>h.startsWith('<p')?h:'<p>'+h+'</p>').join('');
+ lineEls=[...$('plines').children];
+ L.forEach(h=>{lineTimes.push(t);t+=Math.min(9,Math.max(3,1.6+wordsOf(h)*0.3));});
+ if(S.at)lineTimes=S.at.slice();
+ holdAt=(S.fx==='l3d')?3:(L.length?lineTimes[lineTimes.length-1]+1.5:2);
+ if(S.caps||S.fx==='ft'||S.fx==='recap'){holdAt=S.dur;capIdx=-1;}
+ prevRT=0;
+ $('btn-next').classList.remove('wait');
+ $('scene-name').textContent=(n+1)+' / '+STEPS.length+' · '+S.name;
+ camT.y=S.cam.y;camT.d=S.cam.d;camT.x=(S.cam.x||0);
+ if(!fromHash){try{history.replaceState(null,'','#s'+(n+1));}catch(e){}}
+ if(n>0)chime(S.sac!=null?[392,587.3]:[523.25,783.99],0.05);
+}
+// (Doug, Dec 14) the recap's side view: last week's model itself (scene 9, three octaves), shown to the right of the words
+const ftv=$('ftv');let ftWin=null,ftPlaying=false;
+function ftOK(){try{ftWin=ftv.contentWindow;return !!(ftWin&&ftWin.__ft);}catch(e){return false;}}
+function ftLoad(){if(!ftv.getAttribute('src'))ftv.setAttribute('src',ftv.dataset.src);}
+ftv.addEventListener('load',()=>{if(ftOK()){try{ftWin.__ft.setPaused(true);}catch(e){}}});
+function ftPlay(on){if(on===ftPlaying)return;ftPlaying=on;if(!ftOK())return;const F=ftWin.__ft;try{
+ if(on){F.T=230;F.setPaused(false);const S=F.sound&&F.sound();if(S&&soundOn)S.begin();}
+ else{F.setPaused(true);const S=F.sound&&F.sound();if(S)S.end();}}catch(e){}
+ if(AC&&master){const n=AC.currentTime;master.gain.cancelScheduledValues(n);master.gain.setTargetAtTime(on?0:(soundOn?0.6:0),n,0.6);}}
+function showAll(){lineEls.forEach(e=>e.classList.add('on'));}
+
+const clock=new THREE.Clock();let anT=0;
+function targets(S,t){
+ const T={roots:1,trunk:1,b:B.map(()=>1),crown:1,gates:S.gates||0,tether:S.tether!=null?S.tether:0.45,cross:0,cloud:0,sac:0,white:0};
+ if(S.dimAll!=null){T.roots=T.trunk=T.crown=S.dimAll;T.b=T.b.map(()=>S.dimAll);T.tether=Math.min(T.tether,S.dimAll);}
+ if(S.focus){T.b=T.b.map((v,i)=>S.focus.includes(i)?1:0.22);T.roots=S.roots?1:0.4;T.crown=0.4;T.trunk=0.75;}
+ if(S.fx==='grow'){const k=(a)=>Math.max(0,Math.min(1,(t-a)/1.6));T.roots=0.32+0.68*k(0.6);T.trunk=0.32+0.68*k(1.6);T.b=T.b.map((v,i)=>0.32+0.68*k(2.6+i*0.75));T.crown=0.32+0.68*k(8.8);T.gates=Math.max(0,Math.min(7,Math.floor((t-3.2)/0.75)));}
+ if(S.fx==='cross'){T.cross=Math.min(1,t/3);}
+ if(S.fx==='shadow'){T.cross=0.6;T.cloud=Math.min(1,t/4);}
+ if(S.fx==='crown'){T.crown=1.6;T.white=0.5;}
+ if(S.fx==='guardians'){T.gates=Math.max(0,Math.min(7,Math.floor((t-1)/1.2)+1));}
+ if(S.fx==='anoint'){T.roots=T.trunk=T.crown=0.85;T.b=T.b.map(()=>0.85);T.gates=7;T.white=0.25;}
+ if(S.fx&&S.fx.startsWith('read'))readTargets(S,t,T);
+ if(S.sac!=null)T.sac=1;
+ return T;}
+function lerp(a,b,k){return a+(b-a)*k;}
+let lastGates=0;
+function frame(){requestAnimationFrame(frame);
+ const dt=Math.min(0.05,clock.getDelta());anT+=dt;TIME.value+=dt;
+ const S=STEPS[cur];if(playing)tS+=dt;const t=tS;
+ lineEls.forEach((e,i)=>{if(t>=lineTimes[i])e.classList.add('on');});
+ if(S.caps){let ci=-1;S.caps.forEach((c,i)=>{if(t>=c[0])ci=i;});if(ci!==capIdx){capIdx=ci;$('plines').innerHTML=ci<0?'':'<p class="cap">'+S.caps[ci][1]+'</p>'+GBC;
+   const ps=[...$('plines').children];requestAnimationFrame(()=>ps.forEach(p=>p.classList.add('on')));}}
+ if(S.camAt){let c=S.camAt[0];for(const q of S.camAt)if(t>=q[0])c=q;camT.y=c[1];camT.d=c[2];}
+ if(S.fx==='l3d'&&t>0.8)$('l3dcard').style.opacity=1;
+ if(t>=holdAt)$('btn-next').classList.add('wait');
+ const T=targets(S,t),k=1-Math.exp(-dt*2.2);
+ rootsE.f=lerp(rootsE.f,T.roots,k);trunkE.f=lerp(trunkE.f,T.trunk,k);crownE.f=lerp(crownE.f,T.crown,k);
+ crossE.f=lerp(crossE.f,T.cross,k);cloudE.f=lerp(cloudE.f,T.cloud,k*0.6);sacE.f=lerp(sacE.f,T.sac,k);
+ let wave01=-1;
+ if(S.fx==='anoint'){const td=t-1.5;
+  drop.material.opacity=(td>0&&td<3.4)?1:Math.max(0,drop.material.opacity-dt*2);drop.position.set(0,lerp(28,crownY+1.15,Math.min(1,Math.max(0,td/3))**2),0);
+  if(td>3&&td<4.2&&!S._dropped){S._dropped=true;chime([783.99,1046.5,1318.5],0.06);}
+  if(td>3.4){wave01=Math.min(1.08,(td-3.4)/7);}
+ }else{drop.material.opacity=0;S._dropped=false;}
+ const wy=wave01<0?-99:lerp(-0.5,crownY+1.5,wave01);
+ wave.position.y=wy;wave.material.opacity=(wave01>=0&&wave01<1)?0.8:Math.max(0,wave.material.opacity-dt);waveGlow.position.y=wy;waveGlow.material.opacity=wave.material.opacity*0.5;
+ const boost=y=>wave01<0?1:1+0.9*Math.exp(-((y-wy)**2)/2.5)+(wave01>=1?0.25:0);
+ BG.forEach((e,i)=>{e.f=lerp(e.f,T.b[i],k);const f0=e.f;e.f=f0*boost(boughY[i]);applyFade(e);e.f=f0;});
+ {const f0=rootsE.f;rootsE.f=f0*boost(0.3);applyFade(rootsE);rootsE.f=f0;}
+ {const f0=trunkE.f;trunkE.f=f0*(wave01<0?1:1.15);applyFade(trunkE);trunkE.f=f0;}
+ {const f0=crownE.f;crownE.f=f0*boost(crownY+1);applyFade(crownE);crownE.f=f0;}
+ applyFade(crossE);cloud.position.y=lerp(22,11.2,Math.min(1,(S.fx==='shadow'?t:12)/6));applyFade(cloudE);
+ whiteAura.material.opacity=lerp(whiteAura.material.opacity,T.white,k);
+ tetherMat.opacity=lerp(tetherMat.opacity,T.tether,k);
+ let litNow=0;
+ gates.forEach((g,i)=>{const on=i<T.gates?1:0;if(on)litNow++;g.lit=lerp(g.lit,on,k*1.3);
+  let gl=0;if(S.fx==='guardians'&&i===T.gates-1)gl=1;if(S.gateGlow!=null&&i===S.gateGlow-1)gl=1;if(S.focus&&S.gates===i+1&&S.fx!=='pause')gl=0.6;
+  g.glow=lerp(g.glow,gl,k);
+  g.m.color.copy(g.base).lerp(g.hi,g.lit);g.m.opacity=0.45+0.55*g.lit;
+  g.keeper.material.opacity=g.lit*(0.55+0.25*Math.sin(anT*1.3+i));g.halo.material.opacity=g.glow*(0.35+0.15*Math.sin(anT*2));});
+ if(litNow>lastGates&&cur>0)chime([659.25],0.035);lastGates=litNow;
+ if(S.sac!=null){const P=SAC[S.sac];sacState.y=lerp(sacState.y,P.y,1-Math.exp(-dt*0.9));sacState.col.lerp(new THREE.Color(P.c),1-Math.exp(-dt*1.2));
+  sacState.crack=lerp(sacState.crack,(S.sac===7||S.sac===8)?1:0,1-Math.exp(-dt*0.8));}
+ else{sacState.y=3;sacState.crack=0;sacState.col.set(0xff5a28);}
+ sacG.position.set(0,sacState.y,1.25);
+ const breathe=S.fx==='breath'?0.5-0.5*Math.cos(t*2*Math.PI/12):0;
+ const sc=(1+0.06*Math.sin(anT*2.1))*(1-0.55*sacState.crack)*(1+0.35*breathe);
+ sacG.scale.setScalar(sc);
+ [sacGlow,sacHalo].forEach(s=>s.material.color.copy(sacState.col));sacBall.material.uniforms.c.value.copy(sacState.col);
+ applyFade(sacE);sacBall.material.uniforms.uF.value=sacE.f*(1-0.8*sacState.crack);[sacGlow,sacHalo,sacCore].forEach(s=>s.material.opacity*=(1-0.7*sacState.crack));
+ const rl=sacState.crack*(4+2.5*breathe);
+ for(let i=0;i<rayN;i++){const d=rayDirs[i],o=new THREE.Vector3(0,crownY+1.1,0);rayPos[i*6]=o.x+d.x*0.6;rayPos[i*6+1]=o.y+d.y*0.6;rayPos[i*6+2]=o.z+d.z*0.6;rayPos[i*6+3]=o.x+d.x*(0.6+rl*(0.7+0.3*Math.sin(i*1.7+anT)));rayPos[i*6+4]=o.y+d.y*(0.6+rl*(0.7+0.3*Math.sin(i*1.7+anT)));rayPos[i*6+5]=o.z+d.z*(0.6+rl*(0.7+0.3*Math.sin(i*1.7+anT)));}
+ rayGeo.attributes.position.needsUpdate=true;rayMat.opacity=sacState.crack*sacE.f*(0.45+0.25*breathe);
+ if(S.fx==='breath'){const ph=(t%12)<6;$('bw').textContent=ph?'OUT-BREATH':'IN-BREATH';$('bt').textContent=ph?'I wish you well-being and peace.':'I wish for myself well-being and peace.';}
+ readFrame(S,t,dt);
+ recapFrame(S,t,dt);
+ ticks.forEach(f=>f(dt));
+ const km=1-Math.exp(-dt*0.85);const narrow=W<900;
+ cam.y=lerp(cam.y,camT.y,km);cam.d=lerp(cam.d,camT.d*(narrow?(camT.d<25?1.6:1.3):1)*zoomMul,km);cam.x=lerp(cam.x,camT.x,km);
+ const yaw=0.12*Math.sin(anT*0.05)+yawOff,pitch=0.08+pitchOff;
+ camera.position.set(cam.x+cam.d*Math.sin(yaw)*Math.cos(pitch),cam.y+cam.d*Math.sin(pitch),cam.d*Math.cos(yaw)*Math.cos(pitch));
+ camera.lookAt(cam.x,cam.y,0);
+ renderer.render(scene,camera);
+}
+
+function next(){go(cur+1);}
+function back(){go(cur-1);}
+$('btn-next').onclick=next;$('btn-back').onclick=back;
+$('btn-play').onclick=()=>{playing=!playing;$('btn-play').textContent=playing?'Pause':'Play';$('btn-play').setAttribute('aria-label',playing?'Pause':'Play');};
+$('btn-sound').onclick=()=>setSound(!soundOn);
+const hideUI=v=>document.body.classList.toggle('clean',v);
+$('btn-hide').onclick=()=>hideUI(true);$('show-ui').onclick=()=>hideUI(false);
+['about','src','key'].forEach(n=>{const b=$('btn-'+n),d=$('d-'+n);b.onclick=()=>{const open=d.hidden;['about','src','key'].forEach(m=>{$('d-'+m).hidden=true;$('btn-'+m).setAttribute('aria-expanded','false');});d.hidden=!open;b.setAttribute('aria-expanded',String(open));};});
+$('panel').addEventListener('click',showAll);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next();}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();back();}
+ else if(e.key===' '){e.preventDefault();$('btn-play').click();}
+ else if(e.key==='h'||e.key==='H')hideUI(!document.body.classList.contains('clean'));
+ else if(e.key==='s'||e.key==='S')setSound(!soundOn);});
+function fromHash(){const m=/^#s(\d+)$/.exec(location.hash);if(m)go(parseInt(m[1],10)-1,true);}
+addEventListener('hashchange',fromHash);
+go(0,true);fromHash();
+window.__tour={go,steps:STEPS.length,get t(){return tS;},set t(v){tS=v;},get cur(){return cur;},setPlaying:v=>{playing=v;}};
+frame();
+}
+</script>
+
+<style>
+#btn-sound,.playbar{display:none!important}
+#wbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;width:min(820px,calc(100% - 24px));box-sizing:border-box}
+#wbar input[type=range]{flex:1;accent-color:var(--gold);min-width:60px}
+#wbar .tm{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
+#wbar select{font-family:var(--f-body);font-size:13px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:3px;max-width:34%;min-height:34px}
+#wplay{min-width:72px}
+#wstart{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(5,7,15,.35)}
+#wstart button{font-family:var(--f-display);font-size:22px;padding:14px 28px;border-color:var(--gold);color:var(--gold)}
+@media (max-width:640px){#wbar{flex-wrap:wrap}#wbar select{max-width:none;flex-basis:100%;order:-1}#panel{bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}}
+body.clean #wbar{display:none}
+</style>
+<div id="wstart"><button id="wgo">▶ Play Part II</button></div>
+<div id="wbar" role="group" aria-label="Recording controls">
+  <button id="wplay">Play</button>
+  <span class="tm" id="wtm">0:00</span>
+  <input type="range" id="wseek" min="0" max="1000" value="0" aria-label="Position in the recording">
+  <span class="tm" id="wdur"></span>
+  <select id="wch" aria-label="Go to a scene"></select>
+</div>
+<audio id="wa" src="marian-archetype-2-audio.mp3" preload="auto"></audio>
+<script>
+{
+const TL={"steps": [[0.0, 0], [7.0, 1], [145.0, 2], [383.0, 3], [543.75, 4], [1198.05, 5], [1248.15, 6], [1261.7, 7], [1301.7, 8], [1351.7, 9], [1370.49, 10], [1507.66, 11], [1527.66, 12], [1739.96, 13], [1852.76, 14], [1940.98, 15], [2145.15, 16], [2175.15, 17], [2185.15, 18], [2192.15, 19], [2344.15, 20], [2451.15, 21], [2752.65, 33]], "bps": {"2": [[145.0, 0], [155.9, 5], [177.7, 21], [189.0, 28], [198.4, 41.5], [203.0, 50.7], [252.8, 86.7], [269.8, 95.5], [305.0, 131.5], [327.3, 140.3], [361.0, 176.3], [373.0, 185.1], [376.0, 188]], "4": [[543.75, 0.0], [555.7, 11.95], [587.83, 11.95], [651.83, 75.95], [659.69, 75.95], [681.69, 97.95], [696.81, 97.95], [706.81, 107.95], [722.41, 107.95], [762.41, 147.95], [774.37, 147.95]], "10": [[1370.49, 0.0], [1377.44, 6.95], [1386.36, 6.95], [1417.36, 37.95], [1420.46, 37.95]], "15": [[1940.98, 0.0], [1964.93, 23.95], [1967.6, 23.95], [2045.6, 101.95], [2046.4, 101.95]]}, "total": 2845.5};
+const A=document.getElementById('wa'),$=id=>document.getElementById(id);
+const fmt=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0');};
+$('wdur').textContent=fmt(TL.total);
+const NAMES=['Title','Opening prayer','Recap','Tonight','Reading · part one','The roots','Bough 1 · the choice','Bough 2 · orange','Bough 3 · yellow','Pause one','Reading · part two','Bough 4 · green entered','Bough 5 · green deepened','Mary at the cross','The overshadowing','Reading · part three','Bough 6 · blue','Bough 7 · indigo','Bough 8 · violet','The woman in white','The seven guardians','The Law of Three'];
+TL.steps.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=fmt(s[0])+'  '+(s[1]===33?'Closing prayer':(NAMES[s[1]]||('Step '+(s[1]+1))));$('wch').appendChild(o);});
+function stepAt(t){let k=0;for(let i=0;i<TL.steps.length;i++)if(t>=TL.steps[i][0])k=i;return k;}
+function sceneT(k,t){const s=TL.steps[k],b=TL.bps[String(s[1])];if(!b||k!==TL.steps.findIndex(x=>x[1]===s[1]))return t-s[0];
+ for(let i=0;i<b.length-1;i++){const [o0,t0]=b[i],[o1,t1]=b[i+1];if(t<=o1){return t1>t0?t0+(t-o0)*(t1-t0)/(o1-o0):t0;}}const [o,tt]=b[b.length-1];return tt+(t-o);}
+let curK=-1;
+function sync(){const t=A.currentTime,k=stepAt(t);
+ if(k!==curK){curK=k;window.__tour.go(TL.steps[k][1]);$('wch').value=k;}
+ window.__tour.t=Math.max(0,sceneT(k,t));window.__tour.setPlaying(!A.paused);
+ $('wtm').textContent=fmt(t);if(!seeking)$('wseek').value=Math.round(t/TL.total*1000);
+ requestAnimationFrame(sync);}
+let seeking=false;
+$('wseek').addEventListener('input',()=>{seeking=true;$('wtm').textContent=fmt($('wseek').value/1000*TL.total);});
+$('wseek').addEventListener('change',()=>{A.currentTime=$('wseek').value/1000*TL.total;seeking=false;curK=-1;});
+$('wch').addEventListener('change',()=>{A.currentTime=TL.steps[+$('wch').value][0]+0.01;curK=-1;});
+const toggle=()=>{if(A.paused)A.play();else A.pause();};
+$('wplay').onclick=toggle;
+A.addEventListener('play',()=>$('wplay').textContent='Pause');A.addEventListener('pause',()=>$('wplay').textContent='Play');
+$('wgo').onclick=()=>{$('wstart').remove();A.play();};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+ if(e.key===' '){e.preventDefault();e.stopImmediatePropagation();toggle();}
+ else if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='PageDown'||e.key==='PageUp'){e.preventDefault();e.stopImmediatePropagation();
+  const k=stepAt(A.currentTime)+((e.key==='ArrowRight'||e.key==='PageDown')?1:(A.currentTime-TL.steps[stepAt(A.currentTime)][0]<2?-1:0));
+  A.currentTime=TL.steps[Math.max(0,Math.min(TL.steps.length-1,k))][0]+0.01;curK=-1;}
+ else if(e.key==='s'||e.key==='S'){e.stopImmediatePropagation();}},true);
+window.__tour.setPlaying(false);
+requestAnimationFrame(sync);
+}
+</script>
+</body>
+</html>
