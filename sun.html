@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Solar Logos's Toroidal Belts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: full-bleed 3D stage; title upper-left, control drawers upper-right,
+   correspondence card lower-left, playback bar lower-center. Single dark look (deep space). */
+:root{
+  --ink:#07080c;
+  --panel:rgba(13,14,20,.88);
+  --panel-solid:#0f1017;
+  --line:#2b2a33;
+  --text:#ebe4d2;
+  --muted:#a0977f;
+  --gold:#d8a648;
+  --gold-dim:#8a6a2c;
+  --north:#e8a93f;
+  --south:#7fb6d9;
+  --spot:#cfc3ad;
+  --flow-rot:#e8734a;
+  --flow-merid:#3fc9a4;
+  --flow-conv:#b07de0;
+  --flow-wind:#8fa6bd;
+  --silver:#eef3fa;
+  --f-display:"Marcellus","Cinzel","Trajan Pro",Georgia,serif;
+  --f-body:"Alegreya Sans","Gill Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%;}
+body{background:var(--ink);color:var(--text);font-family:var(--f-body);font-size:15px;overflow:hidden;}
+#stage{position:fixed;inset:0;}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;}
+#stage canvas:active{cursor:grabbing;}
+
+.title{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:16px;max-width:min(440px,calc(100% - 32px));pointer-events:none;}
+.eyebrow{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+.title h1{font-family:var(--f-display);font-weight:400;font-size:clamp(22px,3.4vw,34px);line-height:1.1;margin:.25em 0 .2em;text-wrap:balance;letter-spacing:.01em;}
+.title p{margin:0;color:var(--muted);font-size:14px;line-height:1.45;max-width:38ch;}
+
+.topbar{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;z-index:5;}
+button{font-family:var(--f-body);font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:6px 11px;cursor:pointer;}
+button:hover{border-color:var(--gold-dim);}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+button[aria-expanded="true"]{border-color:var(--gold);color:var(--gold);}
+
+.drawer{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:16px;width:min(330px,calc(100% - 32px));max-height:calc(100% - 140px);overflow-y:auto;background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:4px;padding:12px 14px;z-index:6;}
+.drawer h2{font-family:var(--f-display);font-weight:400;font-size:17px;margin:0 0 6px;}
+.sec{border-top:1px solid var(--line);padding-block:8px 6px;}
+.sec:first-of-type{border-top:0;}
+.sec-h{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+label.row{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:14px;line-height:1.3;cursor:pointer;}
+label.row input{margin-top:2px;accent-color:var(--gold);}
+label.row .sw{width:10px;height:10px;border-radius:50%;flex:none;margin-top:4px;}
+label.row small{display:block;color:var(--muted);font-size:12.5px;}
+.drawer-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.cam-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.scale-box{margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:3px;display:grid;gap:6px;}
+.scale-h{font-size:12.5px;color:var(--muted);}
+.scale-btns{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.scale-btns button{font-size:12.5px;padding:4px 6px;}
+.scale-btns button.on{border-color:var(--gold);color:var(--gold);}
+
+#about{width:min(460px,calc(100% - 32px));}
+#about details{border-top:1px solid var(--line);padding-block:8px;}
+#about summary{cursor:pointer;font-family:var(--f-display);font-size:15.5px;}
+#about p{margin:.55em 0;line-height:1.55;font-size:14.5px;color:var(--text);}
+.cite{font-family:var(--f-mono);font-size:12px;color:var(--gold);font-style:normal;}
+
+.corr{position:fixed;left:16px;bottom:calc(64px + env(safe-area-inset-bottom,0px));width:min(380px,calc(100% - 32px));background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px;z-index:4;}
+.corr-h{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.corr-h span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+.corr-h button{padding:2px 8px;font-size:12px;}
+.corr table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px;}
+.corr th{font-weight:500;text-align:left;color:var(--muted);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:3px 4px;border-bottom:1px solid var(--line);}
+.corr td{padding:5px 4px;vertical-align:top;border-bottom:1px solid rgba(43,42,51,.6);line-height:1.3;}
+.corr td:first-child{color:var(--text);}
+.corr td:last-child{color:var(--gold);}
+
+.playbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;z-index:4;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px);}
+.playbar label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);}
+.playbar input[type=range]{width:110px;accent-color:var(--gold);}
+.readout{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;}
+
+@media (max-width:640px){
+  .title p{display:none;}
+  .corr{bottom:calc(108px + env(safe-area-inset-bottom,0px));}
+  .drawer{top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-height:58%;}
+  .playbar input[type=range]{width:80px;}
+}
+@media (prefers-reduced-motion:reduce){ *{scroll-behavior:auto;} }
+</style>
+
+<div id="stage"></div>
+
+<header class="title">
+  <div class="eyebrow">Raian Process · Field Studies</div>
+  <h1>The Solar Logos's Toroidal Belts</h1>
+  <p>Inside the Sun the magnetic field really is a torus — two rings encircling the rotation axis, wound by shear, surfacing as sunspots, reversing every eleven years.</p>
+</header>
+
+<nav class="topbar" aria-label="Controls">
+  <button id="btn-overlays" aria-expanded="false" aria-controls="overlays">Overlays ▾</button>
+  <button id="btn-camera" aria-expanded="false" aria-controls="camera">Camera ▾</button>
+  <button id="btn-about" aria-expanded="false" aria-controls="about">About</button>
+</nav>
+
+<section class="drawer" id="overlays" hidden aria-label="Overlays">
+  <h2>Overlays</h2>
+  <div class="sec">
+    <div class="sec-h">The toroidal field</div>
+    <label class="row"><input type="checkbox" id="k-belts" data-key="belts"><span class="sw" style="background:var(--north)"></span><span>Toroidal belts<small>One ring per hemisphere, opposite polarity</small></span></label>
+    <label class="row"><input type="checkbox" id="k-winding" data-key="winding"><span class="sw" style="background:var(--gold)"></span><span>Ω-effect winding<small>Meridional lines sheared into hoops by differential rotation</small></span></label>
+    <label class="row"><input type="checkbox" id="k-poloidal" data-key="poloidal"><span class="sw" style="background:#cdbf9a"></span><span>Poloidal field<small>Closed loops, open polar holes, source surface at 2.5 R</small></span></label>
+    <label class="row"><input type="checkbox" id="k-emergence" data-key="emergence"><span class="sw" style="background:#f1cf7e"></span><span>Flux emergence &amp; sunspot pairs<small>A loop bows up, breaks the surface, leaves two spots</small></span></label>
+    <label class="row"><input type="checkbox" id="k-butterfly" data-key="butterfly"><span class="sw" style="background:#b98a3c"></span><span>Butterfly latitude band<small>Where spots are emerging in the present cycle</small></span></label>
+  </div>
+  <div class="sec">
+    <div class="sec-h">Interior structure</div>
+    <label class="row"><input type="checkbox" id="k-photosphere" data-key="photosphere"><span class="sw" style="background:#ffd9a0"></span><span>Photosphere</span></label>
+    <label class="row"><input type="checkbox" id="k-core" data-key="core"><span class="sw" style="background:#fff4d8"></span><span>Core &amp; radiative interior<small>Fusion inside 0.25 R; radiative out to 0.7 R</small></span></label>
+    <label class="row"><input type="checkbox" id="k-tacho" data-key="tacho"><span class="sw" style="background:#9fe1cb"></span><span>Tachocline shell (0.7 R)<small>The classical shear layer</small></span></label>
+    <label class="row"><input type="checkbox" id="k-nssl" data-key="nssl"><span class="sw" style="background:#c0a0e0"></span><span>Near-surface shear layer (0.95 R)<small>The shallow-dynamo alternative</small></span></label>
+    <label class="row"><input type="checkbox" id="k-sunlight" data-key="sunlight"><span class="sw" style="background:#ffb45a"></span><span>Light's journey to the surface<small>Random walk through the radiative zone, carried up by convection, out as light and warmth</small></span></label>
+    <label class="row"><input type="checkbox" id="k-axis" data-key="axis"><span class="sw" style="background:#f6e6b8"></span><span>Rotation axis</span></label>
+    <div class="scale-box">
+      <div class="scale-h">Where are the belts buried?</div>
+      <div class="scale-btns">
+        <button data-depth="tacho">Tachocline 0.70 R</button>
+        <button data-depth="nssl">Near-surface 0.95 R</button>
+      </div>
+      <div class="readout" id="depth-readout"></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-h">Flows — how the plasma moves</div>
+    <label class="row"><input type="checkbox" id="k-diffrot" data-key="diffrot"><span class="sw" style="background:var(--flow-rot)"></span><span>Differential rotation<small>Azimuthal · 25 days at the equator, 33 at 75°</small></span></label>
+    <label class="row"><input type="checkbox" id="k-meridional" data-key="meridional"><span class="sw" style="background:var(--flow-merid)"></span><span>Meridional circulation<small>Poloidal · poleward at the surface, equatorward at depth</small></span></label>
+    <label class="row"><input type="checkbox" id="k-convection" data-key="convection"><span class="sw" style="background:var(--flow-conv)"></span><span>Convection<small>Radial · rising and sinking through the outer shell</small></span></label>
+    <p style="color:var(--muted);font-size:12px;margin:.5em 0 0">Flows are coloured apart from the fields: coral turning, teal circulating, violet rising and sinking.</p>
+  </div>
+  <div class="sec">
+    <div class="sec-h">Beyond the surface</div>
+    <label class="row"><input type="checkbox" id="k-parker" data-key="parker"><span class="sw" style="background:#8fa6bd"></span><span>Parker spiral<small>Radial outflow · the toroidal phase unwound into the wind</small></span></label>
+  </div>
+  <div class="sec">
+    <div class="sec-h">Great Pyramid superimposed</div>
+    <label class="row"><input type="checkbox" id="k-pyramid" data-key="pyramid"><span class="sw" style="background:#f1cf7e"></span><span>Great Pyramid *<small>King's Chamber locked to the solar equator</small></span></label>
+    <label class="row"><input type="checkbox" id="k-kc" data-key="kc"><span class="sw" style="background:#f2c14e"></span><span>King's Chamber *<small>80–91 cubits; its mid-level sits on the equator</small></span></label>
+    <label class="row"><input type="checkbox" id="k-qc" data-key="qc"><span class="sw" style="background:#bfd3e6"></span><span>Queen's Chamber *<small>40–52 cubits, below the equatorial plane</small></span></label>
+    <label class="row"><input type="checkbox" id="k-p2" data-key="p2"><span class="sw" style="background:#8a6ad0"></span><span>Position 2 *<small>Interdimensional area per Ra 59.14–.15, on the axis at 210 cubits</small></span></label>
+    <div class="scale-box">
+      <div class="scale-h">Pyramid scale — opens with the core resting on the Queen's Chamber</div>
+      <div class="scale-btns">
+        <button data-pscale="qcore">Core on Queen's Chamber</button>
+        <button data-pscale="p2surface">Position 2 at surface</button>
+        <button data-pscale="photo">Base spans photosphere</button>
+        <button data-pscale="apex">Apex at photosphere</button>
+        <button data-pscale="tacho">Base spans tachocline</button>
+        <button data-pscale="belts">Base spans belts</button>
+        <button data-pscale="contain">Sun inside pyramid</button>
+      </div>
+      <input type="range" id="pyr-scale" min="0.30" max="3.20" step="0.005" value="1.642" aria-label="Pyramid scale">
+      <div class="readout" id="pyr-readout"></div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sec-h">Ra Contact Overlays</div>
+    <label class="row"><input type="checkbox" id="k-ra_arrival" data-key="ra_arrival"><span class="sw" style="background:#6f72ff"></span><span>The arrival †<small>Late sixth-density complexes drifting in, in two tones of indigo (32.8, 40.3)</small></span></label>
+    <label class="row"><input type="checkbox" id="k-ra_union" data-key="ra_union"><span class="sw" style="background:#ffffff"></span><span>The union †<small>Fusion "as part of the beingness of the sun body" (41.5)</small></span></label>
+    <label class="row"><input type="checkbox" id="k-ra_light" data-key="ra_light"><span class="sw" style="background:var(--silver)"></span><span>The offspring †<small>The silver portion of the light we receive, walking out beside the rest (41.5)</small></span></label>
+    <p style="color:var(--muted);font-size:12px;margin:.5em 0 0">Turn all three on and use <strong>Camera → Sixth-density light</strong> to watch the two currents meet: silver in, light out.</p>
+  </div>
+  <div class="sec">
+    <div class="sec-h">Display</div>
+    <label class="row"><input type="checkbox" id="k-labels" data-key="labels"><span class="sw" style="background:var(--muted)"></span><span>Labels</span></label>
+    <label class="row"><input type="checkbox" id="k-equator" data-key="equator"><span class="sw" style="background:var(--muted)"></span><span>Equator marker</span></label>
+  </div>
+  <div class="drawer-actions">
+    <button id="btn-clear">Clear all overlays</button>
+    <button id="btn-reset">Reset defaults</button>
+  </div>
+  <p style="color:var(--muted);font-size:12px;margin:.6em 0 0">* Speculative overlay — the Raian pyramid reading. Belt depth, belt thickness and loop shape are model choices, not measurements. See About.<br>† Ra Contact overlay — a time/space correspondence from Ra 41.4–41.6, drawn where space/time sunlight is born. It makes no claim on the solar physics. See About.</p>
+</section>
+
+<section class="drawer" id="camera" hidden aria-label="Camera angles">
+  <h2>Camera angles</h2>
+  <div class="cam-grid">
+    <button data-cam="oblique">Oblique</button>
+    <button data-cam="edge">Edge-on equator</button>
+    <button data-cam="pole">Down the axis</button>
+    <button data-cam="belt">Close on a belt</button>
+    <button data-cam="spots">Sunspot emergence</button>
+    <button data-cam="wide">Whole field</button>
+    <button data-cam="pyramid">Pyramid in the Sun</button>
+    <button data-cam="p2">Position 2</button>
+    <button data-cam="ra">Sixth-density light</button>
+  </div>
+  <p style="color:var(--muted);font-size:12.5px;margin:.7em 0 0">Drag to orbit · scroll or pinch to zoom.</p>
+</section>
+
+<section class="drawer" id="about" hidden aria-label="About">
+  <h2>About this model</h2>
+  <details open>
+    <summary>What this shows</summary>
+    <p>This is the one place in the solar system where the torus is literal. The Sun's magnetic field, below the surface, is wound into two rings that encircle the rotation axis — one per hemisphere, carrying opposite polarity. The near hemisphere of the Sun is cut away so you can see them.</p>
+    <p>The winding is the thing to watch. Turn on <strong>Ω-effect winding</strong> and you see meridional field lines — lines running north to south — being dragged by differential rotation. The Sun turns faster at its equator than near its poles, so a line threaded through that shear gets stretched east-west until it closes on itself as a hoop. That is the Ω-effect, and the hoops it makes are the belts.</p>
+    <p>Everything runs on the eleven-year cycle. The belts build, migrate toward the equator, throw up loops that surface as sunspot pairs, and dissolve; then the field rebuilds with the polarities swapped. Two of those cycles — twenty-two years — make one full round trip, the Hale cycle.</p>
+  </details>
+  <details>
+    <summary>How the light reaches the surface</summary>
+    <p>The light we see begins as fusion in the core, inside about a quarter of the solar radius, where hydrogen becomes helium and gives up energy as gamma rays. That energy doesn't fly straight out. The radiative zone, from 0.25 to 0.7 of the radius, is so dense that a photon travels only a tiny distance before it's absorbed and sent off again in a random direction. Its path is a random walk, and the energy takes somewhere around tens of thousands to a hundred and seventy thousand years to cross that zone (estimates vary with the model).</p>
+    <p>Along the way the energy changes. Each absorption and re-emission happens in a slightly cooler layer, so the high-energy gamma rays are gradually traded for lower-energy light. In other words, the photon that leaves the Sun is a distant descendant of the energy made in the core, not the same photon.</p>
+    <p>At about 0.7 of the radius the gas becomes too opaque for radiation to carry the load, and the plasma takes over: hot material rises, releases its heat near the top, cools and sinks. Convection carries the energy the rest of the way comparatively quickly. At the photosphere, around 5,800 K, the gas finally turns transparent, and the light streams out. It reaches Earth eight minutes and twenty seconds later. Just under half of that energy is visible light; most of the rest is infrared, which is the warmth we feel on our skin.</p>
+    <p>Turn on <strong>Light's journey to the surface</strong> to watch it: amber motes wander the radiative zone, rise quickly through convection, and leave as cream-white light and soft ember-coloured warmth. The motes are energy, drawn as points; the sense of an age spent inside is the thing to notice.</p>
+  </details>
+  <details>
+    <summary>Why the spots come in pairs</summary>
+    <p>Magnetic pressure makes a flux tube lighter than the plasma around it, so sections of the belt bow upward. Where a loop breaks the photosphere it leaves two dark marks — one where the field exits, one where it re-enters. That is why sunspots come in pairs, and why the leading spot in the northern hemisphere has the opposite polarity to the leading spot in the south.</p>
+    <p>The polarity orientation flips between hemispheres and flips again with each new cycle. That regularity is Hale's law, and it is the strongest observational evidence that the thing underneath is a ring rather than a tangle.</p>
+  </details>
+  <details>
+    <summary>The two geometries</summary>
+    <p>The Sun alternates between a <strong>poloidal</strong> field, running pole to pole like a bar magnet, and a <strong>toroidal</strong> field, the belts. Poloidal is what you see at solar minimum; toroidal is what produces the spots at maximum. Turn both overlays on and watch the cycle — one fades as the other builds.</p>
+    <p>What the solar wind carries out to the heliopause is the toroidal phase, unwound and stretched across the solar system. Turn on <strong>Parker spiral</strong> to see that handoff: the rotation of the footpoints inside a radially streaming wind draws the field into a spiral that is nearly azimuthal by the time it reaches the outer planets.</p>
+  </details>
+  <details>
+    <summary>How deep are the belts?</summary>
+    <p>This is live and contested, so the model lets you move them.</p>
+    <p>The textbook position is the <strong>tachocline</strong> at about 0.7 solar radii — the thin shear layer where the rigidly rotating radiative interior meets the differentially rotating convection zone. That is the default here.</p>
+    <p>Vasil and colleagues argued in 2024 that helioseismology puts low-latitude torsional oscillations in the outer five to ten percent of the Sun — the near-surface shear layer — and that a magneto-rotational instability there better explains what is observed, with belt strengths of only 300 to 1,000 gauss. A January 2026 helioseismic analysis pushed back, finding butterfly-like behavior in the rotation gradient near the tachocline, and read that as favoring a deep-seated dynamo.</p>
+    <p>Unsettled, and being argued with data. The depth buttons let you see what each reading looks like.</p>
+  </details>
+  <details>
+    <summary>The poloidal field, and what it is built from</summary>
+    <p>The poloidal overlay follows the shape a potential-field source-surface model gives: closed loops rooted at low and mid latitudes, open field escaping from the polar coronal holes, and a source surface at two and a half solar radii where everything is forced radial. Past that line the wind takes over and the Parker spiral begins.</p>
+    <p>The open polar field is where the fast solar wind comes from, and it is the part of the Sun's field that reaches the heliopause. The closed loops hold their plasma and go nowhere.</p>
+    <p>The poloidal field is weak against the belts — a few gauss at the poles against hundreds or thousands in the toroidal bands — so the overlay is deliberately faint. Polar field strength is measured directly, and it is one of the better predictors of how strong the next cycle will be.</p>
+    <p>The three flows are coloured apart from the fields so the two kinds of structure don't blur together: <strong>coral</strong> for differential rotation, the azimuthal turning that winds the belts; <strong>teal</strong> for meridional circulation, the poloidal conveyor; <strong>violet</strong> for convection, the radial rising and sinking that carries the heat out. The fields stay in the gold and polarity colours.</p>
+    <p>Convection is drawn as alternating up and down plumes through the outer shell. Real convection is cellular — granules about a thousand kilometres across, supergranules thirty times larger — and the plumes here stand in for that rather than reproduce it. Whether large-scale convective cells exist deep in the zone at all is an open question; simulations predict more large-scale flow than observations find, which is known as the convective conundrum.</p>
+    <p><strong>Meridional circulation</strong> is a separate overlay and a separate thing: poloidal <em>flow</em> rather than poloidal <em>field</em>. Material moves poleward near the surface at roughly twenty metres per second and returns equatorward near the base of the convection zone. In flux-transport dynamo models this is the conveyor that carries field from the sunspot latitudes to the poles and sets the length of the cycle. One cell per hemisphere is the standard picture; whether the real flow is single-celled or stacked is argued.</p>
+  </details>
+  <details>
+    <summary>Where the model simplifies</summary>
+    <p>We cannot measure subsurface magnetic fields by helioseismology. Depth, strength and shape of the belts are all inferred from what surfaces and from flow patterns — so the tidy rings drawn here are a schematic of an inference, not a picture of a measurement.</p>
+    <p>Real emergence happens at many points along a belt at once, not from a handful of loops. The belts themselves are almost certainly fibril and ragged rather than smooth tubes. Differential rotation varies with depth as well as latitude, and only the latitude part is drawn. The winding here completes in one cycle for legibility; the real shear rate and the real field strengths are not to scale with each other.</p>
+    <p>The Sun's true color is white — the warm cream here follows how the photosphere is conventionally rendered, and how it looks through an atmosphere.</p>
+    <p>On the pyramid: the King's Chamber is placed north-south from Petrie's measurements, sixteen cubits from the pyramid's midline to the north wall and twenty-six to the south wall, with the chamber ten cubits deep and twenty wide. Its east-west displacement from the axis is left at zero here, because I have not found a figure I trust for it — the passage system is known to sit off the north-south axis, so treat the east-west placement as unset rather than measured. The Queen's Chamber and Position 2 are on the axis as the poloidal core model has them.</p>
+    <p>The scale slider runs from a pyramid buried inside the convection zone up to one that encloses the whole Sun. The <strong>Sun inside pyramid</strong> preset is the smallest scale at which the sphere clears all five planes at once — base, apex and the four slant faces. The base plane is the binding constraint, because the King's Chamber sits well below the pyramid's mid-height, so the base has further to travel than the apex. At that scale one solar radius comes to about 83 cubits and Position 2 lifts clear of the photosphere.</p>
+    <p>On the sixth-density light: Ra places this activity in time/space <span class="cite">41.4</span>, so drawing it in the core is a correspondence of place — the core is where space/time sunlight is born, and that is where I have set its time/space counterpart. The paths of the arrival threads, their number, and the warm and cool tones are drawing choices; Ra gives no geometry. The motes' outward walk is sped up enormously, from on the order of a hundred thousand years to about a minute. The layer is deliberately uncoupled from the eleven-year cycle, since nothing in the physics ties the two together — the dynamo is the Logos's own breathing, and the sixth-density work goes on steadily beneath it. Ra also never says that Ra itself has taken part. The silver motes are about one in eight of the light motes, a proportion I chose so the portion is visible; Ra gives no figure. And the light's journey is compressed from on the order of a hundred thousand years to about twenty seconds, and its eight-minute crossing to Earth is slowed to about ten.</p>
+  </details>
+  <details>
+    <summary>Sixth-density light — the Ra Contact overlays</summary>
+    <p><strong>What Ra says.</strong> Ra describes the Sun physically as "a large body of gaseous elements undergoing the processes of fusion and radiating heat and light" <span class="cite">41.4</span>. Metaphysically, Ra says, the Sun's meaning grows for fourth through seventh density, and by sixth density it "may be visited and inhabited by those dwelling in time/space, and may even be partially created from moment to moment by the processes of sixth-density entities in their evolution" <span class="cite">41.4</span>. Some of these entities, "whose means of reproduction is fusion," perform it "as part of the beingness of the sun body" — so that "portions of the light that you receive" are "offspring of the generative expression of sixth-density love" <span class="cite">41.5</span>. Ra places this in the latter portions of sixth density, among those "seeking the experiences of the gateway density" <span class="cite">41.6</span>.</p>
+    <p>Two more passages fill it out. Fusion propagation in fifth and sixth density is "still based upon polarity" <span class="cite">32.8</span>, and ~Ra describes sixth-density fusion as the complete melding of mind, body and spirit, felt as joy and delight each in the other's beingness <span class="cite">32.10</span>. And Ra places itself in exactly this stage: "I am sixth density with a strong seeking towards seventh density" <span class="cite">14.19</span>.</p>
+    <p><strong>What the science says.</strong> Sunlight begins as hydrogen fusion in the core, inside roughly a quarter of the solar radius. That energy takes on the order of a hundred thousand years to random-walk out through the radiative zone (estimates range widely), then rises through the convection zone in weeks, and crosses to Earth in about eight minutes. Solar neutrino measurements — including Borexino's detection of the CNO cycle — agree closely with the standard solar model. In other words, there is no room for an unaccounted energy source in space/time, and the silver layer makes no claim on fusion rates.</p>
+    <p><strong>My proposal:</strong> late sixth-density social memory complexes, Ra among them, fuse with the Solar Logos as part of their reproduction, so that their generative union becomes part of the Logos's own beingness. The light that reaches us carries both the Logos's design and the lived wisdom of beings who were once third density themselves. And since roughly half of sunlight's energy arrives as warmth, I take the warmth we feel on our skin as part of the same gift: the love of the Creator, received bodily, through light. Ra pairs light and love throughout — Ra says their search has become internalized "as we become light/love and love/light" <span class="cite">64.6</span> — and while Ra doesn't speak of warmth in 41.5, Ra does say "this Logos has a bias towards kindness" <span class="cite">90.21</span>, and that where other Logoi "offered a neutral background against which to polarize," this one "chose not to do so but instead to allow more of the love and light of the Infinite Creator to be both inwardly and outwardly visible and available to the sensations and conceptualizations" of those in its care <span class="cite">90.23</span>. Linking that to the warmth we feel is my step, but Ra gives it solid ground. And one physical detail gives this weight: because the light takes so long to escape the core, the sunlight falling on us across this whole 75,000-year cycle was begotten, roughly, before the cycle began.</p>
+    <p><strong>The four movements.</strong> <em>The arrival</em> — paired indigo threads, one leaning violet and one leaning blue, drift in from beyond the frame. These are the late sixth-density beings themselves, drawn in indigo because Ra says "each density is of the metaphysical characteristic complex of its ray" <span class="cite">40.3</span>, and the sixth ray is indigo. They pass through the photosphere without a ripple, because their crossing happens in time/space. <em>The union</em> — inside the cutaway the two tones meet at the core and meld into white: a steady glowing, moment to moment. <em>The offspring</em> — turn on <strong>Light's journey</strong> beside it. Most of the motes are the ordinary energy of fusion, in amber; a portion of them are silver. Both make the same long walk — the random walk of the radiative zone, the quick rise through convection — and leave the photosphere together. Ra says <em>portions</em> of the light we receive <span class="cite">41.5</span>, so the silver is drawn as a portion, travelling among the rest and indistinguishable to the eye that receives it. <em>The two currents</em> — with all three on, indigo flows in while light flows out, meeting at the core. That is the descent of those who climbed the densities toward the Logos, met by the Logos's light moving out toward its sub-sub-Logoi, with concrescence where they meet. <strong>Camera → Sixth-density light</strong> pulls slowly in from the whole field to show it.</p>
+  </details>
+  <details>
+    <summary>On the Ra cycles</summary>
+    <p>The 75,000-year structure in the Ra material resolves to precession and its twelfths, which is an Earth-axis cycle. It has no counterpart in the solar dynamo, whose longest detectable rhythms run to a couple of thousand years at most, so I still leave it out of the solar model. The sixth-density overlays stand on different ground: there Ra speaks about the Sun directly <span class="cite">41.4–41.6</span>, and the drawing claims nothing about solar periodicity.</p>
+    <p>My proposal: the honest bridge between the Ra cycles and the archaeoastronomy interest runs through cosmic-ray shielding. The heliosphere blocks roughly seventy percent of galactic cosmic rays, and passages through denser interstellar clouds compress it and thin that shielding — a real mechanism on a tens-of-thousands-of-years timescale. It is a separate build.</p>
+    <p>I'm offering these thoughts for what they are worth.</p>
+  </details>
+</section>
+
+<aside class="corr" id="corr" aria-label="Where the torus is real">
+  <div class="corr-h"><span>Where the torus is real</span><button id="btn-corr" aria-expanded="true">Hide</button></div>
+  <table id="corr-table">
+    <thead><tr><th>Structure</th><th>Is it a torus?</th></tr></thead>
+    <tbody>
+      <tr><td>Belts inside the Sun</td><td>Yes — rings with a hole on the axis</td></tr>
+      <tr><td>Heliospheric field</td><td>Toroidal topology, no hole</td></tr>
+      <tr><td>Heliosphere as a volume</td><td>No — a bubble with a tail</td></tr>
+      <tr><td>Poloidal phase</td><td>No — pole-to-pole, not a ring</td></tr>
+    </tbody>
+  </table>
+</aside>
+
+<div class="playbar">
+  <button id="btn-play" aria-label="Pause animation">Pause</button>
+  <label for="speed">Speed <input type="range" id="speed" min="0" max="3" step="0.05" value="1"></label>
+  <label><input type="checkbox" id="cut" checked> Cut away</label>
+  <label><input type="checkbox" id="spin" checked> Auto-orbit</label>
+  <span class="readout" id="readout">year 0.0</span>
+</div>
+
+<div id="err" hidden style="position:fixed;left:16px;right:16px;top:45%;padding:12px 14px;background:var(--panel-solid);border:1px solid var(--gold);border-radius:4px;color:var(--text);font-family:var(--f-mono);font-size:12.5px;z-index:9"></div>
+<script>
+window.addEventListener("error", function(e){
+  if (e.target && e.target !== window && e.target.tagName !== "SCRIPT") return; // ignore font/stylesheet load failures
+  var el = document.getElementById("err");
+  if (el){ el.hidden = false; el.textContent = "The 3D view could not start: " + (e.message || "a script failed to load") + ". Try reloading the page."; }
+}, true);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  if (typeof THREE === "undefined"){
+    var el = document.getElementById("err"); el.hidden = false;
+    el.textContent = "The 3D library (three.js) did not load, so the scene can't be drawn. Reload the page, or open the HTML file directly in a browser.";
+    return;
+  }
+  try { var probe = document.createElement("canvas"); if (!(probe.getContext("webgl") || probe.getContext("experimental-webgl"))) throw 0; }
+  catch(_){ var el2 = document.getElementById("err"); el2.hidden = false; el2.textContent = "This browser or view has WebGL turned off, so the 3D scene can't be drawn. Try opening the page in Chrome, Safari or Firefox on a computer."; return; }
+
+  const stage = document.getElementById("stage");
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x07080c, 1);
+  renderer.localClippingEnabled = true;
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.01, 600);
+  const system = new THREE.Group();
+  scene.add(system);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.32));
+  const key = new THREE.DirectionalLight(0xfff4e0, 1.15);
+  key.position.set(12, 5, 8);
+  scene.add(key);
+
+  // ---------- palette ----------
+  const GOLD = 0xd8a648, GOLD_LIGHT = 0xf1cf7e, GOLD_DARK = 0x9a6f22, GOLD_MID = 0xc98f3a;
+  const NORTH = 0xe8a93f, SOUTH = 0x7fb6d9, SPOT = 0x33261a, UMBRA = 0x1a1209;
+  const SHOW_ARROWS = false;
+
+  // ---------- geometry constants (1 unit = 1 solar radius) ----------
+  const R_CORE = 0.25, R_RAD = 0.70, R_NSSL = 0.95, R_SUN = 1.0;
+  const DEPTHS = { tacho: 0.70, nssl: 0.95 };
+  let beltDepth = DEPTHS.tacho, depthKey = "tacho";
+  const CYCLE = 22.0;            // sim seconds per 11-year cycle: a calm pace
+  const LAT_START = 30*Math.PI/180, LAT_END = 8*Math.PI/180;
+
+  // Carrington differential rotation, degrees per day
+  function omegaDeg(lat){ const s = Math.sin(lat), s2 = s*s; return 14.713 - 2.396*s2 - 1.787*s2*s2; }
+  const OMEGA_EQ = omegaDeg(0);
+  function omegaNorm(lat){ return omegaDeg(lat)/OMEGA_EQ; }
+
+  // ---------- helpers ----------
+  const refs = {};
+  const labels = [];
+  const updaters = [];
+  function reg(key, obj){ refs[key] = obj; system.add(obj); return obj; }
+  function az(r, a, y){ return new THREE.Vector3(r*Math.cos(a), y, -r*Math.sin(a)); } // a increasing = CCW from above
+  function onShell(r, lat, lon){ return az(r*Math.cos(lat), lon, r*Math.sin(lat)); }
+
+  function dotTexture(){
+    const c = document.createElement("canvas"); c.width = c.height = 64;
+    const g = c.getContext("2d");
+    const grd = g.createRadialGradient(32,32,0,32,32,32);
+    grd.addColorStop(0,"rgba(255,255,255,1)"); grd.addColorStop(0.35,"rgba(255,255,255,0.7)"); grd.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle = grd; g.fillRect(0,0,64,64);
+    return new THREE.CanvasTexture(c);
+  }
+  const DOT = dotTexture();
+  function pointsMat(color, size, opacity){
+    return new THREE.PointsMaterial({ color, size, map:DOT, transparent:true, opacity, depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true });
+  }
+
+  function makeLabel(text, color, height){
+    const c = document.createElement("canvas");
+    const g = c.getContext("2d");
+    const fs = 44;
+    g.font = `500 ${fs}px "Alegreya Sans", system-ui, sans-serif`;
+    const w = Math.ceil(g.measureText(text).width) + 28;
+    c.width = w; c.height = 64;
+    g.font = `500 ${fs}px "Alegreya Sans", system-ui, sans-serif`;
+    g.fillStyle = "rgba(7,8,12,0.55)";
+    g.fillRect(0,6,w,52);
+    g.fillStyle = color; g.textBaseline = "middle";
+    g.fillText(text, 14, 33);
+    const tex = new THREE.CanvasTexture(c);
+    tex.minFilter = THREE.LinearFilter;
+    const mat = new THREE.SpriteMaterial({ map:tex, transparent:true, depthTest:false, depthWrite:false });
+    const s = new THREE.Sprite(mat);
+    const h = 0.045 + 0.09*(height || 0.32);
+    s.scale.set(h * w/64, h, 1);
+    s.renderOrder = 20;
+    labels.push(s);
+    return s;
+  }
+  function addLabel(group, text, pos, color, h){ const l = makeLabel(text, color, h); l.position.copy(pos); group.add(l); return l; }
+
+  function addArrow(group, pos, dir, color, size, opacity){
+    if (!SHOW_ARROWS) return null;   // arrowheads removed; flow direction is carried by the moving particles
+    return null;
+  }
+  function lineFrom(points, color, opacity){
+    const geo = new THREE.BufferGeometry().setFromPoints(points);
+    return new THREE.Line(geo, new THREE.LineBasicMaterial({ color, transparent:true, opacity, depthWrite:false }));
+  }
+
+  // ---------- cutaway ----------
+  const CUT_OFFSET = 0.40;   // cut a near cap rather than a full half, so the photosphere still rims the opening
+  const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), CUT_OFFSET);
+  const clipped = [];                // materials that respond to the cutaway toggle
+  function clipMat(m){ clipped.push(m); return m; }
+
+  // ---------- starfield ----------
+  {
+    const n = 2200, pos = new Float32Array(n*3);
+    for (let i=0;i<n;i++){
+      const u = Math.random()*2-1, th = Math.random()*Math.PI*2, r = 220;
+      const s = Math.sqrt(1-u*u);
+      pos[i*3] = r*s*Math.cos(th); pos[i*3+1] = r*u; pos[i*3+2] = r*s*Math.sin(th);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos,3));
+    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color:0xc9c4b8, size:0.9, sizeAttenuation:false, transparent:true, opacity:0.55, depthWrite:false })));
+  }
+
+  // ---------- photosphere ----------
+  function granulationTexture(){
+    const c = document.createElement("canvas"); c.width = 1024; c.height = 512;
+    const g = c.getContext("2d");
+    g.fillStyle = "#f0a94e"; g.fillRect(0,0,1024,512);
+    for (let i=0;i<9000;i++){
+      const x = Math.random()*1024, y = Math.random()*512, r = 2 + Math.random()*5;
+      const v = Math.random();
+      g.fillStyle = v > 0.55 ? "rgba(255,221,160,0.30)" : "rgba(196,110,36,0.26)";
+      g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill();
+    }
+    for (let i=0;i<120;i++){   // faint supergranule mottling
+      const x = Math.random()*1024, y = Math.random()*512, r = 18 + Math.random()*40;
+      g.fillStyle = "rgba(255,210,140,0.07)";
+      g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.fill();
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.wrapS = THREE.RepeatWrapping;
+    return t;
+  }
+  {
+    const tex = granulationTexture();
+    const mat = clipMat(new THREE.MeshBasicMaterial({ map: tex, side: THREE.FrontSide }));
+    const m = new THREE.Mesh(new THREE.SphereGeometry(R_SUN, 96, 64), mat);
+    reg("photosphere", new THREE.Group()).add(m);
+    // inner wall of the cut shell: same granulation, heavily darkened, so the cutaway reads as a cutaway
+    const wall = new THREE.Mesh(new THREE.SphereGeometry(R_SUN*0.999, 96, 64),
+      clipMat(new THREE.MeshBasicMaterial({ map: tex, color: 0x4a2f16, side: THREE.BackSide })));
+    refs.photosphere.add(wall);
+    const glow = new THREE.Mesh(new THREE.SphereGeometry(R_SUN*1.035, 48, 32),
+      clipMat(new THREE.MeshBasicMaterial({ color:0xffb554, transparent:true, opacity:0.10, side:THREE.BackSide, depthWrite:false })));
+    refs.photosphere.add(glow);
+    addLabel(refs.photosphere, "photosphere", new THREE.Vector3(0, 1.1, 0), "#ffd9a0", 0.3);
+  }
+
+  // ---------- core and radiative interior ----------
+  {
+    const g = new THREE.Group();
+    const coreMat = clipMat(new THREE.MeshBasicMaterial({ color:0xfff1cf, side:THREE.DoubleSide }));
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(R_CORE, 48, 32), coreMat));
+    const radMat = clipMat(new THREE.MeshBasicMaterial({ color:0xd9823a, transparent:true, opacity:0.55, side:THREE.DoubleSide }));
+    g.add(new THREE.Mesh(new THREE.SphereGeometry(R_RAD*0.94, 64, 44), radMat));
+    addLabel(g, "core", new THREE.Vector3(0.0, 0.05, 0.0), "#fff4d8", 0.22);
+    addLabel(g, "radiative interior", new THREE.Vector3(0.0, 0.45, 0.0), "#f3b97e", 0.24);
+    addLabel(g, "convection zone", new THREE.Vector3(0.0, 0.84, 0.0), "#ffcf96", 0.24);
+    reg("core", g);
+  }
+
+  // ---------- shear shells ----------
+  function shearShell(r, color, opacity){
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 10),
+      new THREE.MeshBasicMaterial({ color, wireframe:true, transparent:true, opacity, depthWrite:false }));
+    return m;
+  }
+  {
+    const g = new THREE.Group();
+    g.add(shearShell(R_RAD, 0x9fe1cb, 0.11));
+    addLabel(g, "tachocline 0.70 R", new THREE.Vector3(0, -0.78, 0), "#9fe1cb", 0.26);
+    reg("tacho", g);
+  }
+  {
+    const g = new THREE.Group();
+    g.add(shearShell(R_NSSL, 0xc0a0e0, 0.14));
+    addLabel(g, "near-surface shear layer 0.95 R", new THREE.Vector3(0, -1.02, 0), "#c0a0e0", 0.26);
+    reg("nssl", g);
+  }
+
+  // ---------- rotation axis ----------
+  {
+    const g = new THREE.Group();
+    g.add(lineFrom([new THREE.Vector3(0,-1.45,0), new THREE.Vector3(0,1.45,0)], 0xf6e6b8, 0.45));
+    addLabel(g, "rotation axis", new THREE.Vector3(0, 1.52, 0), "#f6e6b8", 0.26);
+    reg("axis", g);
+  }
+
+  // ---------- equator marker ----------
+  {
+    const pts = [];
+    for (let i=0;i<=192;i++) pts.push(az(R_SUN*1.01, i/192*Math.PI*2, 0));
+    reg("equator", lineFrom(pts, 0xa0977f, 0.4));
+  }
+
+  // ---------- toroidal belts ----------
+  const belts = [];
+  {
+    const g = new THREE.Group();
+    [1,-1].forEach(sign=>{
+      const mat = new THREE.MeshPhongMaterial({ color: sign>0 ? NORTH : SOUTH, emissive: sign>0 ? 0x5c3505 : 0x0d2533, shininess: 18, transparent:true, opacity:0.85 });
+      const mesh = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.045, 14, 96), mat);
+      mesh.rotation.x = Math.PI/2;
+      const holder = new THREE.Group();
+      holder.add(mesh);
+      g.add(holder);
+      belts.push({ holder, mesh, mat, sign, ringR:-1, tube:-1 });
+    });
+    addLabel(g, "northern belt", new THREE.Vector3(0.78, 0.46, 0), "#e8a93f", 0.26);
+    addLabel(g, "southern belt", new THREE.Vector3(0.78, -0.46, 0), "#7fb6d9", 0.26);
+    reg("belts", g);
+  }
+
+  // ---------- Omega-effect winding ----------
+  const windLines = [];
+  {
+    const g = new THREE.Group();
+    const NLAT = 90, NLINE = 4;
+    for (let k=0;k<NLINE;k++){
+      const lon0 = k/NLINE*Math.PI*2;
+      const lats = [];
+      for (let i=0;i<NLAT;i++) lats.push(-1.30 + 2.60*i/(NLAT-1));
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(NLAT*3), 3));
+      const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: GOLD_LIGHT, transparent:true, opacity:0.9, depthWrite:false }));
+      g.add(line);
+      windLines.push({ line, geo, lats, lon0 });
+    }
+    addLabel(g, "Ω-effect: shear winds the field", new THREE.Vector3(0, -1.22, 0), "#d8a648", 0.28);
+    reg("winding", g);
+  }
+
+  // ---------- poloidal field ----------
+  // Built the way a potential-field source-surface model describes it: closed
+  // dipole loops rooted at low and mid latitudes, open field from the polar
+  // coronal holes, and a source surface at 2.5 R where everything turns radial.
+  const poloidalMats = [];
+  const SOURCE_SURFACE = 2.5;
+  {
+    const g = new THREE.Group();
+    // closed loops — L-shells from 1.15 to 2.2, footpoints at roughly 21deg to 47deg
+    for (let k=0;k<8;k++){
+      const lon = k/8*Math.PI*2;
+      [1.15, 1.5, 1.95].forEach(L=>{
+        const lam0 = Math.acos(Math.sqrt(1/L));
+        const pts = [];
+        for (let i=0;i<=70;i++){
+          const lam = -lam0 + 2*lam0*i/70;
+          const r = L*Math.cos(lam)*Math.cos(lam);
+          pts.push(onShell(r, lam, lon));
+        }
+        const mat = new THREE.LineBasicMaterial({ color:0xcdbf9a, transparent:true, opacity:0.5, depthWrite:false });
+        poloidalMats.push(mat);
+        g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+      });
+    }
+    // open field from the polar coronal holes — these carry the fast solar wind
+    for (let k=0;k<10;k++){
+      const lon = k/10*Math.PI*2;
+      [1,-1].forEach(sign=>{
+        [62, 74, 86].forEach(d=>{
+          const lat0 = sign*d*Math.PI/180;
+          const pts = [];
+          for (let i=0;i<=40;i++){
+            const t = i/40;
+            const r = 1 + t*(SOURCE_SURFACE - 1);
+            // the hole flares toward the equator as it opens, then goes radial
+            const lat = lat0 * (1 - 0.42*Math.min(1, t*1.6));
+            pts.push(onShell(r, lat, lon));
+          }
+          const mat = new THREE.LineBasicMaterial({ color: sign>0 ? 0xe0cfa4 : 0x9fb6c9, transparent:true, opacity:0.42, depthWrite:false });
+          poloidalMats.push(mat);
+          g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+        });
+      });
+    }
+    // source surface: beyond this radius the field is radial by construction
+    const ss = new THREE.Mesh(new THREE.SphereGeometry(SOURCE_SURFACE, 20, 12),
+      new THREE.MeshBasicMaterial({ color:0x6f7f93, wireframe:true, transparent:true, opacity:0.07, depthWrite:false }));
+    g.add(ss);
+    addLabel(g, "source surface 2.5 R", new THREE.Vector3(0, SOURCE_SURFACE + 0.12, 0), "#9fb6c9", 0.28);
+    addLabel(g, "polar coronal hole — open field", new THREE.Vector3(0, 1.72, 0), "#e0cfa4", 0.26);
+    reg("poloidal", g);
+  }
+
+  // ---------- flux emergence and sunspot pairs ----------
+  const sites = [];
+  {
+    const g = new THREE.Group();
+    const SITE_LON = [0.35, 2.05, 4.15];
+    [1,-1].forEach(sign=>{
+      SITE_LON.forEach((lon, i)=>{
+        const holder = new THREE.Group();
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(64*3), 3));
+        const mat = new THREE.LineBasicMaterial({ color: sign>0 ? GOLD_LIGHT : 0xa8cde6, transparent:true, opacity:0.9, depthWrite:false });
+        const loop = new THREE.Line(geo, mat);
+        holder.add(loop);
+
+        const spots = [];
+        for (let s=0;s<2;s++){
+          const sm = new THREE.Mesh(new THREE.SphereGeometry(0.032, 18, 12),
+            clipMat(new THREE.MeshBasicMaterial({ color: UMBRA, transparent:true, opacity:0 })));
+          const pen = new THREE.Mesh(new THREE.SphereGeometry(0.048, 18, 12),
+            clipMat(new THREE.MeshBasicMaterial({ color: SPOT, transparent:true, opacity:0 })));
+          holder.add(sm); holder.add(pen);
+          spots.push({ sm, pen });
+        }
+        g.add(holder);
+        sites.push({ holder, geo, mat, spots, sign, lon, phase: i/SITE_LON.length });
+      });
+    });
+    reg("emergence", g);
+  }
+
+  // ---------- butterfly latitude band ----------
+  const bands = [];
+  {
+    const g = new THREE.Group();
+    [1,-1].forEach(sign=>{
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(97*3), 3));
+      const mat = new THREE.LineBasicMaterial({ color: sign>0 ? NORTH : SOUTH, transparent:true, opacity:0.5, depthWrite:false });
+      const line = new THREE.Line(geo, mat);
+      g.add(line);
+      bands.push({ geo, mat, sign });
+    });
+    reg("butterfly", g);
+  }
+
+  // ---------- differential rotation markers ----------
+  const rotMarkers = [];
+  {
+    const g = new THREE.Group();
+    const LATS = [0, 40, 75];
+    LATS.forEach(d=>{
+      const lat = d*Math.PI/180;
+      [1,-1].forEach(sign=>{
+        if (d === 0 && sign < 0) return;
+        const m = new THREE.Mesh(new THREE.SphereGeometry(0.019, 12, 10),
+          new THREE.MeshBasicMaterial({ color:0xe8734a }));
+        g.add(m);
+        rotMarkers.push({ m, lat: sign*lat });
+        const ring = [];
+        for (let i=0;i<=120;i++) ring.push(onShell(R_SUN*1.004, sign*lat, i/120*Math.PI*2));
+        g.add(lineFrom(ring, 0xe8734a, 0.14));
+      });
+    });
+    addLabel(g, "differential rotation — equator 25 d · 75° 33 d", new THREE.Vector3(0, -1.34, 0), "#e8734a", 0.26);
+    reg("diffrot", g);
+  }
+
+  // ---------- Parker spiral ----------
+  {
+    const g = new THREE.Group();
+    const V = 2.6;   // wind speed in model units per unit angle: sets how tight the spiral is
+    for (let k=0;k<10;k++){
+      const lon0 = k/10*Math.PI*2;
+      const lat = (k%2 ? 1 : -1) * (0.10 + 0.22*Math.random());
+      const pts = [];
+      for (let i=0;i<=140;i++){
+        const r = R_SUN*1.02 + i/140*7.0;
+        const lon = lon0 - (r - R_SUN)/V;
+        pts.push(onShell(r, lat*Math.exp(-(r-1)/6), lon));
+      }
+      g.add(lineFrom(pts, 0x8fa6bd, 0.34));
+    }
+    addLabel(g, "Parker spiral", new THREE.Vector3(0, 2.6, 0), "#8fa6bd", 0.3);
+    reg("parker", g);
+  }
+
+  // ---------- meridional circulation (the poloidal flow) ----------
+  // Poleward near the surface at roughly 20 m/s, returning equatorward near the
+  // base of the convection zone. One cell per hemisphere is the standard
+  // flux-transport picture; whether it is really single-celled is argued.
+  const meridPts = [];
+  let meridGeo = null, meridMat = null;
+  {
+    const g = new THREE.Group();
+    const R_TOP = 0.975, R_BOT = 0.73, LAT_MAX = 72*Math.PI/180;
+    // one closed cell in (r, lat), walked as a loop
+    function cell(u, sign){
+      let r, lat;
+      if (u < 0.40){ lat = (u/0.40)*LAT_MAX; r = R_TOP; }              // poleward, near the surface
+      else if (u < 0.50){ lat = LAT_MAX; r = R_TOP + ((u-0.40)/0.10)*(R_BOT-R_TOP); } // down at the pole
+      else if (u < 0.90){ lat = (1-(u-0.50)/0.40)*LAT_MAX; r = R_BOT; } // equatorward, deep
+      else { lat = 0; r = R_BOT + ((u-0.90)/0.10)*(R_TOP-R_BOT); }      // up at the equator
+      return onShell(r, sign*lat, 0);
+    }
+    const LONS = 6;
+    for (let k=0;k<LONS;k++){
+      const lon = k/LONS*Math.PI*2;
+      [1,-1].forEach(sign=>{
+        const pts = [];
+        for (let i=0;i<=160;i++){
+          const v = cell(i/160, sign);
+          const rr = Math.hypot(v.x, v.z);
+          pts.push(az(rr, lon, v.y));
+        }
+        g.add(lineFrom(pts, 0x3fc9a4, 0.32));
+      });
+    }
+    // flow particles: direction is carried by their motion, not by arrowheads
+    const N = 360;
+    const arr = new Float32Array(N*3);
+    meridGeo = new THREE.BufferGeometry();
+    meridGeo.setAttribute("position", new THREE.Float32BufferAttribute(arr, 3));
+    meridMat = pointsMat(0x6fe0c0, 0.030, 0.9);
+    g.add(new THREE.Points(meridGeo, meridMat));
+    for (let i=0;i<N;i++){
+      meridPts.push({ lon: Math.floor(i/(N/LONS))/LONS*Math.PI*2, sign: (i%2 ? 1 : -1), u: (i*0.0137)%1 });
+    }
+    updaters.push(function(dt){
+      const a = meridGeo.attributes.position.array;
+      for (let i=0;i<meridPts.length;i++){
+        const pt = meridPts[i];
+        pt.u = (pt.u + dt*0.035) % 1;
+        const v = cell(pt.u, pt.sign);
+        const rr = Math.hypot(v.x, v.z);
+        const w = az(rr, pt.lon, v.y);
+        a[i*3] = w.x; a[i*3+1] = w.y; a[i*3+2] = w.z;
+      }
+      meridGeo.attributes.position.needsUpdate = true;
+    });
+    addLabel(g, "meridional circulation ~20 m/s", new THREE.Vector3(0, -1.18, 0), "#6fe0c0", 0.28);
+    reg("meridional", g);
+  }
+
+  // ---------- convection (radial flow) ----------
+  // Upflows and downflows filling the convection zone, 0.72 R to just under the
+  // surface. Direction is carried by the particles, which rise on half the
+  // plumes and sink on the other half.
+  const convPts = [];
+  let convGeo = null;
+  {
+    const g = new THREE.Group();
+    const R_IN = 0.73, R_OUT = 0.985, NPLUME = 64;
+    const plumes = [];
+    for (let i=0;i<NPLUME;i++){
+      // even-ish spread over the sphere
+      const u = 2*(i + 0.5)/NPLUME - 1;
+      const lat = Math.asin(u)*0.92;
+      const lon = i*2.39996;                      // golden-angle spiral
+      const dir = (i % 2) ? 1 : -1;               // up or down
+      plumes.push({ lat, lon, dir });
+      const pts = [];
+      for (let k=0;k<=12;k++){
+        const r = R_IN + (R_OUT - R_IN)*k/12;
+        pts.push(onShell(r, lat, lon));
+      }
+      g.add(lineFrom(pts, dir > 0 ? 0xd9b0f5 : 0x9b71c9, 0.30));
+    }
+    const N = 320;
+    convGeo = new THREE.BufferGeometry();
+    convGeo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(N*3), 3));
+    g.add(new THREE.Points(convGeo, pointsMat(0xd9b0f5, 0.036, 0.95)));
+    for (let i=0;i<N;i++) convPts.push({ p: plumes[i % NPLUME], u: (i*0.0193)%1 });
+    updaters.push(function(dt){
+      const a = convGeo.attributes.position.array;
+      for (let i=0;i<convPts.length;i++){
+        const c = convPts[i];
+        c.u = (c.u + dt*0.16) % 1;
+        const t = c.p.dir > 0 ? c.u : 1 - c.u;
+        const r = R_IN + (R_OUT - R_IN)*t;
+        const v = onShell(r, c.p.lat, c.p.lon);
+        a[i*3] = v.x; a[i*3+1] = v.y; a[i*3+2] = v.z;
+      }
+      convGeo.attributes.position.needsUpdate = true;
+    });
+    addLabel(g, "convection — rising and sinking", new THREE.Vector3(0, -1.06, 0), "#c79ae8", 0.28);
+    reg("convection", g);
+  }
+
+  // ---------- Ra Contact Overlays: sixth-density light (Ra 41.4–41.6, 32.8–32.10) ----------
+  // Silver family only. A time/space correspondence drawn at the place where
+  // space/time sunlight is born; it claims nothing about fusion rates and is
+  // deliberately uncoupled from the eleven-year cycle.
+  const RA_WARM = 0x8a6cff, RA_COOL = 0x5a78ff, RA_SILVER = 0xeef3fa, RA_WHITE = 0xffffff;
+  function raPointsMat(size, depthTest){
+    return new THREE.PointsMaterial({ size, map:DOT, transparent:true, opacity:1, vertexColors:true,
+      depthWrite:false, depthTest, blending:THREE.AdditiveBlending, sizeAttenuation:true });
+  }
+  let raSeed = 7;
+  function raRand(){ raSeed = (raSeed*16807) % 2147483647; return (raSeed-1)/2147483646; }
+
+  // 1. The arrival — paired indigo threads drifting in from beyond the frame
+  //    (indigo: each density is of the characteristic complex of its ray, 40.3)
+  {
+    const g = new THREE.Group();
+    const R_FAR = 14, R_NEAR = 0.16, NPAIR = 6, STEPS = 120;
+    const paths = [];
+    function threadPoint(th, t){            // t: 0 far → 1 near
+      const r = R_FAR*Math.pow(R_NEAR/R_FAR, t);
+      const lat = th.lat0*(1 - t*t);
+      const lon = th.lon0 + th.twist*t;
+      return onShell(r, lat, lon);
+    }
+    for (let i=0;i<NPAIR;i++){
+      const lat0 = (raRand()-0.5)*1.1, lon0 = i*(Math.PI*2/NPAIR) + raRand()*0.4;
+      const twist = 1.4 + raRand()*0.8;
+      [0,1].forEach(j=>{
+        const th = { lat0: lat0 + (j ? 0.10 : -0.10), lon0: lon0 + (j ? 0.18 : -0.18), twist, warm: j===0 };
+        const pts = []; for (let k=0;k<=STEPS;k++) pts.push(threadPoint(th, k/STEPS));
+        g.add(lineFrom(pts, th.warm ? RA_WARM : RA_COOL, 0.45));
+        paths.push(th);
+      });
+    }
+    const N = 180;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(N*3), 3));
+    const col = new Float32Array(N*3);
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    const motes = [];
+    for (let i=0;i<N;i++) motes.push({ th: paths[i % paths.length], u: raRand() });
+    g.add(new THREE.Points(geo, raPointsMat(0.075, true)));
+    const cw = new THREE.Color(RA_WARM), cc = new THREE.Color(RA_COOL);
+    updaters.push(function(dt){
+      const a = geo.attributes.position.array, c = geo.attributes.color.array;
+      for (let i=0;i<N;i++){
+        const m = motes[i];
+        m.u = (m.u + dt*0.035) % 1;
+        const v = threadPoint(m.th, m.u);
+        a[i*3] = v.x; a[i*3+1] = v.y; a[i*3+2] = v.z;
+        const b = Math.min(1, m.u*6) * (m.u > 0.95 ? (1 - m.u)/0.05 : 1);   // fade in far out, settle into the core
+        const k = m.th.warm ? cw : cc;
+        c[i*3] = k.r*b; c[i*3+1] = k.g*b; c[i*3+2] = k.b*b;
+      }
+      geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+    });
+    addLabel(g, "the arrival — late sixth density", new THREE.Vector3(0, 2.2, 0), "#8a8cff", 0.28);
+    reg("ra_arrival", g);
+  }
+
+  // 2. The union — the two indigo tones melding into white at the core
+  {
+    const g = new THREE.Group();
+    const N = 120;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(N*3), 3));
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(N*3), 3));
+    const pts = [];
+    for (let i=0;i<N;i++) pts.push({ lat:(raRand()-0.5)*Math.PI, lon:raRand()*Math.PI*2, ph:raRand()*Math.PI*2, warm: i%2===0, r0: 0.06 + raRand()*0.12 });
+    const mat = raPointsMat(0.045, false);
+    const cloud = new THREE.Points(geo, mat); cloud.renderOrder = 16; g.add(cloud);
+    // the steady glow at the centre
+    const glowMat = new THREE.SpriteMaterial({ map:DOT, color:RA_WHITE, transparent:true, opacity:0.85, depthTest:false, depthWrite:false, blending:THREE.AdditiveBlending });
+    const glow = new THREE.Sprite(glowMat); glow.scale.set(0.34, 0.34, 1); glow.renderOrder = 17; g.add(glow);
+    const cw = new THREE.Color(RA_WARM), cc = new THREE.Color(RA_COOL), cwh = new THREE.Color(RA_WHITE);
+    let t = 0;
+    updaters.push(function(dt){
+      t += dt;
+      const a = geo.attributes.position.array, c = geo.attributes.color.array;
+      for (let i=0;i<N;i++){
+        const p = pts[i];
+        const s = 0.5 + 0.5*Math.sin(t*0.5 + p.ph);       // drifting inward toward the meeting, then back out
+        const r = p.r0*(0.35 + 0.65*s);
+        const v = onShell(r, p.lat, p.lon + t*0.12*(p.warm ? 1 : -1));
+        a[i*3] = v.x; a[i*3+1] = v.y; a[i*3+2] = v.z;
+        const mix = 1 - s;                                    // nearer the centre, whiter
+        const k = (p.warm ? cw : cc).clone().lerp(cwh, mix);
+        const b = 0.55 + 0.45*mix;
+        c[i*3] = k.r*b; c[i*3+1] = k.g*b; c[i*3+2] = k.b*b;
+      }
+      geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+      const breath = 0.32 + 0.04*Math.sin(t*0.35);           // a slow steady glowing, moment to moment
+      glow.scale.set(breath, breath, 1);
+    });
+    addLabel(g, "the union — 41.5", new THREE.Vector3(0, -0.36, 0), "#eef3fa", 0.26);
+    reg("ra_union", g);
+  }
+
+  // 3. Light's journey to the surface (science) and the offspring portion (Ra 41.5).
+  //    One shared journey. Energy leaves the core, random-walks through the
+  //    radiative zone, is carried up by convection, and leaves the photosphere
+  //    as visible light and as infrared warmth. A portion of the motes are
+  //    silver: "portions of the light that you receive" (41.5). The silver
+  //    fraction is a drawing choice; Ra gives no figure.
+  {
+    const gSun = new THREE.Group(), gRa = new THREE.Group();
+    const N_PHYS = 640, N_RA = 90, R_OUT = 3.4;
+    function cloud(n, size, parent){
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(n*3), 3));
+      geo.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(n*3), 3));
+      parent.add(new THREE.Points(geo, raPointsMat(size, true)));
+      return geo;
+    }
+    const sunGeo  = cloud(N_PHYS, 0.042, gSun);   // energy inside, visible light outside
+    const warmGeo = cloud(N_PHYS, 0.120, gSun);   // infrared warmth, outside only
+    const raGeo   = cloud(N_RA,   0.068, gRa);    // the silver portion
+    // once outside, each mote also trails a short radial streak, so the light reads as streaming out
+    function rays(n, parent){
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(n*6), 3));
+      geo.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(n*6), 3));
+      parent.add(new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors:true, transparent:true,
+        depthWrite:false, blending:THREE.AdditiveBlending })));
+      return geo;
+    }
+    const sunRay = rays(N_PHYS, gSun), raRay = rays(N_RA, gRa);
+    function ray(geo, i, m, col, b){
+      const a = geo.attributes.position.array, c = geo.attributes.color.array;
+      const h = onShell(m.r, m.lat, m.lon), t = onShell(Math.max(R_SUN, m.r - 0.30), m.lat, m.lon);
+      a[i*6] = h.x; a[i*6+1] = h.y; a[i*6+2] = h.z; a[i*6+3] = t.x; a[i*6+4] = t.y; a[i*6+5] = t.z;
+      c[i*6] = col.r*b; c[i*6+1] = col.g*b; c[i*6+2] = col.b*b; c[i*6+3] = 0; c[i*6+4] = 0; c[i*6+5] = 0;
+    }
+    const C_HOT = new THREE.Color(0xfff4dc), C_DEEP = new THREE.Color(0xffa94a),
+          C_VIS = new THREE.Color(0xfff0c8), C_IR = new THREE.Color(0xff8a4a),
+          C_RA  = new THREE.Color(0xc9dcff), C_RAWARM = new THREE.Color(0xfff6ea);
+    function spawn(m, scatter){
+      m.lat = Math.asin(raRand()*2 - 1); m.lon = raRand()*Math.PI*2;
+      m.r = scatter ? R_CORE + raRand()*(R_SUN - R_CORE) : R_CORE;
+      m.band = raRand() < 0.5 ? 1 : 0;          // roughly half the energy leaves as infrared warmth
+    }
+    function mk(n){ const a = []; for (let i=0;i<n;i++){ const m = {}; spawn(m, true); a.push(m); } return a; }
+    const phys = mk(N_PHYS), ra = mk(N_RA);
+    function step(m, dt){                        // returns the stage: 0 radiative, 1 convective, 2 escaped
+      if (m.r < R_RAD){                          // the long random walk, sometimes falling back
+        m.r = Math.max(R_CORE, m.r + dt*(0.008 + (raRand()-0.42)*0.16));
+        m.lat = Math.max(-1.5, Math.min(1.5, m.lat + (raRand()-0.5)*dt*2.2));
+        m.lon += (raRand()-0.5)*dt*2.2;
+        return 0;
+      }
+      if (m.r < R_SUN){ m.r += dt*0.12; return 1; } // carried up by the boiling plasma
+      m.r += dt*0.20;                            // light and warmth leave the photosphere
+      if (m.r >= R_OUT) spawn(m, false);
+      return 2;
+    }
+    // settle the journey into its steady state before the first frame, so the
+    // page opens with light already streaming out rather than all of it in the core
+    for (let k=0;k<1400;k++){ phys.forEach(m=> step(m, 0.05)); ra.forEach(m=> step(m, 0.05)); }
+    const tmp = new THREE.Color();
+    function put(geo, i, v, col, b){
+      const a = geo.attributes.position.array, c = geo.attributes.color.array;
+      a[i*3] = v.x; a[i*3+1] = v.y; a[i*3+2] = v.z;
+      c[i*3] = col.r*b; c[i*3+1] = col.g*b; c[i*3+2] = col.b*b;
+    }
+    updaters.push(function(dt){
+      for (let i=0;i<N_PHYS;i++){
+        const m = phys[i], st = step(m, dt), v = onShell(m.r, m.lat, m.lon);
+        if (st < 2){
+          // hotter and whiter at the core, deepening toward the tachocline and surface
+          tmp.copy(C_HOT).lerp(C_DEEP, Math.min(1, (m.r - R_CORE)/(R_SUN - R_CORE)));
+          put(sunGeo, i, v, tmp, st ? 0.6 : 0.45); put(warmGeo, i, v, tmp, 0); ray(sunRay, i, m, tmp, 0);
+        } else {
+          const fade = Math.max(0, 1 - 0.8*(m.r - R_SUN)/(R_OUT - R_SUN));
+          if (m.band){ put(warmGeo, i, v, C_IR, 0.75*fade); put(sunGeo, i, v, C_VIS, 0); ray(sunRay, i, m, C_IR, 0.35*fade); }
+          else       { put(sunGeo, i, v, C_VIS, fade);      put(warmGeo, i, v, C_IR, 0); ray(sunRay, i, m, C_VIS, 0.7*fade); }
+        }
+      }
+      for (let i=0;i<N_RA;i++){
+        const m = ra[i], st = step(m, dt), v = onShell(m.r, m.lat, m.lon);
+        if (st < 2){ put(raGeo, i, v, C_RA, 1.0); ray(raRay, i, m, C_RA, 0); }
+        else {
+          const f = Math.max(0, 1 - 0.8*(m.r - R_SUN)/(R_OUT - R_SUN));
+          tmp.copy(C_RA).lerp(C_RAWARM, 0.25);
+          put(raGeo, i, v, tmp, f); ray(raRay, i, m, tmp, 0.9*f);
+        }
+      }
+      [sunGeo, warmGeo, raGeo, sunRay, raRay].forEach(g=>{ g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true; });
+    });
+    addLabel(gSun, "light's journey — ~10⁵ years inside, 8 minutes to Earth", new THREE.Vector3(0, -1.48, 0), "#ffcf8a", 0.28);
+    addLabel(gRa, "a portion of the light we receive — 41.5", new THREE.Vector3(0, 1.25, 0), "#eef3fa", 0.28);
+    reg("sunlight", gSun);
+    reg("ra_light", gRa);
+  }
+
+  // ---------- Great Pyramid superimposed ----------
+  // Cubit coordinates are carried over unchanged from the poloidal core model
+  // and the Saturn build: base 440, height 280, King's Chamber 80–91,
+  // Queen's Chamber 40–52, Position 2 on the axis at 210 (Ra 59.14–.15).
+  // The anchor here is the King's Chamber mid-level on the solar equator.
+  const PYR_BASE_C = 440, PYR_HALF_C = 220, PYR_H_C = 280, KC_MID_C = 85.5, P2_Y_C = 210;
+  const CPV_REF = 220;                 // cubits per solar radius at scale 1.0 (base spans the photosphere)
+  // Scale f multiplies every pyramid length. At f = 1 the base edge spans the
+  // photosphere. For the Sun to sit wholly inside the pyramid, three conditions
+  // must hold at once — base plane below the sphere, apex above it, and all four
+  // slant faces clear of it. The base plane is the binding one.
+  const HC = PYR_HALF_C/CPV_REF;              // base half-side at f = 1
+  const HH = PYR_H_C/CPV_REF;                 // height at f = 1
+  const YB = -KC_MID_C/CPV_REF;               // base plane, relative to the equator
+  const YA = YB + HH;                         // apex
+  const F_BASE = 1/(-YB);                     // base plane reaches y = -1
+  const F_APEX = 1/YA;                        // apex reaches y = +1
+  const F_FACE = 1/(HC*YA/Math.hypot(HH, HC));  // slant faces clear the sphere
+  const F_CONTAIN = Math.max(F_BASE, F_APEX, F_FACE)*1.03;
+  // Position 2 sits at 210 cubits on the axis, so this is the scale that lands
+  // it exactly on the photosphere.
+  const F_P2_SURFACE = CPV_REF/(P2_Y_C - KC_MID_C);
+  // DEFAULT (Doug's choice): the core's underside rests exactly on the Queen's
+  // Chamber ceiling at 52 cubits. Position 2 then sits at about 0.93 R.
+  const QC_TOP_C = 52;
+  const F_QC_CORE = CPV_REF*R_CORE/(KC_MID_C - QC_TOP_C);
+  const SCALE_PRESETS = { qcore: F_QC_CORE, p2surface: F_P2_SURFACE, photo: 1.0, apex: CPV_REF/(PYR_H_C - KC_MID_C), tacho: 0.70, belts: 0.66, contain: F_CONTAIN };
+  const pyrRoot = new THREE.Group();
+  const pyrScaled = new THREE.Group();
+  const pyrShell = new THREE.Group();   // the pyramid itself, toggled separately from the chambers
+  pyrRoot.add(pyrScaled);
+  pyrScaled.add(pyrShell);
+  system.add(pyrRoot);
+  function C(cx, cy, cz){ return new THREE.Vector3(cx/CPV_REF, (cy - KC_MID_C)/CPV_REF, cz/CPV_REF); }
+  function pyrLabel(group, text, c, color, h){
+    const s = makeLabel(text, color, h);
+    s.position.copy(C(c[0], c[1], c[2]));
+    group.add(s);
+    return s;
+  }
+  const pyrLabels = new THREE.Group();
+  pyrShell.add(pyrLabels);
+  {
+    const hc = PYR_HALF_C;
+    const pgeo = new THREE.ConeGeometry(Math.SQRT2*hc/CPV_REF, PYR_H_C/CPV_REF, 4);
+    const pmesh = new THREE.Mesh(pgeo, new THREE.MeshBasicMaterial({
+      color:0x8a6818, transparent:true, opacity:0.14, side:THREE.DoubleSide, depthWrite:false }));
+    pmesh.rotation.y = Math.PI/4;
+    pmesh.position.y = (PYR_H_C/2 - KC_MID_C)/CPV_REF;
+    pyrShell.add(pmesh);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(pgeo),
+      new THREE.LineBasicMaterial({ color:0xf1cf7e, transparent:true, opacity:0.9 }));
+    edges.rotation.y = Math.PI/4; edges.position.y = pmesh.position.y;
+    pyrShell.add(edges);
+    // King's Chamber level traced around the four faces — this square lies on the solar equator
+    const hk = PYR_HALF_C*(1 - KC_MID_C/PYR_H_C);
+    pyrShell.add(lineFrom([[hk,hk],[-hk,hk],[-hk,-hk],[hk,-hk],[hk,hk]].map(([x,z])=> C(x, KC_MID_C, z)), 0xfff0c8, 0.95));
+    // Queen's Chamber level traced around the faces, dimmer
+    const qcC = 46, hq = PYR_HALF_C*(1 - qcC/PYR_H_C);
+    pyrShell.add(lineFrom([[hq,hq],[-hq,hq],[-hq,-hq],[hq,-hq],[hq,hq]].map(([x,z])=> C(x, qcC, z)), 0xbfd3e6, 0.5));
+    pyrLabel(pyrLabels, "Apex", [0, PYR_H_C + 14, 0], "#f1cf7e", 0.26);
+    pyrLabel(pyrLabels, "King's Chamber level = solar equator", [hk*0.98, KC_MID_C + 7, hk*0.98], "#fff0c8", 0.3);
+  }
+  function chamberBox(group, x0,x1, y0,y1, z0,z1, color, op){
+    const a = C(x0,y0,z0), b = C(x1,y1,z1);
+    const g = new THREE.BoxGeometry(b.x-a.x, b.y-a.y, b.z-a.z);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent:true, opacity:op, depthWrite:false }));
+    m.position.set((a.x+b.x)/2, (a.y+b.y)/2, (a.z+b.z)/2);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g),
+      new THREE.LineBasicMaterial({ color, transparent:true, opacity:0.95 }));
+    e.position.copy(m.position);
+    group.add(m, e);
+  }
+  const kcGroup = new THREE.Group();
+  // North-south placement from Petrie, measured south from the Great Step edge,
+  // which sits on the pyramid's north-south midline: north wall 16 cubits,
+  // south wall 26 cubits. The chamber is 10 cubits north-south, 20 east-west.
+  // East-west displacement is left at zero — see About.
+  { chamberBox(kcGroup, -10,10, 80,91, -26,-16, 0xf2c14e, 0.55);    // King's Chamber
+    chamberBox(kcGroup, -2.6,2.6, 80,87, -16,-10.4, 0xd8a648, 0.35); // Antechamber
+    pyrLabel(kcGroup, "King's Chamber", [24, 86, -21], "#f2c14e", 0.24);
+  }
+  const qcGroup = new THREE.Group();
+  { chamberBox(qcGroup, -5.5,5.5, 40,52, -5,5, 0xbfd3e6, 0.5);      // Queen's Chamber
+    pyrLabel(qcGroup, "Queen's Chamber", [18, 46, 0], "#bfd3e6", 0.22);
+  }
+  const p2Group = new THREE.Group();
+  { const p2Y = P2_Y_C, p2R = 12;
+    const shell = new THREE.Mesh(new THREE.SphereGeometry(p2R/CPV_REF, 24, 16),
+      new THREE.MeshBasicMaterial({ color:0x2a1e70, transparent:true, opacity:0.30, depthWrite:false }));
+    shell.position.copy(C(0, p2Y, 0));
+    const wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.SphereGeometry(p2R/CPV_REF, 12, 8)),
+      new THREE.LineBasicMaterial({ color:0xc8a050, transparent:true, opacity:0.75 }));
+    wire.position.copy(shell.position);
+    const inner = new THREE.Mesh(new THREE.SphereGeometry(p2R*0.4/CPV_REF, 16, 12),
+      new THREE.MeshBasicMaterial({ color:0x6a20a8, transparent:true, opacity:0.55, depthWrite:false }));
+    inner.position.copy(shell.position);
+    p2Group.add(shell, wire, inner);
+    pyrLabel(p2Group, "Position 2 — interdimensional area (Ra 59.14–.15)", [26, p2Y, 0], "#c8a050", 0.24);
+  }
+  // the chambers sit inside the core at most scales, so they are drawn over
+  // everything rather than buried — these are superimposed overlays, not objects
+  [kcGroup, qcGroup, p2Group].forEach(grp=>{
+    grp.traverse(o=>{
+      if (o.material){ o.material.depthTest = false; o.material.depthWrite = false; o.material.needsUpdate = true; }
+      o.renderOrder = 15;
+    });
+  });
+  pyrScaled.add(kcGroup, qcGroup, p2Group);
+  // each is registered on its own, so the chambers and Position 2 stay
+  // available with the pyramid shell switched off
+  refs.pyramid = pyrShell; refs.kc = kcGroup; refs.qc = qcGroup; refs.p2 = p2Group;
+
+  // ---------- cycle state ----------
+  let simT = 0;
+  function cyclePhase(){ return (simT % CYCLE) / CYCLE; }             // 0..1 within one 11-year cycle
+  function cycleIndex(){ return Math.floor(simT / CYCLE); }           // parity gives the polarity flip
+  function beltLat(p){ return LAT_START + (LAT_END - LAT_START)*p; }
+  function toroidalAmp(p){ return Math.sin(Math.PI*p); }
+  function poloidalAmp(p){ return Math.abs(Math.cos(Math.PI*p)); }
+
+  updaters.push(function(){
+    const p = cyclePhase(), lat = beltLat(p), amp = toroidalAmp(p);
+    const flip = (cycleIndex() % 2 === 0) ? 1 : -1;
+
+    // belts: radius and height follow the migrating latitude; opacity follows the cycle
+    belts.forEach(b=>{
+      const sign = b.sign;
+      const rr = beltDepth*Math.cos(lat), yy = sign*beltDepth*Math.sin(lat);
+      b.holder.position.set(0, yy, 0);
+      const warm = (sign*flip > 0);
+      b.mat.color.setHex(warm ? NORTH : SOUTH);
+      b.mat.emissive.setHex(warm ? 0x5c3505 : 0x0d2533);
+      b.mat.opacity = 0.18 + 0.72*amp;
+      const tube = 0.018 + 0.026*amp;
+      // rebuild only when the ring has actually moved, so we aren't churning geometry every frame
+      if (Math.abs(rr - b.ringR) > 0.0025 || Math.abs(tube - b.tube) > 0.0015){
+        b.ringR = rr; b.tube = tube;
+        b.mesh.geometry.dispose();
+        b.mesh.geometry = new THREE.TorusGeometry(rr, tube, 14, 96);
+      }
+    });
+
+    // poloidal field fades in as the toroidal fades out
+    const pa = poloidalAmp(p);
+    poloidalMats.forEach(m=> m.opacity = 0.08 + 0.50*pa);
+
+    // butterfly band: a ring on the surface at the present emergence latitude
+    bands.forEach(b=>{
+      const arr = b.geo.attributes.position.array;
+      for (let i=0;i<=96;i++){
+        const v = onShell(R_SUN*1.006, b.sign*lat, i/96*Math.PI*2);
+        arr[i*3] = v.x; arr[i*3+1] = v.y; arr[i*3+2] = v.z;
+      }
+      b.geo.attributes.position.needsUpdate = true;
+      b.mat.opacity = 0.12 + 0.48*amp;
+    });
+  });
+
+  // Omega-effect winding: each point advances in longitude at its own latitude's rate
+  updaters.push(function(){
+    const p = cyclePhase();
+    const wind = p * 46;    // radians of equatorial advance across one cycle
+    windLines.forEach(w=>{
+      const arr = w.geo.attributes.position.array;
+      for (let i=0;i<w.lats.length;i++){
+        const lat = w.lats[i];
+        const lon = w.lon0 + omegaNorm(lat)*wind;
+        const v = onShell(beltDepth, lat, lon);
+        arr[i*3] = v.x; arr[i*3+1] = v.y; arr[i*3+2] = v.z;
+      }
+      w.geo.attributes.position.needsUpdate = true;
+      w.line.material.opacity = 0.45 + 0.45*Math.sin(Math.PI*p);
+    });
+  });
+
+  // emergence loops and their sunspot pairs
+  updaters.push(function(){
+    const p = cyclePhase(), lat = beltLat(p), amp = toroidalAmp(p);
+    const flip = (cycleIndex() % 2 === 0) ? 1 : -1;
+    const SEP = 0.34;        // longitude separation of the footpoints
+    sites.forEach(st=>{
+      const local = (p*2.4 + st.phase) % 1;
+      // loops always reach past the surface once started; the cycle governs how often and how high
+      const rise = Math.max(0, Math.sin(Math.PI*local)) * (0.38 + 0.62*amp);
+      const rTop = beltDepth + (1.30 - beltDepth)*rise;
+      const arr = st.geo.attributes.position.array;
+      const lon0 = st.lon + omegaNorm(st.sign*lat)*p*46;
+      let crossed = [];
+      for (let i=0;i<64;i++){
+        const u = i/63;
+        const r = beltDepth + (rTop - beltDepth)*Math.pow(Math.sin(Math.PI*u), 0.65);
+        const lon = lon0 + SEP*(u - 0.5);
+        const v = onShell(r, st.sign*lat, lon);
+        arr[i*3] = v.x; arr[i*3+1] = v.y; arr[i*3+2] = v.z;
+        if (crossed.length < 2 && r >= R_SUN && (crossed.length === 0 ? u < 0.5 : u > 0.5)) crossed.push(lon);
+      }
+      st.geo.attributes.position.needsUpdate = true;
+      st.mat.opacity = 0.85*rise;
+      const warm = (st.sign*flip > 0);
+      st.mat.color.setHex(warm ? GOLD_LIGHT : 0xa8cde6);
+
+      const out = rTop > R_SUN ? Math.min(1, (rTop - R_SUN)/0.12) : 0;
+      st.spots.forEach((sp, j)=>{
+        const lon = (crossed.length === 2) ? crossed[j] : lon0 + SEP*(j ? 0.5 : -0.5);
+        const v = onShell(R_SUN*0.995, st.sign*lat, lon);
+        sp.sm.position.copy(v); sp.pen.position.copy(v);
+        sp.sm.material.opacity = out;
+        sp.pen.material.opacity = 0.42*out;
+        const sc = 0.6 + 0.4*out;
+        sp.sm.scale.setScalar(sc); sp.pen.scale.setScalar(sc);
+      });
+    });
+  });
+
+  // differential rotation markers
+  updaters.push(function(){
+    const spinT = simT * 1.6;
+    rotMarkers.forEach(rm=>{
+      const lon = omegaNorm(rm.lat)*spinT;
+      rm.m.position.copy(onShell(R_SUN*1.0, rm.lat, lon));
+    });
+  });
+
+  // ---------- visibility ----------
+  const DEFAULTS = { belts:true, winding:true, poloidal:true, meridional:true, convection:false, emergence:true, butterfly:true,
+    photosphere:true, core:true, tacho:true, nssl:false, diffrot:true, axis:true,
+    parker:false, labels:false, equator:false,
+    pyramid:true, kc:true, qc:true, p2:true,
+    ra_arrival:true, ra_union:true, ra_light:true, sunlight:true };
+  const boxes = Array.from(document.querySelectorAll("#overlays input[data-key]"));
+  function applyVisibility(){
+    const st = {}; boxes.forEach(b=> st[b.dataset.key] = b.checked);
+    Object.keys(refs).forEach(k=>{ if (k in st) refs[k].visible = st[k]; });
+    labels.forEach(l=> l.visible = st.labels);
+  }
+  function setAll(obj){ boxes.forEach(b=> b.checked = !!obj[b.dataset.key]); applyVisibility(); }
+  boxes.forEach(b=> b.addEventListener("change", applyVisibility));
+  setAll(DEFAULTS);
+  document.getElementById("btn-clear").addEventListener("click", ()=>{
+    const o = {}; boxes.forEach(b=> o[b.dataset.key] = false); setAll(o);
+  });
+  document.getElementById("btn-reset").addEventListener("click", ()=> setAll(DEFAULTS));
+
+  // ---------- belt depth ----------
+  const depthBtns = Array.from(document.querySelectorAll("[data-depth]"));
+  const depthReadout = document.getElementById("depth-readout");
+  function setDepth(k){
+    depthKey = k; beltDepth = DEPTHS[k];
+    depthBtns.forEach(b=> b.classList.toggle("on", b.dataset.depth === k));
+    depthReadout.textContent = (k === "tacho")
+      ? "Textbook: belts seated at the tachocline."
+      : "Vasil et al. 2024: belts in the outer 5–10%.";
+  }
+  depthBtns.forEach(b=> b.addEventListener("click", ()=> setDepth(b.dataset.depth)));
+  setDepth("tacho");
+
+  // ---------- pyramid scale ----------
+  const pyrSlider = document.getElementById("pyr-scale");
+  const pyrReadout = document.getElementById("pyr-readout");
+  const scaleBtns = Array.from(document.querySelectorAll("[data-pscale]"));
+  function setPyrScale(f, kkey){
+    pyrScaled.scale.setScalar(f);
+    pyrSlider.value = f;
+    const cpv = CPV_REF/f;
+    pyrReadout.textContent = "1 solar radius ≈ " + Math.round(cpv) + " cubits · apex "
+      + (((PYR_H_C - KC_MID_C)/cpv)).toFixed(2) + " R above the equator"
+      + (f >= F_CONTAIN/1.03 ? " · Sun enclosed" : "");
+    scaleBtns.forEach(b=> b.classList.toggle("on", b.dataset.pscale === kkey));
+  }
+  scaleBtns.forEach(b=> b.addEventListener("click", ()=> setPyrScale(SCALE_PRESETS[b.dataset.pscale], b.dataset.pscale)));
+  pyrSlider.addEventListener("input", ()=> setPyrScale(parseFloat(pyrSlider.value), null));
+  setPyrScale(SCALE_PRESETS.qcore, "qcore");
+
+  // ---------- drawers ----------
+  const drawers = { overlays:"btn-overlays", camera:"btn-camera", about:"btn-about" };
+  Object.entries(drawers).forEach(([id, btnId])=>{
+    const btn = document.getElementById(btnId), el = document.getElementById(id);
+    btn.addEventListener("click", ()=>{
+      const open = el.hidden;
+      Object.entries(drawers).forEach(([oid,ob])=>{ document.getElementById(oid).hidden = true; document.getElementById(ob).setAttribute("aria-expanded","false"); });
+      if (open){ el.hidden = false; btn.setAttribute("aria-expanded","true"); }
+    });
+  });
+  const corrBtn = document.getElementById("btn-corr"), corrTable = document.getElementById("corr-table");
+  corrBtn.addEventListener("click", ()=>{
+    corrTable.hidden = !corrTable.hidden;
+    corrBtn.textContent = corrTable.hidden ? "Show" : "Hide";
+    corrBtn.setAttribute("aria-expanded", String(!corrTable.hidden));
+  });
+  if (window.innerWidth < 640){ corrTable.hidden = true; corrBtn.textContent = "Show"; corrBtn.setAttribute("aria-expanded","false"); }
+
+  // ---------- camera ----------
+  const orbit = { az:0.62, el:0.34, dist:5.2 };
+  let tween = null;
+  const PRESETS = {
+    oblique:{ az:0.62, el:0.34, dist:5.2 },
+    edge:{ az:0.30, el:0.03, dist:4.8 },
+    pole:{ az:0.0, el:1.54, dist:5.0 },
+    belt:{ az:0.95, el:0.30, dist:2.1 },
+    spots:{ az:0.20, el:0.42, dist:2.5 },
+    wide:{ az:0.55, el:0.26, dist:12.0 },
+    pyramid:{ az:0.48, el:0.16, dist:5.6 },
+    p2:{ az:0.40, el:0.30, dist:2.4 },
+    ra:{ az:0.50, el:0.22, dist:2.7 }
+  };
+  function updateCamera(){
+    const c = Math.cos(orbit.el);
+    camera.position.set(orbit.dist*c*Math.sin(orbit.az), orbit.dist*Math.sin(orbit.el), orbit.dist*c*Math.cos(orbit.az));
+    camera.lookAt(0,0,0);
+  }
+  document.querySelectorAll("[data-cam]").forEach(b=> b.addEventListener("click", ()=>{
+    const p = PRESETS[b.dataset.cam];
+    let daz = ((p.az - orbit.az) % (Math.PI*2) + Math.PI*3) % (Math.PI*2) - Math.PI;
+    if (b.dataset.cam === "ra"){
+      // the slow pull: out to the whole field first, then gently in to the cutaway
+      const w = PRESETS.wide;
+      let dw = ((w.az - orbit.az) % (Math.PI*2) + Math.PI*3) % (Math.PI*2) - Math.PI;
+      const mid = { az: orbit.az + dw, el:w.el, dist:w.dist };
+      let d2 = ((p.az - mid.az) % (Math.PI*2) + Math.PI*3) % (Math.PI*2) - Math.PI;
+      tween = { from:{...orbit}, to:mid, t:0, dur:1.8,
+        next:{ to:{ az: mid.az + d2, el:p.el, dist:p.dist }, dur:8.0 } };
+      return;
+    }
+    tween = { from:{...orbit}, to:{ az: orbit.az + daz, el:p.el, dist:p.dist }, t:0 };
+  }));
+
+  const ptrs = new Map(); let pinch0 = 0, dist0 = orbit.dist, dragging = false;
+  const cv = renderer.domElement;
+  cv.addEventListener("pointerdown", e=>{ cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY}); dragging = true; tween = null;
+    if (ptrs.size === 2){ const [a,b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x-b.x, a.y-b.y); dist0 = orbit.dist; } });
+  cv.addEventListener("pointermove", e=>{
+    if (!ptrs.has(e.pointerId)) return;
+    const prev = ptrs.get(e.pointerId); const cur = {x:e.clientX, y:e.clientY}; ptrs.set(e.pointerId, cur);
+    if (ptrs.size === 1){
+      orbit.az -= (cur.x-prev.x)*0.0055;
+      orbit.el = Math.max(-1.54, Math.min(1.54, orbit.el + (cur.y-prev.y)*0.0055));
+    } else if (ptrs.size === 2){
+      const [a,b] = [...ptrs.values()]; const d = Math.hypot(a.x-b.x, a.y-b.y);
+      if (pinch0 > 0) orbit.dist = Math.max(1.25, Math.min(40, dist0*pinch0/d));
+    }
+  });
+  const endPtr = e=>{ ptrs.delete(e.pointerId); if (ptrs.size === 0) dragging = false; pinch0 = 0; };
+  cv.addEventListener("pointerup", endPtr); cv.addEventListener("pointercancel", endPtr);
+  cv.addEventListener("wheel", e=>{ e.preventDefault(); tween = null; orbit.dist = Math.max(1.25, Math.min(40, orbit.dist*Math.exp(e.deltaY*0.0012))); }, { passive:false });
+
+  // ---------- playback ----------
+  let paused = false, speed = 1;
+  const playBtn = document.getElementById("btn-play");
+  playBtn.addEventListener("click", ()=>{ paused = !paused; playBtn.textContent = paused ? "Play" : "Pause"; playBtn.setAttribute("aria-label", paused ? "Play animation" : "Pause animation"); });
+  document.getElementById("speed").addEventListener("input", e=> speed = parseFloat(e.target.value));
+  const cutBox = document.getElementById("cut"), spinBox = document.getElementById("spin");
+  function applyCut(){
+    const planes = cutBox.checked ? [clipPlane] : [];
+    clipped.forEach(m=>{ m.clippingPlanes = planes; m.needsUpdate = true; });
+  }
+  cutBox.addEventListener("change", applyCut);
+  applyCut();
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){ spinBox.checked = false; speed = 0.4; document.getElementById("speed").value = 0.4; }
+  const readout = document.getElementById("readout");
+
+  function resize(){
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/Math.max(1,h);
+    camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  let last = performance.now();
+  function frame(now){
+    const rdt = Math.max(0, Math.min(0.05, (now-last)/1000)); last = now;
+    const dt = paused ? 0 : rdt*speed;
+    simT += dt;
+    updaters.forEach(f=> f(dt));
+    if (tween){
+      tween.t = Math.min(1, tween.t + rdt/(tween.dur || 1.1));
+      const k = tween.t<.5 ? 2*tween.t*tween.t : 1-Math.pow(-2*tween.t+2,2)/2;
+      orbit.az = tween.from.az + (tween.to.az-tween.from.az)*k;
+      orbit.el = tween.from.el + (tween.to.el-tween.from.el)*k;
+      orbit.dist = tween.from.dist + (tween.to.dist-tween.from.dist)*k;
+      if (tween.t >= 1) tween = tween.next ? { from:{...orbit}, to:tween.next.to, t:0, dur:tween.next.dur } : null;
+    } else if (spinBox.checked && !dragging){
+      orbit.az += rdt*0.045;
+    }
+    updateCamera();
+    // the cut follows the camera, so the opening always faces the viewer
+    if (cutBox.checked){
+      const d = new THREE.Vector3(camera.position.x, 0, camera.position.z);
+      if (d.lengthSq() > 0.01){ d.normalize(); clipPlane.normal.copy(d).negate(); clipPlane.constant = CUT_OFFSET; }
+    }
+    const p = cyclePhase();
+    const latDeg = Math.round(beltLat(p)*180/Math.PI);
+    const polarity = (cycleIndex() % 2 === 0) ? "N+" : "N−";
+    readout.textContent = "year " + (p*11).toFixed(1) + " of 11 · lat " + latDeg + "° · " + polarity;
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>

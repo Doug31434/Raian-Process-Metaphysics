@@ -1,0 +1,870 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Seven Toroidal Centers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ink:#07080c;
+  --panel:rgba(13,14,20,.88);
+  --panel-solid:#0f1017;
+  --line:#2b2a33;
+  --text:#ebe4d2;
+  --muted:#a0977f;
+  --gold:#d8a648;
+  --gold-dim:#8a6a2c;
+  --silver:#eef3fa;
+  --f-display:"Marcellus","Cinzel","Trajan Pro",Georgia,serif;
+  --f-body:"Alegreya Sans","Gill Sans","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%;margin:0;}
+body{background:var(--ink);color:var(--text);font-family:var(--f-body);font-size:15px;overflow:hidden;}
+#stage{position:fixed;inset:0;}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;}
+#stage canvas:active{cursor:grabbing;}
+.title{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:16px;max-width:min(440px,calc(100% - 32px));pointer-events:none;}
+.eyebrow{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+.title h1{font-family:var(--f-display);font-weight:400;font-size:clamp(22px,3.4vw,34px);line-height:1.1;margin:.25em 0 .2em;text-wrap:balance;}
+.title p{margin:0;color:var(--muted);font-size:14px;line-height:1.45;max-width:38ch;}
+.topbar{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;z-index:5;}
+button,select{font-family:var(--f-body);font-size:14px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:6px 11px;cursor:pointer;}
+button:hover{border-color:var(--gold-dim);}
+button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+button[aria-expanded="true"]{border-color:var(--gold);color:var(--gold);}
+.drawer{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:16px;width:min(330px,calc(100% - 32px));max-height:calc(100% - 140px);overflow-y:auto;background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:4px;padding:12px 14px;z-index:6;box-sizing:border-box;}
+.drawer h2{font-family:var(--f-display);font-weight:400;font-size:17px;margin:0 0 6px;}
+.sec{border-top:1px solid var(--line);padding-block:8px 6px;}
+.sec:first-of-type{border-top:0;}
+.sec-h{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+.sec-h.ra{color:var(--silver);}
+label.row{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:14px;line-height:1.3;cursor:pointer;}
+label.row input{margin-top:2px;accent-color:var(--gold);}
+label.row .sw{width:10px;height:10px;border-radius:50%;flex:none;margin-top:4px;}
+label.row small{display:block;color:var(--muted);font-size:12.5px;}
+.meet{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);margin:4px 0 2px 18px;}
+.meet select{padding:3px 6px;font-size:13px;}
+.drawer-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.cam-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+#about{width:min(460px,calc(100% - 32px));}
+#about details{border-top:1px solid var(--line);padding-block:8px;}
+#about summary{cursor:pointer;font-family:var(--f-display);font-size:15.5px;}
+#about p{margin:.55em 0;line-height:1.55;font-size:14.5px;}
+#about blockquote{margin:.6em 0;padding-left:10px;border-left:2px solid var(--silver);color:var(--silver);font-style:italic;line-height:1.5;}
+.cite{font-family:var(--f-mono);font-size:12px;color:var(--gold);font-style:normal;}
+.playbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;z-index:4;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px);box-sizing:border-box;}
+.playbar label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);}
+.playbar input[type=range]{width:110px;accent-color:var(--gold);}
+.readout{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;}
+@media (max-width:640px){
+  .title p{display:none;}
+  .drawer{top:auto;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-height:58%;}
+  .playbar input[type=range]{width:80px;}
+}
+</style>
+
+<div id="stage"></div>
+
+<header class="title">
+  <div class="eyebrow">Raian Process · Field Studies</div>
+  <h1>Seven Toroidal Centers</h1>
+  <p>Each energy center is a toroidal field, a seat of awareness, and a node where the two braided streams of light cross. Each sits in its flow membrane as in All Seven, with the toroidal fields as an overlay.</p>
+</header>
+
+<nav class="topbar" aria-label="Controls">
+  <button id="btn-overlays" aria-expanded="false" aria-controls="overlays">Overlays ▾</button>
+  <button id="btn-camera" aria-expanded="false" aria-controls="camera">Camera ▾</button>
+  <button id="btn-about" aria-expanded="false" aria-controls="about">About</button>
+</nav>
+
+<section class="drawer" id="overlays" hidden aria-label="Overlays">
+  <h2>Overlays</h2>
+  <div class="sec">
+    <div class="sec-h">The centers</div>
+    <label class="row"><input type="checkbox" data-key="fields"><span class="sw" style="background:#4fbf6a"></span><span>Toroidal fields *<small>Each center's own vortex: up the core, out over the top, down the outside</small></span></label>
+    <label class="row"><input type="checkbox" data-key="flow"><span class="sw" style="background:#f1cf7e"></span><span>Field flow particles *</span></label>
+    <label class="row"><input type="checkbox" data-key="figures"><span class="sw" style="background:#5aa5f0"></span><span>The seven, as in All Seven<small>Each form (51.8) in its flow membrane, with intelligent energy rising root to crown (59.11)</small></span></label>
+    <label class="row"><input type="checkbox" data-key="seats"><span class="sw" style="background:#ffffff"></span><span>Seats of awareness *<small>The glowing core of each center</small></span></label>
+    <label class="row"><input type="checkbox" data-key="axis"><span class="sw" style="background:#f6e6b8"></span><span>Central axis</span></label>
+  </div>
+  <div class="sec">
+    <div class="sec-h ra">Ra Contact Overlays</div>
+    <label class="row"><input type="checkbox" data-key="rising"><span class="sw" style="background:#f1cf7e"></span><span>Rising stream from the south pole (49.5)<small>"the universal energy… from the cosmos"</small></span></label>
+    <label class="row"><input type="checkbox" data-key="descending"><span class="sw" style="background:#dfe6ff"></span><span>Descending stream from within (49.5–49.6)<small>"the positive spiraling energy moving downward from within"</small></span></label>
+    <label class="row"><input type="checkbox" data-key="meet"><span class="sw" style="background:#ffffff"></span><span>Meeting place (49.5)<small>Where cosmic and inner meet; it rises as the self polarizes</small></span></label>
+    <div class="meet"><label for="meet-at">At</label><select id="meet-at"></select></div>
+  </div>
+  <div class="sec">
+    <div class="sec-h">Display</div>
+    <label class="row"><input type="checkbox" data-key="labels"><span class="sw" style="background:var(--muted)"></span><span>Labels</span></label>
+  </div>
+  <div class="drawer-actions">
+    <button id="btn-clear">Clear all overlays</button>
+    <button id="btn-reset">Reset defaults</button>
+  </div>
+  <p style="color:var(--muted);font-size:12px;margin:.6em 0 0">* Speculative overlay — the Raian toroidal reading.</p>
+</section>
+
+<section class="drawer" id="camera" hidden aria-label="Camera angles">
+  <h2>Camera angles</h2>
+  <div class="cam-grid">
+    <button data-cam="oblique">Oblique</button>
+    <button data-cam="side">Side-on</button>
+    <button data-cam="axis">Down the axis</button>
+    <button data-cam="heart">Close on the heart</button>
+    <button data-cam="lower">The lower triad</button>
+    <button data-cam="upper">Blue, indigo, violet</button>
+  </div>
+  <p style="color:var(--muted);font-size:12.5px;margin:.7em 0 0">Drag to orbit · scroll or pinch to zoom.</p>
+</section>
+
+<section class="drawer" id="about" hidden aria-label="About">
+  <h2>About this model</h2>
+  <details open>
+    <summary>What this shows</summary>
+    <p>I see each energy center as a toroidal field — a living vortex of light/love flowing up its core, out over the top, down the outside and back in, while the whole of it turns around the body's axis. And I see the centers two ways at once: as seats of conscious self-awareness, and as nodal points in a framework, the places where the larger pattern of the field crosses and gathers.</p>
+    <p>The seven are drawn as in the All Seven scene of my page <a href="https://doug31434.github.io/Raian-Process-Metaphysics/energy-centers-in-motion.html" style="color:var(--gold)">The Seven Energy Centers Informed by the Ra Contact</a>. Each center sits in its own flow membrane, which receives light from the center below and passes it to the one above, and intelligent energy rises along the axis from white below the root to white-gold above the crown (the white-gold is my proposal). The forms: the spoked wheel as a sphere of seventy-two spokes, orange as the three-petaled triquetra, yellow as nested faceted stars, green as the open lotus with its orb and its own toroidal field, blue as the many-faceted gem, indigo as the triquetra in the ajna arrangement, and violet as a thousand petals in four crowns. I don't think the centers literally look like these things. They are my renderings of the shapes Ra describes.</p>
+  </details>
+  <details>
+    <summary>What Ra says</summary>
+    <blockquote>"The negative pole is the south pole, or the lower pole. The north, or upper pole, is positive. The crisscrossings of these spiraling energies form primary, secondary, and tertiary energy centers." <span class="cite">49.5</span></blockquote>
+    <blockquote>"The most important concept to grasp about the energy field is that the lower, or negative pole, will draw the universal energy into itself from the cosmos. Therefrom it will move upward to be met and reacted to by the positive spiraling energy moving downward from within." <span class="cite">49.5</span></blockquote>
+    <blockquote>"Meanwhile the Creator lies within. In the north pole the crown is already upon the head and the entity is potentially a god." <span class="cite">49.6</span></blockquote>
+    <blockquote>"As the entity develops the higher energy centers, however, these centers will then begin to express their nature by forming crystal structures." <span class="cite">51.7</span></blockquote>
+    <p>~Ra describes the red center as often a spoked wheel, orange as a flower of three petals, yellow as a rounded, many-faceted star, green as the lotus, blue with perhaps a hundred facets and great flashing brilliance, indigo as a quieter triangular or three-petaled form, and violet as thousand-petaled <span class="cite">51.8</span>.</p>
+  </details>
+  <details>
+    <summary>Where the picture bends</summary>
+    <p>The gold and silver streams are drawn as two strands crossing at each center, following Ra's image of interweaving spirals. Ra doesn't give their geometry, so the braid is illustrative. The toroidal fields, the seats, and the 3-D forms are mine.</p>
+    <p>The forms are my renderings, not portraits of any one person's centers. Ra says no two are alike, "just as in your world no two snowflakes are alike. However, each is regular" <span class="cite">51.8</span>.</p>
+    <p>I'm offering these thoughts for what they are worth.</p>
+  </details>
+</section>
+
+<div class="playbar">
+  <button id="btn-play" aria-label="Pause animation">Pause</button>
+  <label for="speed">Speed <input type="range" id="speed" min="0" max="3" step="0.05" value="1"></label>
+  <label><input type="checkbox" id="spin" checked> Auto-orbit</label>
+  <span class="readout" id="readout">t = 0.0</span>
+</div>
+
+<div id="err" hidden style="position:fixed;left:16px;right:16px;top:45%;padding:12px 14px;background:var(--panel-solid);border:1px solid var(--gold);border-radius:4px;color:var(--text);font-family:var(--f-mono);font-size:12.5px;z-index:9"></div>
+<script>
+window.addEventListener("error", function(e){
+  if (e.target && e.target !== window && e.target.tagName !== "SCRIPT") return;
+  var el = document.getElementById("err");
+  if (el){ el.hidden = false; el.textContent = "The 3D view could not start: " + (e.message || "a script failed to load") + ". Try reloading the page."; }
+}, true);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  if (typeof THREE === "undefined"){
+    var el = document.getElementById("err"); el.hidden = false;
+    el.textContent = "The 3D library (three.js) did not load, so the scene can't be drawn. Reload the page, or open the HTML file directly in a browser.";
+    return;
+  }
+  try { var probe = document.createElement("canvas"); if (!(probe.getContext("webgl") || probe.getContext("experimental-webgl"))) throw 0; }
+  catch(_){ var el2 = document.getElementById("err"); el2.hidden = false; el2.textContent = "This browser or view has WebGL turned off, so the 3D scene can't be drawn. Try opening the page in Chrome, Safari or Firefox on a computer."; return; }
+
+  const stage = document.getElementById("stage");
+  const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:false, preserveDrawingBuffer:true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setClearColor(0x07080c, 1);
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 600);
+  const system = new THREE.Group();
+  scene.add(system);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.32));
+  const sun = new THREE.DirectionalLight(0xfff4e0, 1.15); sun.position.set(8, 6, 6); scene.add(sun);
+
+  const GOLD_LIGHT = 0xf1cf7e, SILVER = 0xdfe6ff;
+  const SHOW_ARROWS = false;
+  const refs = {}, labels = [], updaters = [];
+  function reg(key, obj){ refs[key] = obj; system.add(obj); return obj; }
+  function az(r, a, y){ return new THREE.Vector3(r*Math.cos(a), y, -r*Math.sin(a)); }
+  function dotTexture(){
+    const c = document.createElement("canvas"); c.width = c.height = 64;
+    const g = c.getContext("2d"); const grd = g.createRadialGradient(32,32,0,32,32,32);
+    grd.addColorStop(0,"rgba(255,255,255,1)"); grd.addColorStop(0.35,"rgba(255,255,255,0.7)"); grd.addColorStop(1,"rgba(255,255,255,0)");
+    g.fillStyle = grd; g.fillRect(0,0,64,64); return new THREE.CanvasTexture(c);
+  }
+  const DOT = dotTexture();
+  function pointsMat(color, size, opacity){ return new THREE.PointsMaterial({ color, size, map:DOT, transparent:true, opacity, depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true }); }
+  function lineFrom(points, color, opacity){ return new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), new THREE.LineBasicMaterial({ color, transparent:true, opacity, depthWrite:false })); }
+  function makeLabel(text, color, height){
+    const c = document.createElement("canvas"), g = c.getContext("2d"), fs = 44;
+    g.font = `500 ${fs}px "Alegreya Sans", system-ui, sans-serif`;
+    const w = Math.ceil(g.measureText(text).width) + 28; c.width = w; c.height = 64;
+    g.font = `500 ${fs}px "Alegreya Sans", system-ui, sans-serif`;
+    g.fillStyle = "rgba(7,8,12,0.55)"; g.fillRect(0,6,w,52);
+    g.fillStyle = color; g.textBaseline = "middle"; g.fillText(text, 14, 33);
+    const tex = new THREE.CanvasTexture(c); tex.minFilter = THREE.LinearFilter;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map:tex, transparent:true, depthTest:false, depthWrite:false }));
+    const h = 0.11 + 0.22*(height || 0.32); s.scale.set(h*w/64, h, 1); s.renderOrder = 20; labels.push(s); return s;
+  }
+  function addLabel(group, text, pos, color, h){ const l = makeLabel(text, color, h); l.position.copy(pos); group.add(l); return l; }
+
+
+  // ---------- the seven forms, from "The Seven Energy Centers Informed by the Ra Contact" (energy-centers-in-motion.html) ----------
+  const PORT = (()=>{
+  const TIME = { value: 0 };
+const smooth = THREE.MathUtils.smoothstep;
+
+const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
+  const g = x.createRadialGradient(32,32,0,32,32,32); g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.35,'rgba(255,255,255,0.5)'); g.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle = g; x.fillRect(0,0,64,64); return new THREE.CanvasTexture(c); })();
+const glowSprite = (color, size, op) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex, color, transparent:true, opacity:op, depthWrite:false, blending:THREE.AdditiveBlending})); s.scale.setScalar(size); s.userData.op = op; return s; };
+const pointsMat = (size) => new THREE.PointsMaterial({size, map:dotTex, vertexColors:true, transparent:true, opacity:1, depthWrite:false, blending:THREE.AdditiveBlending, sizeAttenuation:true});
+const lmat = (c, o) => { const m = new THREE.LineBasicMaterial({color:c, transparent:true, opacity:o, depthWrite:false, blending:THREE.AdditiveBlending}); m.userData.op = o; return m; };
+const fres = (c, h, a0, a1) => { const m = new THREE.ShaderMaterial({transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, uniforms:{c:{value:c}, h:{value:h}, k:{value:1}},
+  vertexShader:`varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+  fragmentShader:`uniform vec3 c; uniform vec3 h; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - max(dot(vN,vV),0.0); gl_FragColor = vec4(mix(h, c, f)*k, (${a0.toFixed(2)} + pow(f,1.4)*${a1.toFixed(2)})*k); }`}); m.userData.fres = true; return m; };
+const segLines = (G, segs, c, o) => { const m = lmat(c, o); G.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(segs), m)); return m; };
+const sprAt = (G, mats, pos, size, c, o) => { const sp = glowSprite(c, size, o); sp.position.copy(pos); sp.material.userData.op = o; mats.push(sp.material); G.add(sp); };
+const sphereOf = (G, mats, glow, r, ring) => {
+  const hm = new THREE.ShaderMaterial({transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, uniforms:{c:{value:new THREE.Color(glow)}, k:{value:1}},
+    vertexShader:`varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+    fragmentShader:`uniform vec3 c; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - max(dot(vN, vV), 0.0); gl_FragColor = vec4(c*k, (pow(f, 2.2)*0.6 + 0.03)*k); }`});
+  hm.userData.fres = true; mats.push(hm); G.add(new THREE.Mesh(new THREE.SphereGeometry(r, 64, 48), hm));
+  const ticks = []; fibDirs(90).forEach(d => ticks.push(d.clone().multiplyScalar(r*1.3/1.42), d.clone().multiplyScalar(r*1.41/1.42)));
+  mats.push(segLines(G, ticks, new THREE.Color(glow), 0.4));
+  if (ring) { const pts = []; for (let k=0;k<=128;k++){ const a = k/128*Math.PI*2; pts.push(new THREE.Vector3(r*Math.cos(a), 0, r*Math.sin(a))); }
+    const m = lmat(new THREE.Color(glow), 0.5); G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m)); mats.push(m); } };
+const fibDirs = (n) => { const d = []; for (let i=0;i<n;i++){ const y = 1 - (i+0.5)/n*2, r = Math.sqrt(1-y*y), th = i*Math.PI*(3-Math.sqrt(5)); d.push(new THREE.Vector3(Math.cos(th)*r, y, Math.sin(th)*r)); } return d; };
+const buildRed = () => { const G = new THREE.Group(), mats = [], col = new THREE.Color('#C8352B'), hot = col.clone().lerp(new THREE.Color('#ff5a3c'), 0.45);
+  const dirs = fibDirs(72), R0 = 0.30, Rin = 0.33, Rout = 0.94, spokes = [], tips = [], inner = [];
+  dirs.forEach(d => spokes.push(d.clone().multiplyScalar(R0*0.92), d.clone().multiplyScalar(Rout)));
+  const edges = new Set(); for (let i=0;i<dirs.length;i++){ const near = dirs.map((d,j) => [d.distanceTo(dirs[i]), j]).filter(x => x[1] !== i).sort((a,b) => a[0]-b[0]).slice(0, 5);
+    near.forEach(([d,j]) => { if (d < near[0][0]*1.45) edges.add(i < j ? i+'-'+j : j+'-'+i); }); }
+  edges.forEach(e => { const [a,b] = e.split('-').map(Number); tips.push(dirs[a].clone().multiplyScalar(Rout), dirs[b].clone().multiplyScalar(Rout)); inner.push(dirs[a].clone().multiplyScalar(Rin), dirs[b].clone().multiplyScalar(Rin)); });
+  mats.push(segLines(G, spokes, hot, 0.75), segLines(G, tips, hot, 0.6), segLines(G, inner, hot, 0.35));
+  dirs.forEach(d => sprAt(G, mats, d.clone().multiplyScalar(Rout), 0.09, hot, 0.8));
+  const sh = fres(col, hot, 0.10, 0.75); mats.push(sh); G.add(new THREE.Mesh(new THREE.SphereGeometry(R0, 48, 32), sh));
+  sprAt(G, mats, new THREE.Vector3(), 1.2, col, 0.35); sprAt(G, mats, new THREE.Vector3(), 0.6, hot, 0.55); sprAt(G, mats, new THREE.Vector3(), 0.24, hot, 0.9);
+  sphereOf(G, mats, '#E2574C', 1.42/1.45, true);
+  G.rotation.set(0.35, 0.5, 0.1); G.scale.setScalar(1.45*0.24); return {G, mats}; };
+const buildOrange = () => { const G = new THREE.Group(), mats = [], col = new THREE.Color('#D2721E'), hot = col.clone().lerp(new THREE.Color('#ffb04a'), 0.5);
+  // the triquetra: three half-circle arcs (radius 1.1775, centers 0.6798 out) meeting in pointed tips, over and under at each crossing
+  const pts = []; for (let k=0;k<3;k++){ const ca = THREE.MathUtils.degToRad(-90 + 240*k), cx = 0.6798*Math.cos(ca), cy = 0.6798*Math.sin(ca), a0 = THREE.MathUtils.degToRad(-120*k);
+    for (let n=0;n<200;n++){ const u = n/200, a = a0 + Math.PI*u; pts.push(new THREE.Vector3(cx + 1.1775*Math.cos(a), cy + 1.1775*Math.sin(a), 0.62*Math.sin(2*Math.PI*u))); } }
+  const NEST = [[0.30, -0.66, 0.50], [0.47, -0.44, 0.64], [0.68, -0.22, 0.80], [1.0, 0.0, 1.0]];
+  for (const [sc, turn, str] of NEST) { const cs = Math.cos(turn), sn = Math.sin(turn), w = Math.pow(sc, 0.6);
+    const cv = new THREE.CatmullRomCurve3(pts.map(q => new THREE.Vector3((q.x*cs - q.y*sn)*sc, (q.x*sn + q.y*cs)*sc, q.z*sc)), true, 'centripetal');
+    for (const [r, c, o] of [[0.03, hot, 0.9], [0.08, col, 0.22]]) { const m = new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:o*str, depthWrite:false, blending:THREE.AdditiveBlending}); m.userData.op = o*str; mats.push(m);
+      G.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 400, r*w, 8, true), m)); } }
+  const sh = fres(col, hot, 0.10, 0.75); mats.push(sh); G.add(new THREE.Mesh(new THREE.SphereGeometry(0.24, 48, 32), sh));
+  sprAt(G, mats, new THREE.Vector3(), 1.0, col, 0.35); sprAt(G, mats, new THREE.Vector3(), 0.5, hot, 0.55); sprAt(G, mats, new THREE.Vector3(), 0.2, hot, 0.9);
+  sphereOf(G, mats, '#EE9447', 1.42, false);
+  for (const [R0, b, n, o] of [[0.69, 0.69, 16, 0.3], [0.66, 0.42, 10, 0.18]]) { const segs = [];
+    for (let i=0;i<n;i++){ const phi0 = i*2*Math.PI/n; let prev = null;
+      for (let k=0;k<=180;k++){ const t = k/180*2*Math.PI, phi = phi0 + t, rr = R0 + b*Math.cos(t), v = new THREE.Vector3(rr*Math.cos(phi), rr*Math.sin(phi), b*Math.sin(t)); if (prev) segs.push(prev, v); prev = v; } }
+    mats.push(segLines(G, segs, new THREE.Color('#FFD0A0'), o)); }
+  G.rotation.set(-0.42, 0, 0); G.scale.setScalar(0.25); return {G, mats}; };
+const buildYellow = () => { const G = new THREE.Group(), mats = [], line = new THREE.Color('#C9900A'), hot = new THREE.Color('#F2B514'), glw = new THREE.Color('#F5CF5A');
+  const uniq = g => { const a = g.attributes.position, out = []; for (let i=0;i<a.count;i++){ const v = new THREE.Vector3().fromBufferAttribute(a, i).normalize(); if (!out.some(w => w.distanceTo(v) < 1e-4)) out.push(v); } return out; };
+  const V = uniq(new THREE.IcosahedronGeometry(1, 1)), P12 = uniq(new THREE.IcosahedronGeometry(1, 0));
+  let dmin = Infinity; for (let i=0;i<V.length;i++) for (let j=i+1;j<V.length;j++) dmin = Math.min(dmin, V[i].distanceTo(V[j]));
+  const E = []; for (let i=0;i<V.length;i++) for (let j=i+1;j<V.length;j++) if (V[i].distanceTo(V[j]) < dmin*1.05) E.push([i,j]);
+  const RL = 0.86, RT = 1.38, axis = new THREE.Vector3(0.3, 1, 0.2).normalize();
+  for (const [sc, turn, st] of [[0.34, -0.9, 0.5], [0.6, -0.45, 0.72], [1.0, 0.0, 1.0]]) { const T = v => v.clone().applyAxisAngle(axis, turn).multiplyScalar(sc), k = Math.pow(sc, 0.55);
+    const net = [], rays = [];
+    for (const [i,j] of E) net.push(T(V[i].clone().multiplyScalar(RL)), T(V[j].clone().multiplyScalar(RL)));
+    for (const d of P12) { const base = T(d.clone().multiplyScalar(RL)), tip = T(d.clone().multiplyScalar(RT)); rays.push(base, tip);
+      for (const v of V.filter(v => v.distanceTo(d) > 1e-4 && v.distanceTo(d) < dmin*1.05)) rays.push(T(v.clone().multiplyScalar(RL)), T(d.clone().multiplyScalar(RL + (RT-RL)*0.34)));
+      sprAt(G, mats, tip, 0.14*k, hot, 0.9*st); sprAt(G, mats, tip, 0.3*k, glw, 0.4*st); }
+    mats.push(segLines(G, net, hot, 0.55*st), segLines(G, rays, hot, 0.8*st)); }
+  const sh = fres(line, hot, 0.03, 0.35); mats.push(sh); G.add(new THREE.Mesh(new THREE.SphereGeometry(0.3, 48, 32), sh));
+  sprAt(G, mats, new THREE.Vector3(), 2.1, glw, 0.4); sprAt(G, mats, new THREE.Vector3(), 1.1, hot, 0.55); sprAt(G, mats, new THREE.Vector3(), 0.5, hot, 0.8); sprAt(G, mats, new THREE.Vector3(), 0.22, new THREE.Color('#FFF1B8'), 1.0);
+  sphereOf(G, mats, '#E9C850', 1.42, true);
+  G.rotation.set(0.32, 0.55, 0.08); G.scale.setScalar(0.24); return {G, mats}; };
+  const PT_SCALE = { value: 600 };
+  const ptMat = new THREE.ShaderMaterial({
+    uniforms:{ uScale:PT_SCALE, uTime:TIME, uGain:{ value:1 } },
+    vertexShader:`attribute float size; attribute vec3 pcolor; attribute float kind; uniform float uScale; uniform float uTime; uniform float uGain; varying vec3 vC; varying float vK;
+      void main(){ vec4 wp = modelMatrix*vec4(position,1.0); float tw = 1.0;
+        if (kind > 0.5) tw = 0.3 + 0.7*pow(0.5 + 0.5*sin(uTime*2.3 + wp.x*37.0 + wp.y*53.0 + wp.z*29.0), 3.0);
+        vC = pcolor*tw*uGain; vK = kind; vec4 mv = viewMatrix*wp; gl_PointSize = min(300.0, size*uScale/max(0.05, -mv.z)); gl_Position = projectionMatrix*mv; }`,
+    fragmentShader:`varying vec3 vC; varying float vK;
+      void main(){ vec2 p = gl_PointCoord*2.0 - 1.0; float d = length(p); if (d > 1.0) discard;
+        float g = d < 0.25 ? mix(1.0, 0.55, d/0.25) : (d < 0.6 ? mix(0.55, 0.12, (d-0.25)/0.35) : mix(0.12, 0.0, (d-0.6)/0.4));
+        if (vK > 0.5){ float st = max(exp(-abs(p.y)*26.0), exp(-abs(p.x)*26.0))*(1.0 - d); g = max(g*0.7, st); }
+        gl_FragColor = vec4(vC*g, 1.0); }`,
+    transparent:true, depthWrite:false, blending:THREE.AdditiveBlending
+  });
+  function PtBatch(){
+    const P = [], S = [], C = [], K = [];
+    return {
+      add(p, size, color, a, kind){ P.push(p.x, p.y, p.z); S.push(size); C.push(color.r*a, color.g*a, color.b*a); K.push(kind || 0); },
+      build(sizeMul, mat){
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3));
+        g.setAttribute("size", new THREE.Float32BufferAttribute(S.map(v=> v*sizeMul), 1));
+        g.setAttribute("pcolor", new THREE.Float32BufferAttribute(C, 3));
+        g.setAttribute("kind", new THREE.Float32BufferAttribute(K, 1));
+        return new THREE.Points(g, mat || ptMat);
+      }
+    };
+  }
+  const FRES_VS = `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`;
+  function membrane(glow, segs, strength){        // the radiating sphere: the center in 360 degrees
+    return new THREE.Mesh(new THREE.SphereGeometry(1.42, segs, Math.round(segs*0.66)), new THREE.ShaderMaterial({
+      uniforms:{ c:{ value:new THREE.Color(glow) }, k:{ value:strength } }, vertexShader:FRES_VS,
+      fragmentShader:`uniform vec3 c; uniform float k; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - abs(dot(normalize(vN), normalize(vV))); gl_FragColor = vec4(c*(pow(f, 2.2)*0.55 + 0.025)*k, 1.0); }`,
+      transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
+  }
+  function shell(r, c, h, base, gain, pw, segs){  // ethereal core: fresnel shell
+    return new THREE.Mesh(new THREE.SphereGeometry(r, segs, Math.round(segs*0.7)), new THREE.ShaderMaterial({
+      uniforms:{ c:{ value:new THREE.Color(c) }, h:{ value:new THREE.Color(h) } }, vertexShader:FRES_VS,
+      fragmentShader:`uniform vec3 c; uniform vec3 h; varying vec3 vN; varying vec3 vV; void main(){ float f = 1.0 - max(dot(normalize(vN), normalize(vV)), 0.0); gl_FragColor = vec4(mix(h, c, f)*(${base.toFixed(3)} + pow(f, ${pw.toFixed(2)})*${gain.toFixed(3)}), 1.0); }`,
+      transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
+  }
+  function buildBlueTemplate(){
+    const G = new THREE.Group(), inner = new THREE.Group();
+    const line = new THREE.Color("#2E72C8"), hot = new THREE.Color("#4E9BEA"), glw = new THREE.Color("#9CC8F5"), white = new THREE.Color("#EAF4FF");
+    G.add(membrane(glw, 28, 0.45), inner);
+    const geo = new THREE.IcosahedronGeometry(1, 2), pa = geo.attributes.position;
+    const verts = [], key = v=> v.toArray().map(x=> x.toFixed(4)).join(","), vid = new Map(), tris = [];
+    for (let i=0;i<pa.count;i+=3){ const t = []; for (let j=0;j<3;j++){ const v = new THREE.Vector3().fromBufferAttribute(pa, i+j).normalize(), k = key(v); if (!vid.has(k)){ vid.set(k, verts.length); verts.push(v); } t.push(vid.get(k)); } tris.push(t); }
+    const cents = tris.map(t=> verts[t[0]].clone().add(verts[t[1]]).add(verts[t[2]]).normalize());
+    const edgeMap = new Map(); tris.forEach((t, ti)=>{ for (let j=0;j<3;j++){ const a = Math.min(t[j], t[(j+1)%3]), b = Math.max(t[j], t[(j+1)%3]), k = a + "_" + b; (edgeMap.get(k) || edgeMap.set(k, []).get(k)).push(ti); } });
+    const dualEdges = [...edgeMap.values()].filter(v=> v.length === 2);
+    const faces = verts.map((v, vi)=>{ const ts = []; tris.forEach((t, ti)=>{ if (t.includes(vi)) ts.push(ti); });
+      const u = new THREE.Vector3(0,1,0); if (Math.abs(v.y) > 0.9) u.set(1,0,0); const e1 = u.clone().cross(v).normalize(), e2 = v.clone().cross(e1);
+      ts.sort((a, b)=>{ const qa = cents[a].clone().sub(v), qb = cents[b].clone().sub(v); return Math.atan2(qa.dot(e2), qa.dot(e1)) - Math.atan2(qb.dot(e2), qb.dot(e1)); });
+      return { n:v, ring:ts }; });
+    let seed = 7; const rnd = ()=> (seed = (seed*16807) % 2147483647)/2147483647;
+    const RL = 1.40, axis = new THREE.Vector3(0.25, 1, 0.15).normalize();
+    const LP = [], LC = [], PB = PtBatch(), FP = [], FC = [];
+    const pushLine = (a, b, c, k)=>{ LP.push(a.x, a.y, a.z, b.x, b.y, b.z); LC.push(c.r*k, c.g*k, c.b*k, c.r*k, c.g*k, c.b*k); };
+    for (const [sc, turn, st] of [[0.34, -0.8, 0.3], [0.62, -0.4, 0.5], [1.0, 0.0, 1.0]]){
+      const T = v=> v.clone().applyAxisAngle(axis, turn).multiplyScalar(sc*RL), k = Math.pow(sc, 0.55);
+      for (const [a, b] of dualEdges) pushLine(T(cents[a]), T(cents[b]), hot, 0.7*st);
+      for (const c of cents) PB.add(T(c), 0.05*k, hot, 0.45*st);
+      if (sc === 1.0){
+        for (const f of faces){
+          const pts = f.ring.map(ti=> T(cents[ti])), ctr = T(f.n.clone().multiplyScalar(0.985)), lit = rnd();
+          const c = lit > 0.8 ? white : (lit > 0.5 ? glw : hot), a = lit > 0.8 ? 0.16 : 0.012 + 0.05*lit;
+          for (let i=0;i<pts.length;i++){ const p = pts[i], q2 = pts[(i+1)%pts.length]; FP.push(ctr.x, ctr.y, ctr.z, p.x, p.y, p.z, q2.x, q2.y, q2.z); for (let r=0;r<3;r++) FC.push(c.r*a, c.g*a, c.b*a); }
+        }
+        for (const f of faces) pushLine(T(f.n.clone().multiplyScalar(0.3)), T(f.n.clone().multiplyScalar(0.97)), line, 0.35);
+        seed = 31; for (const f of faces){ if (rnd() < 0.24){ const p = T(f.n.clone()), sz = 0.22 + 0.32*rnd(); PB.add(p, sz, white, 0.75, 1); PB.add(p, sz*0.5, hot, 0.25); PB.add(p, 0.06, white, 0.8); } }
+      }
+    }
+    const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(LP, 3)); lg.setAttribute("color", new THREE.Float32BufferAttribute(LC, 3));
+    const fg = new THREE.BufferGeometry(); fg.setAttribute("position", new THREE.Float32BufferAttribute(FP, 3)); fg.setAttribute("color", new THREE.Float32BufferAttribute(FC, 3));
+    PB.add(new THREE.Vector3(), 1.0, glw, 0.12); PB.add(new THREE.Vector3(), 0.55, hot, 0.3); PB.add(new THREE.Vector3(), 0.24, white, 0.65); PB.add(new THREE.Vector3(), 0.1, white, 0.9);
+    const bluePts = ptMat.clone(); bluePts.uniforms.uScale = PT_SCALE; bluePts.uniforms.uTime = TIME;
+    const lineMat = new THREE.LineBasicMaterial({ vertexColors:true, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending });
+    const faceMat = new THREE.MeshBasicMaterial({ vertexColors:true, transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending });
+    const sh = shell(0.34, line, hot, 0.06, 0.45, 1.3, 24);
+    inner.add(new THREE.LineSegments(lg, lineMat), new THREE.Mesh(fg, faceMat), sh, PB.build(1, bluePts));
+    G.userData.setGain = (k)=>{ lineMat.opacity = k; faceMat.opacity = k; bluePts.uniforms.uGain.value = k; G.children[0].material.uniforms.k.value = 0.45*Math.min(1, k*1.5); };
+    inner.rotation.set(0.3, 0.45, 0.06);
+    return { G, PB, bluePts, faces, cents, RL };
+  }
+// ---------- the outer flow membrane every center carries : an onion of fine lines rising south to north,
+// received at the root from the center below and passed on at the neck to the center above ----------
+const HEX = { white:0xf4f2ec, red:0xd2382c, orange:0xe8802a, yellow:0xe2c830, green:0x2fb45e, blue:0x2f78d8, indigo:0x5a48c8, violet:0x9050c0, wgold:0xfff0c2 };
+const ORDER = ['white','red','orange','yellow','green','blue','indigo','violet','wgold'];
+const HH = 0.55, HW = 0.82, ONION_H = HH*1.3, RMAX = HW + 0.05;
+const PROF = [[-1.60,0.10],[-1.34,0.105],[-1.17,0.16],[-1.03,0.36],[-0.86,0.62],[-0.62,0.84],[-0.32,0.97],[0.0,1.0],[0.30,0.965],[0.56,0.84],[0.78,0.63],[0.97,0.38],[1.12,0.20],[1.27,0.12],[1.45,0.10],[1.62,0.10]];
+const pchip = (() => { const xs = PROF.map(p => p[0]), ys = PROF.map(p => p[1]), n = xs.length, h = [], d = [], m = new Array(n);
+  for (let i=0;i<n-1;i++){ h.push(xs[i+1]-xs[i]); d.push((ys[i+1]-ys[i])/h[i]); } m[0] = d[0]; m[n-1] = d[n-2];
+  for (let i=1;i<n-1;i++){ if (d[i-1]*d[i] <= 0) m[i] = 0; else { const w1 = 2*h[i]+h[i-1], w2 = h[i]+2*h[i-1]; m[i] = (w1+w2)/(w1/d[i-1] + w2/d[i]); } }
+  return (x) => { if (x <= xs[0]) return ys[0]; if (x >= xs[n-1]) return ys[n-1]; let i = 0; while (x > xs[i+1]) i++;
+    const t = (x - xs[i])/h[i], t2 = t*t, t3 = t2*t; return (2*t3-3*t2+1)*ys[i] + (t3-2*t2+t)*h[i]*m[i] + (-2*t3+3*t2)*ys[i+1] + (t3-t2)*h[i]*m[i+1]; }; })();
+const onionR = (y) => RMAX*pchip(y/ONION_H);
+const yBot = -1.60*ONION_H, yTop = 1.62*ONION_H, yRoot = -1.12*ONION_H, yNeck = 1.12*ONION_H;
+const fadeMat = (op, add) => new THREE.ShaderMaterial({ transparent:true, depthWrite:false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, uniforms:{ op:{ value:op } },
+  vertexShader:`attribute vec3 color; attribute float alpha; varying vec3 vC; varying float vA; void main(){ vC = color; vA = alpha; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader:`uniform float op; varying vec3 vC; varying float vA; void main(){ gl_FragColor = vec4(vC, op*vA); }` });
+const endFade = (y) => Math.min(smooth(y, yBot, yRoot), 1 - smooth(y, yNeck, yTop));
+
+function flowMembrane(root, key){
+  const i0 = ORDER.indexOf(key), below = ORDER[i0-1], above = ORDER[i0+1];
+  const mixH = (a, b, t) => new THREE.Color(HEX[a]).lerp(new THREE.Color(HEX[b]), t).getHex();
+  const STOPS = key === 'green' ? [[-1.5,0xe2d830],[-0.8,0xa8d838],[0.0,0x2fb45e],[0.8,0x1fa8b0],[1.6,0x3a7fe8]]
+    : [[-1.5, HEX[below]], [-0.8, mixH(below, key, 0.6)], [0.0, HEX[key]], [0.8, mixH(key, above, 0.45)], [1.6, HEX[above]]];
+  const colAt = (y) => { const u = y/ONION_H, c = new THREE.Color();
+    if (u <= STOPS[0][0]) return c.setHex(STOPS[0][1]); if (u >= STOPS[4][0]) return c.setHex(STOPS[4][1]);
+    for (let i=0;i<4;i++) if (u <= STOPS[i+1][0]) return c.setHex(STOPS[i][1]).lerp(new THREE.Color(STOPS[i+1][1]), (u-STOPS[i][0])/(STOPS[i+1][0]-STOPS[i][0]));
+    return c; };
+  const G = new THREE.Group(); root.add(G);
+  // 96 fine lines with a half turn of twist
+  const pos = [], cols = [], al = [];
+  for (let i=0;i<96;i++){ const phi = i/96*Math.PI*2; let prev = null;
+    for (let k=0;k<=90;k++){ const t = k/90, y = yBot + (yTop - yBot)*t, r = onionR(y), tw = phi + 0.5*smooth(t, 0.12, 0.88);
+      const p = new THREE.Vector3(r*Math.cos(tw), y, r*Math.sin(tw)), c = colAt(y), a = endFade(y);
+      if (prev){ pos.push(prev.p.x, prev.p.y, prev.p.z, p.x, p.y, p.z); cols.push(prev.c.r, prev.c.g, prev.c.b, c.r, c.g, c.b); al.push(prev.a, a); }
+      prev = {p, c, a}; } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cols,3)); g.setAttribute('alpha', new THREE.Float32BufferAttribute(al,1));
+  G.add(new THREE.LineSegments(g, fadeMat(0.24, true)));
+  // light moving along the membrane, south to north: the one vector
+  const N = 420, pp = new Float32Array(N*3), pc = new Float32Array(N*3), P = [];
+  for (let i=0;i<N;i++) P.push({phi:Math.random()*Math.PI*2, t:Math.random(), sp:0.05 + 0.03*Math.random()});
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp,3)); pg.setAttribute('color', new THREE.BufferAttribute(pc,3));
+  G.add(new THREE.Points(pg, pointsMat(0.035)));
+  const c = new THREE.Color();
+  G.userData.tick = (dt) => { for (let i=0;i<N;i++){ const q = P[i]; q.t = (q.t + dt*q.sp) % 1; const y = yBot + (yTop - yBot)*q.t, r = onionR(y), tw = q.phi + 0.5*smooth(q.t, 0.12, 0.88);
+      pp[i*3] = r*Math.cos(tw); pp[i*3+1] = y; pp[i*3+2] = r*Math.sin(tw); c.copy(colAt(y)).multiplyScalar(endFade(y)); pc[i*3] = c.r; pc[i*3+1] = c.g; pc[i*3+2] = c.b; }
+    pg.attributes.position.needsUpdate = true; pg.attributes.color.needsUpdate = true; G.rotation.y += dt*0.05; };
+  // red receives intelligent energy as white light rising from everywhere below in soft waves (59.11, 54.27)
+  if (key === 'red'){ let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647)/2147483647;
+    const rootP = new THREE.Vector3(0, yBot + 0.16, 0), RS = onionR(rootP.y)*0.95, yLow = -2.0, sp = [], sc = [], sa = [], st = [], sh = [], wht = new THREE.Color(0xfbfaf6);
+    for (let i=0;i<1600;i++){ const a0 = rnd()*Math.PI*2, r0 = 0.25 + 2.2*Math.sqrt(rnd()), ys = yLow + (yBot - 0.02 - yLow)*Math.pow(rnd(), 1.1), amp = 0.03 + 0.05*rnd(), wv = 1.2 + 1.6*rnd(), ph = rnd()*Math.PI*2, sw = 0.3 + 0.4*rnd(); let prev = null;
+      for (let k=0;k<32;k++){ const t = k/31, y = ys + (rootP.y - ys)*t, gg = smooth(t, 0, 1), rr = r0 + (RS - r0)*gg, ang = a0 + sw*t, wob = amp*(1 - gg)*Math.sin(ph + t*wv*Math.PI*2);
+        const p = new THREE.Vector3(rr*Math.cos(ang) - wob*Math.sin(ang), y, rr*Math.sin(ang) + wob*Math.cos(ang)), a = 0.55 + 0.45*Math.pow(t, 2.5);
+        if (prev){ sp.push(prev.p.x, prev.p.y, prev.p.z, p.x, p.y, p.z); sc.push(wht.r, wht.g, wht.b, wht.r, wht.g, wht.b); sa.push(prev.a, a); st.push(prev.t, t); sh.push(ph, ph); } prev = {p, a, t}; } }
+    const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(sp,3)); sg.setAttribute('color', new THREE.Float32BufferAttribute(sc,3)); sg.setAttribute('alpha', new THREE.Float32BufferAttribute(sa,1)); sg.setAttribute('st', new THREE.Float32BufferAttribute(st,1)); sg.setAttribute('sph', new THREE.Float32BufferAttribute(sh,1));
+    // light travelling up each strand: soft pulses rising from below into the root
+    const flowM = new THREE.ShaderMaterial({ transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, uniforms:{ uTime:TIME },
+      vertexShader:`attribute vec3 color; attribute float alpha; attribute float st; attribute float sph; varying vec3 vC; varying float vA; varying float vT; varying float vP; void main(){ vC = color; vA = alpha; vT = st; vP = sph; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+      fragmentShader:`uniform float uTime; varying vec3 vC; varying float vA; varying float vT; varying float vP; void main(){ float w = fract(vT*2.2 - uTime*0.45 + vP*0.159); float pulse = pow(smoothstep(0.0, 0.85, w)*(1.0 - smoothstep(0.85, 1.0, w)), 2.0); gl_FragColor = vec4(vC, vA*(0.035 + 0.22*pulse)); }` });
+    root.add(new THREE.LineSegments(sg, flowM)); const s = glowSprite(0xffffff, 0.5, 0.7); s.position.copy(rootP); root.add(s); }
+  // violet passes it on: white-gold, gathered into one column
+  if (key === 'violet'){ const cp = [], cc = [], ca = [], wg = new THREE.Color(HEX.wgold);
+    for (let i=0;i<24;i++){ const phi = i/24*Math.PI*2, r = 0.05; let prev = null;
+      for (let k=0;k<=30;k++){ const y = yNeck + (yTop + 0.5 - yNeck)*k/30, p = new THREE.Vector3(r*Math.cos(phi), y, r*Math.sin(phi)), a = 1 - smooth(y, yTop + 0.05, yTop + 0.5);
+        if (prev){ cp.push(prev.p.x, prev.p.y, prev.p.z, p.x, p.y, p.z); cc.push(wg.r, wg.g, wg.b, wg.r, wg.g, wg.b); ca.push(prev.a, a); } prev = {p, a}; } }
+    const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(cp,3)); cg.setAttribute('color', new THREE.Float32BufferAttribute(cc,3)); cg.setAttribute('alpha', new THREE.Float32BufferAttribute(ca,1));
+    root.add(new THREE.LineSegments(cg, fadeMat(0.6, true))); const s = glowSprite(0xfff0c8, 0.5, 0.75); s.position.set(0, yTop + 0.12, 0); s.scale.set(0.35, 0.7, 1); root.add(s); }
+  return G;
+}
+
+const FS = 0.56;   // a form of radius 1.42 sits inside the bulb at this scale
+function buildIndigo(){ // the same knot as orange, lobes in the ajna arrangement : 6 o'clock, and 3 and 9
+  const G = new THREE.Group(), mats = [], col = new THREE.Color('#5546C0'), hot = col.clone().lerp(new THREE.Color('#CFC8FF'), 0.5);
+  const RT = 1.3596, APX = 0.4977, ZA = 0.62, T = [0, 180, 270];
+  const v2 = d => new THREE.Vector2(Math.cos(d*Math.PI/180), Math.sin(d*Math.PI/180));
+  const circ3 = (a, b, c) => { const d = 2*(a.x*(b.y-c.y) + b.x*(c.y-a.y) + c.x*(a.y-b.y));
+    return new THREE.Vector2((a.lengthSq()*(b.y-c.y) + b.lengthSq()*(c.y-a.y) + c.lengthSq()*(a.y-b.y))/d, (a.lengthSq()*(c.x-b.x) + b.lengthSq()*(a.x-c.x) + c.lengthSq()*(b.x-a.x))/d); };
+  const norm = x => ((x % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI), pts = [];
+  for (let k=0;k<3;k++){ const A = v2(T[k]).multiplyScalar(RT), B = v2(T[(k+1)%3]).multiplyScalar(RT), M = v2(T[(k+2)%3]).multiplyScalar(APX), O = circ3(A, M, B), r = A.distanceTo(O);
+    const ang = p => Math.atan2(p.y - O.y, p.x - O.x); const a0 = ang(A); let sweep = norm(ang(B) - a0); if (norm(ang(M) - a0) > sweep) sweep -= 2*Math.PI;
+    for (let i=0;i<200;i++){ const s = i/200, a = a0 + sweep*s; pts.push(new THREE.Vector3(O.x + r*Math.cos(a), O.y + r*Math.sin(a), ZA*Math.sin(2*Math.PI*s))); } }
+  for (const [sc, turn, str] of [[0.30,-0.66,0.50],[0.47,-0.44,0.64],[0.68,-0.22,0.80],[1.0,0,1.0]]){ const cs = Math.cos(turn), sn = Math.sin(turn), w = Math.pow(sc, 0.6);
+    const cv = new THREE.CatmullRomCurve3(pts.map(q => new THREE.Vector3((q.x*cs - q.y*sn)*sc, (q.x*sn + q.y*cs)*sc, q.z*sc)), true, 'centripetal');
+    for (const [r, c, o] of [[0.03, hot, 0.9], [0.08, col, 0.22]]){ const m = new THREE.MeshBasicMaterial({color:c, transparent:true, opacity:o*str, depthWrite:false, blending:THREE.AdditiveBlending}); m.userData.op = o*str; mats.push(m);
+      G.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 400, r*w, 8, true), m)); } }
+  const sh = fres(col, hot, 0.10, 0.75); mats.push(sh); G.add(new THREE.Mesh(new THREE.SphereGeometry(0.24, 48, 32), sh));
+  sprAt(G, mats, new THREE.Vector3(), 1.0, col, 0.35); sprAt(G, mats, new THREE.Vector3(), 0.5, hot, 0.55); sprAt(G, mats, new THREE.Vector3(), 0.2, hot, 0.9);
+  sphereOf(G, mats, '#7C6EE0', 1.42, false);
+  for (const [R0, b, n, o] of [[0.69, 0.69, 16, 0.3], [0.66, 0.42, 10, 0.18]]){ const segs = [];
+    for (let i=0;i<n;i++){ const phi0 = i*2*Math.PI/n; let prev = null;
+      for (let k=0;k<=180;k++){ const t = k/180*2*Math.PI, phi = phi0 + t, rr = R0 + b*Math.cos(t), v = new THREE.Vector3(rr*Math.cos(phi), rr*Math.sin(phi), b*Math.sin(t)); if (prev) segs.push(prev, v); prev = v; } }
+    mats.push(segLines(G, segs, new THREE.Color('#C9C2FF'), o)); }
+  G.rotation.set(-0.42, 0, 0); return {G, mats}; }
+
+// ---------- shared pieces from The Green Ray in Six Stages ----------
+const lotusOf = (parent) => { const G = new THREE.Group(); parent.add(G); const petals = [];
+  const shape = (L, Wd) => { const s = new THREE.Shape(); s.moveTo(0,0); s.bezierCurveTo(Wd, L*0.25, Wd*0.9, L*0.7, 0, L); s.bezierCurveTo(-Wd*0.9, L*0.7, -Wd, L*0.25, 0, 0); return new THREE.ShapeGeometry(s, 16); };
+  const ring = (n, L, Wd, off, colA, colB, r0) => { for (let i=0;i<n;i++){ const az = off + i/n*Math.PI*2;
+      const geo = shape(L, Wd), cols = [], pa = geo.attributes.position, c = new THREE.Color();
+      for (let j=0;j<pa.count;j++){ c.copy(new THREE.Color(colA)).lerp(new THREE.Color(colB), pa.getY(j)/L); cols.push(c.r, c.g, c.b); }
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+      const mat = new THREE.MeshBasicMaterial({vertexColors:true, side:THREE.DoubleSide, transparent:true, opacity:0.62, depthWrite:false});
+      const pivot = new THREE.Group(); pivot.rotation.y = -az; const hinge = new THREE.Group(); hinge.position.x = r0; pivot.add(hinge);
+      const mesh = new THREE.Mesh(geo, mat); mesh.position.y = -0.02; hinge.add(mesh); G.add(pivot); petals.push({hinge, mat}); } };
+  ring(8, 0.40, 0.13, 0, 0x12804b, 0x6fd3a2, 0.15);
+  ring(8, 0.48, 0.16, Math.PI/8, 0x1f8f58, 0x9ae6c0, 0.18);
+  G.position.y = -0.1;
+  // openW 1: open and steady (Stage 2); 0: closed, with a brief parting every ~10 s, never held (Stage 1)
+  const set = (t, openW) => { const cyc = (t % 10.5)/10.5, pulse = Math.pow(Math.max(0, Math.sin(Math.PI*THREE.MathUtils.clamp((cyc - 0.55)/0.3, 0, 1))), 1.6)*0.75;
+    const o = THREE.MathUtils.lerp(pulse, 1, openW);
+    petals.forEach((p, i) => { p.hinge.rotation.z = -THREE.MathUtils.lerp(0.12, 1.12, o) - (i >= 8 ? 0.12*o : 0) - 0.03*Math.sin(t*0.8 + i); p.mat.opacity = 0.42 + 0.3*o; }); return o; };
+  return set; };
+const orbVS = `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`;
+const smallOrb = (parent, hex) => { // the small orb at the lotus's center 
+  const m = new THREE.ShaderMaterial({ uniforms:{c:{value:new THREE.Color(hex)}}, transparent:true, depthWrite:false, vertexShader:orbVS,
+    fragmentShader:`uniform vec3 c; varying vec3 vN; varying vec3 vV; void main(){ float ndv = max(dot(vN, vV), 0.0); vec3 col = mix(c*0.55, c, pow(ndv, 0.9)); gl_FragColor = vec4(col, 1.0); }` });
+  const o = new THREE.Mesh(new THREE.SphereGeometry(0.075, 40, 28), m); parent.add(o); return o; };
+const torusField = (parent, o) => { const G = new THREE.Group(); parent.add(G);
+  const loopPt = (phi, th) => new THREE.Vector3((o.R + o.rr*Math.cos(th))*Math.cos(phi), o.rv*Math.sin(th), (o.R + o.rr*Math.cos(th))*Math.sin(phi));
+  const lm = new THREE.LineBasicMaterial({color:o.col, transparent:true, opacity:o.lop, depthWrite:false, blending:THREE.AdditiveBlending});
+  for (let i=0;i<o.nl;i++){ const phi = o.off + i/o.nl*Math.PI*2, pts = []; for (let k=0;k<=96;k++) pts.push(loopPt(phi, k/96*Math.PI*2));
+    G.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lm)); }
+  const N = o.np, pos = new Float32Array(N*3), col = new Float32Array(N*3), P = [];
+  for (let i=0;i<N;i++) P.push({phi:Math.random()*Math.PI*2, th:Math.random()*Math.PI*2, j:0.85 + 0.3*Math.random(), sp:0.45 + 0.3*Math.random(), b:0.6 + 0.4*Math.random()});
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3)); g.setAttribute('color', new THREE.BufferAttribute(col,3));
+  G.add(new THREE.Points(g, pointsMat(o.ps))); const base = new THREE.Color(o.pcol);
+  G.userData.tick = (dt) => { for (let i=0;i<N;i++){ const p = P[i]; p.th = (p.th - dt*p.sp + Math.PI*2) % (Math.PI*2); p.phi += dt*o.drift;
+      const v = loopPt(p.phi, p.th).multiplyScalar(p.j); pos[i*3] = v.x; pos[i*3+1] = v.y; pos[i*3+2] = v.z;
+      col[i*3] = base.r*p.b; col[i*3+1] = base.g*p.b; col[i*3+2] = base.b*p.b; }
+    g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true; };
+  return G; };
+
+function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: the lotus open, the bright yellow orb, humanity's own toroidal field
+  const G = new THREE.Group(); let t = 0;
+  const setLotus = lotusOf(G);
+  const orb = smallOrb(G, 0x0fb85e);
+  const glow = glowSprite(0x0ea85a, 0.6, 0.55); G.add(glow);
+  const tor = torusField(G, {R:0.50, rr:0.36, rv:0.48, nl:30, off:0, col:0x3fcf7a, lop:0.34, np:900, ps:0.045, pcol:0x7af0a8, drift:0.16});
+  // the stream from below rising freely along the axis into the heart
+  const N = 260, pp = new Float32Array(N*3), pc = new Float32Array(N*3), P = [];
+  for (let i=0;i<N;i++) P.push({u:Math.random(), ph:Math.random()*Math.PI*2, r:0.03 + 0.09*Math.random(), sp:0.18 + 0.1*Math.random()});
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp,3)); pg.setAttribute('color', new THREE.BufferAttribute(pc,3));
+  G.add(new THREE.Points(pg, pointsMat(0.045)));
+  const y0 = yBot, y1 = -0.1, cA = new THREE.Color(0xa8d838), cB = new THREE.Color(0x3fcf7a), c = new THREE.Color();
+  G.userData.tick = (dt) => { t += dt; setLotus(t, 1); tor.userData.tick(dt);
+    orb.scale.setScalar(0.85 + 0.15*Math.sin(t*1.1)); glow.material.opacity = 0.55*(0.9 + 0.1*Math.sin(t*1.7));
+    for (let i=0;i<N;i++){ const q = P[i]; q.u = (q.u + dt*q.sp) % 1; q.ph += dt*0.5; const y = y0 + (y1 - y0)*q.u, r = q.r*(1 + 0.5*Math.sin(q.u*12 + q.ph));
+      pp[i*3] = r*Math.cos(q.ph); pp[i*3+1] = y; pp[i*3+2] = r*Math.sin(q.ph);
+      const f = smooth(q.u, 0, 0.1)*(1 - smooth(q.u, 0.85, 1)); c.copy(cA).lerp(cB, q.u).multiplyScalar(f); pc[i*3] = c.r; pc[i*3+1] = c.g; pc[i*3+2] = c.b; }
+    pg.attributes.position.needsUpdate = true; pg.attributes.color.needsUpdate = true; };
+  return {G, mats:[]}; }
+
+function buildBlue(){ // the gem of light (primary tree's blue center), every facet glowing as a leaf: the bloom
+  const tpl = buildBlueTemplate(), g = tpl.G, inner = g.children[1];
+  inner.children[3].geometry = tpl.PB.build(FS, tpl.bluePts).geometry;
+  const W = v => v.clone().multiplyScalar(tpl.RL), FP = [], FC = [], LP = [], LC = [], PB = PtBatch();
+  const blue = new THREE.Color('#4E9BEA'), pale = new THREE.Color('#9CC8F5'), white = new THREE.Color('#EAF4FF');
+  tpl.faces.forEach((f, i) => { const c = W(f.n.clone().multiplyScalar(0.985)), ring = f.ring.map(ti => W(tpl.cents[ti])), a = 0.07 + 0.08*((i*7) % 5)/4;
+    for (let k=0;k<ring.length;k++){ const p = ring[k], q = ring[(k+1)%ring.length]; FP.push(c.x, c.y, c.z, p.x, p.y, p.z, q.x, q.y, q.z); for (let r=0;r<3;r++) FC.push(blue.r*a, blue.g*a, blue.b*a);
+      LP.push(p.x, p.y, p.z, q.x, q.y, q.z); LC.push(pale.r*0.4, pale.g*0.4, pale.b*0.4, pale.r*0.4, pale.g*0.4, pale.b*0.4); }
+    PB.add(c, 0.9, blue, 0.3); PB.add(c, 0.28, white, 0.6, (i % 4 === 0) ? 1 : 0); });
+  const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(FP, 3)); fg.setAttribute('color', new THREE.Float32BufferAttribute(FC, 3));
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(LP, 3)); lg.setAttribute('color', new THREE.Float32BufferAttribute(LC, 3));
+  inner.add(new THREE.Mesh(fg, new THREE.MeshBasicMaterial({vertexColors:true, transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending})),
+    new THREE.LineSegments(lg, new THREE.LineBasicMaterial({vertexColors:true, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending})), PB.build(FS));
+  g.userData.setGain(1);
+  return {G:g, mats:[], fixedScale:true}; }
+
+function buildViolet(){ // "thousand-petaled… the sum" (51.8): a thousand petals of light in four nested crowns (Nov 3)
+  const G = new THREE.Group(), line = new THREE.Color('#7A3FA8'), hot = new THREE.Color('#A86BD8'), glw = new THREE.Color('#D2B2F0'), white = new THREE.Color('#F7EEFF');
+  const pc = document.createElement('canvas'); pc.width = 64; pc.height = 160; const px = pc.getContext('2d');
+  const path = () => { px.beginPath(); px.moveTo(32,156); px.bezierCurveTo(4,120,6,40,32,4); px.bezierCurveTo(58,40,60,120,32,156); px.closePath(); };
+  const body = px.createLinearGradient(0,156,0,4); body.addColorStop(0,'rgba(255,255,255,0.25)'); body.addColorStop(0.5,'rgba(255,255,255,0.5)'); body.addColorStop(1,'rgba(255,255,255,0.85)');
+  path(); px.fillStyle = body; px.fill(); px.lineWidth = 4; px.strokeStyle = 'rgba(255,255,255,0.95)'; px.stroke();
+  const ptex = new THREE.CanvasTexture(pc), pgeo = new THREE.PlaneGeometry(1, 1); pgeo.translate(0, 0.5, 0);
+  const dummy = new THREE.Object3D(), yAx = new THREE.Vector3(0,1,0);
+  [[0.40,70,0.16,0.055,white],[0.66,160,0.19,0.06,white.clone().lerp(glw,0.5)],[0.93,290,0.21,0.064,glw],[1.18,480,0.22,0.066,hot]].forEach(([R, N, L, Wd, c], ci) => {
+    const inst = new THREE.InstancedMesh(pgeo, new THREE.MeshBasicMaterial({map:ptex, transparent:true, opacity:0.85, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending}), N);
+    for (let i=0;i<N;i++){ const y = 1 - (i+0.5)/N*2, r = Math.sqrt(1-y*y), th = i*Math.PI*(3-Math.sqrt(5)) + ci*0.37, d = new THREE.Vector3(Math.cos(th)*r, y, Math.sin(th)*r);
+      dummy.position.copy(d.clone().multiplyScalar(R)); dummy.quaternion.setFromUnitVectors(yAx, d); dummy.rotateY((i*2.399) % Math.PI); dummy.scale.set(Wd, L, 1); dummy.updateMatrix(); inst.setMatrixAt(i, dummy.matrix);
+      inst.setColorAt(i, c.clone().multiplyScalar(0.75)); }
+    G.add(inst); });
+  const mats = [];
+  const sh = fres(line, white, 0.3, 0.6); G.add(new THREE.Mesh(new THREE.SphereGeometry(0.26, 48, 32), sh));
+  sprAt(G, mats, new THREE.Vector3(), 2.6, glw, 0.4); sprAt(G, mats, new THREE.Vector3(), 1.3, white, 0.5); sprAt(G, mats, new THREE.Vector3(), 0.55, white, 0.85); sprAt(G, mats, new THREE.Vector3(), 0.22, white, 1.0);
+  sphereOf(G, mats, '#B07AD6', 1.42, false);
+  return {G, mats}; }
+
+const FORMS = {
+  red:   () => { const o = buildRed(); o.G.scale.setScalar(1.45*FS); return o; },
+  orange:() => { const o = buildOrange(); o.G.scale.setScalar(FS); return o; },
+  yellow:() => { const o = buildYellow(); o.G.scale.setScalar(FS); return o; },
+  green: () => buildGreen(),
+  blue:  () => { const o = buildBlue(); o.G.scale.setScalar(FS); return o; },
+  indigo:() => { const o = buildIndigo(); o.G.scale.setScalar(FS); return o; },
+  violet:() => { const o = buildViolet(); o.G.scale.setScalar(FS*0.98); return o; }
+};
+
+// ---------- scene: the seven, one upon the other, root to crown ----------
+// intelligent energy rising along the axis from below the root through the crown, colored by the center it passes
+const makeRiser = (parent, o) => { const N = o.n, pos = new Float32Array(N*3), col = new Float32Array(N*3), P = [];
+  for (let i=0;i<N;i++) P.push({u:Math.random(), ph:Math.random()*Math.PI*2, r:o.r0 + (o.r1 - o.r0)*Math.pow(Math.random(), 1.5), sp:o.sp*(0.8 + 0.4*Math.random()), b:0.7 + 0.3*Math.random()});
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos,3)); g.setAttribute('color', new THREE.BufferAttribute(col,3));
+  parent.add(new THREE.Points(g, pointsMat(o.size)));
+  const core = []; if (o.core) for (let k=0;k<3;k++){ const sp = glowSprite(0xffffff, o.core, 0.0); parent.add(sp); core.push(sp); }
+  const c = new THREE.Color();
+  return (dt, t) => { for (let i=0;i<N;i++){ const q = P[i]; q.u = (q.u + dt*q.sp) % 1; q.ph += dt*1.2;
+      const y = o.y0 + (o.y1 - o.y0)*q.u, r = q.r*(1 + 0.35*Math.sin(q.u*14 + q.ph));
+      pos[i*3] = r*Math.cos(q.ph); pos[i*3+1] = y; pos[i*3+2] = r*Math.sin(q.ph);
+      const f = Math.min(1, q.u/0.05, (1 - q.u)/0.08); c.copy(o.col(y)).multiplyScalar(f*q.b*(o.gain || 1)); col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b; }
+    g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true; }; };
+const axisColor = (stops) => (y) => { const c = new THREE.Color(); if (y <= stops[0][0]) return c.setHex(stops[0][1]); const L = stops.length - 1; if (y >= stops[L][0]) return c.setHex(stops[L][1]);
+  for (let i=0;i<L;i++) if (y <= stops[i+1][0]) return c.setHex(stops[i][1]).lerp(new THREE.Color(stops[i+1][1]), (y - stops[i][0])/(stops[i+1][0] - stops[i][0])); return c; };
+const tickCenter = (sub, dt, t) => { sub.userData.memb.userData.tick(dt); sub.userData.spin.rotation.y += dt*.18;
+  const f = sub.userData.form; if (f.G.userData.tick) f.G.userData.tick(dt);
+  if (f.mats && f.mats.length){ const k = 0.88 + 0.12*Math.sin(t*1.3); f.mats.forEach(m => { if (m.userData.fres) m.uniforms.k.value = k; else if (m.userData.op !== undefined) m.opacity = m.userData.op*k; }); } };
+const makeCenter = (key) => { const root = new THREE.Group(); root.userData.memb = flowMembrane(root, key);
+  const o = FORMS[key](), spin = new THREE.Group(); spin.add(o.G); root.add(spin); root.userData.spin = spin; root.userData.form = o; return root; };
+function buildColumn(SC, STEP){   // STEP: distance between centers in the column's own units (SP when they touch)
+  const root = new THREE.Group(), SP = STEP || (yNeck - yRoot), subs = [];
+  ['red','orange','yellow','green','blue','indigo','violet'].forEach((k, i) => { const s = makeCenter(k); s.position.y = (i - 3)*SP; root.add(s); subs.push(s); });
+  root.scale.setScalar(SC);
+  // point sprites are sized in world units and don't follow the group's scale, so scale them here
+  const scU = { get value(){ return PT_SCALE.value*SC; } };
+  root.traverse(o => { if (o.material && o.material.uniforms && o.material.uniforms.uScale){ const m = o.material.clone(); m.uniforms.uScale = scU; if (m.uniforms.uTime) m.uniforms.uTime = TIME; if (o.material.uniforms.uGain) m.uniforms.uGain = o.material.uniforms.uGain; o.material = m; } });
+  const ys = subs.map(sb => sb.position.y), KEYS = ['red','orange','yellow','green','blue','indigo','violet'];
+  const stops = [[ys[0] + yBot - 0.6, HEX.white], ...KEYS.map((k, i) => [ys[i], HEX[k]]), [ys[6] + yTop + 0.9, HEX.wgold]];
+  const colAt = axisColor(stops), span = (ys[6] + yTop + 0.9) - (ys[0] + yBot - 0.6);
+  const rise = makeRiser(root, {n:Math.round(3200*span/11.5), y0:ys[0] + yBot - 0.6, y1:ys[6] + yTop + 0.9, r0:0.04, r1:0.45, sp:0.045*11.5/span, size:0.08, gain:0.55, col:colAt});
+  // the liminal space between centers: a soft sheaf of light carrying the color of one center over into the next
+  const lim = new THREE.Group(); root.add(lim);
+  { const pos = [], cols = [], al = [];
+    for (let k=0;k<6;k++){ const ya = ys[k] + yNeck - 0.1, yb = ys[k+1] + yRoot + 0.1;
+      for (let i=0;i<40;i++){ const phi = i/40*Math.PI*2; let prev = null;
+        for (let j=0;j<=40;j++){ const u = j/40, y = ya + (yb - ya)*u, bell = Math.sin(Math.PI*u), r = 0.12 + 0.34*bell, tw = phi + 0.6*u;
+          const p = new THREE.Vector3(r*Math.cos(tw), y, r*Math.sin(tw)), c = colAt(y), a = 0.25 + 0.75*bell;
+          if (prev){ pos.push(prev.p.x, prev.p.y, prev.p.z, p.x, p.y, p.z); cols.push(prev.c.r, prev.c.g, prev.c.b, c.r, c.g, c.b); al.push(prev.a, a); }
+          prev = {p, c, a}; } } }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cols,3)); g.setAttribute('alpha', new THREE.Float32BufferAttribute(al,1));
+    lim.add(new THREE.LineSegments(g, fadeMat(0.32, true)));
+    for (let k=0;k<6;k++){ const ym = (ys[k] + ys[k+1])/2, sp = glowSprite(colAt(ym).getHex(), 1.1, 0.22); sp.position.y = ym; lim.add(sp); } }
+  return {root, tick:(dt, t) => { subs.forEach(s => tickCenter(s, dt, t)); rise(dt, t); lim.rotation.y += dt*0.05; }}; }
+  return { FORMS, TIME, PT_SCALE, buildColumn, SP: yNeck - yRoot };
+  })();
+
+  // ---------- the seven centers ----------
+  const SPACING = 3.1, N = 7, Y0 = -SPACING*3;
+  const centerY = i => Y0 + i*SPACING;
+  const CENTERS = [
+    { key:"red", name:"Red",    hex:"#e0453a", col:0xe0453a, words:"the spoked wheel" },
+    { key:"orange", name:"Orange", hex:"#f08a2c", col:0xf08a2c, words:"three petals" },
+    { key:"yellow", name:"Yellow", hex:"#f2cf3a", col:0xf2cf3a, words:"a many-faceted star" },
+    { key:"green", name:"Green",  hex:"#4fbf6a", col:0x4fbf6a, words:"the lotus" },
+    { key:"blue", name:"Blue",   hex:"#5aa5f0", col:0x5aa5f0, words:"a hundred facets" },
+    { key:"indigo", name:"Indigo", hex:"#7b70e0", col:0x7b70e0, words:"the quiet triangle" },
+    { key:"violet", name:"Violet", hex:"#c49af0", col:0xc49af0, words:"thousand-petaled" }
+  ];
+
+  // toroidal field geometry: each center's vortex bulges in the shape of its crystalline form.
+  // g(phi) in [0,1] is the azimuthal profile: where g is large the torus swells outward and upward.
+  const TAU = Math.PI*2;
+  // each vortex is drawn round; the center's form now sits inside it as its own 3-D figure
+  const SHAPES = CENTERS.map(()=> ({ g: f=> 1, n:96 }));
+  const RHO_IN = 0.12, RHO_MIN = 0.42, RHO_SPAN = 0.78, BULGE = 0.78;
+  const LAYERS = [0.45, 0.72, 1.0];
+  function shapePoint(i, lam, s, f, yc){
+    const S = SHAPES[i], g = S.g(f);
+    const ro = RHO_IN + lam*(RHO_MIN + RHO_SPAN*g - RHO_IN);
+    const c = (RHO_IN + ro)/2, a = (ro - RHO_IN)/2;
+    const rho = c - a*Math.cos(s);
+    let y = a*BULGE*Math.sin(s);
+    return az(rho, f, yc + y);
+  }
+  const DISK_R = 1.0;
+
+  const fieldsG = new THREE.Group(), flowG = new THREE.Group(), figG = new THREE.Group(), seatG = new THREE.Group(), labelG = new THREE.Group();
+  CENTERS.forEach((C, i)=>{
+    const yc = centerY(i), S = SHAPES[i];
+    const spin = 0.22 + 0.03*i;
+    // the vortex body: a translucent shell whose bulge takes the center's form
+    const fg = new THREE.Group();
+    {
+      const nu = S.n, nv = 28, posA = [], idx = [];
+      for (let u=0; u<=nu; u++) for (let v=0; v<=nv; v++){
+        const q = shapePoint(i, 1, v/nv*TAU, u/nu*TAU, 0); posA.push(q.x, q.y, q.z);
+      }
+      for (let u=0; u<nu; u++) for (let v=0; v<nv; v++){
+        const a0 = u*(nv+1) + v, b0 = a0 + nv + 1; idx.push(a0, b0, a0+1, a0+1, b0, b0+1);
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(posA, 3)); g.setIndex(idx); g.computeVertexNormals();
+      const shell = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color:C.col, emissive:C.col, emissiveIntensity:0.22, roughness:0.5, metalness:0.1, transparent:true, opacity:0.2, side:THREE.DoubleSide, depthWrite:false }));
+      shell.renderOrder = 1; fg.add(shell);
+    }
+    // field lines on each nested layer, following the same form
+    LAYERS.forEach((lam, li)=>{
+      const nAz = li === 2 ? 48 : 24;
+      for (let k=0;k<nAz;k++){
+        const f = k/nAz*TAU + li*0.07, pts = [];
+        for (let j=0;j<=64;j++) pts.push(shapePoint(i, lam, j/64*TAU, f, 0));
+        fg.add(lineFrom(pts, C.col, 0.12 + 0.1*li));
+      }
+    });
+    // equatorial outline of the form
+    { const pts = []; for (let k=0;k<=S.n;k++) pts.push(shapePoint(i, 1, Math.PI, k/S.n*TAU, 0)); fg.add(lineFrom(pts, C.col, 0.9)); }
+    fg.position.y = yc;
+    fieldsG.add(fg);
+    updaters.push(dt=>{ fg.rotation.y += dt*spin; });
+    // flow particles: up the core, out over the top, down the outside, back in — riding the same form
+    const n = 260, pos = new Float32Array(n*3), meta = [];
+    for (let p=0;p<n;p++) meta.push({ lam: LAYERS[p%3], s: Math.random()*TAU, f: Math.random()*TAU, v: 0.55 + Math.random()*0.3 });
+    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos,3));
+    flowG.add(new THREE.Points(geo, pointsMat(C.col, 0.06, 0.95)));
+    let rot = 0;
+    updaters.push(dt=>{
+      rot += dt*spin;
+      for (let p=0;p<n;p++){
+        const m = meta[p]; m.s = (m.s + dt*m.v) % TAU;
+        const q = shapePoint(i, m.lam, m.s, m.f + rot, yc); pos[p*3] = q.x; pos[p*3+1] = q.y; pos[p*3+2] = q.z;
+      }
+      geo.attributes.position.needsUpdate = true;
+    });
+    // seat
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map:DOT, color:C.col, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
+    halo.scale.set(0.55,0.55,1); halo.position.y = yc; seatG.add(halo);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(0.055, 20, 14), new THREE.MeshBasicMaterial({ color:0xffffff }));
+    core.position.y = yc; seatG.add(core);
+    updaters.push((dt, t)=>{ const p = 0.5 + 0.08*Math.sin(t*1.6 + i); halo.scale.set(p,p,1); });
+    addLabel(labelG, C.name + " · " + C.words, new THREE.Vector3(1.8, yc + 0.05, 0), C.hex, 0.3);
+  });
+  // the seven as on "All Seven" (energy-centers-in-motion.html#column): each form in its flow membrane, light rising root to crown
+  {
+    const K = 1.95/PORT.SP, col = PORT.buildColumn(K, SPACING/K);   // centers keep their size; the gaps between them open
+    figG.add(col.root); updaters.push((dt, t)=> col.tick(dt, t));
+  }
+  reg("fields", fieldsG); reg("flow", flowG); reg("figures", figG); reg("seats", seatG);
+  system.add(labelG);
+
+  // ---------- central axis ----------
+  {
+    const grp = new THREE.Group();
+    grp.add(lineFrom([new THREE.Vector3(0, Y0-1.6, 0), new THREE.Vector3(0, centerY(6)+1.6, 0)], 0xf6e6b8, 0.3));
+    reg("axis", grp);
+  }
+
+  // ---------- braided streams: rising (gold) and descending (silver), crossing at each center ----------
+  // A smooth double helix of elliptical section: viewed from the front the two strands weave like a caduceus
+  // and cross at every center, passing just before and behind its core; between centers they swing wide.
+  const BRAID_A = 1.5, BRAID_B = 0.3;
+  function braid(sign, y){
+    const u = Math.PI*(y - Y0)/SPACING;
+    const top = centerY(6), over = Math.max(0, Y0 - y, y - top)/SPACING;   // taper beyond the outer centers
+    const env = 1/(1 + 2.5*over*over);
+    return new THREE.Vector3(sign*BRAID_A*env*Math.sin(u), y, sign*BRAID_B*env*Math.cos(u));
+  }
+  function stream(sign, color, key, up){
+    const grp = new THREE.Group();
+    const yA = Y0 - SPACING*1.2, yB = centerY(6) + SPACING*1.2, pts = [];
+    for (let j=0;j<=600;j++) pts.push(braid(sign, yA + (yB-yA)*j/600));
+    const curve = new THREE.CatmullRomCurve3(pts);
+    grp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 600, 0.016, 8, false), new THREE.MeshBasicMaterial({ color, transparent:true, opacity:0.8 })));
+    grp.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 600, 0.05, 8, false), new THREE.MeshBasicMaterial({ color, transparent:true, opacity:0.07, depthWrite:false, blending:THREE.AdditiveBlending })));
+    const n = 140, pos = new Float32Array(n*3), ss = [];
+    for (let p=0;p<n;p++) ss.push(Math.random());
+    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos,3));
+    grp.add(new THREE.Points(geo, pointsMat(color, 0.09, 1)));
+    updaters.push(dt=>{
+      for (let p=0;p<n;p++){
+        ss[p] = (ss[p] + dt*0.045*(up ? 1 : -1) + 1) % 1;
+        const q = curve.getPointAt(ss[p]); pos[p*3] = q.x; pos[p*3+1] = q.y; pos[p*3+2] = q.z;
+      }
+      geo.attributes.position.needsUpdate = true;
+    });
+    reg(key, grp);
+  }
+  stream(1, GOLD_LIGHT, "rising", true);
+  stream(-1, SILVER, "descending", false);
+  addLabel(labelG, "South pole · universal energy drawn in (49.5)", new THREE.Vector3(0, Y0 - SPACING*1.05, 0), "#f1cf7e", 0.26);
+  addLabel(labelG, "North pole · \"the crown is already upon the head\" (49.6)", new THREE.Vector3(0, centerY(6) + SPACING*1.05, 0), "#dfe6ff", 0.26);
+
+  // ---------- meeting place ----------
+  const meetG = new THREE.Group();
+  {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.018, 10, 128), new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.75 }));
+    ring.rotation.x = Math.PI/2; meetG.add(ring);
+    const glow = new THREE.Mesh(new THREE.RingGeometry(1.2, 1.5, 128), new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.08, side:THREE.DoubleSide, depthWrite:false, blending:THREE.AdditiveBlending }));
+    glow.rotation.x = -Math.PI/2; meetG.add(glow);
+    const lab = addLabel(meetG, "Meeting place of cosmic and inner (49.5)", new THREE.Vector3(-1.55, 0.3, 0), "#ffffff", 0.24);
+    updaters.push((dt, t)=>{ ring.material.opacity = 0.55 + 0.25*Math.sin(t*1.3); glow.material.opacity = 0.06 + 0.04*Math.sin(t*1.3); });
+  }
+  reg("meet", meetG);
+  const meetSel = document.getElementById("meet-at");
+  CENTERS.forEach((C, i)=>{ const o = document.createElement("option"); o.value = i; o.textContent = C.name; meetSel.appendChild(o); });
+  meetSel.value = 3;
+  let meetTarget = centerY(3); meetG.position.y = meetTarget;
+  meetSel.addEventListener("change", ()=>{ meetTarget = centerY(parseInt(meetSel.value, 10)); });
+  updaters.push(dt=>{ meetG.position.y += (meetTarget - meetG.position.y)*Math.min(1, dt*2.5 + 0.02); });
+
+  // ---------- starfield ----------
+  {
+    const n = 2200, pos = new Float32Array(n*3);
+    for (let i=0;i<n;i++){ const u = Math.random()*2-1, th = Math.random()*Math.PI*2, r = 220, s = Math.sqrt(1-u*u); pos[i*3] = r*s*Math.cos(th); pos[i*3+1] = r*u; pos[i*3+2] = r*s*Math.sin(th); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos,3));
+    scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color:0xc9c4b8, size:0.9, sizeAttenuation:false, transparent:true, opacity:0.55, depthWrite:false })));
+  }
+
+  // ---------- visibility ----------
+  const DEFAULTS = { fields:false, flow:false, figures:true, seats:false, axis:true, rising:true, descending:true, meet:false, labels:false };
+  const boxes = Array.from(document.querySelectorAll("#overlays input[data-key]"));
+  function applyVisibility(){
+    const st = {}; boxes.forEach(b=> st[b.dataset.key] = b.checked);
+    Object.keys(refs).forEach(k=>{ if (k in st) refs[k].visible = st[k]; });
+    labels.forEach(l=> l.visible = st.labels);
+  }
+  function setAll(obj){ boxes.forEach(b=> b.checked = !!obj[b.dataset.key]); applyVisibility(); }
+  boxes.forEach(b=> b.addEventListener("change", applyVisibility));
+  setAll(DEFAULTS);
+  document.getElementById("btn-clear").addEventListener("click", ()=>{ const o = {}; boxes.forEach(b=> o[b.dataset.key] = false); setAll(o); });
+  document.getElementById("btn-reset").addEventListener("click", ()=> setAll(DEFAULTS));
+  window.__setAll = setAll;
+
+  // ---------- drawers ----------
+  const drawers = { overlays:"btn-overlays", camera:"btn-camera", about:"btn-about" };
+  Object.entries(drawers).forEach(([id, btnId])=>{
+    const btn = document.getElementById(btnId), el = document.getElementById(id);
+    btn.addEventListener("click", ()=>{
+      const open = el.hidden;
+      Object.entries(drawers).forEach(([oid,ob])=>{ document.getElementById(oid).hidden = true; document.getElementById(ob).setAttribute("aria-expanded","false"); });
+      if (open){ el.hidden = false; btn.setAttribute("aria-expanded","true"); }
+    });
+  });
+
+  // ---------- camera ----------
+  const orbit = { az:0.5, el:0.42, dist:37 }, target = new THREE.Vector3(0,0,0), targetGoal = new THREE.Vector3(0,0,0);
+  window.__orbit = orbit; window.__target = targetGoal;
+  let tween = null;
+  const PRESETS = {
+    oblique:{ az:0.5, el:0.42, dist:37, ty:0 },
+    side:{ az:0.2, el:0.04, dist:37, ty:0 },
+    axis:{ az:0.0, el:1.54, dist:12, ty:0 },
+    heart:{ az:0.6, el:0.55, dist:5.5, ty:centerY(3) },
+    lower:{ az:0.5, el:0.45, dist:11, ty:centerY(1) },
+    upper:{ az:0.5, el:0.45, dist:11, ty:centerY(5) }
+  };
+  function updateCamera(){
+    target.lerp(targetGoal, 0.08);
+    const c = Math.cos(orbit.el);
+    camera.position.set(target.x + orbit.dist*c*Math.sin(orbit.az), target.y + orbit.dist*Math.sin(orbit.el), target.z + orbit.dist*c*Math.cos(orbit.az));
+    camera.lookAt(target);
+  }
+  document.querySelectorAll("[data-cam]").forEach(b=> b.addEventListener("click", ()=>{
+    const p = PRESETS[b.dataset.cam];
+    const daz = ((p.az - orbit.az) % (Math.PI*2) + Math.PI*3) % (Math.PI*2) - Math.PI;
+    tween = { from:{...orbit}, to:{ az: orbit.az + daz, el:p.el, dist:p.dist }, t:0 };
+    targetGoal.set(0, p.ty, 0);
+  }));
+  const ptrs = new Map(); let pinch0 = 0, dist0 = orbit.dist, dragging = false;
+  const cv = renderer.domElement;
+  cv.addEventListener("pointerdown", e=>{ cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY}); dragging = true; tween = null;
+    if (ptrs.size === 2){ const [a,b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x-b.x, a.y-b.y); dist0 = orbit.dist; } });
+  cv.addEventListener("pointermove", e=>{
+    if (!ptrs.has(e.pointerId)) return;
+    const prev = ptrs.get(e.pointerId), cur = {x:e.clientX, y:e.clientY}; ptrs.set(e.pointerId, cur);
+    if (ptrs.size === 1){ orbit.az -= (cur.x-prev.x)*0.0055; orbit.el = Math.max(-1.54, Math.min(1.54, orbit.el + (cur.y-prev.y)*0.0055)); }
+    else if (ptrs.size === 2){ const [a,b] = [...ptrs.values()]; const d = Math.hypot(a.x-b.x, a.y-b.y); if (pinch0 > 0) orbit.dist = Math.max(3, Math.min(60, dist0*pinch0/d)); }
+  });
+  const endPtr = e=>{ ptrs.delete(e.pointerId); if (ptrs.size === 0) dragging = false; pinch0 = 0; };
+  cv.addEventListener("pointerup", endPtr); cv.addEventListener("pointercancel", endPtr);
+  cv.addEventListener("wheel", e=>{ e.preventDefault(); tween = null; orbit.dist = Math.max(3, Math.min(60, orbit.dist*Math.exp(e.deltaY*0.0012))); }, { passive:false });
+
+  // ---------- playback ----------
+  let paused = false, speed = 1, simT = 0;
+  const playBtn = document.getElementById("btn-play");
+  playBtn.addEventListener("click", ()=>{ paused = !paused; playBtn.textContent = paused ? "Play" : "Pause"; playBtn.setAttribute("aria-label", paused ? "Play animation" : "Pause animation"); });
+  const speedEl = document.getElementById("speed"); speedEl.addEventListener("input", e=> speed = parseFloat(e.target.value));
+  const spinBox = document.getElementById("spin");
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){ spinBox.checked = false; speed = 0.4; speedEl.value = 0.4; }
+  const readout = document.getElementById("readout");
+  function resize(){ const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w/Math.max(1,h); camera.updateProjectionMatrix(); PORT.PT_SCALE.value = renderer.getDrawingBufferSize(new THREE.Vector2()).y/(2*Math.tan(camera.fov*Math.PI/360)); }
+  window.addEventListener("resize", resize); resize();
+
+  let last = performance.now();
+  function frame(now){
+    const rdt = Math.max(0, Math.min(0.05, (now-last)/1000)); last = now;
+    const dt = paused ? 0 : rdt*speed;
+    simT += dt; PORT.TIME.value = simT;
+    updaters.forEach(f=> f(dt, simT));
+    if (tween){
+      tween.t = Math.min(1, tween.t + rdt/1.1);
+      const k = tween.t<.5 ? 2*tween.t*tween.t : 1-Math.pow(-2*tween.t+2,2)/2;
+      orbit.az = tween.from.az + (tween.to.az-tween.from.az)*k;
+      orbit.el = tween.from.el + (tween.to.el-tween.from.el)*k;
+      orbit.dist = tween.from.dist + (tween.to.dist-tween.from.dist)*k;
+      if (tween.t >= 1) tween = null;
+    } else if (spinBox.checked && !dragging){ orbit.az += rdt*0.045; }
+    updateCamera();
+    readout.textContent = "t = " + simT.toFixed(1);
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>
