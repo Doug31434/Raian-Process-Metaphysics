@@ -2,19 +2,19 @@
 <html lang="en">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Felt Tension-Bearing-Resolution: The Fundamentum</title>
-<meta name="claude:search" content="An animated 3-D model in ten scenes that moves from the question of what an archetype is, through the Law of Three and a pattern of braided vortices, to a toroidal flow and a golden ankh. A single narrating line guides the viewer, with a quiet ambient soundtrack, with playback controls to pause, skip and move between scenes. Dark, contemplative, metaphysical visualization in red, yellow, blue and gold.">
-<meta name="description" content="An animated 3-D model in ten scenes: the one pattern beneath all things, from tension to the ankh.">
+<title>God’s Innermost Nature: Felt Tension-Bearing-Resolution</title>
+<meta name="claude:search" content="An animated 3-D model in eleven scenes that moves from the question of what an archetype is, through the Law of Three, teleopotentiation and a pattern of braided vortices, to a toroidal flow and a golden ankh. A single narrating line guides the viewer, with a quiet ambient soundtrack, with playback controls to pause, skip and move between scenes. Dark, contemplative, metaphysical visualization in red, yellow, blue and gold.">
+<meta name="description" content="An animated 3-D model in eleven scenes: the one pattern beneath all things, from tension to the ankh.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Felt Tension-Bearing-Resolution: The Fundamentum">
-<meta property="og:description" content="An animated 3-D model in ten scenes: the one pattern beneath all things, from tension to the ankh.">
+<meta property="og:title" content="God’s Innermost Nature: Felt Tension-Bearing-Resolution">
+<meta property="og:description" content="An animated 3-D model in eleven scenes: the one pattern beneath all things, from tension to the ankh.">
 <meta property="og:url" content="https://doug31434.github.io/Raian-Process-Metaphysics/felt-tension.html">
-<meta property="og:image" content="https://doug31434.github.io/Raian-Process-Metaphysics/felt-tension-preview2.png">
+<meta property="og:image" content="https://doug31434.github.io/Raian-Process-Metaphysics/felt-tension-preview3.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A star bursting in deep space, an orange shell of filaments around a bright core with two braided jets streaming out, beside the words Felt Tension-Bearing-Resolution, The Fundamentum">
+<meta property="og:image:alt" content="A star bursting in deep space, an orange shell of filaments around a bright core with two braided jets streaming out, beside the words God’s Innermost Nature: Felt Tension-Bearing-Resolution, The Fundamentum">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://doug31434.github.io/Raian-Process-Metaphysics/felt-tension-preview2.png">
+<meta name="twitter:image" content="https://doug31434.github.io/Raian-Process-Metaphysics/felt-tension-preview3.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
@@ -62,6 +62,25 @@ body.clean .topbar,body.clean .drawer,body.clean .playbar{display:none!important
 body.embed #scene-num,body.embed #show-ui{display:none!important;}
 /* text cards */
 #cards{position:fixed;inset:0;pointer-events:none;z-index:3;}
+/* (Doug, Dec 19) scene 4, Teleopotentiation: the word, its two roots, and the music alone beneath it */
+#c-tele{position:absolute;inset:0;opacity:0;}
+#c-tele .glow{position:absolute;left:50%;top:44%;width:min(1100px,150vw);height:min(1100px,150vw);transform:translate(-50%,-50%);border-radius:50%;opacity:0;filter:blur(10px);}
+#c-tele .word{position:absolute;left:0;right:0;top:20%;text-align:center;font-family:var(--f-display);font-size:clamp(30px,6.4vw,66px);color:var(--gold);white-space:nowrap;line-height:1;}
+#c-tele .word span{display:inline-block;will-change:transform;}
+#c-tele .t{position:absolute;left:50%;transform:translateX(-50%);width:min(720px,88vw);text-align:center;opacity:0;margin:0;font-size:clamp(16px,2vw,20px);line-height:1.5;color:var(--text);text-wrap:balance;}
+#c-tele .lead{top:33%;font-style:italic;}
+#c-tele .cols{position:absolute;left:50%;top:31%;transform:translateX(-50%);width:min(820px,94vw);display:flex;gap:clamp(14px,4vw,56px);}
+#c-tele .col{flex:1 1 0;text-align:center;opacity:0;font-size:clamp(13px,1.8vw,19px);line-height:1.45;}
+#c-tele .col .root{display:block;font-family:var(--f-display);font-size:clamp(22px,3.6vw,38px);color:var(--ring);margin-bottom:.15em;}
+#c-tele .col .lang{display:block;color:var(--muted);font-style:italic;}
+#c-tele .col .mean{display:block;color:var(--text);margin:.25em 0 .6em;}
+#c-tele .col .gloss{display:block;font-family:var(--f-display);font-style:italic;color:var(--ring);opacity:0;}
+#c-tele .adv{top:31%;}
+#c-tele .adv span{display:block;opacity:0;margin:.15em 0;}
+#c-tele .adv .src,#c-tele .fin .src{font-size:.78em;color:var(--muted);font-style:italic;margin-top:.7em;}
+#c-tele .fin{top:36%;font-family:var(--f-display);font-size:clamp(22px,3.4vw,36px);line-height:1.35;}
+#c-tele .fin span{display:block;opacity:0;}
+#c-tele .fin .joy{color:var(--gold);}
 /* scene 2: TENSION, then A TENSION which is felt, A TENSION which bears its resolution, then the name */
 #c-tsr{position:absolute;left:0;right:0;top:40%;height:0;}
 #c-tsr span{position:absolute;top:0;white-space:nowrap;opacity:0;transform-origin:50% 50%;}
@@ -229,6 +248,17 @@ body.dock-left #scene-num{left:auto;right:12px;}
       <li>This threefold dynamic (two forces which “stretch” and one force which desires the resolution) is called the <em>Law of Three</em>!</li>
     </ul>
   </div>
+  <div id="c-tele">
+    <div class="glow" aria-hidden="true"></div>
+    <p class="word" aria-label="teleopotentiation"><span class="wl">teleo</span><span class="wr">potentiation</span></p>
+    <p class="t lead">I use the term <em>teleopotentiation</em> to name this principle because it captures what the Law of Three actually accomplishes:</p>
+    <div class="cols">
+      <div class="col cl"><span class="root"><em>telos</em></span><span class="lang">Greek, τέλος</span><span class="mean">“goal, purpose, end”</span><span class="gloss">The process moves inherently toward fuller actualization.</span></div>
+      <div class="col cr"><span class="root"><em>potentia</em></span><span class="lang">Latin</span><span class="mean">“power, possibility”</span><span class="gloss">The process brings forth what was possible but not yet real.</span></div>
+    </div>
+    <p class="t adv"><span>The Law of Three does not merely describe change.</span><span>It describes how reality advances:</span><span>how genuine novelty enters the universe,</span><span>how complexity increases without shattering unity,</span><span>how the Creator comes to know Itself through ever-more-intense forms of experience.</span><span class="src">Raian Process Metaphysics, Prologue</span></p>
+    <p class="t fin"><span>Teleopotentiation is not cold pattern.</span><span>It is felt process.</span><span class="joy">And the feeling is joy.</span></p>
+  </div>
   <div class="card law" id="c-law">
     <p class="lh">The Three Forces</p>
     <ol>
@@ -270,13 +300,18 @@ body.dock-left #scene-num{left:auto;right:12px;}
   <details open>
     <summary>What This Shows</summary>
     <p>This is my attempt to show, in moving form, what I've come to call the Fundamentum: <em>Felt Tension-Bearing-Resolution</em>. Three words, one movement. The stretch, and the resolution it already carries within it, the way a mother bears a child. <em>Bear</em> (Old English <em>beran</em>, "to carry, to bring forth, to give birth") also names a direction, a bearing, so the aim is held in the same word. Every tension is pregnant with its resolution. Everything else I'm trying to say about reality rests on it.</p>
-    <p>The model begins with a question (what is an archetype?), names the Fundamentum, describes the Law of Three (its three forces: affirming, denying and reconciling), and introduces mereology, a way of thinking about shape through part and whole. Then it shows the pattern three times in plain grayish white, gives an everyday example (the bow), lets color in (<em>Infinity became aware</em>), and comes to ground level, where the whole movement shows itself as one toroidal flow. It ends with the whole of it gathered into one symbol, the ankh.</p>
+    <p>The model begins with a question (what is an archetype?), names the Fundamentum, describes the Law of Three (its three forces: affirming, denying and reconciling), gives it the name I first used for it (teleopotentiation), and introduces mereology, a way of thinking about shape through part and whole. Then it shows the pattern three times in plain grayish white, gives an everyday example (the bow), lets color in (<em>Infinity became aware</em>), and comes to ground level, where the whole movement shows itself as one toroidal flow. It ends with the whole of it gathered into one symbol, the ankh.</p>
     <p>You'll hear my own voice. I recorded the narration on December 10, reading every line slowly, as a contemplation. The pictures move at the pace of the voice, so each line arrives as it is spoken, and where an image needs longer than the words, a silence holds for it.</p>
     <p>Beneath the voice there is a quiet soundtrack, made in the browser as the model plays: a low, slowly beating open fifth, a churning hum like deep water that swells toward each singularity, and a soft bell with a falling breath at each new arising. Voice and music begin with your first tap. The Sound button (or the S key) turns both off; the pictures keep the same pace.</p>
   </details>
   <details>
     <summary>The Archetype of All Archetypes</summary>
     <p><em>Archetype</em> comes from the Greek <em>archē</em>, "beginning," and <em>typos</em>, the mark left by a blow, a stamp. An archetype is the first stamp, the one every copy is struck from. I'm asking whether there is one archetype beneath all archetypes, and my answer is tension: three forces, which together make one unified archetype, undergirding all form, action, experience and learning.</p>
+  </details>
+  <details>
+    <summary>Teleopotentiation</summary>
+    <p>Before I found the name Felt Tension, I called this principle <em>teleopotentiation</em>, and I still do. The word joins two roots. <em>Telos</em> (Greek) is goal, purpose, end: the process moves inherently toward fuller actualization. <em>Potentiation</em> (from the Latin <em>potentia</em>, power, possibility) is the bringing forth of what was possible but not yet real. In other words, the Law of Three doesn't merely describe change; it describes how reality advances. Felt Tension is the best term I've found for it, because teleopotentiation is not cold pattern. It is felt process, and the feeling is joy.</p>
+    <p>This scene has no narration. On the screen the word divides into its two roots and stretches apart, the way a tension does, then comes back together. Beneath it the music is on its own: deep, slow chords that fade in and out, beginning in minor keys and leaning, chord by chord, toward their resolution, until they open into a full, bright harmony on the word <em>joy</em>.</p>
   </details>
   <details>
     <summary>Mereology</summary>
@@ -2645,6 +2680,36 @@ window.addEventListener("error", function(e){
   }
 
 
+  // ---------- scene 4: Teleopotentiation (Doug, Dec 19) ----------
+  const teleEl = document.getElementById("c-tele"), teleQ = q=> teleEl.querySelector(q);
+  const tGlow = teleQ(".glow"), tWL = teleQ(".wl"), tWR = teleQ(".wr"), tWord = teleQ(".word"), tLead = teleQ(".lead");
+  const tCL = teleQ(".cl"), tCR = teleQ(".cr"), tGL = tCL.querySelector(".gloss"), tGR = tCR.querySelector(".gloss");
+  const tAdv = teleQ(".adv"), tAdvS = [...tAdv.querySelectorAll("span")], tFin = teleQ(".fin"), tFinS = [...tFin.querySelectorAll("span")];
+  const ADV_AT = [40, 43.5, 46.5, 49.5, 52.5, 54.5], FIN_AT = [60.5, 62.5, 64.5];
+  function updateTele(tl){
+    if (tl < 0){ if (teleEl.style.opacity !== "0") teleEl.style.opacity = 0; return; }
+    const sm = x=> x*x*(3 - 2*x), up = (a, b)=> sm(ramp(tl, a, b));
+    teleEl.style.opacity = up(0, 1.2)*(1 - up(TELE_D - 1.8, TELE_D - 0.2));
+    // the word: whole, then its two roots stretch apart (a tension), then they come back together
+    const sp = up(13, 16.5)*(1 - up(37.5, 40.5)), gap = Math.min(window.innerWidth*0.17, 190)*sp;
+    tWL.style.transform = "translateX(" + (-gap).toFixed(1) + "px)"; tWR.style.transform = "translateX(" + gap.toFixed(1) + "px)";
+    tWord.style.opacity = up(0.8, 3.2);
+    tWord.style.letterSpacing = (0.02 + 0.04*sp).toFixed(3) + "em";
+    tLead.style.opacity = up(5, 6.5)*(1 - up(12, 13.5));
+    tCL.style.opacity = up(15.5, 17)*(1 - up(36.5, 38)); tGL.style.opacity = up(20, 21.5);
+    tCR.style.opacity = up(25, 26.5)*(1 - up(36.5, 38)); tGR.style.opacity = up(29.5, 31);
+    tAdv.style.opacity = 1 - up(58.5, 60); tAdvS.forEach((e, i)=> e.style.opacity = up(ADV_AT[i], ADV_AT[i] + 1.3));
+    tFin.style.opacity = up(60, 60.4); tFinS.forEach((e, i)=> e.style.opacity = up(FIN_AT[i], FIN_AT[i] + 1.4));
+    const wb = tWord.getBoundingClientRect().bottom;
+    tAdv.style.top = (wb + 26) + "px"; teleQ(".cols").style.top = (wb + 30) + "px";
+    tFin.style.top = (wb + 40) + "px";
+    // a glow breathing with the chords: deep violet in the minor ones, warming to gold as they resolve
+    const ci = teleChord(tl), c = TELE_CH[ci], sw = up(c[0], c[0] + 3.5), prev = TELE_CH[Math.max(0, ci - 1)][2], br = prev + (c[2] - prev)*sw;
+    const r = Math.round(70 + 150*br), g = Math.round(40 + 110*br), b = Math.round(120 - 70*br);
+    tGlow.style.background = "radial-gradient(circle, rgba(" + r + "," + g + "," + b + ",0.34) 0%, rgba(" + r + "," + g + "," + b + ",0.10) 35%, rgba(0,0,0,0) 68%)";
+    tGlow.style.opacity = (0.55 + 0.45*Math.sin(tl*0.55))*up(0.5, 4)*(0.65 + 0.35*br);
+  }
+
   // ---------- timeline ----------
   const ANK0 = 190 + 9.2 + 3*CYC;                     // (MAP, Dec 8) three octaves
   const SCENES = [
@@ -2694,6 +2759,47 @@ window.addEventListener("error", function(e){
   }
   function rsceneAt(tr){ let s = 0; RSCENES.forEach((sc,i)=>{ if (tr >= sc.t0) s = i; }); return s; }
   let TR = 0, paused = false, splitOn = 0, holding = false, blueK = 0;
+  // (Doug, Dec 19) a new scene 4, Teleopotentiation, between the Law of Three and Mereology. It has no narration: the
+  // model and the voice wait at the end of the Law of Three (TR held at TELE_E) while the scene runs on its own clock TL,
+  // then go on at Mereology. TL is -1 everywhere else. Its music is a slow progression of deep chords (SND.teleo).
+  const TELE_E = LAW0 + LAWD - 0.05, TELE_D = 72;
+  let TL = -1;
+  // [start (s into the scene), MIDI notes from the bass up, brightness 0-1, minor?]
+  const TELE_CH = [
+    [0,    [33, 40, 45, 48, 52, 59], 0.15, 1],   // A minor (add 9)
+    [8.5,  [29, 36, 41, 44, 48, 55], 0.05, 1],   // F minor (add 9): the minor four, darkest
+    [16,   [38, 45, 48, 53, 57, 64], 0.25, 1],   // D minor 9
+    [24,   [34, 41, 45, 50, 52, 57], 0.45, 0],   // B-flat major 7 (sharp 11): light coming, still unresolved
+    [31,   [31, 38, 43, 48, 53, 57], 0.4, 0],    // G 7 sus (13): leaning home
+    [38.5, [36, 43, 52, 55, 59, 62], 0.85, 0],   // C major 9: the word comes back together
+    [46,   [33, 40, 43, 48, 52, 59], 0.35, 1],   // A minor 9: minor again, softer
+    [53,   [29, 36, 45, 52, 55, 60], 0.6, 0],    // F major 9
+    [58.5, [31, 38, 45, 48, 50, 55], 0.5, 0],    // G sus 4 (add 9): the last lean
+    [64.5, [36, 43, 50, 52, 57, 64], 1.0, 0]     // C 6/9: "And the feeling is joy"
+  ];
+  const chordAt = (CH, t)=>{ let i = 0; CH.forEach((c, j)=>{ if (t >= c[0]) i = j; }); return i; };
+  const teleChord = tl=> chordAt(TELE_CH, tl);
+  // seconds into the Law of Three (viewing time): C pedal, then C major once the D has become E (bend 76-86, so lt 24-34)
+  const LAW_CH = [
+    [0,  [24, 31, 36, 43, 48, 55], 0.2, 0],     // C and G in four octaves: the ground beneath the three forces
+    [31, [24, 36, 43, 48, 52, 55], 0.6, 0]      // C major, low: the bed blooms with the resolved chord
+  ];
+  // (Doug, Dec 19, 3:35 p.m.) scenes 1 and 2 get a chord bed too, softer, beneath the voice. Its clock is the narration's
+  // (aOf(TR), real seconds), so the chords change at a steady pace however the picture is slowed. Mostly minor and
+  // suspended, never fully resolving; it ends on a G sus that leans into the Law of Three's lone C, fading as scene 2 ends.
+  const OPEN_CH = [
+    [0,   [33, 40, 45, 48, 52, 59], 0.1, 1],    // A minor (add 9): "What is an archetype?"
+    [12,  [28, 35, 40, 43, 47, 50], 0.15, 1],   // E minor 7
+    [24,  [29, 36, 41, 45, 52, 59], 0.35, 0],   // F major 7 (sharp 11)
+    [36,  [38, 45, 48, 53, 57, 64], 0.25, 1],   // D minor 9: one archetype beneath all archetypes?
+    [48,  [34, 41, 45, 50, 53, 57], 0.4, 0],    // B-flat major 9: the Fundamentum
+    [60,  [31, 38, 46, 50, 53, 57], 0.2, 1],    // G minor 9
+    [72,  [29, 36, 41, 44, 48, 55], 0.05, 1],   // F minor (add 9): TENSION, darkest
+    [84,  [27, 34, 43, 46, 50, 57], 0.3, 0],    // E-flat major 7 (sharp 11)
+    [96,  [33, 40, 43, 48, 52, 59], 0.3, 1],    // A minor 9
+    [108, [29, 36, 45, 52, 55, 60], 0.5, 0],    // F major 9
+    [121, [31, 38, 45, 48, 50, 55], 0.45, 0]    // G sus 4 (add 9): leaning into the Law of Three
+  ];
   const sceneName = document.getElementById("scene-name"), sceneNum = document.getElementById("scene-num");
   // (Doug, Dec 4, 7:51 a.m.) the definition stays up long enough to read: scene 2 runs at 0.42, and at 0.18 while it shows
   const AWR = 0.6;                                    // (Doug, Dec 7) scenes 6-8 run at 0.6, so each narrated line can be read
@@ -2711,8 +2817,16 @@ window.addEventListener("error", function(e){
         if (m >= 78.5 && m < 79.5) return 0.6; if (m >= 79.5 && m < 87.5) return 0.8; if (m >= 87.8 && m < 92.5) return 0.6; if (m >= 92.8 && m < 96) return 0.38; } }
     if (tr >= 126 + LAWD && tr < 148 + LAWD) return 0.5; if (tr >= 149 + LAWD && tr < 153 + LAWD) return 0.3; if (tr >= 148 + LAWD && tr < 190 + LAWD) return AWR; return tr >= LAW0 || sceneAt(tr) !== 1 ? 1 : tr >= 47 ? 0.1 : (tr >= 33.6 && tr < 34.4) ? 0.12 : 0.42; }   // (Dec 5) a pause for "of all things…"   // slower still for the bullets (Dec 4)
   // five seconds of viewing time, forward or back, whatever the scene's clock
-  function skip(sec){ const dir = Math.sign(sec); let left = Math.abs(sec);
+  function skipRaw(sec){ const dir = Math.sign(sec); let left = Math.abs(sec);
     while (left > 1e-6){ const st = Math.min(0.05, left); TR = Math.max(0, TR + dir*st*rateAt(dir > 0 ? TR : Math.max(0, TR - 1e-4))); left -= st; if (TR <= 0) break; } }
+  function skip(sec){
+    if (TL >= 0){ TL += sec;   // (Dec 19) inside Teleopotentiation the five seconds are its own
+      if (TL < 0){ const over = -TL; TL = -1; TR = TELE_E - 0.01; skipRaw(-over); }
+      else if (TL >= TELE_D){ const over = TL - TELE_D; TL = -1; TR = LAW0 + LAWD; skipRaw(over); }
+      return; }
+    const before = TR; skipRaw(sec);
+    if (sec > 0 && before < TELE_E && TR >= TELE_E){ TL = 0; TR = TELE_E; }
+    else if (sec < 0 && before >= LAW0 + LAWD && TR < LAW0 + LAWD){ TL = Math.max(0, TELE_D - (LAW0 + LAWD - TR)); TR = TELE_E; } }
   function sceneAt(t){ let s = 0; SCENES.forEach((sc,i)=>{ if (t >= sc.t0) s = i; }); return s; }
   // scene 6 is one continuous unfolding (Doug, Dec 2, 7:17 p.m.): red outward, then yellow inward, then blue coalescing.
   // Its three movements keep their own clocks inside it: phase 5 the outward (126-148), 6 the inward (148-170), 7 the coalescing (from 170).
@@ -2800,9 +2914,10 @@ window.addEventListener("error", function(e){
     const T = toOld(TR), lawT = lawAt(TR), rs = rsceneAt(TR);
     const s0 = sceneAt(T), sc = SCENES[s0], lt = T - sc.t0, s = phaseAt(T);
     const aT = T - 126;                          // one clock across the awareness scene: 0-22 the outward, 22-44 the inward, 44 on the coalescing
-    sceneName.textContent = RSCENES[rs].name;
-    const left = sceneLeft(TR, rs);
-    let sn = "Scene " + (rs + 1) + " of " + RSCENES.length + (left > 0.5 ? " \u00b7 " + Math.ceil(left) + " sec" : ""); if (sceneNum.textContent !== sn) sceneNum.textContent = sn;
+    sceneName.textContent = TL >= 0 ? "Teleopotentiation" : RSCENES[rs].name;
+    const left = TL >= 0 ? TELE_D - TL : sceneLeft(TR, rs);
+    let sn = "Scene " + (TL >= 0 ? 4 : rs < 3 ? rs + 1 : rs + 2) + " of " + (RSCENES.length + 1) + (left > 0.5 ? " \u00b7 " + Math.ceil(left) + " sec" : ""); if (sceneNum.textContent !== sn) sceneNum.textContent = sn;
+    updateTele(TL);
     // cards
     cardEls.forEach(c=> c[0].style.opacity = envl(T, c[1], c[2]));
     updateFund(s0 === 1 && lawT < 0 ? T - 30 : -1);
@@ -2861,11 +2976,17 @@ window.addEventListener("error", function(e){
     if (window.NARR_AUDIO && NARR_AUDIO.hold) NARR_AUDIO.hold(p);   // (Doug, Dec 10) Pause stops everything at once: voice, music, notes
     if (window.SND_HOLD) SND_HOLD(p); }
   playBtn.addEventListener("click", ()=> setPaused(!paused));
-  document.getElementById("btn-next").addEventListener("click", ()=>{ const s = rsceneAt(TR); if (s < RSCENES.length-1) TR = RSCENES[s+1].t0; });
+  document.getElementById("btn-next").addEventListener("click", ()=>{
+    if (TL >= 0){ TL = -1; TR = LAW0 + LAWD; return; }   // (Dec 19) Teleopotentiation sits between the Law of Three and Mereology
+    const s = rsceneAt(TR); if (s === 2){ TL = 0; TR = TELE_E; return; } if (s < RSCENES.length-1) TR = RSCENES[s+1].t0; });
   document.getElementById("btn-rew").addEventListener("click", ()=> skip(-5));
   document.getElementById("btn-fwd").addEventListener("click", ()=> skip(5));
-  document.getElementById("btn-back").addEventListener("click", ()=>{ const s = rsceneAt(TR); const sc = RSCENES[s]; TR = (TR - sc.t0 > 3 || s === 0) ? sc.t0 : RSCENES[s-1].t0; });
-  document.getElementById("btn-replay").addEventListener("click", ()=>{ TR = 0; setPaused(false); });
+  document.getElementById("btn-back").addEventListener("click", ()=>{
+    if (TL >= 0){ if (TL > 3) TL = 0; else { TL = -1; TR = LAW0; } return; }
+    const s = rsceneAt(TR); const sc = RSCENES[s];
+    if (s === 3 && TR - sc.t0 <= 3){ TL = 0; TR = TELE_E; return; }
+    TR = (TR - sc.t0 > 3 || s === 0) ? sc.t0 : RSCENES[s-1].t0; });
+  document.getElementById("btn-replay").addEventListener("click", ()=>{ TL = -1; TR = 0; setPaused(false); });
   // (Dec 8) the scene counter sits just above the control bar, whatever its height
   const playbarEl = document.querySelector(".playbar");
   function seatSceneNum(){ const sn = document.getElementById("scene-num");
@@ -2886,10 +3007,11 @@ window.addEventListener("error", function(e){
   showBtn.addEventListener("click", ()=> setClean(false));
   window.addEventListener("keydown", e=>{ if ((e.key === "h" || e.key === "H") && !e.metaKey && !e.ctrlKey) setClean(!document.body.classList.contains("clean")); if (e.key === " "){ e.preventDefault(); setPaused(!paused); } });
   const hm = location.hash.match(/^#t=(\d+(?:\.\d+)?)(&embed)?$/); if (hm) TR = parseFloat(hm[1]);
+  { const ht = location.hash.match(/^#t=tele(\d+(?:\.\d+)?)?$/); if (ht){ TL = ht[1] ? Math.min(TELE_D - 1, parseFloat(ht[1])) : 0; TR = TELE_E; } }   // a link straight to Teleopotentiation
   // (Doug, Dec 14) shown inside the evening-two page as the recap of scene 9: no controls, no narration, and it stops
   // when the third octave is done, before the ankh
   const EMBED = !!(hm && hm[2]); if (EMBED){ document.body.classList.add("embed"); setClean(true); }
-  window.__ft = { get T(){ return TR; }, set T(v){ TR = v; }, setPaused, get cycle(){ return { cyc, CYC, tcol:RF ? RF.tcol : -1 }; }, sound:()=> SND };
+  window.__ft = { get T(){ return TR; }, set T(v){ TR = v; }, get TL(){ return TL; }, set TL(v){ TL = v; if (v >= 0) TR = TELE_E; }, setPaused, get cycle(){ return { cyc, CYC, tcol:RF ? RF.tcol : -1 }; }, sound:()=> SND };
 
   // ---------- sound (Doug, Dec 9): a deep, slow ambient bed: churning, swelling toward each singularity,
   // a soft bell at each new arising. Built in the browser; the button (or key S) turns it off. ----------
@@ -2973,6 +3095,64 @@ window.addEventListener("error", function(e){
         const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.5*amt, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 3);
         o.connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + 3.2); },
       chime(amt){ this.bell(1174.7, 0.35*(amt == null ? 1 : amt), false); },
+      // (Doug, Dec 19) Teleopotentiation: no voice, only music. Deep, slow chords that fade in and out, one into the next:
+      // minor at first (A minor, F minor, D minor), leaning through brighter, unresolved chords toward home, resolving into
+      // C major 9, falling back to minor, and opening at last into a full C 6/9 on "And the feeling is joy." Two banks of six
+      // voices take turns, so each chord swells in while the last one fades: the bass note of each chord is doubled by a
+      // deep sine, and each bank's filter opens as its chord brightens.
+      teleo(tl, playing){ this.chordBed("_tp", tl, playing, TELE_CH, TELE_D, 2.5, 2.5, 1); },
+      // (Doug, Dec 19, 3:35 p.m.) the same chords beneath scenes 1 and 2, softer, under the voice (OPEN_CH)
+      opening(a, playing){ this.chordBed("_op", a, playing, OPEN_CH, aOf(LAW0), 4, 5, 1.0); },
+      // (Doug, Dec 19, 3:39 p.m.) beneath the Law of Three, a bed that supports the scene's own three forces and never
+      // contends with them: a deep open fifth on C (no third, and no D, so the denying D's rub stays the foreground's);
+      // only once the D has bent most of the way up to E does the bed take the E and bloom into C major with the chord
+      law(lt, playing){ this.chordBed("_lw", lt, playing, LAW_CH, LAWD, 4, 2.5, 1.0); },
+      chordBed(key, tl, playing, CH, D, fIn, fOut, lvl){
+        if (!live()) return;
+        const t = ctx.currentTime;
+        if (tl < 0){ if (this[key]){ const P = this[key]; this[key] = null; P.out.gain.setTargetAtTime(0, t, 0.25); P.src.forEach(o=>{ try { o.stop(t + 2); } catch(e){} }); } return; }
+        const pnow = performance.now(); if (this[key + 'T'] != null && pnow - this[key + 'T'] < 32 && Math.abs(tl - this[key + 'L']) < 0.5) return; this[key + 'T'] = pnow; this[key + 'L'] = tl;
+        const hz = m=> 440*Math.pow(2, (m - 69)/12);
+        if (!this[key]){
+          const P = { out: ctx.createGain(), src: [], banks: [] }; P.out.gain.value = 0; P.out.connect(master);
+          const wet = ctx.createGain(); wet.gain.value = 0.85; P.out.connect(wet); wet.connect(verb);
+          for (let b=0;b<2;b++){ const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 400; lp.Q.value = 0.9;
+            const g = ctx.createGain(); g.gain.value = 0; lp.connect(g); g.connect(P.out);
+            const voices = [0,1,2,3,4,5].map(i=>{ const vg = ctx.createGain(); vg.gain.value = i === 0 ? 0.16 : 0.085 - 0.006*i; vg.connect(lp);
+              const os = [-7, 6].map(c=>{ const o = ctx.createOscillator(); o.type = "sawtooth"; o.detune.value = c + (Math.random() - 0.5)*3; o.connect(vg); o.start(); P.src.push(o); return o; });
+              const sn = ctx.createOscillator(); sn.type = "sine"; const sg = ctx.createGain(); sg.gain.value = i === 0 ? 2.2 : 0.6; sn.connect(sg); sg.connect(vg); sn.start(); P.src.push(sn); os.push(sn);
+              return { os }; });
+            // the very bass: a pure sine an octave beneath the chord's bass note, under the filter
+            const sub = ctx.createOscillator(); sub.type = "sine"; const subG = ctx.createGain(); subG.gain.value = 0; sub.connect(subG); subG.connect(g); sub.start(); P.src.push(sub);
+            P.banks.push({ lp, g, voices, sub, subG, ch: -1 }); }
+          // a breath of deep water beneath it all
+          const n = ctx.sampleRate*6, nb = ctx.createBuffer(1, n, ctx.sampleRate), d = nb.getChannelData(0); let last = 0;
+          SEAM(d, ()=>{ last = (last + 0.02*(Math.random()*2 - 1))/1.02; return last*3.2; });
+          const ns = ctx.createBufferSource(); ns.buffer = nb; ns.loop = true; const bp = ctx.createBiquadFilter(); bp.type = "lowpass"; bp.frequency.value = 180;
+          P.ng = ctx.createGain(); P.ng.gain.value = 0; ns.connect(bp); bp.connect(P.ng); P.ng.connect(P.out); ns.start(); P.src.push(ns);
+          this[key] = P; }
+        const P = this[key], S = x=> x*x*(3 - 2*x), R = (a, b)=> Math.max(0, Math.min(1, (tl - a)/(b - a)));
+        const ci = chordAt(CH, tl), k = playing ? 1 : 0.55;
+        ST(P.out.gain, lvl*k*S(R(0, fIn))*(1 - S(R(D - fOut, D))), t, 0.15);
+        ST(P.ng.gain, 0.5, t, 1);
+        [0, 1].forEach(b=>{
+          const B = P.banks[b];
+          // the chord this bank holds: its own while sounding; while the other bank's chord swells in, the one fading out;
+          // once silent, the next of its own, made ready unheard
+          const raw = ci % 2 === b ? ci : (tl - CH[ci][0] < 5 ? ci - 1 : ci + 1), valid = raw >= 0 && raw < CH.length;
+          const ch = Math.max(0, Math.min(CH.length - 1, raw));
+          const C = CH[ch], nx = CH[ch + 1];
+          const inK = ch === 0 ? 1 : S(R(C[0], C[0] + 3.5)), outK = nx ? 1 - S(R(nx[0], nx[0] + 4.5)) : 1;
+          const lvl = !valid || ch > ci ? 0 : inK*outK;
+          const breathe = 0.86 + 0.14*Math.sin((tl - C[0])*0.7 + b);   // each chord breathes as it holds
+          const glide = B.ch === ch || lvl < 0.02 ? 0.03 : 0.25;
+          if (B.ch !== ch){ C[1].forEach((m, i)=> B.voices[i].os.forEach(o=> ST(o.frequency, hz(m), t, glide))); ST(B.sub.frequency, hz(C[1][0])/2 >= 32 ? hz(C[1][0])/2 : hz(C[1][0]), t, glide); B.ch = ch; }
+          ST(B.g.gain, 0.34*lvl*breathe, t, 0.2);
+          ST(B.subG.gain, 0.4, t, 0.4);
+          // the filter: dark in the minor chords, opening as they brighten, and a little further as each one swells
+          ST(B.lp.frequency, 260 + 1500*C[2]*C[2] + 260*inK, t, 0.6);
+        });
+      },
       hold(p){ if (!ctx) return; try { if (p) ctx.suspend(); else if (on) ctx.resume(); } catch(e){} },
       duck(x){ if (!live()) return; ST(master.gain, 0.4*(1 - 0.6*x), ctx.currentTime, 0.4); },
       // (Doug, Dec 10) scene 3: the three forces as harmony: the affirming force a soft C (left), the denying
@@ -3257,16 +3437,19 @@ window.addEventListener("error", function(e){
     const dt = Math.min(0.05, Math.max(0, (nowMs - last)/1000)); last = nowMs;
     const T0 = TR;
     if (EMBED && TR > ANK0 + LAWD - 0.3) TR = ANK0 + LAWD - 0.3;
-    const ledTR = NARRATION.lead(TR, paused);
+    const ledTR = NARRATION.lead(TR, paused || TL >= 0);
     if (EMBED && window.NARR_AUDIO && !frame._nm){ frame._nm = true; NARR_AUDIO.setOn(false); }
     if (!paused){ TR = ledTR != null && !EMBED ? Math.max(TR, ledTR) : TR + dt*rateAt(TR); clock += dt*(reduce ? 0.5 : 1); flowClock += dt*(reduce ? 0.5 : 1)*beatSpd; } frameDt = dt*(reduce ? 0.5 : 1);   // scene 2's clock runs slower, so its words can be read
+    // (Dec 19) Teleopotentiation: entered as the Law of Three ends; while it plays the model and the voice wait
+    if (TL >= 0){ TR = TELE_E; if (!paused) TL += dt; if (TL >= TELE_D){ TL = -1; TR = LAW0 + LAWD; } }
+    else if (!paused && !EMBED && T0 < TELE_E && TR >= TELE_E){ TL = 0; TR = TELE_E; }
     // a scene marked hold waits at its end while playing on; only Next (or Back) moves past it
     holding = false;
     for (const sc of SCENES){ if (!sc.hold) continue; const end = sc.t1 - 0.02;
       if (T0 <= end + 1e-6 && TR > end && T0 >= sc.t0) TR = end;
       if (Math.abs(TR - end) < 1e-6) holding = true; }
     const T = toOld(TR);
-    NARRATION.sync(TR, paused, holding);
+    NARRATION.sync(TR, paused || TL >= 0, holding);
     document.getElementById("btn-next").classList.toggle("wait", holding);
     const splitFrac = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--split")) / 100 || 0.34;
     splitPx = Math.round(Hd*splitFrac*splitOn);
@@ -3275,7 +3458,10 @@ window.addEventListener("error", function(e){
     update(clock);
     SND.drone(sceneAt(T) >= 5 ? 1 : 0);   // (Doug, Dec 10) the drone is not always on: it enters with scene 6
     soundEvents(T, !paused);
-    SND.forces(TR, !paused);
+    SND.forces(TL >= 0 ? 92.6 : TR, !paused);
+    SND.teleo(TL, !paused);
+    SND.opening(TL < 0 && TR < LAW0 && !EMBED ? aOf(TR) : -1, !paused);
+    SND.law(TL < 0 && TR >= LAW0 && TR < LAW0 + LAWD && !EMBED ? TR - LAW0 : -1, !paused);
     renderer.setScissorTest(true);
     renderer.setViewport(0, 0, Wd, Hd); renderer.setScissor(0, 0, Wd, Hd); renderer.clear();
     const mainH = Hd - splitPx;
@@ -3410,6 +3596,7 @@ window.addEventListener("error", function(e){
 #opening .otxt{position:absolute;left:clamp(18px,4.5vw,64px);top:clamp(18px,7vh,70px);max-width:min(560px,46vw);color:var(--text);text-shadow:0 0 14px #04050b,0 0 4px #04050b;}
 #opening .ok{font-family:var(--f-mono);font-size:12px;letter-spacing:.09em;color:var(--muted);}
 #opening h1{font-family:var(--f-display);font-weight:400;color:var(--gold);font-size:clamp(34px,5vw,64px);line-height:1.04;margin:.25em 0 .2em;text-wrap:balance;}
+#opening h1 .okick{display:block;font-size:.52em;color:var(--ring);letter-spacing:.02em;margin-bottom:.18em;}
 #opening .os{font-family:var(--f-display);color:var(--ring);font-size:clamp(20px,2.4vw,30px);margin:0 0 .6em;}
 #opening .oc{font-size:clamp(15px,1.35vw,18px);line-height:1.45;margin:0 0 1.1em;color:var(--text);max-width:34em;}
 #obegin{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.55em;padding:.55em .95em .55em .8em;min-height:44px;border-radius:999px;border:1px solid rgba(216,166,72,.85);background:rgba(8,8,14,.62);color:var(--gold);font-family:var(--f-body);font-size:clamp(15px,1.4vw,18px);letter-spacing:.04em;white-space:nowrap;cursor:pointer;box-shadow:0 0 18px rgba(255,190,90,.35),inset 0 0 12px rgba(255,190,90,.12);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:oPulse 3.2s ease-in-out infinite;opacity:0;transition:opacity 1.2s;}
@@ -3424,11 +3611,11 @@ window.addEventListener("error", function(e){
 }
 @media (prefers-reduced-motion:reduce){#opening{transition:none;}}
 </style>
-<div id="opening" role="dialog" aria-label="Felt Tension-Bearing-Resolution: opening">
+<div id="opening" role="dialog" aria-label="God’s Innermost Nature: Felt Tension-Bearing-Resolution: opening">
   <canvas id="ocv" aria-label="A star bursting in space: an orange shell of filaments around a bright core, two braided jets streaming out from it, and at its heart the Fundamentum, a seed vortex with two braided helices and a coiling cone"></canvas>
   <div class="otxt">
-    <div class="ok">AN ANIMATED MODEL IN TEN SCENES</div>
-    <h1>Felt Tension-Bearing-Resolution</h1>
+    <div class="ok">AN ANIMATED MODEL IN ELEVEN SCENES</div>
+    <h1><span class="okick">God’s Innermost Nature:</span>Felt Tension-Bearing-Resolution</h1>
     <p class="os">The Fundamentum</p>
     <p class="oc">Two forces stretched apart, and a hidden third that holds them, bears them, and carries them toward a new arising: the one pattern beneath all things, at every scale.</p>
   </div>
