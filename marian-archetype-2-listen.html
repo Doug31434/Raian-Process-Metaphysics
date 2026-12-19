@@ -1087,6 +1087,9 @@ frame();
 #wbar .tm{font-family:var(--f-mono);font-size:11px;color:var(--muted);white-space:nowrap}
 #wbar select{font-family:var(--f-body);font-size:13px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:3px;max-width:34%;min-height:34px}
 #wplay{min-width:72px}
+#wbar .skip{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;white-space:nowrap}
+#wbar{width:min(980px,calc(100% - 24px))!important}
+@media (max-width:640px){#wbar .skip{font-size:10.5px;letter-spacing:0}#wbar button{padding:6px 8px}#wbar input[type=range]{flex-basis:55%}}
 #wstart{position:fixed;inset:0;z-index:10;background:#05070f;overflow:hidden}
 #wstart::before{content:"";position:absolute;inset:-40px;background:url("marian-archetype-2-poster.jpg") center/cover no-repeat;filter:blur(22px) brightness(.5)}
 #wstart .wimg{position:absolute;inset:0;background:url("marian-archetype-2-poster.jpg") center/contain no-repeat}
@@ -1100,7 +1103,11 @@ body.clean #wbar{display:none}
 </style>
 <div id="wstart"><div class="wimg" role="img" aria-label="A woman in dark blue robes climbing a great tree, a crowd below looking up to her"></div><button id="wgo" aria-label="Press Play: begin Part II with the recording"><span class="tri" aria-hidden="true"></span><span>Press Play<span class="sub">The Path · Part II · 48 min</span></span></button></div>
 <div id="wbar" role="group" aria-label="Recording controls">
+  <button id="wback" aria-label="Previous scene">‹ Back</button>
+  <button id="wrew" class="skip" aria-label="Back five seconds">← 5 SEC</button>
   <button id="wplay">Play</button>
+  <button id="wfwd" class="skip" aria-label="Forward five seconds">5 SEC →</button>
+  <button id="wnext" aria-label="Next scene">Next ›</button>
   <span class="tm" id="wtm">0:00</span>
   <input type="range" id="wseek" min="0" max="1000" value="0" aria-label="Position in the recording">
   <span class="tm" id="wdur"></span>
@@ -1129,14 +1136,19 @@ $('wseek').addEventListener('input',()=>{seeking=true;$('wtm').textContent=fmt($
 $('wseek').addEventListener('change',()=>{A.currentTime=$('wseek').value/1000*TL.total;seeking=false;curK=-1;});
 $('wch').addEventListener('change',()=>{A.currentTime=TL.steps[+$('wch').value][0]+0.01;curK=-1;});
 const toggle=()=>{if(A.paused)A.play();else A.pause();};
+const jumpScene=d=>{const k=stepAt(A.currentTime)+(d>0?1:-1);A.currentTime=TL.steps[Math.max(0,Math.min(TL.steps.length-1,k))][0]+0.01;curK=-1;};
+const nudge=sec=>{A.currentTime=Math.max(0,Math.min(TL.total-0.5,A.currentTime+sec));curK=-1;};
+$('wback').onclick=()=>jumpScene(-1);$('wnext').onclick=()=>jumpScene(1);
+$('wrew').onclick=()=>nudge(-5);$('wfwd').onclick=()=>nudge(5);
 $('wplay').onclick=toggle;
 A.addEventListener('play',()=>$('wplay').textContent='Pause');A.addEventListener('pause',()=>$('wplay').textContent='Play');
 $('wgo').onclick=()=>{$('wstart').remove();A.play();};
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
  if(e.key===' '){e.preventDefault();e.stopImmediatePropagation();toggle();}
  else if(e.key==='ArrowRight'||e.key==='ArrowLeft'||e.key==='PageDown'||e.key==='PageUp'){e.preventDefault();e.stopImmediatePropagation();
-  const k=stepAt(A.currentTime)+((e.key==='ArrowRight'||e.key==='PageDown')?1:(A.currentTime-TL.steps[stepAt(A.currentTime)][0]<2?-1:0));
-  A.currentTime=TL.steps[Math.max(0,Math.min(TL.steps.length-1,k))][0]+0.01;curK=-1;}
+  jumpScene((e.key==='ArrowRight'||e.key==='PageDown')?1:-1);}
+ else if(e.key==='j'||e.key==='J'){e.stopImmediatePropagation();nudge(-5);}
+ else if(e.key==='l'||e.key==='L'){e.stopImmediatePropagation();nudge(5);}
  else if(e.key==='s'||e.key==='S'){e.stopImmediatePropagation();}},true);
 window.__tour.setPlaying(false);
 requestAnimationFrame(sync);
