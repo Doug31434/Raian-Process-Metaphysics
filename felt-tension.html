@@ -3153,7 +3153,8 @@ window.addEventListener("error", function(e){
           ST(B.lp.frequency, 260 + 1500*C[2]*C[2] + 260*inK, t, 0.6);
         });
       },
-      hold(p){ if (!ctx) return; try { if (p) ctx.suspend(); else if (on) ctx.resume(); } catch(e){} },
+      hold(p){ if (!ctx){ if (!p && on){ started = false; start(); } return; } try {   // (Dec 20) Press Play builds the engine if nothing has yet
+         if (p) ctx.suspend(); else if (on) ctx.resume(); } catch(e){} },
       duck(x){ if (!live()) return; ST(master.gain, 0.4*(1 - 0.6*x), ctx.currentTime, 0.4); },
       // (Doug, Dec 10) scene 3: the three forces as harmony: the affirming force a soft C (left), the denying
       // force a D a step above it (right), rubbing against it; as the reconciling force rises, a G in every octave from low to
