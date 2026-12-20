@@ -38,6 +38,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline
 button[aria-expanded="true"]{border-color:var(--gold);color:var(--gold);}
 #btn-next.wait{border-color:var(--gold);color:var(--gold);box-shadow:0 0 10px rgba(216,166,72,.45);}
 .topbar{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:6px;z-index:6;flex-wrap:wrap;justify-content:flex-end;}
+#notes h2{margin:0 0 6px;}#notes .ennote{opacity:.75;font-size:.9em;margin:0 0 8px;}.en{padding-left:1.6em;margin:0;}.en li{margin:0 0 9px;line-height:1.45;}.en li.hl{outline:1px solid var(--gold);outline-offset:3px;}.ensc{display:block;font-size:.78em;letter-spacing:.04em;opacity:.65;}sup.fn{font-size:.62em;line-height:0;vertical-align:super;margin-left:.12em;}sup.fn a{color:inherit;text-decoration:none;opacity:.85;pointer-events:auto;}.enbtn{pointer-events:auto;position:relative;z-index:5;}#endpill{position:fixed;right:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:6;padding:.45em 1em;border-radius:999px;border:1px solid rgba(216,166,72,.85);background:rgba(8,8,14,.62);color:var(--gold);font:inherit;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1.2s;}#endpill.on{opacity:1;pointer-events:auto;}body.clean #endpill,body.embed #endpill{display:none;}
 .drawer{position:fixed;top:calc(54px + env(safe-area-inset-top,0px));right:12px;width:min(460px,calc(100% - 24px));max-height:calc(100% - 140px);overflow-y:auto;background:var(--panel);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:4px;padding:12px 14px;z-index:7;}
 .drawer h2{font-family:var(--f-display);font-weight:400;font-size:17px;margin:0 0 6px;}
 .drawer details{border-top:1px solid var(--line);padding-block:8px;}
@@ -290,6 +291,7 @@ body.dock-left #scene-num{left:auto;right:12px;}
 
 <nav class="topbar" aria-label="Controls">
   <button id="btn-about" aria-expanded="false" aria-controls="about">About</button>
+  <button id="btn-notes" aria-expanded="false" aria-controls="notes">Endnotes</button>
   <button id="btn-replay">Replay</button>
   <button id="btn-hide" title="Hide every control (key H)">Hide controls</button>
   <button id="btn-sound" aria-pressed="true" title="Turn the sound on or off (key S)">Sound: on</button>
@@ -363,6 +365,37 @@ body.dock-left #scene-num{left:auto;right:12px;}
     <p>I'm offering these thoughts for what they are worth.</p>
   </details>
 </section>
+
+<section class="drawer" id="notes" hidden aria-label="Endnotes">
+  <h2>Endnotes</h2>
+  <p class="ennote">Small numbers beside the quotations on screen and in the About panel point here. Ra is cited by session and question.</p>
+  <ol class="en">
+    <li id="n1"><span class="ensc">Scene 3 · The Law of Three</span>Cynthia Bourgeault, <i>The Holy Trinity and the Law of Three: Discovering the Radical Truth at the Heart of Christianity</i> (Boston: Shambhala, 2013). The names of the three forces follow her presentation of G. I. Gurdjieff's Law of Three; the descriptions on screen are in my words.</li>
+    <li id="n2"><span class="ensc">Scene 4 · Teleopotentiation</span>Doug Scott, <i>Raian Process Metaphysics: A Cosmic Christology for Our Times</i> (Building 4th Press, 2026), Prologue, 34.</li>
+    <li id="n3"><span class="ensc">Scene 5 · Mereology</span>Don Elkins, Carla L. Rueckert and James Allen McCarty, <i>The Ra Contact: Teaching the Law of One</i>, 2 vols. (Louisville, KY: L/L Research, 2018), 13.13 (session 13, question 13). Cited throughout as <i>The Ra Contact</i>, session.question.</li>
+    <li id="n4"><span class="ensc">Scene 7 · Infinity Becomes Aware</span><i>The Ra Contact</i>, 82.7 (session 82, question 7).</li>
+    <li id="n5"><span class="ensc">Scene 7 · Infinity Becomes Aware</span><i>The Ra Contact</i>, 13.6 (session 13, question 6).</li>
+    <li id="n6"><span class="ensc">Scene 8 · Finding Self</span><i>The Ra Contact</i>, 13.12 (session 13, question 12).</li>
+    <li id="n7"><span class="ensc">About · Finding Self</span>Romans 8:22, <i>New Revised Standard Version Updated Edition</i> (NRSVue) (National Council of the Churches of Christ in the USA, 2021).</li>
+    <li id="n8"><span class="ensc">About · the heartbeat</span><i>The Ra Contact</i>, 27.6 (session 27, question 6).</li>
+    <li id="n9"><span class="ensc">About</span><i>The Ra Contact</i>, 27.8 (session 27, question 8).</li>
+    <li id="n10"><span class="ensc">About</span><i>The Ra Contact</i>, 13.11 (session 13, question 11).</li>
+    <li id="n11"><span class="ensc">About · the primary rays</span><i>The Ra Contact</i>, 41.25 (session 41, question 25).</li>
+    <li id="n12"><span class="ensc">About · Seen from the Ground</span><i>The Ra Contact</i>, 29.11 (session 29, question 11).</li>
+    <li id="n13"><span class="ensc">About · Seen from the Ground</span><i>The Ra Contact</i>, 40.1 (session 40, question 1).</li>
+    <li id="n14"><span class="ensc">About · Seen from the Ground</span><i>The Ra Contact</i>, 28.16 (session 28, question 16).</li>
+    <li id="n15"><span class="ensc">About · One Symbol: the ankh</span><i>The Ra Contact</i>, 93.24 (session 93, question 24).</li>
+    <li id="n16"><span class="ensc">About · What Ra Says</span><i>The Ra Contact</i>, 78.20 (session 78, question 20).</li>
+  </ol>
+</section>
+<button id="endpill" aria-label="Open the endnotes">Endnotes</button>
+<script>
+  // (Dec 20) endnotes: every quotation on screen and in the About panel carries its note number
+  const EN_KEYS = ["bourgeault", "prologue", "ra13.13", "ra82.7", "ra13.6", "ra13.12", "rom", "ra27.6", "ra27.8", "ra13.11", "ra41.25", "ra29.11", "ra40.1", "ra28.16", "ra93.24", "ra78.20"];
+  function enKey(t){ t = t || ""; if (/Bourgeault/.test(t)) return "bourgeault"; if (/Prologue/.test(t)) return "prologue"; if (/Romans 8:22/.test(t)) return "rom";
+    const m = t.match(/(\d{1,3}\.\d{1,3})/); return m ? "ra" + m[1] : null; }
+  function enSup(t){ const i = EN_KEYS.indexOf(enKey(t)); return i < 0 ? "" : '<sup class="fn"><a href="#n' + (i + 1) + '">' + (i + 1) + "</a></sup>"; }
+</script>
 
 <div class="playbar">
   <button id="btn-back" aria-label="Previous scene">‹ Back</button>
@@ -902,7 +935,7 @@ window.addEventListener("error", function(e){
       if (aT >= 0) NARR.forEach((n, i)=>{ if (i % 2 !== j) return; const o = envl(aT, n[0] - fm, n[1] + fm, fw); if (o > op){ op = o; L = n; } });
       if (!L){ el.style.opacity = 0; return; }
       if (narrKeys[j] !== L[2]){ narrKeys[j] = L[2]; el.className = L[4] || "";
-        el.innerHTML = L[5] ? L[5].map(sg=> '<span class="seg">' + sg[1] + '</span>').join("") : L[2] + (L[3] ? '<span class="cite">' + L[3] + '</span>' : ""); }
+        el.innerHTML = L[5] ? L[5].map(sg=> '<span class="seg">' + sg[1] + '</span>').join("") : L[2] + (L[3] ? '<span class="cite">' + L[3] + enSup(L[3]) + '</span>' : ""); }
       if (L[5]) [...el.querySelectorAll(".seg")].forEach((sp, q)=> sp.style.opacity = ramp(aT, L[5][q][0], L[5][q][0] + 0.3).toFixed(3));   // each phrase appears in its place
       el.style.opacity = op; if (op > bestOp){ bestOp = op; best = j; }
     });
@@ -3000,9 +3033,20 @@ window.addEventListener("error", function(e){
   document.getElementById("btn-dock").addEventListener("click", ()=> setDock(dockI + 1));
   window.addEventListener("keydown", e=>{ if ((e.key === "d" || e.key === "D") && !e.metaKey && !e.ctrlKey && !e.altKey) setDock(dockI + 1); });
   const about = document.getElementById("about"), aboutBtn = document.getElementById("btn-about");
-  aboutBtn.addEventListener("click", ()=>{ about.hidden = !about.hidden; aboutBtn.setAttribute("aria-expanded", String(!about.hidden)); });
+  const notes = document.getElementById("notes"), notesBtn = document.getElementById("btn-notes"), endPill = document.getElementById("endpill");
+  function showNotes(on, n){ notes.hidden = !on; notesBtn.setAttribute("aria-expanded", String(on)); if (on){ about.hidden = true; aboutBtn.setAttribute("aria-expanded","false"); }
+    notes.querySelectorAll("li.hl").forEach(x=> x.classList.remove("hl")); if (on && n){ const li = document.getElementById("n" + n); if (li){ li.classList.add("hl"); li.scrollIntoView({ block:"center" }); } } }
+  aboutBtn.addEventListener("click", ()=>{ about.hidden = !about.hidden; aboutBtn.setAttribute("aria-expanded", String(!about.hidden)); if (!about.hidden) showNotes(false); });
+  notesBtn.addEventListener("click", ()=> showNotes(notes.hidden));
+  endPill.addEventListener("click", ()=> showNotes(true));
+  document.addEventListener("click", e=>{ const a = e.target.closest && e.target.closest("sup.fn a"); if (!a) return; e.preventDefault(); e.stopPropagation(); showNotes(true, a.getAttribute("href").slice(2)); }, true);
+  // static quotations: on-screen cards and the About panel
+  document.querySelectorAll(".cite, .src").forEach(el=> el.insertAdjacentHTML("beforeend", enSup(el.textContent)));
+  about.querySelectorAll("p").forEach(p=>{ p.innerHTML = p.innerHTML.replace(/\((\d{1,3}\.\d{1,3})\)/g, (m, n)=> m + enSup(n)).replace(/\(Romans 8:22, NRSVue\)/, m=> m + enSup("Romans 8:22")); });
+  // (Dec 20) after the ankh has stood a while, the endnotes are offered
+  setInterval(()=> endPill.classList.toggle("on", TR >= ANK0 + 24 && notes.hidden), 500);
   const showBtn = document.getElementById("show-ui");
-  function setClean(on){ document.body.classList.toggle("clean", on); showBtn.hidden = !on; if (on){ about.hidden = true; aboutBtn.setAttribute("aria-expanded","false"); } }
+  function setClean(on){ document.body.classList.toggle("clean", on); showBtn.hidden = !on; if (on){ about.hidden = true; aboutBtn.setAttribute("aria-expanded","false"); notes.hidden = true; notesBtn.setAttribute("aria-expanded","false"); } }
   document.getElementById("btn-hide").addEventListener("click", ()=> setClean(true));
   showBtn.addEventListener("click", ()=> setClean(false));
   window.addEventListener("keydown", e=>{ if ((e.key === "h" || e.key === "H") && !e.metaKey && !e.ctrlKey) setClean(!document.body.classList.contains("clean")); if (e.key === " "){ e.preventDefault(); setPaused(!paused); } });
