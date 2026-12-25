@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Primal Rhythm: An Image of the Fundamentum</title>
+<meta name="description" content="Two movements, one light: an interactive 3-D image of the Primal Rhythm. Drag to orbit, pinch or scroll to zoom.">
+<meta property="og:type" content="website"><meta property="og:title" content="The Primal Rhythm: An Image of the Fundamentum">
+<meta property="og:description" content="Two movements, one light: red as it leaves, yellow as it turns toward home, blue at the center. An interactive 3-D image by Doug Scott.">
+<meta property="og:url" content="https://visuals.cosmicchrist.net/primal-rhythm.html"><meta property="og:image" content="https://visuals.cosmicchrist.net/primal-rhythm-preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="The Primal Rhythm, an interactive, animated 3-D picture of the Fundamentum: a vertical and a horizontal stream each leave a small vortex red, turn yellow on the way home, and become blue at the center; the vertical spins clockwise, the horizontal counter-clockwise. Drag to orbit.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root{--ink:#000;--panel:rgba(13,14,20,.9);--line:#2b2a33;--text:#ebe4d2;--muted:#c4bba6;--gold:#e0b253;--rose:#ee9ab2;--silver:#eef3fa;color-scheme:dark;
+--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--text);font:16px/1.5 "Alegreya Sans","Gill Sans",system-ui,sans-serif;overflow:hidden}
+#stage,#stage canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.title{position:fixed;top:calc(14px + var(--t));left:16px;max-width:min(400px,calc(100% - 150px));pointer-events:none}
+h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(23px,5vw,36px)}.title p{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.4}
+.top{position:fixed;top:calc(14px + var(--t));right:16px;display:flex;gap:6px;z-index:3}
+button{font:inherit;font-size:15px;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;min-height:44px;cursor:pointer}
+button[aria-expanded=true],button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.drawer{position:fixed;top:calc(66px + var(--t));right:16px;width:min(440px,calc(100% - 32px));max-height:calc(100% - 210px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:14px 16px;z-index:4}
+.drawer h2{font-size:19px;margin:14px 0 4px}.drawer h2:first-child{margin-top:0}.drawer p,.drawer li{margin:6px 0}
+.drawer ol{padding-left:20px;font-size:14.5px;color:var(--muted)}
+.bar label{display:flex;align-items:center;gap:8px}.lay label{display:flex;gap:10px;min-height:44px;align-items:center}
+input{accent-color:var(--gold)}input[type=checkbox]{width:20px;height:20px;flex:none}
+.lay small{display:block;color:var(--muted);font-size:14px;line-height:1.3}.cams{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + var(--b));display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 12px;z-index:3;width:max-content;max-width:calc(100% - 32px);font-size:15px;color:var(--muted)}
+.bar input[type=range]{width:min(150px,30vw);height:28px}
+#err{position:fixed;inset:40% 24px auto;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:640px){.title{max-width:calc(100% - 180px)}.title p{display:none}}
+</style></head><body>
+<div id="stage"></div><p id="err" hidden></p>
+<header class="title"><h1>The Primal Rhythm</h1><p>Two movements, one light: red as it leaves, yellow as it turns toward home, blue at the center.</p></header>
+<div class="top"><button data-d="lay" aria-expanded="false">Layers</button><button data-d="about" aria-expanded="false">About</button></div>
+<section class="drawer lay" id="lay" hidden><h2>Layers</h2>
+<label><input type="checkbox" id="kV" checked><span>The vertical<small>Up and around, turning clockwise as it flows</small></span></label>
+<label><input type="checkbox" id="kH" checked><span>The horizontal<small>Toward you and around, turning counter-clockwise as it flows</small></span></label>
+<label><input type="checkbox" id="kT" checked><span>The face of the vortex<small>Two reds, the beginnings of the two streams</small></span></label>
+<label><input type="checkbox" id="kB" checked><span>The blue within<small>A veil of blues over a black orb, turning the other way</small></span></label>
+<label><input type="checkbox" id="kO"><span>Gentle sway</span></label>
+<div class="cams"><button data-c="0.14,0.15,12.4,0">Opening view</button><button data-c="0.12,0.3,3.6,1">The vortex</button><button data-c="-0.3,0.02,13,0">Facing the vertical</button><button data-c="0.14,1.5,15,0">Facing the horizontal</button><button data-c="1.45,0.15,13,0">From the side</button></div></section>
+<section class="drawer" id="about" hidden>
+<h2>What This Shows</h2>
+<p>This is the Fundamentum by itself, before there is any person, heart or star to see. Two streams leave one small vortex. The vertical goes up like a great fountain, with the wind at your back, and the horizontal comes toward you along the level. Each makes the same round and comes home from behind.</p>
+<p>The colors belong to the journey. Each stream leaves as red, turns yellow as it bends toward home, and becomes blue as it enters the center. In other words, each one carries all three.</p>
+<p>What tells the two apart is their direction and their spin. Seen as it comes toward you, the vertical turns clockwise and the horizontal turns counter-clockwise.</p>
+<p>The vortex is red without, blue at the core. The two reds are the two streams beginning: one winds outward and twists the way of the vertical, and the other winds outward and twists the way of the horizontal. They are one vortex. The blue turns the opposite way from the face, and faster. It lies like a veil over a solid black orb. Nothing here starts or stops.</p>
+<h2>What Ra Says</h2>
+<p>Ra describes the rhythm of intelligent infinity as “beating outward, outward, focusing outward and inward.”<sup>1</sup> At a later scale, the physical universe has “begun to draw inward while moving outward.”<sup>2</sup> Ra never speaks of a vortex at this depth.</p>
+<h2>What I Propose</h2>
+<p>I call this the Primal Rhythm. Red is awareness moving outward, yellow is self-awareness turning inward, and blue is the expression of self-awareness, the creative principle that unfolds. These are activities, and both movements go through all of them. The third force is hidden — it sits in the middle the whole time, and you see it by looking through the other two.</p>
+<h2>Where the Picture Bends</h2>
+<p>The colors, the wind and the spins come from an inner vision. They aren't solved from any equation, and I'm not claiming that a fluid would do this. The Fundamentum has no near or far, no front or back. A picture has to give it these so that the eye has somewhere to stand.</p>
+<h2>Endnotes</h2>
+<ol><li>The Ra Contact, 27.6.</li><li>The Ra Contact, 28.6.</li></ol>
+</section>
+<div class="bar"><button id="play" aria-pressed="false">Pause</button>
+<label>Speed <input type="range" id="speed" min="0" max="2" step="0.05" value="1" aria-label="Speed"></label></div>
+<script>
+const $=i=>document.getElementById(i),fail=m=>{$('err').textContent=m;$('err').hidden=false};
+addEventListener('error',e=>{if(e.message)fail('The picture could not start: '+e.message)});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+if(!window.THREE)fail('The 3-D library did not load. Check the connection and reload.');
+else{
+const T=THREE,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0x000000);$('stage').append(R.domElement);
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(56,1,.1,100);
+const U={t:{value:0},px:{value:1},a:{value:0}};
+
+// Many wavelengths at once: long swells with fine ripples riding on them.
+const WAVES=`uniform float t;
+float band(float d,float s){float a=0.;a+=.34*sin(1.0*d-1.5*t+s);a+=.26*sin(2.2*d-3.3*t+s*2.1);a+=.20*sin(4.3*d-6.2*t+s*3.7);a+=.12*sin(8.1*d-11.*t+s*1.3);a+=.08*sin(14.*d-18.*t+s*5.1);return a;}`;
+const RAY=`vec3 ray(float u){vec3 c=mix(vec3(.90,.20,.12),vec3(.95,.45,.10),smoothstep(.26,.44,u));c=mix(c,vec3(1.,.77,.17),smoothstep(.42,.60,u));return mix(c,vec3(.14,.38,1.),smoothstep(.80,.92,u));}`;
+const V=(x,y,z)=>new T.Vector3(x,y,z),gV=new T.Group(),gH=new T.Group(),world=new T.Group();world.add(gV,gH);scene.add(world);
+// Two streams, each one long loop. The red goes up like a great fountain with the wind at the viewer's back: it is blown away
+// and to the left, falls to the level of the center, and comes in behind the vortex's face. The yellow comes toward the viewer
+// along the level, arcs, and trails around to the back.
+const OX=.66,BETA=.34,E1=V(1,0,0),E2=V(0,Math.cos(BETA),-Math.sin(BETA)),NN=V(0,Math.sin(BETA),Math.cos(BETA));
+const pathOf=(pts,C)=>{const c=new T.CatmullRomCurve3(pts.map(p=>V(...p)),false,'centripetal');c.arcLengthDivisions=2000;const L=c.getLength(),NS=900,sd=[];
+ {const T0=i=>c.getTangentAt(i/NS),m=Math.round(NS*.3);let v=T0(m).cross(c.getPointAt(.3).sub(C)).normalize();sd[m]=v.clone();
+  const step=(v,i)=>{const t=T0(i);return v.clone().addScaledVector(t,-v.dot(t)).normalize()};for(let i=m+1;i<=NS;i++)sd[i]=step(sd[i-1],i);for(let i=m-1;i>=0;i--)sd[i]=step(sd[i+1],i)}
+ const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ return{C,at:u=>c.getPointAt(u),tan:u=>c.getTangentAt(u),side:u=>sd[Math.round(Math.max(0,Math.min(1,u))*NS)].clone(),len:L,
+ wid:u=>{const q=c.getPointAt(u).length();return(.15+.85*Math.min(1,Math.pow(q/3.4,.85)))*(1-.35*ss((u-.5)/.4))}}};
+// One round, used twice. It always curves the same way, never straightening or lifting, until it is home. (x is across, y is the launch.)
+const SHAPE=(()=>{const N=400,D=338*Math.PI/180,run=b=>{const k=[],P=[];let S=0;for(let i=0;i<N;i++){k.push(1+b*Math.pow(Math.sin(Math.PI*(i+.5)/N),.6));S+=k[i]}
+ let th=47*Math.PI/180,x=0,y=0;const mid=th+D/2;let I=0;P.push([0,0]);for(let i=0;i<N;i++){const h=th+D*k[i]/S/2;x+=Math.cos(h);y+=Math.sin(h);I+=Math.cos(h-mid);th+=D*k[i]/S;P.push([x,y])}return{P,I}};
+ let a=0,b=6;const s0=Math.sign(run(a).I);for(let n=0;n<50;n++){const m=(a+b)/2;if(Math.sign(run(m).I)===s0)a=m;else b=m}
+ const P=run((a+b)/2).P,top=Math.max(...P.map(p=>p[1]));return P.map(p=>[p[0]/top,p[1]/top])})();
+const SIZE=5.1,WX=.955,WZ=.297,loop=(turn,put,head)=>{const c=Math.cos(turn),n=Math.sin(turn),Q=[];for(let i=0;i<=400;i+=10){const[x,y]=SHAPE[i],k=i/400,f=Math.pow(1-k,2),g=Math.pow(k,8);
+ const p=put(SIZE*(x*c-y*n),SIZE*(x*n+y*c));Q.push([p[0]+head*f,p[1]-.04*g,p[2]-.2*g])}return Q};
+const RP=loop(0,(x,y)=>[WX*x,y,WZ*x],OX),YP=loop(24*Math.PI/180,(x,y)=>[-x,0,y],-OX),mean=P=>V(...[0,1,2].map(k=>P.reduce((a,p)=>a+p[k],0)/P.length));
+// Each stream begins deep inside the vortex and winds outward in its face before it leaves, so no origin shows.
+const PASSES=260;
+const born=(P,head,cut,wide)=>{const S=[];for(let i=0;i<=16;i++){const s=i/16,a=head-(1-s)*4.3,rr=OX*(.36+.55*Math.pow(s,.9));
+ S.push(V(0,0,0).addScaledVector(E1,rr*Math.cos(a)).addScaledVector(E2,rr*Math.sin(a)).addScaledVector(NN,.05).toArray())}return ease(S,P.slice(cut),wide)};
+// The join is eased until the bending changes gradually, so the stream leaves without a bump.
+const ease=(S,P,WIDE)=>{const n=S.length-1,all=S.concat(P).map(p=>V(...p)),c=new T.CatmullRomCurve3(all,false,'centripetal');c.arcLengthDivisions=3000;const L=c.getLength(),M=700,Q=[];for(let i=0;i<=M;i++)Q.push(c.getPointAt(i/M));
+ let j=0,bd=9;Q.forEach((q,i)=>{if(i<M/3){const d=q.distanceTo(all[n]);if(d<bd){bd=d;j=i}}});j+=Math.round(.22/L*M);const ds=L/M;let R=Q;
+ for(let pass=0;pass<PASSES;pass++){R=R.map((q,i)=>{const w=Math.exp(-Math.pow((i-j)*ds/WIDE,4));if(w<.002||i<1||i>=M)return q;return q.clone().lerp(R[i-1].clone().add(R[i+1]).multiplyScalar(.5),w*.9)})}
+ return R.filter((q,i)=>i%5===0||i===M).map(q=>q.toArray())};
+const pV=pathOf(born(RP,-.2,2,2),mean(RP)),pH=pathOf(born(YP,Math.PI-.6,2,1.4),mean(YP));
+function ribbon(p,group,dir,phi,w,amp,seed){const A=560,B=16,pos=[],n1=[],n2=[],uv=[],wd=[],id=[];
+ for(let i=0;i<=A;i++){const u=i/A,c=p.at(u),z=p.side(u),nn=p.tan(u).cross(z).normalize(),W=w*p.wid(u);
+  for(let j=0;j<=B;j++){pos.push(c.x,c.y,c.z);n1.push(nn.x,nn.y,nn.z);n2.push(z.x,z.y,z.z);uv.push(u,j/B*2-1);wd.push(W);if(i<A&&j<B){const a=i*(B+1)+j;id.push(a,a+1,a+B+1,a+1,a+B+2,a+B+1)}}}
+ const g=new T.BufferGeometry(),F=T.Float32BufferAttribute;g.setAttribute('position',new F(pos,3));g.setAttribute('n1',new F(n1,3));g.setAttribute('n2',new F(n2,3));g.setAttribute('uv',new F(uv,2));g.setAttribute('wd',new F(wd,1));g.setIndex(id);
+ const m=new T.ShaderMaterial({uniforms:{...U,dir:{value:dir},phi:{value:phi},seed:{value:seed},amp:{value:amp},L:{value:p.len}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,
+ vertexShader:WAVES+`uniform float seed,L,dir,phi;attribute vec3 n1,n2;attribute float wd;varying vec2 q;varying float dp;void main(){q=uv;float k=phi+dir*.5*sin(uv.x*4.+seed);vec3 ac=n1*cos(k)+n2*.36*sin(k);
+ vec4 e=modelViewMatrix*vec4(position+ac*(uv.y*wd+.14*band(uv.x*L,seed)*smoothstep(.05,.4,uv.x)),1.);dp=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2)*(1.-.25*smoothstep(.45,.8,uv.x));gl_Position=projectionMatrix*e;}`,
+ fragmentShader:WAVES+RAY+`uniform float seed,amp,L;varying vec2 q;varying float dp;void main(){float w=band(q.x*L+q.y*.8,seed);float b=.35+.85*pow(clamp(.5+.62*w,0.,1.),2.);
+ float e=exp(-q.y*q.y*2.2)*(1.-q.y*q.y)*smoothstep(.0,.13,q.x)*(1.-smoothstep(.915,.972,q.x));
+ gl_FragColor=vec4(mix(ray(q.x),vec3(1.,.93,.8),.2*b*exp(-q.y*q.y*16.)),b*e*amp*dp);}`});
+ const o=new T.Mesh(g,m);o.frustumCulled=false;group.add(o)}
+for(const[g,dir,path]of[[gV,1,pV],[gH,-1,pH]]){for(let i=0;i<4;i++)ribbon(path,g,dir,i*Math.PI/4,.92,.36,i*1.7+.4);for(let i=0;i<2;i++)ribbon(path,g,dir,i*1.5+.3,1.7,.12,i*2.7+5)}
+// Threads carried along each round, in three strands that wind about the flow. dir 1 is clockwise and dir -1 counter-clockwise, seen as the stream comes toward the eye.
+const TX=512,mapOf=(path,sides)=>{const tex=new Float32Array(TX*4);for(let i=0;i<TX;i++){const p=path.at(i/(TX-1));tex.set(sides?[...path.side(i/(TX-1)).toArray(),0]:[p.x,p.y,p.z,path.wid(i/(TX-1))],i*4)}
+const map=new T.DataTexture(tex,TX,1,T.RGBAFormat,T.FloatType);map.needsUpdate=true;return map};
+for(const[grp,dir,path]of[[gV,1,pV],[gH,-1,pH]]){const n=3000,K=12,h=new Float32Array(n*K*4),q=new Float32Array(n*K),ix=[];
+ for(let i=0;i<n;i++){const a=Math.floor(Math.random()*3)*2.0944+(Math.random()+Math.random()-1)*(i%4?.36:1.3),m=i%4?.33+Math.random()*.08:.05+Math.random()*.42,ph=Math.random(),sp=.8+Math.random()*.4;for(let k=0;k<K;k++){const j=i*K+k;h.set([a,m,ph,sp],j*4);q[j]=k/(K-1);if(k)ix.push(j-1,j)}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*K*3),3));g.setAttribute('h',new T.BufferAttribute(h,4));g.setAttribute('q',new T.BufferAttribute(q,1));g.setIndex(ix);
+ const m=new T.ShaderMaterial({uniforms:{t:U.t,dir:{value:dir},L:{value:path.len},map:{value:mapOf(path)},smap:{value:mapOf(path,1)}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+ vertexShader:`uniform float t;uniform sampler2D smap;uniform float dir,L;varying float uu;uniform sampler2D map;attribute vec4 h;attribute float q;varying float a;
+ vec4 P(float u){float x=clamp(u,0.,1.)*511.;float i=floor(x);return mix(texture2D(map,vec2((i+.5)/512.,.5)),texture2D(map,vec2((min(i+1.,511.)+.5)/512.,.5)),x-i);}
+ void main(){float s=fract(h.z+t*.032*h.w);float u=s+.06*sin(6.283*s)-(1.-q)*.011;vec4 p=P(u);vec3 T=normalize(P(u+.004).xyz-P(u-.004).xyz);vec3 B=normalize(texture2D(smap,vec2((clamp(u,0.,1.)*511.+.5)/512.,.5)).xyz);vec3 A=cross(T,B);B*=.8;uu=u;float k=dir*(h.x+1.2*u*L+.6*t);
+ a=q*smoothstep(.0,.10,u)*(1.-smoothstep(.915,.972,u));vec3 of=A*cos(k)+B*sin(k);vec4 e=modelViewMatrix*vec4(p.xyz+of*h.y*p.w*1.3,1.);a*=.38+.62*smoothstep(-.55,.45,(modelViewMatrix*vec4(of,0.)).z);a*=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2)*(1.-.25*smoothstep(.45,.8,u));gl_Position=projectionMatrix*e;}`,
+ fragmentShader:RAY+'varying float a,uu;void main(){gl_FragColor=vec4(mix(ray(uu),vec3(1.,.95,.85),.34),a*.76);}'});
+ const o=new T.LineSegments(g,m);o.frustumCulled=false;grp.add(o)}
+// One face, two turnings. In front, red and yellow, counter-clockwise, open at the center. Just behind it, seen through that
+// opening, the blue: the other way, faster, and more intense. The returning tails come into the back of it.
+const turn=new T.Group(),deep=new T.Group();world.add(turn,deep);
+function disc(R0,R1,z0,z1,frag,ord,grp){const A=128,B=48,pos=[],uv=[],id=[];
+ for(let j=0;j<=B;j++)for(let i=0;i<=A;i++){const k=j/B,rr=R0+(R1-R0)*k,th=i/A*Math.PI*2;pos.push(rr*Math.cos(th),rr*Math.sin(th),z1+(z0-z1)*Math.pow(1-k,2.));uv.push(th,k);if(i<A&&j<B){const a=j*(A+1)+i;id.push(a,a+1,a+A+1,a+1,a+A+2,a+A+1)}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(id);
+ const o=new T.Mesh(g,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,side:T.DoubleSide,vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:frag}));o.renderOrder=ord;o.frustumCulled=false;grp.add(o)}
+const HV='0.',HH='3.14159',TW=1.9;
+disc(OX*.40,OX,-.16,0.,`uniform float t;varying vec2 q;
+float ad(float x){return abs(mod(x+3.14159,6.28318)-3.14159);}
+void main(){float k=q.y,p=q.x-t*.55-${TW.toFixed(2)}*log(k*.8+.2);
+ float dv=ad(p-${HV}),dh=ad(p-${HH});float red=smoothstep(-.3,.3,dh-dv);
+ float w=p*6.-t*1.5,fine=.78+.2*sin(w+7.*k)+.1*sin(w*2.-5.*k+1.)+.12*sin(k*9.-t*2.2);
+ vec3 c=mix(vec3(.90,.24,.13),vec3(.62,.08,.08),red)*fine*.62;
+ gl_FragColor=vec4(c,smoothstep(.0,.3,k)*(1.-smoothstep(.62,1.,k))*.8);if(gl_FragColor.a<.03)discard;}`,6,turn);
+// The feet, far away and seen through the apex: the blue vortex. It turns the other way, faster, and its ripples run quicker.
+disc(0.,OX*.60,.03,-.2,`uniform float t;varying vec2 q;
+void main(){float k=q.y,lg=log(k+.16),p=q.x+2.1*lg+t*1.15;
+ float a1=.5+.5*sin(p*3.),a2=.5+.5*sin(p*5.+1.7-3.*k),a3=.5+.5*sin(p*2.-1.1+4.*k),hum=.94+.06*sin(k*30.-t*13.);
+ vec3 c=mix(vec3(.015,.04,.20),vec3(.08,.25,.66),a1);c=mix(c,vec3(.50,.74,.98),.85*a2*a2*a1);c=mix(c,vec3(.03,.10,.42),.5*a3);
+ float over=smoothstep(.24,.50,k);float al=mix(.20+.34*a2*a1,.66,over)*(1.-smoothstep(.7,1.,k));
+ gl_FragColor=vec4(c*hum,al);}`,3,deep);
+deep.children[0].material.depthTest=false;
+const orb=new T.Mesh(new T.SphereGeometry(OX*.27,48,32),new T.MeshBasicMaterial({color:0x000000}));orb.position.set(0,0,-.2);deep.add(orb);
+// Threads: red and yellow wind outward at the apex; blue winds inward at the feet, then runs forward up the core to the apex.
+function threads(N,col,al,seedf,vs,grp){const K=18,v=N*K,h=new Float32Array(v*4),q=new Float32Array(v),ix=[];
+ for(let i=0;i<N;i++){const e=seedf();for(let k=0;k<K;k++){const j=i*K+k;h.set(e,j*4);q[j]=k/(K-1);if(k)ix.push(j-1,j)}}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(v*3),3));g.setAttribute('h',new T.BufferAttribute(h,4));g.setAttribute('q',new T.BufferAttribute(q,1));g.setIndex(ix);
+ const m=new T.ShaderMaterial({uniforms:{t:U.t,col:{value:new T.Color(col)},al:{value:al}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+ vertexShader:'uniform float t;attribute vec4 h;attribute float q;varying float o;void main(){vec3 p;'+vs+'gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',fragmentShader:'uniform vec3 col;uniform float al;varying float o;void main(){gl_FragColor=vec4(col,o*al);}'});
+ const o=new T.LineSegments(g,m);o.renderOrder=7;o.frustumCulled=false;grp.add(o)}
+const rn=Math.random,APEX=`float s=max(fract(h.z+t*.1)-(1.-q)*.12,0.);float k=.06+.94*s;float th=h.x+t*.55+h.y*(1.-.6*s)+${TW.toFixed(2)}*log(k*.8+.2);float r=${(OX*.4).toFixed(3)}+${(OX*.6).toFixed(3)}*k;
+ o=q*smoothstep(0.,.2,s)*(1.-smoothstep(.9,1.,s));p=vec3(r*cos(th),r*sin(th),-.16*pow(1.-k,2.)+.012);`;
+for(const[c,b]of[[0xff5a38,+HV],[0xff5a38,Math.PI]])threads(200,c,.16,()=>[b,(rn()+rn()-1)*1.1,rn(),0],APEX,turn);
+threads(190,0x86b4ee,.24,()=>[rn()*6.283,0,rn(),0],`float s=max(fract(h.z+t*.3)-(1.-q)*.13,0.);float r=${(OX*.56).toFixed(3)}*pow(1.-s,1.3)+.04;float th=h.x-t*1.15-3.2*s-2.*s*s;
+ o=q*smoothstep(0.,.15,s)*(1.-smoothstep(.7,1.,s));p=vec3(r*cos(th),r*sin(th),-.19-.24*s*s);`,deep);
+threads(210,0x2350c0,.34,()=>[rn()*6.283,0,rn(),0],`float s=max(fract(h.z+t*.3)-(1.-q)*.13,0.);float r=${(OX*.56).toFixed(3)}*pow(1.-s,1.3)+.04;float th=h.x-t*1.15-3.2*s-2.*s*s;
+ o=q*smoothstep(0.,.15,s)*(1.-smoothstep(.7,1.,s));p=vec3(r*cos(th),r*sin(th),-.19-.24*s*s);`,deep);
+
+const veil=new T.Mesh(new T.CircleGeometry(OX*.84,64),new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide}));veil.position.z=-.21;veil.renderOrder=-1;turn.add(veil);
+const face=new T.Matrix4().makeBasis(E1,E2,NN);turn.quaternion.setFromRotationMatrix(face);deep.quaternion.copy(turn.quaternion);
+// Camera
+const o={az:.14,el:.15,dist:12.4,fo:0};let tw=null,run=true,sway=0;
+const P=new Map();const el=R.domElement;let pinch=0;
+el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);tw=null;pinch=0});
+el.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];P.set(e.pointerId,[e.clientX,e.clientY]);
+ if(P.size===1){o.az+=dx*.006;o.el=Math.max(-.14,Math.min(1.54,o.el+dy*.006))}else{const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(pinch/d);pinch=d}});
+for(const n of['pointerup','pointercancel'])el.addEventListener(n,e=>{P.delete(e.pointerId);pinch=0});
+const zoom=k=>o.dist=Math.max(1.4,Math.min(34,o.dist*k));
+el.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))},{passive:false});
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const[a,e,d,f]=b.dataset.c.split(',').map(Number);tw={s:{...o},e:{az:a,el:e,dist:d,fo:f},k:0}});
+const ds=[...document.querySelectorAll('[data-d]')];ds.forEach(b=>b.onclick=()=>ds.forEach(x=>{const on=x===b&&$(x.dataset.d).hidden;$(x.dataset.d).hidden=!on;x.setAttribute('aria-expanded',on)}));
+$('play').onclick=()=>{run=!run;$('play').textContent=run?'Pause':'Play';$('play').setAttribute('aria-pressed',!run)};
+$('kO').checked=!still;if(still)$('speed').value=.4;
+const fit=()=>{const w=innerWidth,hh=innerHeight;R.setSize(w,hh,false);U.px.value=hh*R.getPixelRatio()*1.3;cam.aspect=w/hh;cam.updateProjectionMatrix()};addEventListener('resize',fit);fit();
+const UP=V(0,1,0),ez=x=>x*x*(3-2*x);let last=performance.now();
+function frame(now){requestAnimationFrame(frame);const r=Math.max(0,Math.min(.05,(now-last)/1000));last=now;const d=run?r*$('speed').value:0;
+ U.t.value+=d;
+ if(tw){tw.k=Math.min(1,tw.k+r/1.1);const k=ez(tw.k);for(const n in tw.e)o[n]=tw.s[n]+(tw.e[n]-tw.s[n])*k;if(tw.k===1)tw=null}if($('kO').checked&&run)sway+=r;const az=o.az+.11*Math.sin(sway*.14);
+ const D=o.dist*Math.max(1,.95/cam.aspect);const c0=V(.05,1.7,.3).multiplyScalar(1-o.fo);const E=Math.min(1.54,o.el+(1-o.fo)*1.9*(D-o.dist)/(D*o.dist));cam.position.set(D*Math.cos(E)*Math.sin(az),D*Math.sin(E),D*Math.cos(E)*Math.cos(az));cam.position.add(c0);cam.lookAt(c0);
+ gV.visible=$('kV').checked;gH.visible=$('kH').checked;turn.visible=$('kT').checked;deep.visible=$('kB').checked;const back=cam.position.clone().dot(NN)<0;turn.children.forEach((x,i)=>{if(x!==veil)x.renderOrder=(back?-20:-10)+i});deep.children.forEach((x,i)=>x.renderOrder=-16+(i===1?0:i?2:1));R.render(scene,cam)}
+requestAnimationFrame(frame);
+}}
+</script></body></html>
