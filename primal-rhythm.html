@@ -4,7 +4,7 @@
 <meta name="description" content="Two movements, one light: an interactive 3-D image of the Primal Rhythm of Being. Drag to orbit, pinch or scroll to zoom.">
 <meta property="og:type" content="website"><meta property="og:title" content="The Primal Rhythm of Being: An Image of the Fundamentum">
 <meta property="og:description" content="Two movements, one light: red as it leaves, yellow as it turns toward home, blue at the center. An interactive 3-D image by Doug Scott.">
-<meta property="og:url" content="https://visuals.cosmicchrist.net/primal-rhythm.html"><meta property="og:image" content="https://visuals.cosmicchrist.net/primal-rhythm-of-being-card.jpg"><meta property="og:image:secure_url" content="https://visuals.cosmicchrist.net/primal-rhythm-of-being-card.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Two round streams of red and yellow light leave and return to one small vortex, blue at its center. The Primal Rhythm of Being: An Image of the Fundamentum."><meta property="og:site_name" content="Cosmic Christ"><meta name="twitter:image" content="https://visuals.cosmicchrist.net/primal-rhythm-of-being-card.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://visuals.cosmicchrist.net/primal-rhythm.html"><meta property="og:image" content="https://visuals.cosmicchrist.net/primal-rhythm-of-being-link.jpg"><meta property="og:image:secure_url" content="https://visuals.cosmicchrist.net/primal-rhythm-of-being-link.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Two round streams of red and yellow light leave and return to one small vortex, blue at its center. The Primal Rhythm of Being: An Image of the Fundamentum."><meta property="og:site_name" content="Cosmic Christ"><meta name="twitter:image" content="https://visuals.cosmicchrist.net/primal-rhythm-of-being-link.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="The Primal Rhythm, an interactive, animated 3-D picture of the Fundamentum: a vertical and a horizontal stream each leave a small vortex red, turn yellow on the way home, and become blue at the center; the vertical spins clockwise, the horizontal counter-clockwise. Drag to orbit.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:ital,wght@0,400;0,500;1,400&display=swap">
@@ -110,7 +110,7 @@ const SHAPE=(()=>{const N=400,D=338*Math.PI/180,run=b=>{const k=[],P=[];let S=0;
  let a=0,b=6;const s0=Math.sign(run(a).I);for(let n=0;n<50;n++){const m=(a+b)/2;if(Math.sign(run(m).I)===s0)a=m;else b=m}
  const P=run((a+b)/2).P,top=Math.max(...P.map(p=>p[1]));return P.map(p=>[p[0]/top,p[1]/top])})();
 const SIZE=5.1,WX=.955,WZ=.297,loop=(turn,put,head)=>{const c=Math.cos(turn),n=Math.sin(turn),Q=[];for(let i=0;i<=400;i+=10){const[x,y]=SHAPE[i],k=i/400,f=Math.pow(1-k,2),g=Math.pow(k,8);
- const p=put(SIZE*(x*c-y*n),SIZE*(x*n+y*c));Q.push([p[0]+head*f,p[1]-.04*g,p[2]-.2*g])}return Q};
+ const p=put(SIZE*(x*c-y*n),SIZE*(x*n+y*c));Q.push([p[0]+head*f,p[1]-.04*g,p[2]-.5*g])}return Q};
 const RP=loop(0,(x,y)=>[WX*x,y,WZ*x],OX),YP=loop(24*Math.PI/180,(x,y)=>[-x,0,y],-OX),mean=P=>V(...[0,1,2].map(k=>P.reduce((a,p)=>a+p[k],0)/P.length));
 // Each stream begins deep inside the vortex and winds outward in its face before it leaves, so no origin shows.
 const PASSES=260;
@@ -122,31 +122,33 @@ const ease=(S,P,WIDE)=>{const n=S.length-1,all=S.concat(P).map(p=>V(...p)),c=new
  for(let pass=0;pass<PASSES;pass++){R=R.map((q,i)=>{const w=Math.exp(-Math.pow((i-j)*ds/WIDE,4));if(w<.002||i<1||i>=M)return q;return q.clone().lerp(R[i-1].clone().add(R[i+1]).multiplyScalar(.5),w*.9)})}
  return R.filter((q,i)=>i%5===0||i===M).map(q=>q.toArray())};
 const pV=pathOf(born(RP,-.2,2,2),mean(RP)),pH=pathOf(born(YP,Math.PI-.6,2,1.4),mean(YP));
-function ribbon(p,group,dir,phi,w,amp,seed){const A=560,B=16,pos=[],n1=[],n2=[],uv=[],wd=[],id=[];
+const tails=[],bodies=[],HIDE={value:1},PART=`uniform float part;float cut(float u){float k=smoothstep(.52,.66,u);return part>1.5?1.-k:k;}`;
+function ribbon(p,group,dir,phi,w,amp,seed,body){const A=560,B=16,pos=[],n1=[],n2=[],uv=[],wd=[],id=[];
  for(let i=0;i<=A;i++){const u=i/A,c=p.at(u),z=p.side(u),nn=p.tan(u).cross(z).normalize(),W=w*p.wid(u);
   for(let j=0;j<=B;j++){pos.push(c.x,c.y,c.z);n1.push(nn.x,nn.y,nn.z);n2.push(z.x,z.y,z.z);uv.push(u,j/B*2-1);wd.push(W);if(i<A&&j<B){const a=i*(B+1)+j;id.push(a,a+1,a+B+1,a+1,a+B+2,a+B+1)}}}
  const g=new T.BufferGeometry(),F=T.Float32BufferAttribute;g.setAttribute('position',new F(pos,3));g.setAttribute('n1',new F(n1,3));g.setAttribute('n2',new F(n2,3));g.setAttribute('uv',new F(uv,2));g.setAttribute('wd',new F(wd,1));g.setIndex(id);
- const m=new T.ShaderMaterial({uniforms:{...U,dir:{value:dir},phi:{value:phi},seed:{value:seed},amp:{value:amp},L:{value:p.len}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,
+ const mk=part=>new T.ShaderMaterial({uniforms:{...U,dir:{value:dir},phi:{value:phi},seed:{value:seed},amp:{value:amp},L:{value:p.len},part:{value:part},hide:HIDE},transparent:true,depthWrite:false,blending:part?T.AdditiveBlending:T.NormalBlending,side:T.DoubleSide,
  vertexShader:WAVES+`uniform float seed,L,dir,phi;attribute vec3 n1,n2;attribute float wd;varying vec2 q;varying float dp;void main(){q=uv;float k=phi+dir*.5*sin(uv.x*4.+seed);vec3 ac=n1*cos(k)+n2*.36*sin(k);
  vec4 e=modelViewMatrix*vec4(position+ac*(uv.y*wd+.14*band(uv.x*L,seed)*smoothstep(.05,.4,uv.x)),1.);dp=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2)*(1.-.25*smoothstep(.45,.8,uv.x));gl_Position=projectionMatrix*e;}`,
- fragmentShader:WAVES+RAY+`uniform float seed,amp,L;varying vec2 q;varying float dp;void main(){float w=band(q.x*L+q.y*.8,seed);float b=.35+.85*pow(clamp(.5+.62*w,0.,1.),2.);
- float e=exp(-q.y*q.y*2.2)*(1.-q.y*q.y)*smoothstep(.0,.13,q.x)*(1.-smoothstep(.928,.976,q.x));
- gl_FragColor=vec4(mix(ray(q.x),vec3(1.,.93,.8),.2*b*exp(-q.y*q.y*16.)),b*e*amp*dp);}`});
- const o=new T.Mesh(g,m);o.frustumCulled=false;group.add(o)}
-for(const[g,dir,path]of[[gV,1,pV],[gH,-1,pH]]){for(let i=0;i<4;i++)ribbon(path,g,dir,i*Math.PI/4,.92,.36,i*1.7+.4);for(let i=0;i<2;i++)ribbon(path,g,dir,i*1.5+.3,1.7,.12,i*2.7+5)}
+ fragmentShader:WAVES+RAY+PART+`uniform float seed,amp,L,hide;varying vec2 q;varying float dp;void main(){if(part<.5){gl_FragColor=vec4(0.,0.,0.,hide*.62*exp(-q.y*q.y*2.6)*(1.-q.y*q.y)*smoothstep(.03,.10,q.x)*(1.-smoothstep(.25,.45,q.x)));return;}
+ float w=band(q.x*L+q.y*.8,seed);float b=.35+.85*pow(clamp(.5+.62*w,0.,1.),2.);
+ float e=exp(-q.y*q.y*2.2)*(1.-q.y*q.y)*smoothstep(.0,.13,q.x)*(1.-smoothstep(.945,.985,q.x));
+ gl_FragColor=vec4(mix(ray(q.x),vec3(1.,.93,.8),.2*b*exp(-q.y*q.y*16.)),b*e*amp*dp*cut(q.x));}`});
+ for(const k of body?[1,2,0]:[1,2]){const o=new T.Mesh(g,mk(k));o.frustumCulled=false;if(k<2)(k?tails:bodies).push(o);group.add(o)}}
+for(const[g,dir,path]of[[gV,1,pV],[gH,-1,pH]]){for(let i=0;i<4;i++)ribbon(path,g,dir,i*Math.PI/4,.92,.36,i*1.7+.4,1);for(let i=0;i<2;i++)ribbon(path,g,dir,i*1.5+.3,1.7,.12,i*2.7+5)}
 // Threads carried along each round, in three strands that wind about the flow. dir 1 is clockwise and dir -1 counter-clockwise, seen as the stream comes toward the eye.
 const TX=512,mapOf=(path,sides)=>{const tex=new Float32Array(TX*4);for(let i=0;i<TX;i++){const p=path.at(i/(TX-1));tex.set(sides?[...path.side(i/(TX-1)).toArray(),0]:[p.x,p.y,p.z,path.wid(i/(TX-1))],i*4)}
 const map=new T.DataTexture(tex,TX,1,T.RGBAFormat,T.FloatType);map.needsUpdate=true;return map};
 for(const[grp,dir,path]of[[gV,1,pV],[gH,-1,pH]]){const n=3000,K=12,h=new Float32Array(n*K*4),q=new Float32Array(n*K),ix=[];
  for(let i=0;i<n;i++){const a=Math.floor(Math.random()*3)*2.0944+(Math.random()+Math.random()-1)*(i%4?.36:1.3),m=i%4?.33+Math.random()*.08:.05+Math.random()*.42,ph=Math.random(),sp=.8+Math.random()*.4;for(let k=0;k<K;k++){const j=i*K+k;h.set([a,m,ph,sp],j*4);q[j]=k/(K-1);if(k)ix.push(j-1,j)}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*K*3),3));g.setAttribute('h',new T.BufferAttribute(h,4));g.setAttribute('q',new T.BufferAttribute(q,1));g.setIndex(ix);
- const m=new T.ShaderMaterial({uniforms:{t:U.t,dir:{value:dir},L:{value:path.len},map:{value:mapOf(path)},smap:{value:mapOf(path,1)}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+ const mk=part=>new T.ShaderMaterial({uniforms:{t:U.t,part:{value:part},dir:{value:dir},L:{value:path.len},map:{value:mapOf(path)},smap:{value:mapOf(path,1)}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
  vertexShader:`uniform float t;uniform sampler2D smap;uniform float dir,L;varying float uu;uniform sampler2D map;attribute vec4 h;attribute float q;varying float a;
  vec4 P(float u){float x=clamp(u,0.,1.)*511.;float i=floor(x);return mix(texture2D(map,vec2((i+.5)/512.,.5)),texture2D(map,vec2((min(i+1.,511.)+.5)/512.,.5)),x-i);}
  void main(){float s=fract(h.z+t*.032*h.w);float u=s+.06*sin(6.283*s)-(1.-q)*.011;vec4 p=P(u);vec3 T=normalize(P(u+.004).xyz-P(u-.004).xyz);vec3 B=normalize(texture2D(smap,vec2((clamp(u,0.,1.)*511.+.5)/512.,.5)).xyz);vec3 A=cross(T,B);B*=.8;uu=u;float k=dir*(h.x+1.2*u*L+.6*t);
- a=q*smoothstep(.0,.10,u)*(1.-smoothstep(.928,.976,u));vec3 of=A*cos(k)+B*sin(k);vec4 e=modelViewMatrix*vec4(p.xyz+of*h.y*p.w*1.3,1.);a*=.38+.62*smoothstep(-.55,.45,(modelViewMatrix*vec4(of,0.)).z);a*=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2)*(1.-.25*smoothstep(.45,.8,u));gl_Position=projectionMatrix*e;}`,
- fragmentShader:RAY+'varying float a,uu;void main(){gl_FragColor=vec4(mix(ray(uu),vec3(1.,.95,.85),.34),a*.76);}'});
- const o=new T.LineSegments(g,m);o.frustumCulled=false;grp.add(o)}
+ a=q*smoothstep(.0,.10,u)*(1.-smoothstep(.945,.985,u));vec3 of=A*cos(k)+B*sin(k);vec4 e=modelViewMatrix*vec4(p.xyz+of*h.y*p.w*1.3,1.);a*=.38+.62*smoothstep(-.55,.45,(modelViewMatrix*vec4(of,0.)).z);a*=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2)*(1.-.25*smoothstep(.45,.8,u));gl_Position=projectionMatrix*e;}`,
+ fragmentShader:RAY+PART+'varying float a,uu;void main(){gl_FragColor=vec4(mix(ray(uu),vec3(1.,.95,.85),.34),a*.76*cut(uu));}'});
+ for(const k of[1,2]){const o=new T.LineSegments(g,mk(k));o.frustumCulled=false;if(k<2)tails.push(o);grp.add(o)}}
 // One face, two turnings. In front, red and yellow, counter-clockwise, open at the center. Just behind it, seen through that
 // opening, the blue: the other way, faster, and more intense. The returning tails come into the back of it.
 const turn=new T.Group(),deep=new T.Group();world.add(turn,deep);
@@ -186,7 +188,7 @@ threads(190,0x86b4ee,.24,()=>[rn()*6.283,0,rn(),0],`float s=max(fract(h.z+t*.3)-
 threads(210,0x2350c0,.34,()=>[rn()*6.283,0,rn(),0],`float s=max(fract(h.z+t*.3)-(1.-q)*.13,0.);float r=${(OX*.56).toFixed(3)}*pow(1.-s,1.3)+.04;float th=h.x-t*1.15-3.2*s-2.*s*s;
  o=q*smoothstep(0.,.15,s)*(1.-smoothstep(.7,1.,s));p=vec3(r*cos(th),r*sin(th),-.19-.24*s*s);`,deep);
 
-const veil=new T.Mesh(new T.CircleGeometry(OX*.84,64),new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide}));veil.position.z=-.21;veil.renderOrder=-1;turn.add(veil);
+const veil=new T.Mesh(new T.CircleGeometry(OX*.74,64),new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide}));veil.position.z=-.21;veil.renderOrder=-50;turn.add(veil);
 const face=new T.Matrix4().makeBasis(E1,E2,NN);turn.quaternion.setFromRotationMatrix(face);deep.quaternion.copy(turn.quaternion);
 // Camera
 const o={az:.14,el:.15,dist:12.4,fo:0};let tw=null,run=true,sway=0;
@@ -207,7 +209,7 @@ function frame(now){requestAnimationFrame(frame);const r=Math.max(0,Math.min(.05
  U.t.value+=d;
  if(tw){tw.k=Math.min(1,tw.k+r/1.1);const k=ez(tw.k);for(const n in tw.e)o[n]=tw.s[n]+(tw.e[n]-tw.s[n])*k;if(tw.k===1)tw=null}if($('kO').checked&&run)sway+=r;const az=o.az+.11*Math.sin(sway*.14);
  const D=o.dist*Math.max(1,.95/cam.aspect);const c0=V(.05,1.7,.3).multiplyScalar(1-o.fo);const E=Math.min(1.54,o.el+(1-o.fo)*1.9*(D-o.dist)/(D*o.dist));cam.position.set(D*Math.cos(E)*Math.sin(az),D*Math.sin(E),D*Math.cos(E)*Math.cos(az));cam.position.add(c0);cam.lookAt(c0);
- gV.visible=$('kV').checked;gH.visible=$('kH').checked;turn.visible=$('kT').checked;deep.visible=$('kB').checked;const back=cam.position.clone().dot(NN)<0;turn.children.forEach((x,i)=>{if(x!==veil)x.renderOrder=(back?-20:-10)+i});deep.children.forEach((x,i)=>x.renderOrder=-16+(i===1?0:i?2:1));R.render(scene,cam)}
+ gV.visible=$('kV').checked;gH.visible=$('kH').checked;turn.visible=$('kT').checked;deep.visible=$('kB').checked;const fr=cam.position.clone().sub(c0).normalize().dot(NN),back=fr<0;HIDE.value=ez(Math.max(0,Math.min(1,(fr-.1)/.4)));tails.forEach(x=>x.renderOrder=back?1:-40);bodies.forEach(x=>x.renderOrder=-39);turn.children.forEach((x,i)=>{if(x!==veil)x.renderOrder=(back?-20:-10)+i});deep.children.forEach((x,i)=>x.renderOrder=-16+(i===1?0:i?2:1));R.render(scene,cam)}
 requestAnimationFrame(frame);
 }}
 </script></body></html>
