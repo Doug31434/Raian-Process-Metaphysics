@@ -92,7 +92,7 @@ const U={t:{value:0},px:{value:1},a:{value:0}};
 // Many wavelengths at once: long swells with fine ripples riding on them.
 const WAVES=`uniform float t;
 float band(float d,float s){float a=0.;a+=.34*sin(1.0*d-1.5*t+s);a+=.26*sin(2.2*d-3.3*t+s*2.1);a+=.20*sin(4.3*d-6.2*t+s*3.7);a+=.12*sin(8.1*d-11.*t+s*1.3);a+=.08*sin(14.*d-18.*t+s*5.1);return a;}`;
-const RAY=`vec3 ray(float u){vec3 c=mix(vec3(.90,.20,.12),vec3(.95,.45,.10),smoothstep(.26,.44,u));c=mix(c,vec3(1.,.77,.17),smoothstep(.42,.60,u));return mix(c,vec3(.14,.38,1.),smoothstep(.950,.978,u));}`;
+const RAY=`vec3 ray(float u){vec3 c=mix(vec3(.90,.20,.12),vec3(.95,.45,.10),smoothstep(.26,.44,u));c=mix(c,vec3(1.,.77,.17),smoothstep(.42,.60,u));return mix(c,vec3(.14,.38,1.),smoothstep(.945,.982,u));}`;
 const V=(x,y,z)=>new T.Vector3(x,y,z),gV=new T.Group(),gH=new T.Group(),world=new T.Group();world.add(gV,gH);scene.add(world);
 // Two streams, each one long loop. The red goes up like a great fountain with the wind at the viewer's back: it is blown away
 // and to the left, falls to the level of the center, and comes in behind the vortex's face. The yellow comes toward the viewer
@@ -103,7 +103,7 @@ const pathOf=(pts,C)=>{const c=new T.CatmullRomCurve3(pts.map(p=>V(...p)),false,
   const step=(v,i)=>{const t=T0(i);return v.clone().addScaledVector(t,-v.dot(t)).normalize()};for(let i=m+1;i<=NS;i++)sd[i]=step(sd[i-1],i);for(let i=m-1;i>=0;i--)sd[i]=step(sd[i+1],i)}
  const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  return{C,at:u=>c.getPointAt(u),tan:u=>c.getTangentAt(u),side:u=>sd[Math.round(Math.max(0,Math.min(1,u))*NS)].clone(),len:L,
- wid:u=>{const q=c.getPointAt(u).length();return(.15+.85*Math.min(1,Math.pow(q/3.4,.85)))*(1-.35*ss((u-.5)/.4))}}};
+ wid:u=>{const q=c.getPointAt(u).length();return(.15+.85*Math.min(1,Math.pow(q/3.4,.85)))*(1-.35*ss((u-.5)/.4))*(1-.45*ss((u-.9)/.1))}}};
 // One round, used twice. It always curves the same way, never straightening or lifting, until it is home. (x is across, y is the launch.)
 const SHAPE=(()=>{const N=400,D=338*Math.PI/180,run=b=>{const k=[],P=[];let S=0;for(let i=0;i<N;i++){k.push(1+b*Math.pow(Math.sin(Math.PI*(i+.5)/N),.6));S+=k[i]}
  let th=47*Math.PI/180,x=0,y=0;const mid=th+D/2;let I=0;P.push([0,0]);for(let i=0;i<N;i++){const h=th+D*k[i]/S/2;x+=Math.cos(h);y+=Math.sin(h);I+=Math.cos(h-mid);th+=D*k[i]/S;P.push([x,y])}return{P,I}};
@@ -121,8 +121,11 @@ const ease=(S,P,WIDE)=>{const n=S.length-1,all=S.concat(P).map(p=>V(...p)),c=new
  let j=0,bd=9;Q.forEach((q,i)=>{if(i<M/3){const d=q.distanceTo(all[n]);if(d<bd){bd=d;j=i}}});j+=Math.round(.22/L*M);const ds=L/M;let R=Q;
  for(let pass=0;pass<PASSES;pass++){R=R.map((q,i)=>{const w=Math.exp(-Math.pow((i-j)*ds/WIDE,4));if(w<.002||i<1||i>=M)return q;return q.clone().lerp(R[i-1].clone().add(R[i+1]).multiplyScalar(.5),w*.9)})}
  return R.filter((q,i)=>i%5===0||i===M).map(q=>q.toArray())};
-const pV=pathOf(born(RP,-.2,2,2),mean(RP)),pH=pathOf(born(YP,Math.PI-.6,2,1.4),mean(YP));
-const tails=[],bodies=[],HIDE={value:1},PART=`uniform float part;float cut(float u){float k=smoothstep(.52,.66,u);return part>1.5?1.-k:k;}`;
+// Coming home, each stream winds into the back of the vortex always curving the way its round already curves, narrowing until it is inside it.
+const home=(P,a0)=>{const S=[],E=P.slice().reverse(),k=E.findIndex(p=>V(...p).length()>1.75);for(let i=0;i<=18;i++){const s=i/18,r=.17+.36*Math.pow(s,1.1),a=a0+(1-s)*3.7;
+ S.push(V(0,0,0).addScaledVector(E1,r*Math.cos(a)).addScaledVector(E2,r*Math.sin(a)).addScaledVector(NN,-.27-.2*s).toArray())}return ease(S,E.slice(k),1.7).reverse()};
+const pV=pathOf(home(born(RP,-.2,2,2),-1.45),mean(RP)),pH=pathOf(home(born(YP,Math.PI-.6,2,1.4),Math.PI-1.45),mean(YP));
+const tails=[],bodies=[],arms=[],HIDE={value:1},PART=`uniform float part;float cut(float u){float k=smoothstep(.52,.66,u);return part>1.5?1.-k:k;}`;
 function ribbon(p,group,dir,phi,w,amp,seed,body){const A=560,B=16,pos=[],n1=[],n2=[],uv=[],wd=[],id=[];
  for(let i=0;i<=A;i++){const u=i/A,c=p.at(u),z=p.side(u),nn=p.tan(u).cross(z).normalize(),W=w*p.wid(u);
   for(let j=0;j<=B;j++){pos.push(c.x,c.y,c.z);n1.push(nn.x,nn.y,nn.z);n2.push(z.x,z.y,z.z);uv.push(u,j/B*2-1);wd.push(W);if(i<A&&j<B){const a=i*(B+1)+j;id.push(a,a+1,a+B+1,a+1,a+B+2,a+B+1)}}}
@@ -132,9 +135,9 @@ function ribbon(p,group,dir,phi,w,amp,seed,body){const A=560,B=16,pos=[],n1=[],n
  vec4 e=modelViewMatrix*vec4(position+ac*(uv.y*wd+.14*band(uv.x*L,seed)*smoothstep(.05,.4,uv.x)),1.);dp=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2)*(1.-.25*smoothstep(.45,.8,uv.x));gl_Position=projectionMatrix*e;}`,
  fragmentShader:WAVES+RAY+PART+`uniform float seed,amp,L,hide;varying vec2 q;varying float dp;void main(){if(part<.5){gl_FragColor=vec4(0.,0.,0.,hide*.62*exp(-q.y*q.y*2.6)*(1.-q.y*q.y)*smoothstep(.03,.10,q.x)*(1.-smoothstep(.25,.45,q.x)));return;}
  float w=band(q.x*L+q.y*.8,seed);float b=.35+.85*pow(clamp(.5+.62*w,0.,1.),2.);
- float e=exp(-q.y*q.y*2.2)*(1.-q.y*q.y)*smoothstep(.0,.13,q.x)*(1.-smoothstep(.945,.985,q.x));
+ float e=exp(-q.y*q.y*2.2)*(1.-q.y*q.y)*smoothstep(.0,.13,q.x)*(1.-smoothstep(.972,1.,q.x));
  gl_FragColor=vec4(mix(ray(q.x),vec3(1.,.93,.8),.2*b*exp(-q.y*q.y*16.)),b*e*amp*dp*cut(q.x));}`});
- for(const k of body?[1,2,0]:[1,2]){const o=new T.Mesh(g,mk(k));o.frustumCulled=false;if(k<2)(k?tails:bodies).push(o);group.add(o)}}
+ for(const k of body?[1,2,0]:[1,2]){const o=new T.Mesh(g,mk(k));o.frustumCulled=false;[bodies,tails,arms][k].push(o);group.add(o)}}
 for(const[g,dir,path]of[[gV,1,pV],[gH,-1,pH]]){for(let i=0;i<4;i++)ribbon(path,g,dir,i*Math.PI/4,.92,.36,i*1.7+.4,1);for(let i=0;i<2;i++)ribbon(path,g,dir,i*1.5+.3,1.7,.12,i*2.7+5)}
 // Threads carried along each round, in three strands that wind about the flow. dir 1 is clockwise and dir -1 counter-clockwise, seen as the stream comes toward the eye.
 const TX=512,mapOf=(path,sides)=>{const tex=new Float32Array(TX*4);for(let i=0;i<TX;i++){const p=path.at(i/(TX-1));tex.set(sides?[...path.side(i/(TX-1)).toArray(),0]:[p.x,p.y,p.z,path.wid(i/(TX-1))],i*4)}
@@ -146,9 +149,9 @@ for(const[grp,dir,path]of[[gV,1,pV],[gH,-1,pH]]){const n=3000,K=12,h=new Float32
  vertexShader:`uniform float t;uniform sampler2D smap;uniform float dir,L;varying float uu;uniform sampler2D map;attribute vec4 h;attribute float q;varying float a;
  vec4 P(float u){float x=clamp(u,0.,1.)*511.;float i=floor(x);return mix(texture2D(map,vec2((i+.5)/512.,.5)),texture2D(map,vec2((min(i+1.,511.)+.5)/512.,.5)),x-i);}
  void main(){float s=fract(h.z+t*.032*h.w);float u=s+.06*sin(6.283*s)-(1.-q)*.011;vec4 p=P(u);vec3 T=normalize(P(u+.004).xyz-P(u-.004).xyz);vec3 B=normalize(texture2D(smap,vec2((clamp(u,0.,1.)*511.+.5)/512.,.5)).xyz);vec3 A=cross(T,B);B*=.8;uu=u;float k=dir*(h.x+1.2*u*L+.6*t);
- a=q*smoothstep(.0,.10,u)*(1.-smoothstep(.945,.985,u));vec3 of=A*cos(k)+B*sin(k);vec4 e=modelViewMatrix*vec4(p.xyz+of*h.y*p.w*1.3,1.);a*=.38+.62*smoothstep(-.55,.45,(modelViewMatrix*vec4(of,0.)).z);a*=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2)*(1.-.25*smoothstep(.45,.8,u));gl_Position=projectionMatrix*e;}`,
+ a=q*smoothstep(.0,.10,u)*(1.-smoothstep(.972,1.,u));vec3 of=A*cos(k)+B*sin(k);vec4 e=modelViewMatrix*vec4(p.xyz+of*h.y*p.w*1.3,1.);a*=.38+.62*smoothstep(-.55,.45,(modelViewMatrix*vec4(of,0.)).z);a*=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2)*(1.-.25*smoothstep(.45,.8,u));gl_Position=projectionMatrix*e;}`,
  fragmentShader:RAY+PART+'varying float a,uu;void main(){gl_FragColor=vec4(mix(ray(uu),vec3(1.,.95,.85),.34),a*.76*cut(uu));}'});
- for(const k of[1,2]){const o=new T.LineSegments(g,mk(k));o.frustumCulled=false;if(k<2)tails.push(o);grp.add(o)}}
+ for(const k of[1,2]){const o=new T.LineSegments(g,mk(k));o.frustumCulled=false;(k<2?tails:arms).push(o);grp.add(o)}}
 // One face, two turnings. In front, red and yellow, counter-clockwise, open at the center. Just behind it, seen through that
 // opening, the blue: the other way, faster, and more intense. The returning tails come into the back of it.
 const turn=new T.Group(),deep=new T.Group();world.add(turn,deep);
@@ -189,6 +192,8 @@ threads(210,0x2350c0,.34,()=>[rn()*6.283,0,rn(),0],`float s=max(fract(h.z+t*.3)-
  o=q*smoothstep(0.,.15,s)*(1.-smoothstep(.7,1.,s));p=vec3(r*cos(th),r*sin(th),-.19-.24*s*s);`,deep);
 
 const veil=new T.Mesh(new T.CircleGeometry(OX*.74,64),new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide}));veil.position.z=-.21;veil.renderOrder=-50;turn.add(veil);
+// Seen from behind, the back of the vortex is a soft dark, never a cut edge.
+const dusk=new T.Mesh(new T.CircleGeometry(OX*1.05,64),new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,side:T.DoubleSide,vertexShader:'varying vec2 q;void main(){q=uv-.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 q;void main(){gl_FragColor=vec4(0.,0.,0.,.94*(1.-smoothstep(.22,.5,length(q))));}'}));dusk.position.z=-.21;turn.add(dusk);
 const face=new T.Matrix4().makeBasis(E1,E2,NN);turn.quaternion.setFromRotationMatrix(face);deep.quaternion.copy(turn.quaternion);
 // Camera
 const o={az:.14,el:.15,dist:12.4,fo:0};let tw=null,run=true,sway=0;
@@ -209,7 +214,7 @@ function frame(now){requestAnimationFrame(frame);const r=Math.max(0,Math.min(.05
  U.t.value+=d;
  if(tw){tw.k=Math.min(1,tw.k+r/1.1);const k=ez(tw.k);for(const n in tw.e)o[n]=tw.s[n]+(tw.e[n]-tw.s[n])*k;if(tw.k===1)tw=null}if($('kO').checked&&run)sway+=r;const az=o.az+.11*Math.sin(sway*.14);
  const D=o.dist*Math.max(1,.95/cam.aspect);const c0=V(.05,1.7,.3).multiplyScalar(1-o.fo);const E=Math.min(1.54,o.el+(1-o.fo)*1.9*(D-o.dist)/(D*o.dist));cam.position.set(D*Math.cos(E)*Math.sin(az),D*Math.sin(E),D*Math.cos(E)*Math.cos(az));cam.position.add(c0);cam.lookAt(c0);
- gV.visible=$('kV').checked;gH.visible=$('kH').checked;turn.visible=$('kT').checked;deep.visible=$('kB').checked;const fr=cam.position.clone().sub(c0).normalize().dot(NN),back=fr<0;HIDE.value=ez(Math.max(0,Math.min(1,(fr-.1)/.4)));tails.forEach(x=>x.renderOrder=back?1:-40);bodies.forEach(x=>x.renderOrder=-39);turn.children.forEach((x,i)=>{if(x!==veil)x.renderOrder=(back?-20:-10)+i});deep.children.forEach((x,i)=>x.renderOrder=-16+(i===1?0:i?2:1));R.render(scene,cam)}
+ gV.visible=$('kV').checked;gH.visible=$('kH').checked;turn.visible=$('kT').checked;deep.visible=$('kB').checked;const fr=cam.position.clone().sub(c0).normalize().dot(NN),back=fr<0;HIDE.value=ez(Math.max(0,Math.min(1,(fr-.1)/.4)));tails.forEach(x=>x.renderOrder=back?1:-40);bodies.forEach(x=>x.renderOrder=-39);arms.forEach(x=>x.renderOrder=back?-19:0);veil.visible=!back;dusk.visible=back;dusk.renderOrder=-17;turn.children.forEach((x,i)=>{if(x!==veil&&x!==dusk)x.renderOrder=(back?-20:-10)+i});deep.children.forEach((x,i)=>x.renderOrder=-16+(i===1?0:i?2:1));R.render(scene,cam)}
 requestAnimationFrame(frame);
 }}
 </script></body></html>
