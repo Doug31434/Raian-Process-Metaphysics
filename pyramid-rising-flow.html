@@ -698,8 +698,9 @@ window.addEventListener("error", function(e){
   const fieldFlowT = { value: 0 }, fieldFlowRes = new THREE.Vector2(1, 1);
   const fieldFlowMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { rest: { value: new THREE.Color(0x9a7a2a) } },
     vertexShader: `void main(){ gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }`,
-    fragmentShader: `uniform vec3 rest; void main(){ gl_FragColor = vec4(rest, 0.05); }` });
-  { const NT = 4800, S = 14, n = NT*S, th = new Float32Array(n*4), si = new Float32Array(n); let q = 12345;
+    fragmentShader: `uniform vec3 rest; void main(){ gl_FragColor = vec4(rest, 0.035); }` });
+  { const NT = 28800, S = 8, // six times the threads (Dec 27), each with fewer, longer pieces so the chip's work stays modest
+    n = NT*S, th = new Float32Array(n*4), si = new Float32Array(n); let q = 12345;
     const rr = ()=>{ q = (q*1664525 + 1013904223) >>> 0; return q/4294967296; };
     for (let j = 0; j < NT; j++){ const a = rr()*Math.PI*2, b = rr(), c = rr(), d = 0.75 + 0.5*rr();
       for (let k = 0; k < S; k++){ const i = j*S + k; th[i*4] = a; th[i*4+1] = b; th[i*4+2] = c; th[i*4+3] = d; si[i] = k; } }
@@ -707,10 +708,10 @@ window.addEventListener("error", function(e){
     g.setAttribute("position", new THREE.Float32BufferAttribute([0,-1,0, 1,-1,0, 1,1,0, 0,1,0], 3)); g.setIndex([0,1,2, 0,2,3]);
     g.setAttribute("th", new THREE.InstancedBufferAttribute(th, 4)); g.setAttribute("si", new THREE.InstancedBufferAttribute(si, 1)); g.instanceCount = n;
     const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { t: fieldFlowT, res: { value: fieldFlowRes }, gold: { value: new THREE.Color(0x8a5c06) }, page: { value: new THREE.Color(0xfbf3dc) }, strength: { value: 0.40 } },
+      uniforms: { t: fieldFlowT, res: { value: fieldFlowRes }, gold: { value: new THREE.Color(0x8a5c06) }, page: { value: new THREE.Color(0xfbf3dc) }, strength: { value: 0.15 } },
       vertexShader: `attribute vec4 th; attribute float si; uniform float t; uniform vec2 res; uniform vec3 page; uniform vec3 gold; uniform float strength;
         varying vec4 vC; varying float vS;
-        const float S = 14.0, DU = 0.0050;
+        const float S = 8.0, DU = 0.00875;
         vec3 P(float u){ float al = u*3.14159265, c = cos(al), sn = sin(al);
           float sh = 1.0 + 0.045*sin(th.z*91.0 + u*7.0); // each thread on its own shell, so the flow has depth
           float ph = th.x + 6.2831853*u + 0.05*sin(u*23.0 + th.z*40.0) + 0.025*sin(u*51.0 + th.z*17.0); // a slight wander, so no line looks ruled
@@ -724,7 +725,7 @@ window.addEventListener("error", function(e){
           vec4 cz = modelViewMatrix*vec4(0.0, 1.822, 0.0, 1.0); float far = smoothstep(-4.0, 4.0, cz.z - (first ? ma.z : mb.z)); // the far side of the field, paler
           float rad = length(w0.xz);
           float al = strength*(1.0 - k)*smoothstep(1.4, 4.2, rad)*smoothstep(0.0, 0.05, u)*mix(1.0, 0.45, far)*smoothstep(2.5, 8.0, p.w); // soft near the axis and close to the eye, so the column stays the heart of it
-          float w = 1.0*clamp(26.0/p.w, 0.75, 2.2)*mix(1.15, 0.8, far)*(0.55 + 0.45*(1.0 - k))*(0.8 + 0.5*th.z);
+          float w = 0.85*clamp(26.0/p.w, 0.75, 2.2)*mix(1.15, 0.8, far)*(0.55 + 0.45*(1.0 - k))*(0.8 + 0.5*th.z);
           p.xy += vec2(-d.y, d.x)*position.y*w/res*p.w; gl_Position = p; vC = vec4(mix(gold, page, 0.35*far), al); vS = position.y; }`,
       fragmentShader: `varying vec4 vC; varying float vS; void main(){ if (vC.a < 0.004) discard; gl_FragColor = vec4(vC.rgb, vC.a*(1.0 - smoothstep(0.5, 1.0, abs(vS)))); }` });
     const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = 5; ambientFieldGroup.add(mesh); }
