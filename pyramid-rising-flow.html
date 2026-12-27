@@ -2392,9 +2392,10 @@ window.addEventListener("error", function(e){
   // ====================================================================
   const spiralsGroup = new THREE.Group(); refs.spirals = spiralsGroup; scene.add(spiralsGroup);
   { const SPIRAL_OPACITY = 0.92; const tubeR = 0.055;
-    const SEMI_SPIRAL_STOPS = [{ t: 0.00, c: new THREE.Color(0xb02030) }, { t: 0.50, c: new THREE.Color(0xc25410) }, { t: 1.00, c: new THREE.Color(0xb88a14) }];
-    const FIRST_FULL_STOPS = [{ t: 0.00, c: new THREE.Color(0x1a5a2e) }, { t: 1.00, c: new THREE.Color(0x2a48a8) }];
-    const SECOND_FULL_STOPS = [{ t: 0.00, c: new THREE.Color(0x2848a8) }, { t: 0.50, c: new THREE.Color(0x4030a8) }, { t: 1.00, c: new THREE.Color(0x4a1a78) }];
+    // Dec 27 (Doug): the three primary colors, one to each spiral: soft red for the semi-spiral, soft yellow for the first spiral, soft blue for the second
+    const SEMI_SPIRAL_STOPS = [{ t: 0.50, c: new THREE.Color(0xd8605c) }];
+    const FIRST_FULL_STOPS = [{ t: 0.50, c: new THREE.Color(0xdcb432) }];
+    const SECOND_FULL_STOPS = [{ t: 0.50, c: new THREE.Color(0x6c90d8) }];
     const JET_STOPS = [{ t: 0.50, c: new THREE.Color(0x7a5a14) }];
     const sampleColor = (stops, t) => { if (stops.length === 1) return stops[0].c.clone(); for (let i = 0; i < stops.length - 1; i++) { const a = stops[i]; const b = stops[i + 1]; if (t >= a.t && t <= b.t) return a.c.clone().lerp(b.c, (t - a.t) / (b.t - a.t)); } return stops[stops.length - 1].c.clone(); };
     const SEMI_SPIRAL_BOTTOM_R = 0.9;
