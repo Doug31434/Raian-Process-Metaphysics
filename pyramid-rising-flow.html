@@ -141,7 +141,7 @@ body.bar-off #zinfo{bottom:calc(14px + var(--sb));}
       <div class="row indented" data-parent="ovoids"><input type="checkbox" data-key="ovoidFigure" /><span>age-regressing figures at rest</span></div>
       <div class="row indented" data-parent="ovoids"><input type="checkbox" data-key="ovoidFlowLines" /><span>click to see ovoids' formative inner toroidal flows</span></div>
       <div class="row indented" data-parent="ovoids"><input type="checkbox" data-key="ovoidLabels" /><span>Age-Regression Ovoids label</span></div>
-      <div class="row"><input type="checkbox" data-key="spirals" /><span>Spirals overlay (Don/Ra schematic)</span></div>
+      <div class="row"><input type="checkbox" data-key="spirals" /><span>Spirals overlay (Don/Ra schematic)</span><button type="button" id="spirals-card" style="margin-left:auto;padding:3px 9px;font-size:12.5px">Read</button></div>
       <div class="row"><input type="checkbox" data-key="pyramidP2" /><span>Position 2 marker (Ra 59.14–.15)</span></div>
       <div class="row"><input type="checkbox" data-key="pyramidRaDonPoint" /><span>The light beneath the Queen’s Chamber: the centered point (Ra 55.9–.11)</span></div>
       <div class="row"><input type="checkbox" data-key="interdimLabel" /><span>Interdimensional Area label (Ra 59.14–.15)</span></div>
@@ -4123,7 +4123,19 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
    { key:"z8", name:"Zone 8 · Outflow", where:"Above the apex", y0:8.5, y1:12.6, r:1.2, col:"#f1cf7e",
      flow:`<p>The flow leaves the apex as a narrow swirling jet. It draws in the surrounding fluid as it rises, so it widens and slows; farther out it spreads, turns over and descends the outside of the field to be drawn back in under the base. The circuit closes.</p>`,
      ra:`<p>"If you picture the candle flame, you may see the third spiral" <span class="cite">58.24</span>. "The third complete spiral" radiates from the top of the pyramid <span class="cite">59.10</span>. "The third spiral is extremely full of the positive effects of directed prana, and that which is placed over such a shape will receive shocks energizing the electromagnetic fields" <span class="cite">59.16</span>.</p>`,
-     mine:`<p>The same substance that was gathered at the base, now in a changed state, given back.</p>` }
+     mine:`<p>The same substance that was gathered at the base, now in a changed state, given back.</p>` },
+   { key:"spirals", nopick:true, lab0:"The schematic", name:"The Spirals · Don and Ra", where:"The Spirals overlay: the semi-spiral and the three spirals of light", y0:-2.8, y1:8.5, r:1.0, col:"#c9a23a",
+     flow:`<p>With the Spirals overlay on, four lens shapes stand one above another along the axis. They mark the spirals of light that Don and Ra speak of in the pyramid: the semi-spiral beneath (soft red), the first spiral (soft yellow), the second spiral (soft blue), and the third, above the apex (gold). Each lens shows where a spiral begins and ends; the moving flow shows the spiraling itself. The lenses sit within the column: solid on the side nearest you, faded behind.</p>`,
+     ra:`<p>Don: "I'm trying to understand the three spirals of light in the pyramid shape." Ra answers that "the first notion of upward spiraling light is as that of the scoop," the light scooped in through the base: "Thus the first configuration is a semi-spiral" <span class="cite">59.6</span>. Don then proposes names: ~the semi-spiral as zero position, and the three spirals as one, two and three <span class="cite">59.11</span>.</p>
+       <p><b>The first spiral.</b> "The spiral which is used for study and healing begins at, or slightly below, the Queen's Chamber position… It moves through the King's Chamber position in a sharply delineated form and ends at the point whereby the top approximate third of the pyramid may be seen to be intensifying the energy" <span class="cite">59.8</span>.</p>
+       <p><b>The second spiral.</b> "The large spiral is drawn into the vortex of the apex of the pyramid. However, some light energy—which is of the more intense nature of the red, shall we say, end of the spectrum—is spiraled once again, causing an enormous strengthening and focusing of energy which is then of use for building" <span class="cite">59.9</span>.</p>
+       <p><b>The third spiral.</b> Asked whether it radiates from the top of the pyramid, Ra says: "The third complete spiral does so… It is well to reckon with the foundation semi-spiral which supplies the prana for all that may be affected by the three following upward spirals of light" <span class="cite">59.10</span>.</p>
+       <p><b>The primary colors.</b> In another place, speaking of the energy centers, Ra says: "The red, yellow, and blue rays are primary because they signify activity of a primary nature. Red ray is the foundation;" yellow is "the ray of self-awareness and interaction;" and blue is "the first ray of radiation of self regardless of any actions from another… The blue-ray entity is a co-Creator" <span class="cite">41.25</span>.</p>`,
+     mine:`<p>Ra gives the spirals no colors of their own; the colors here are my integration. I have given the semi-spiral and the two spirals within the stone the three primary colors, because I see Ra's three activities "of a primary nature" rising through the pyramid in that order.</p>
+       <p><b>Red, the semi-spiral: to be.</b> The foundation — the prana gathered in under the base before it has found a direction of its own, awareness simply present.</p>
+       <p><b>Yellow, the first spiral: to be a self.</b> Self-awareness. It seems fitting to me that this is the spiral of study and healing, passing through the Queen's and King's Chambers, where a person meets and comes to know themselves.</p>
+       <p><b>Blue, the second spiral: to be a self who acts.</b> The self radiating outward as a co-creator. This is the spiral Ra says is of use for building.</p>
+       <p>One difference I want to keep in plain view: Ra's own word about color at this height is that the light spiraled again is of the red end of the spectrum (59.9), and the rising flow shows that red. The soft blue of the lens names the activity as I read it; it makes no claim about the color of the light. The third spiral, above the apex, I have left gold: what was gathered, given back.</p>` }
   ];
 
   const zHi = new THREE.Group(); scene.add(zHi); zHi.visible = false;
@@ -4134,11 +4146,12 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
     zIdx = (i + ZINFO.length) % ZINFO.length; const z = ZINFO[zIdx], el = document.getElementById("zinfo");
     el.style.setProperty("--zc", z.col);
     document.getElementById("zi-title").innerHTML = z.name + `<span class="where">${z.where}</span>`;
-    document.getElementById("zi-body").innerHTML = (z.light ? `<div class="zlab">The light beneath the chamber</div>${z.light}` : "") + `<div class="zlab">The flow</div>${z.flow}<div class="zlab">Ra</div>${z.ra}<div class="zlab">My reading</div><div class="mine">${z.mine}</div>`;
+    document.getElementById("zi-body").innerHTML = (z.light ? `<div class="zlab">The light beneath the chamber</div>${z.light}` : "") + `<div class="zlab">${z.lab0 || "The flow"}</div>${z.flow}<div class="zlab">${z.lab0 ? "Don and Ra" : "Ra"}</div>${z.ra}<div class="zlab">My reading</div><div class="mine">${z.mine}</div>`;
     openSheet("zinfo"); el.scrollTop = 0; hideHint();
     const rr = Math.min(z.r, 2.2); zRingA.position.y = Math.max(z.y0, -4.2); zRingB.position.y = Math.min(z.y1, 12.4); zRingA.scale.setScalar(rr); zRingB.scale.setScalar(rr); zRingMat.color.set(z.col).multiplyScalar(0.7); zHi.visible = true;
     if (window.innerWidth < 640) tween = { from:Object.assign({}, orbit), to:Object.assign({}, orbit, { y:clamp((z.y0 + z.y1)/2 - orbit.distance*0.17, -9, 13) }), t:0 }; // lift the zone clear of its card
   }
+  document.getElementById("spirals-card").addEventListener("click", ()=> showZone(ZINFO.findIndex(z=> z.key === "spirals")));
   document.getElementById("zi-prev").addEventListener("click", ()=> showZone(zIdx - 1));
   document.getElementById("zi-next").addEventListener("click", ()=> showZone(zIdx + 1));
   document.getElementById("btn-zones").addEventListener("click", ()=> document.getElementById("zinfo").hidden ? showZone(zIdx) : closeSheet("zinfo"));
@@ -4151,7 +4164,7 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
     if (!visibility.poloidalFlow) return;
     const rect = cv.getBoundingClientRect(); ndc.set((cx - rect.left)/rect.width*2 - 1, -(cy - rect.top)/rect.height*2 + 1); rc.setFromCamera(ndc, camera);
     const o = rc.ray.origin, d = rc.ray.direction, dd = d.x*o.x + d.y*o.y + d.z*o.z, den = 1 - d.y*d.y; if (den < 1e-4) return;
-    const t = (d.y*o.y - dd)/den, sY = (o.y - d.y*dd)/den, i = ZINFO.findIndex(z=> sY >= z.y0 && sY < z.y1);
+    const t = (d.y*o.y - dd)/den, sY = (o.y - d.y*dd)/den, i = ZINFO.findIndex(z=> !z.nopick && sY >= z.y0 && sY < z.y1);
     if (i >= 0 && Math.hypot(o.x + d.x*t, o.z + d.z*t) <= Math.max(2.5, ZINFO[i].r*1.6)) showZone(i);
   }
 
