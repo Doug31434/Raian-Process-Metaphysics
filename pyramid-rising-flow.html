@@ -3977,7 +3977,8 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
   // ====================================================================
   const TAU = Math.PI*2, clamp = (x, a, b)=> Math.max(a, Math.min(b, x));
   const phone = window.innerWidth < 640;
-  const HOME = { azimuth:0.8, elevation:0.12, distance: phone ? 40 : 31, y: phone ? 3.4 : 4.0, lateralOffset:0 };
+  const HOME = { azimuth:Math.PI, elevation:0.05, // Doug's chosen opening view (Dec 27): face-on and nearly level, so the Resonating Chamber and the separatrix beneath the base show
+    distance: phone ? 40 : 31, y: phone ? 3.4 : 4.0, lateralOffset:0 };
   const orbit = Object.assign({}, HOME);
   let tween = null;
   function updateCamera(){
