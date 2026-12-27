@@ -2405,12 +2405,21 @@ window.addEventListener("error", function(e){
       { yBot:  apexY, yTop:  20.0,  halfW: 0.55, stops: JET_STOPS,         isSemi: false },
     ];
     const nPts = 48; const nSegments = 8;
-    const makeSegMat = (segColor) => new THREE.MeshStandardMaterial({ color: segColor, emissive: segColor.clone().multiplyScalar(0.30), emissiveIntensity: 0.40, roughness: 0.55, transparent: true, opacity: SPIRAL_OPACITY, depthTest: false, depthWrite: false });
+    // Dec 27: the spirals sit within the column, not on top of it. Each tube is drawn in two halves, split by the plane through
+    // the axis that faces the viewer: the near half solid and in its true place among the flow lines, the far half faded behind them.
+    const SPIRAL_VS = `varying vec3 vW; varying vec3 vN; void main(){ vec4 w = modelMatrix*vec4(position, 1.0); vW = w.xyz; vN = normalize(normalMatrix*normal); gl_Position = projectionMatrix*viewMatrix*w; }`;
+    const SPIRAL_FS = `uniform vec3 col; uniform float farHalf; uniform float op; varying vec3 vW; varying vec3 vN;
+      void main(){ vec2 c = cameraPosition.xz; float l = length(c); float d = l > 1e-3 ? dot(c/l, vW.xz) : 1.0; // positive on the viewer's side of the axis
+        float a = op;
+        if (farHalf > 0.5){ if (d >= 0.0) discard; a = op*mix(0.26, 1.0, smoothstep(-0.22, 0.0, d)); } else if (d < 0.0) discard;
+        gl_FragColor = vec4(col*(0.62 + 0.38*abs(vN.z)) + col*0.12, a); }`;
+    const makeSegMat = (segColor, far) => new THREE.ShaderMaterial({ uniforms: { col: { value: segColor }, farHalf: { value: far ? 1 : 0 }, op: { value: SPIRAL_OPACITY } },
+      vertexShader: SPIRAL_VS, fragmentShader: SPIRAL_FS, transparent: true, depthTest: true, depthWrite: !far });
     vesicas.forEach((v) => { const { yBot, yTop, halfW, stops, isSemi } = v; const height = yTop - yBot; const SEMI_BULGE_MAX = halfW * 0.60;
       const radiusAt = (t) => { if (isSemi) { const s = t * t * (3 - 2 * t); const skew = Math.pow(t, 1.35); const env = Math.sin(Math.PI * skew); return SEMI_SPIRAL_BOTTOM_R * (1 - s) + SEMI_BULGE_MAX * env * (1 - Math.pow(1 - t, 4)); } else return halfW * Math.sin(Math.PI * t); };
       for (let meridian = 0; meridian < 4; meridian++) { const phi = (meridian / 4) * Math.PI * 2; const allPts = []; for (let k = 0; k < nPts; k++) { const t = k / (nPts - 1); allPts.push(new THREE.Vector3(radiusAt(t) * Math.cos(phi), yBot + height * t, radiusAt(t) * Math.sin(phi))); }
         const segLen = Math.ceil((allPts.length - 1) / nSegments);
-        for (let s = 0; s < nSegments; s++) { const startIdx = s * segLen; const endIdx = Math.min(startIdx + segLen + 1, allPts.length); const segPts = allPts.slice(startIdx, endIdx); if (segPts.length < 2) continue; const midT = ((startIdx + endIdx - 1) / 2) / (nPts - 1); const segColor = sampleColor(stops, midT); const segMesh = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(segPts), Math.max(8, segPts.length * 2), tubeR, 8, false), makeSegMat(segColor)); segMesh.renderOrder = 100; spiralsGroup.add(segMesh); }
+        for (let s = 0; s < nSegments; s++) { const startIdx = s * segLen; const endIdx = Math.min(startIdx + segLen + 1, allPts.length); const segPts = allPts.slice(startIdx, endIdx); if (segPts.length < 2) continue; const midT = ((startIdx + endIdx - 1) / 2) / (nPts - 1); const segColor = sampleColor(stops, midT); const segGeom = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(segPts), Math.max(8, segPts.length * 2), tubeR, 8, false); const farMesh = new THREE.Mesh(segGeom, makeSegMat(segColor, true)); farMesh.renderOrder = 8; spiralsGroup.add(farMesh); const segMesh = new THREE.Mesh(segGeom, makeSegMat(segColor, false)); segMesh.renderOrder = 9; spiralsGroup.add(segMesh); }
       }
     });
   }
