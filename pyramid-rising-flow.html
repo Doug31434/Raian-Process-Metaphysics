@@ -2396,14 +2396,14 @@ window.addEventListener("error", function(e){
     const SEMI_SPIRAL_STOPS = [{ t: 0.50, c: new THREE.Color(0xd8605c) }];
     const FIRST_FULL_STOPS = [{ t: 0.50, c: new THREE.Color(0xdcb432) }];
     const SECOND_FULL_STOPS = [{ t: 0.50, c: new THREE.Color(0x6c90d8) }];
-    const JET_STOPS = [{ t: 0.50, c: new THREE.Color(0x7a5a14) }];
+    const JET_STOPS = [{ t: 0.50, c: new THREE.Color(0xd4a83c) }];
     const sampleColor = (stops, t) => { if (stops.length === 1) return stops[0].c.clone(); for (let i = 0; i < stops.length - 1; i++) { const a = stops[i]; const b = stops[i + 1]; if (t >= a.t && t <= b.t) return a.c.clone().lerp(b.c, (t - a.t) / (b.t - a.t)); } return stops[stops.length - 1].c.clone(); };
     const SEMI_SPIRAL_BOTTOM_R = 0.9;
     const vesicas = [
       { yBot: -2.8,   yTop:  0.154, halfW: 0.78, stops: SEMI_SPIRAL_STOPS, isSemi: true  },
       { yBot:  0.154, yTop:  4.154, halfW: 0.95, stops: FIRST_FULL_STOPS,  isSemi: false },
       { yBot:  4.154, yTop:  apexY, halfW: 0.78, stops: SECOND_FULL_STOPS, isSemi: false },
-      { yBot:  apexY, yTop:  20.0,  halfW: 0.55, stops: JET_STOPS,         isSemi: false },
+      { yBot:  apexY, yTop:  13.4,  halfW: 1.12, stops: JET_STOPS,         isSemi: false }, // Dec 27: the third spiral's lens now holds the flame (it had run far above it, thin and dark)
     ];
     const nPts = 48; const nSegments = 8;
     // Dec 27: the spirals sit within the column, not on top of it. Each tube is drawn in two halves, split by the plane through
@@ -3579,6 +3579,7 @@ window.addEventListener("error", function(e){
     p.a = Math.min(1, colorAt(p, p.mode === 0 && p.y < Y.z2 + 0.3 ? Math.max(Y.sep0, p.y + p.dy) : p.y, col)); deepen(col);
     p.cr = col.r; p.cg = col.g; p.cb = col.b;
     if (p.mode === 3) p.a *= clamp((p.r0 - p.r)/0.5, 0, 1); // the inflow fades in as it arrives
+    else if (p.mode === 0 && p.y > Y.jtop - 1.8) p.a *= 1 - sstep(Y.jtop - 1.8 + 0.6*p.s1, Y.jtop - 0.5*p.s2, p.y); // the flame thins away at its top, each line at its own height, where it had ended in a flat cut
     p.cls = p.mode === 1 ? 1 : p.mode === 2 ? 3 : p.y >= Y.apex ? 2 : (p.y > Y.stagLo + 0.02 && p.y < Y.stagHi) ? 4 : 0; // 4: the outer flow wrapping the bubble, not drawn
   }
   function pushHist(i, p){
@@ -4125,7 +4126,7 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
      ra:`<p>"If you picture the candle flame, you may see the third spiral" <span class="cite">58.24</span>. "The third complete spiral" radiates from the top of the pyramid <span class="cite">59.10</span>. "The third spiral is extremely full of the positive effects of directed prana, and that which is placed over such a shape will receive shocks energizing the electromagnetic fields" <span class="cite">59.16</span>.</p>`,
      mine:`<p>The same substance that was gathered at the base, now in a changed state, given back.</p>` },
    { key:"spirals", nopick:true, lab0:"The schematic", name:"The Spirals · Don and Ra", where:"The Spirals overlay: the semi-spiral and the three spirals of light", y0:-2.8, y1:8.5, r:1.0, col:"#c9a23a",
-     flow:`<p>With the Spirals overlay on, four lens shapes stand one above another along the axis. They mark the spirals of light that Don and Ra speak of in the pyramid: the semi-spiral beneath (soft red), the first spiral (soft yellow), the second spiral (soft blue), and the third, above the apex (gold). Each lens shows where a spiral begins and ends; the moving flow shows the spiraling itself. The lenses sit within the column: solid on the side nearest you, faded behind.</p>`,
+     flow:`<p>With the Spirals overlay on, four lens shapes stand one above another along the axis. They mark the spirals of light that Don and Ra speak of in the pyramid: the semi-spiral beneath (soft red), the first spiral (soft yellow), the second spiral (soft blue), and the third, above the apex, around the flame (gold). Each lens shows where a spiral begins and ends; the moving flow shows the spiraling itself. The lenses sit within the column: solid on the side nearest you, faded behind.</p>`,
      ra:`<p>Don: "I'm trying to understand the three spirals of light in the pyramid shape." Ra answers that "the first notion of upward spiraling light is as that of the scoop," the light scooped in through the base: "Thus the first configuration is a semi-spiral" <span class="cite">59.6</span>. Don then proposes names: ~the semi-spiral as zero position, and the three spirals as one, two and three <span class="cite">59.11</span>.</p>
        <p><b>The first spiral.</b> "The spiral which is used for study and healing begins at, or slightly below, the Queen's Chamber position… It moves through the King's Chamber position in a sharply delineated form and ends at the point whereby the top approximate third of the pyramid may be seen to be intensifying the energy" <span class="cite">59.8</span>.</p>
        <p><b>The second spiral.</b> "The large spiral is drawn into the vortex of the apex of the pyramid. However, some light energy—which is of the more intense nature of the red, shall we say, end of the spectrum—is spiraled once again, causing an enormous strengthening and focusing of energy which is then of use for building" <span class="cite">59.9</span>.</p>
