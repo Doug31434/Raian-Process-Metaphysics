@@ -692,6 +692,17 @@ window.addEventListener("error", function(e){
 
   // AMBIENT TOROIDAL FIELD
   const ambientFieldGroup = new THREE.Group(); refs.ambientField = ambientFieldGroup; scene.add(ambientFieldGroup);
+  // The golden field alive (Dec 27): soft pulses of deeper gold travel each line from the apex, out over the top,
+  // down the outside and in under the base, where the red inflow begins. One shared clock, advanced with the flow.
+  const fieldFlowT = { value: 0 };
+  const fieldFlowMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
+    uniforms: { t: fieldFlowT, rest: { value: new THREE.Color(0x9a7a2a) }, lit: { value: new THREE.Color(0x7a5608) } },
+    vertexShader: `attribute float ph; varying float vU; varying float vPh; void main(){ vU = uv.x; vPh = ph; gl_Position = projectionMatrix*modelViewMatrix*vec4(position, 1.0); }`,
+    fragmentShader: `uniform float t; uniform vec3 rest; uniform vec3 lit; varying float vU; varying float vPh;
+      void main(){ float f = fract(vU*3.0 - t*0.135 + vPh); // three pulses on each line; about 22 seconds from pole to pole
+        float p = pow(f, 2.6)*(1.0 - smoothstep(0.88, 1.0, f)); // a soft tail behind, a rounded head in front
+        float ends = smoothstep(0.0, 0.05, vU)*(1.0 - smoothstep(0.95, 1.0, vU));
+        gl_FragColor = vec4(mix(rest, lit, p), 0.12 + 0.40*p*ends); }` });
   { const AMBIENT_GOLD = 0x8a6a1e; const AMBIENT_GOLD_EM = 0x4a3810;
     const y_center = 1.822;
     const A_TOP = 6.178;
@@ -722,10 +733,8 @@ window.addEventListener("error", function(e){
       }
       const curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.5);
       const tubeGeom = new THREE.TubeGeometry(curve, 96, 0.015, 8, false);
-      ambientFieldGroup.add(new THREE.Mesh(tubeGeom, new THREE.MeshStandardMaterial({
-        color: AMBIENT_GOLD, emissive: AMBIENT_GOLD_EM, emissiveIntensity: 0.25,
-        roughness: 0.7, metalness: 0.1, transparent: true, opacity: 0.18, depthWrite: false,
-      })));
+      { const n = tubeGeom.attributes.position.count, ph = new Float32Array(n).fill((i*0.6180339) % 1); tubeGeom.setAttribute("ph", new THREE.BufferAttribute(ph, 1)); }
+      ambientFieldGroup.add(new THREE.Mesh(tubeGeom, fieldFlowMat));
     }
     // Highlighted single streamline: pole-to-pole spiral flow line.
     // Uses the same parametric form as the helical mesh, but rendered
@@ -3694,6 +3703,7 @@ window.addEventListener("error", function(e){
   }
   // if the frames run slow for a while, carry a little less flow (never below 2,400 parcels)
   let lastNow = performance.now(), ema = 16, slow = 0; const adapt = location.hash.indexOf("test") < 0;
+  updaters.push(dt=>{ fieldFlowT.value += dt; });
   updaters.push(dt=>{
     const now = performance.now(), d = now - lastNow; lastNow = now;
     if (adapt && d < 200){ ema += (d - ema)*0.05; if (ema > 30){ if (++slow > 90){ active = Math.max(2400, Math.round(active*0.8)); slow = 0; ema = 22; } } else slow = 0; }
