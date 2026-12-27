@@ -4285,7 +4285,11 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
   document.querySelectorAll("#panel .row").forEach(r=>{ const b = r.querySelector("input"), s = r.querySelector("span"); if (b && s){ s.style.cursor = "pointer"; b.setAttribute("aria-label", s.textContent.trim()); s.addEventListener("click", ()=> b.click()); } });
   function sync(){ boxes.forEach(b=>{ b.checked = !!visibility[b.dataset.key]; }); applyVisibility();
     document.querySelectorAll("#panel .row[data-parent]").forEach(r=> r.classList.toggle("row-hidden", !visibility[r.dataset.parent])); }
-  boxes.forEach(b=> b.addEventListener("change", ()=>{ visibility[b.dataset.key] = b.checked; sync(); }));
+  let toroidalBefore = null; // Dec 27 (Doug): choosing the Age-Regression Ovoids turns the toroidal field off, so nothing distracts from them; clearing them brings it back as it was
+  boxes.forEach(b=> b.addEventListener("change", ()=>{ const k = b.dataset.key; visibility[k] = b.checked;
+    if (k === "ovoids"){ if (b.checked){ toroidalBefore = visibility.toroidalFlow; visibility.toroidalFlow = false; } else if (toroidalBefore !== null){ visibility.toroidalFlow = toroidalBefore; toroidalBefore = null; } }
+    else if (k === "toroidalFlow") toroidalBefore = null; // the viewer has chosen for themselves
+    sync(); }));
   document.getElementById("clear-all-btn").addEventListener("click", ()=>{ Object.keys(visibility).forEach(k=>{ visibility[k] = false; }); sync(); });
   document.getElementById("reset-defaults-btn").addEventListener("click", ()=>{ Object.assign(visibility, DEFAULT_VISIBILITY); sync(); });
   document.querySelectorAll("#panel .section-header").forEach(h=>{ h.tabIndex = 0; h.setAttribute("role", "button");
