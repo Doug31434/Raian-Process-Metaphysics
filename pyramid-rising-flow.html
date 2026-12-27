@@ -156,7 +156,7 @@ body.bar-off #zinfo{bottom:calc(14px + var(--sb));}
       <div class="section-note">* My interpretive synthesis, offered without authority — see About.</div>
       <div class="row"><input type="checkbox" data-key="toroidalFlow" /><span class="bold">Toroidal Field Flow (master)</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="ambientField" /><span>the golden envelope (ambient field)</span></div>
-      <div class="row indented" data-parent="toroidalFlow" style="font-style:italic;font-size:12.5px;opacity:.85"><span>Listed from cause to effect. Each flow has its own shade of gold: the darker gives rise to the lighter.</span></div>
+      <div class="row indented" data-parent="toroidalFlow" style="font-style:italic;font-size:12.5px;opacity:.85"><span>Listed from cause to effect. Each flow, with its frame, has its own shade of gold: the darker gives rise to the lighter.</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowPoloidal" /><span>poloidal sweep (the great wheel)</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowToroidal" /><span>toroidal procession (around the axis)</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowHelical" /><span>helical streamlines (combined)</span></div>
@@ -3933,10 +3933,12 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
     const inv = new THREE.Matrix4().copy(group.matrixWorld).invert(), tubes = [], dimmed = new Set();
     group.traverse(o=>{ if (!o.isMesh) return; if (o.geometry.type === "ConeGeometry") o.visible = false; else if (o.geometry.type === "TubeGeometry" && o.geometry.parameters && o.geometry.parameters.path) tubes.push(o); });
     if (!tubes.length) return;
+    const src = tubes[0].material, white = new THREE.Color(0xffffff);
+    const frameMat = new THREE.MeshBasicMaterial({ color: shade.clone(), transparent: true, opacity: 0.24, depthWrite: false }); // the frames: faint but present, in the shade of the flow they frame (Doug, Dec 27)
     let q = 4242; const rr = ()=>{ q = (q*1664525 + 1013904223) >>> 0; return q/4294967296; };
     const A = [], B = [], U = [], FP = [], FQ = [], P = new THREE.Vector3(), T0 = new THREE.Vector3(), N0 = new THREE.Vector3(), B0 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), X = new THREE.Vector3(1, 0, 0), M = new THREE.Matrix4();
     tubes.forEach(tube=>{
-      tube.visible = false; // the old tubes are gone; the strands carry the flow
+      tube.material = frameMat;
       const curve = tube.geometry.parameters.path, L = Math.max(0.2, curve.getLength()), n = Math.round(clamp(L*5, 14, 220));
       const pts = curve.getSpacedPoints(n); M.multiplyMatrices(inv, tube.matrixWorld); pts.forEach(p=> p.applyMatrix4(M));
       const tubeR = tube.geometry.parameters.radius || 0.03, spread = clamp(tubeR*5 + 0.012*L, 0.05, 0.42);
@@ -3975,8 +3977,8 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
           p.xy += vec2(-d.y, d.x)*position.y*w/res*p.w; gl_Position = p; vC = vec4(mix(col, page, 0.3*far), al); vS = position.y; }`,
       fragmentShader: `varying vec4 vC; varying float vS; void main(){ if (vC.a < 0.004) discard; gl_FragColor = vec4(vC.rgb, vC.a*(1.0 - smoothstep(0.5, 1.0, abs(vS)))); }` });
     const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = 6; group.add(mesh);
-    const src = tubes[0].material, white = new THREE.Color(0xffffff); // under the blue switch, the same ladder in blue
-    mesh.onBeforeRender = ()=>{ const blue = src.userData && src.userData.blueColor !== undefined && src.color.getHex() === src.userData.blueColor; if (blue) m.uniforms.col.value.copy(src.color).multiplyScalar(0.55).lerp(white, 0.55*rank); else m.uniforms.col.value.copy(shade); };
+    // under the blue switch, the same ladder in blue, frames and strands alike
+    mesh.onBeforeRender = ()=>{ const blue = src.userData && src.userData.blueColor !== undefined && src.color.getHex() === src.userData.blueColor; if (blue) m.uniforms.col.value.copy(src.color).multiplyScalar(0.55).lerp(white, 0.55*rank); else m.uniforms.col.value.copy(shade); frameMat.color.copy(m.uniforms.col.value); };
   }
 
   function applyVisibility() {
