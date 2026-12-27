@@ -156,18 +156,19 @@ body.bar-off #zinfo{bottom:calc(14px + var(--sb));}
       <div class="section-note">* My interpretive synthesis, offered without authority — see About.</div>
       <div class="row"><input type="checkbox" data-key="toroidalFlow" /><span class="bold">Toroidal Field Flow (master)</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="ambientField" /><span>the golden envelope (ambient field)</span></div>
+      <div class="row indented" data-parent="toroidalFlow" style="font-style:italic;font-size:12.5px;opacity:.85"><span>Listed from cause to effect. Each flow has its own shade of gold: the darker gives rise to the lighter.</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowPoloidal" /><span>poloidal sweep (the great wheel)</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowToroidal" /><span>toroidal procession (around the axis)</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowHelical" /><span>helical streamlines (combined)</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowHelicalAscent" /><span>helical ascent (central column, dark gold)</span></div>
+      <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowCounterCurrents" /><span>core-edge counter-currents</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowShearBelt" /><span>equatorial shear belt (King's Chamber level)</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowQCCompression" /><span>Queen's Chamber compression ring</span></div>
-      <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowSiblingRings" /><span>counter-rotating sibling rings</span></div>
-      <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowFluxSurfaces" /><span>nested flux surfaces</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowBoundaryLayer" /><span>boundary layer at envelope</span></div>
-      <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowConvergenceEddies" /><span>convergence eddies (ovoid-forming)</span></div>
       <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowZonal" /><span>secondary zonal flows</span></div>
-      <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowCounterCurrents" /><span>core-edge counter-currents</span></div>
+      <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowSiblingRings" /><span>counter-rotating sibling rings</span></div>
+      <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowConvergenceEddies" /><span>convergence eddies (ovoid-forming)</span></div>
+      <div class="row indented" data-parent="toroidalFlow"><input type="checkbox" data-key="flowFluxSurfaces" /><span>nested flux surfaces</span></div>
       <div class="gap"></div>
       <div class="row"><input type="checkbox" data-key="merkaba" /><span>Merkaba overlay</span></div>
       <div class="row"><input type="checkbox" data-key="mbsct" /><span>Mind-Body-Spirit-Complex Totality Interface Zone</span></div>
@@ -3919,9 +3920,15 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
   // Each of these flows was a set of still tubes with arrowheads. The tubes stay as a faint scaffold; the arrowheads go; and
   // along every tube a sheaf of fine filaments carries moving strands with fading tails, in the direction the arrows pointed.
   // A strand is a lit stretch traveling along a fixed fine line, so the graphics chip draws it from the clock alone.
-  const STRAND_KEYS = ["flowPoloidal", "flowToroidal", "flowHelical", "flowHelicalAscent", "flowShearBelt", "flowQCCompression", "flowSiblingRings", "flowBoundaryLayer", "flowConvergenceEddies", "flowZonal", "flowCounterCurrents"];
+  // In order of causality (Claude's ordering from the Oct 29 physics file, for Doug to correct): the great wheel and the turning about the axis come first;
+  // together they make the helix; that converges into the rising core; the core and the return give the counter-currents, the shear at the equator and
+  // the compression at the Queen's Chamber; the boundary layer, the zonal flows, the sibling rings and the convergence eddies are secondary structures.
+  // Each has its own shade of gold: the darker gives rise to the lighter (Doug, Dec 27).
+  const STRAND_KEYS = ["flowPoloidal", "flowToroidal", "flowHelical", "flowHelicalAscent", "flowCounterCurrents", "flowShearBelt", "flowQCCompression", "flowBoundaryLayer", "flowZonal", "flowSiblingRings", "flowConvergenceEddies"];
+  const STRAND_DARK = new THREE.Color(0x4e3204), STRAND_LIGHT = new THREE.Color(0xe6c56e);
   function strandify(group){
     group.userData.strands = true; group.updateWorldMatrix(true, true);
+    const rank = Math.max(0, STRAND_KEYS.indexOf(group.userData.strandKey))/(STRAND_KEYS.length - 1), shade = STRAND_DARK.clone().lerp(STRAND_LIGHT, rank);
     const clamp = (x, a, b)=> Math.max(a, Math.min(b, x)), TAU = Math.PI*2;
     const inv = new THREE.Matrix4().copy(group.matrixWorld).invert(), tubes = [], dimmed = new Set();
     group.traverse(o=>{ if (!o.isMesh) return; if (o.geometry.type === "ConeGeometry") o.visible = false; else if (o.geometry.type === "TubeGeometry" && o.geometry.parameters && o.geometry.parameters.path) tubes.push(o); });
@@ -3929,7 +3936,7 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
     let q = 4242; const rr = ()=>{ q = (q*1664525 + 1013904223) >>> 0; return q/4294967296; };
     const A = [], B = [], U = [], FP = [], FQ = [], P = new THREE.Vector3(), T0 = new THREE.Vector3(), N0 = new THREE.Vector3(), B0 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), X = new THREE.Vector3(1, 0, 0), M = new THREE.Matrix4();
     tubes.forEach(tube=>{
-      if (!dimmed.has(tube.material)){ dimmed.add(tube.material); tube.material.opacity *= 0.3; tube.material.transparent = true; tube.material.depthWrite = false; }
+      tube.visible = false; // the old tubes are gone; the strands carry the flow
       const curve = tube.geometry.parameters.path, L = Math.max(0.2, curve.getLength()), n = Math.round(clamp(L*5, 14, 220));
       const pts = curve.getSpacedPoints(n); M.multiplyMatrices(inv, tube.matrixWorld); pts.forEach(p=> p.applyMatrix4(M));
       const tubeR = tube.geometry.parameters.radius || 0.03, spread = clamp(tubeR*5 + 0.012*L, 0.05, 0.42);
@@ -3953,7 +3960,7 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
     g.setAttribute("uu", new THREE.InstancedBufferAttribute(new Float32Array(U), 2)); g.setAttribute("fp", new THREE.InstancedBufferAttribute(new Float32Array(FP), 3)); g.setAttribute("fq", new THREE.InstancedBufferAttribute(new Float32Array(FQ), 3));
     g.instanceCount = U.length/2;
     const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide,
-      uniforms: { t: fieldFlowT, res: { value: fieldFlowRes }, col: { value: tubes[0].material.color }, page: { value: new THREE.Color(0xfbf3dc) } },
+      uniforms: { t: fieldFlowT, res: { value: fieldFlowRes }, col: { value: shade.clone() }, page: { value: new THREE.Color(0xfbf3dc) } },
       vertexShader: `attribute vec3 pA; attribute vec3 pB; attribute vec2 uu; attribute vec3 fp; attribute vec3 fq; uniform float t; uniform vec2 res; uniform vec3 col; uniform vec3 page;
         varying vec4 vC; varying float vS;
         void main(){ vec4 ma = modelViewMatrix*vec4(pA, 1.0), mb = modelViewMatrix*vec4(pB, 1.0); vec4 a = projectionMatrix*ma, b = projectionMatrix*mb;
@@ -3965,9 +3972,11 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
           vec4 p = first ? a : b; vec4 cz = modelViewMatrix*vec4(0.0, 1.822, 0.0, 1.0); float far = smoothstep(-4.0, 4.0, cz.z - (first ? ma.z : mb.z));
           float al = 0.95*lit*mix(1.0, 0.5, far)*smoothstep(2.0, 6.0, p.w);
           float w = 1.6*clamp(26.0/p.w, 0.75, 2.2)*mix(1.15, 0.8, far)*(0.6 + 0.4*lit)*(0.8 + 0.5*fp.z);
-          p.xy += vec2(-d.y, d.x)*position.y*w/res*p.w; gl_Position = p; vC = vec4(mix(col*0.60, page, 0.3*far), al); vS = position.y; }`, // a deeper shade of the flow's own color, so it stands out from the golden field
+          p.xy += vec2(-d.y, d.x)*position.y*w/res*p.w; gl_Position = p; vC = vec4(mix(col, page, 0.3*far), al); vS = position.y; }`,
       fragmentShader: `varying vec4 vC; varying float vS; void main(){ if (vC.a < 0.004) discard; gl_FragColor = vec4(vC.rgb, vC.a*(1.0 - smoothstep(0.5, 1.0, abs(vS)))); }` });
     const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = 6; group.add(mesh);
+    const src = tubes[0].material, white = new THREE.Color(0xffffff); // under the blue switch, the same ladder in blue
+    mesh.onBeforeRender = ()=>{ const blue = src.userData && src.userData.blueColor !== undefined && src.color.getHex() === src.userData.blueColor; if (blue) m.uniforms.col.value.copy(src.color).multiplyScalar(0.55).lerp(white, 0.55*rank); else m.uniforms.col.value.copy(shade); };
   }
 
   function applyVisibility() {
@@ -4033,7 +4042,7 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
       }
     });
 
-    STRAND_KEYS.forEach(k=>{ const g = refs[k]; if (g && g.visible && !g.userData.strands) strandify(g); }); // built the first time a flow is shown
+    STRAND_KEYS.forEach(k=>{ const g = refs[k]; if (g && g.visible && !g.userData.strands){ g.userData.strandKey = k; strandify(g); } }); // built the first time a flow is shown
     if (refs.spirals)        refs.spirals.visible        = visibility.spirals;
     if (refs.merkaba)        refs.merkaba.visible        = visibility.merkaba;
     if (refs.mbsct)          refs.mbsct.visible          = visibility.mbsct;
