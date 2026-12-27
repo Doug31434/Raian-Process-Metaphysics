@@ -3915,6 +3915,61 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
     tick(dt){ updaters.forEach(f=> f(dt)); } };
   })();
 
+  // ---------- Dec 27: the flows inside the toroidal field as energy strands ----------
+  // Each of these flows was a set of still tubes with arrowheads. The tubes stay as a faint scaffold; the arrowheads go; and
+  // along every tube a sheaf of fine filaments carries moving strands with fading tails, in the direction the arrows pointed.
+  // A strand is a lit stretch traveling along a fixed fine line, so the graphics chip draws it from the clock alone.
+  const STRAND_KEYS = ["flowPoloidal", "flowToroidal", "flowHelical", "flowHelicalAscent", "flowShearBelt", "flowQCCompression", "flowSiblingRings", "flowBoundaryLayer", "flowConvergenceEddies", "flowZonal", "flowCounterCurrents"];
+  function strandify(group){
+    group.userData.strands = true; group.updateWorldMatrix(true, true);
+    const clamp = (x, a, b)=> Math.max(a, Math.min(b, x)), TAU = Math.PI*2;
+    const inv = new THREE.Matrix4().copy(group.matrixWorld).invert(), tubes = [], dimmed = new Set();
+    group.traverse(o=>{ if (!o.isMesh) return; if (o.geometry.type === "ConeGeometry") o.visible = false; else if (o.geometry.type === "TubeGeometry" && o.geometry.parameters && o.geometry.parameters.path) tubes.push(o); });
+    if (!tubes.length) return;
+    let q = 4242; const rr = ()=>{ q = (q*1664525 + 1013904223) >>> 0; return q/4294967296; };
+    const A = [], B = [], U = [], FP = [], FQ = [], P = new THREE.Vector3(), T0 = new THREE.Vector3(), N0 = new THREE.Vector3(), B0 = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), X = new THREE.Vector3(1, 0, 0), M = new THREE.Matrix4();
+    tubes.forEach(tube=>{
+      if (!dimmed.has(tube.material)){ dimmed.add(tube.material); tube.material.opacity *= 0.3; tube.material.transparent = true; tube.material.depthWrite = false; }
+      const curve = tube.geometry.parameters.path, L = Math.max(0.2, curve.getLength()), n = Math.round(clamp(L*5, 14, 220));
+      const pts = curve.getSpacedPoints(n); M.multiplyMatrices(inv, tube.matrixWorld); pts.forEach(p=> p.applyMatrix4(M));
+      const tubeR = tube.geometry.parameters.radius || 0.03, spread = clamp(tubeR*5 + 0.012*L, 0.05, 0.42);
+      const F = Math.round(clamp(5 + L*0.35, 5, 16)), N = Math.max(1, Math.round(L/6)), tau = clamp(1.9*N/L, 0.08, 0.7), rate = 0.95*N/L;
+      for (let fI = 0; fI < F; fI++){
+        const rad = spread*Math.sqrt(rr()), th0 = rr()*TAU, tw = (rr() - 0.5)*3.0, phase = rr(), sp = 0.75 + 0.5*rr(), seed = rr();
+        let prev = null;
+        for (let k = 0; k <= n; k++){
+          const a = pts[Math.max(0, k - 1)], b = pts[Math.min(n, k + 1)]; T0.subVectors(b, a).normalize();
+          N0.crossVectors(T0, Math.abs(T0.y) > 0.92 ? X : UP).normalize(); B0.crossVectors(T0, N0);
+          const u = k/n, th = th0 + tw*u*TAU + 0.6*Math.sin(u*17 + seed*30), r2 = rad*(1 + 0.25*Math.sin(u*11 + seed*50));
+          P.copy(pts[k]).addScaledVector(N0, r2*Math.cos(th)).addScaledVector(B0, r2*Math.sin(th));
+          if (prev){ A.push(prev[0], prev[1], prev[2]); B.push(P.x, P.y, P.z); U.push((k - 1)/n, u); FP.push(phase, sp, seed); FQ.push(N, rate, tau); }
+          prev = [P.x, P.y, P.z];
+        }
+      }
+    });
+    const g = new THREE.InstancedBufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute([0,-1,0, 1,-1,0, 1,1,0, 0,1,0], 3)); g.setIndex([0,1,2, 0,2,3]);
+    g.setAttribute("pA", new THREE.InstancedBufferAttribute(new Float32Array(A), 3)); g.setAttribute("pB", new THREE.InstancedBufferAttribute(new Float32Array(B), 3));
+    g.setAttribute("uu", new THREE.InstancedBufferAttribute(new Float32Array(U), 2)); g.setAttribute("fp", new THREE.InstancedBufferAttribute(new Float32Array(FP), 3)); g.setAttribute("fq", new THREE.InstancedBufferAttribute(new Float32Array(FQ), 3));
+    g.instanceCount = U.length/2;
+    const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      uniforms: { t: fieldFlowT, res: { value: fieldFlowRes }, col: { value: tubes[0].material.color }, page: { value: new THREE.Color(0xfbf3dc) } },
+      vertexShader: `attribute vec3 pA; attribute vec3 pB; attribute vec2 uu; attribute vec3 fp; attribute vec3 fq; uniform float t; uniform vec2 res; uniform vec3 col; uniform vec3 page;
+        varying vec4 vC; varying float vS;
+        void main(){ vec4 ma = modelViewMatrix*vec4(pA, 1.0), mb = modelViewMatrix*vec4(pB, 1.0); vec4 a = projectionMatrix*ma, b = projectionMatrix*mb;
+          bool first = position.x < 0.5; float u = first ? uu.x : uu.y;
+          float gph = fract(u*fq.x - t*fq.y*fp.y + fp.x), lit = pow(clamp((gph - (1.0 - fq.z))/fq.z, 0.0, 1.0), 1.4); // the lit stretch: a head with a fading tail behind it
+          float gA = fract(uu.x*fq.x - t*fq.y*fp.y + fp.x), gB = fract(uu.y*fq.x - t*fq.y*fp.y + fp.x);
+          if (a.w < 0.05 || b.w < 0.05 || max(gA, gB) < 1.0 - fq.z || gB < gA - 0.5){ gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vC = vec4(0.0); vS = 0.0; return; }
+          vec2 d = (b.xy/b.w - a.xy/a.w)*res; float l = length(d); d = l > 1e-4 ? d/l : vec2(1.0, 0.0);
+          vec4 p = first ? a : b; vec4 cz = modelViewMatrix*vec4(0.0, 1.822, 0.0, 1.0); float far = smoothstep(-4.0, 4.0, cz.z - (first ? ma.z : mb.z));
+          float al = 0.95*lit*mix(1.0, 0.5, far)*smoothstep(2.0, 6.0, p.w);
+          float w = 1.6*clamp(26.0/p.w, 0.75, 2.2)*mix(1.15, 0.8, far)*(0.6 + 0.4*lit)*(0.8 + 0.5*fp.z);
+          p.xy += vec2(-d.y, d.x)*position.y*w/res*p.w; gl_Position = p; vC = vec4(mix(col*0.60, page, 0.3*far), al); vS = position.y; }`, // a deeper shade of the flow's own color, so it stands out from the golden field
+      fragmentShader: `varying vec4 vC; varying float vS; void main(){ if (vC.a < 0.004) discard; gl_FragColor = vec4(vC.rgb, vC.a*(1.0 - smoothstep(0.5, 1.0, abs(vS)))); }` });
+    const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.renderOrder = 6; group.add(mesh);
+  }
+
   function applyVisibility() {
     // Blue-mode override: when ovoids master is on AND ovoidFlowLines
     // is on, the six formative flow architectures render in blue
@@ -3978,6 +4033,7 @@ function buildGreen(){ // green as in Stage 2 of The Green Ray in Six Stages: th
       }
     });
 
+    STRAND_KEYS.forEach(k=>{ const g = refs[k]; if (g && g.visible && !g.userData.strands) strandify(g); }); // built the first time a flow is shown
     if (refs.spirals)        refs.spirals.visible        = visibility.spirals;
     if (refs.merkaba)        refs.merkaba.visible        = visibility.merkaba;
     if (refs.mbsct)          refs.mbsct.visible          = visibility.mbsct;
