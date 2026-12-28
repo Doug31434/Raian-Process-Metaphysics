@@ -110,7 +110,7 @@ body.bar-off #zinfo{bottom:calc(14px + var(--sb));}
       <div class="row indented" data-parent="poloidalFlow"><input type="checkbox" data-key="riseCore" /><span>the column, Zones 1 to 7</span></div>
       <div class="row indented" data-parent="poloidalFlow"><input type="checkbox" data-key="riseJet" /><span>the jet above the apex, Zone 8</span></div>
       <div class="row indented" data-parent="poloidalFlow"><input type="checkbox" data-key="heart" /><span>the heart's own field, Zone 4</span></div>
-      <div class="row indented" data-parent="poloidalFlow"><input type="checkbox" data-key="riseCell" /><span>reversed cell at the Queen's Chamber</span></div>
+      <div class="row indented" data-parent="poloidalFlow"><input type="checkbox" data-key="riseCell" checked /><span>reversed flow into the Queen's Chamber</span></div>
       <div class="row indented" data-parent="poloidalFlow"><input type="checkbox" data-key="bell" /><span>separatrix bell, Threshold 1</span></div>
       <div class="row indented" data-parent="poloidalFlow"><input type="checkbox" data-key="hull" /><span>outline of the bubble around the Queen's Chamber</span></div>
       <div class="row indented" data-parent="poloidalFlow"><input type="checkbox" data-key="rings" /><span>zone boundaries</span></div>
@@ -212,7 +212,7 @@ body.bar-off #zinfo{bottom:calc(14px + var(--sb));}
     <p><b>A steady flow.</b> The field here doesn't change from moment to moment, so the path any particle follows is a streamline. That is why trails laid down by many particles add up to a stable form.</p>
     <p><b>Speed follows the channel.</b> Where the column narrows the flow speeds up; where it widens, or presses against a stagnation point, it slows. Watch the particles crawl through the pinch at the top of the semi-spiral and race up the cone toward the apex. Slow places crowd with particles — the stillest places look the fullest.</p>
     <p><b>Spin follows radius.</b> Angular momentum is conserved, so swirl grows as the flow pulls inward. At the pinch the particles barely rise but spin hard; that is the tightening corkscrew of the semi-spiral, and it is what tips the flow into breakdown.</p>
-    <p><b>The bubble turns over.</b> At the lower stillpoint part of the flow stalls and is caught. Those particles (green) rise up the outside of the cell, turn in at the top, fall down the axis, and circle again a time or two before slipping out the top. Their spin keeps its sense; only the up-and-down circulation reverses. The rest of the flow parts around the cell. (Turn on <i>reversed cell at the Queen's Chamber</i> under Overlays to see it.)</p>
+    <p><b>The bubble turns over.</b> At the lower stillpoint part of the flow stalls and is caught. Those lines (bright green) rise up the outside of the cell, turn in over the top, and come down the axis into the Queen's Chamber, circling again a time or two before slipping out the top. Their spin keeps its sense; only the up-and-down circulation reverses. The rest of the flow parts around the cell. (It can be switched off under Overlays: <i>reversed flow into the Queen's Chamber</i>.)</p>
     <p><b>Order forms and dissolves.</b> In the organized zones, particles drift toward a few preferred angles around the axis, so strands appear — five in the semi-spiral, a spectrum of them at the King's Chamber, a tightening red funnel in the building spiral. In the two turbulent zones that pull is gone and the strands scatter: eddies of many sizes carry the flow, large ones slowly and small ones quickly, until the next order gathers them in. That is the physics of mode selection and breakdown, made visible.</p>
     <p><b>Compression calms.</b> In the narrowing cone above Position 2 the turbulence dies away (relaminarization), a dark gap follows at the apex, and the flow bursts out as a jet. The return over the outside of the field is left undrawn here so the column stays clear; the particles you see spiraling in under the base are that return arriving.</p>
   </details>
@@ -338,7 +338,7 @@ window.addEventListener("error", function(e){
     poloidalFlow: true,           // the rising flow: master
     riseCore: true,
     riseJet: true,
-    riseCell: false,
+    riseCell: true,
     heart: true,
     bell: true,
     hull: false,
@@ -3496,7 +3496,7 @@ window.addEventListener("error", function(e){
   const col = new THREE.Color(), colB = new THREE.Color(), GREY = new THREE.Color(0x8a8a92);
   const PLUMS = [0xa04858, 0x8a8a96, 0x8a5aa0, 0x7a3a48];
   function colorAt(p, y, out){
-    if (p.mode === 1){ out.setHex(0x7cf0a0); return 1; }
+    if (p.mode === 1){ out.setHex(0x7cf0a0); return 0.75; } // the reversed flow, kept light so the chamber still shows through it
     if (p.mode === 2){ out.setHex(0xb48a3c); return 0; }
     if (p.mode === 3){ out.setHex(0xe24040); return 0.75; }
     if (y < Y.sep1){ out.setHex(0xd03040); return 0.9; }
@@ -3547,7 +3547,8 @@ window.addEventListener("error", function(e){
     let rb, yb;
     if (th < Math.PI){ rb = 0.80*Math.sin(th); yb = BUB_C - 0.52*Math.cos(th); }
     else { rb = 0.05*Math.sin(th - Math.PI); yb = BUB_C + 0.52*Math.cos(th - Math.PI); }
-    const ri = 0.45 + 0.12*Math.sin(th), yi = BUB_C - 0.16*Math.cos(th);
+    // the inner turns: out and up beside the chamber, then in over its roof and down the axis through it (the chamber is 0.16 to each side of the axis), so the reversed flow is seen to come into the Queen's Chamber
+    const ri = th < Math.PI ? 0.05 + 0.50*Math.pow(Math.sin(th), 0.8) : 0.05 + 0.05*Math.sin(th - Math.PI), yi = BUB_C - 0.30*Math.cos(th);
     out.r = lerp(rb, ri, mu); out.y = lerp(yb, yi, mu);
   }
   const tmp = { r:0, y:0 };
@@ -3723,13 +3724,13 @@ window.addEventListener("error", function(e){
       if (i >= na){ headCol[i*4+3] = 0; continue; }
       const hv = show[p.cls] ? 1 : 0, hw = p.cls === 4 ? qcWindow(p.x, p.yy, p.z) : 1;
       headPos[i*3] = p.x; headPos[i*3+1] = p.yy; headPos[i*3+2] = p.z;
-      headCol[i*4] = p.cr; headCol[i*4+1] = p.cg; headCol[i*4+2] = p.cb; headCol[i*4+3] = p.cls === 1 ? p.a*hv : 0;
-      const tv = p.cls === 1 ? 0 : hv, Lp = Math.max(6, Math.round(L*(0.6 + 0.4*p.s3))), hb = hBase(i), hl = hLen(i);
+      headCol[i*4] = p.cr; headCol[i*4+1] = p.cg; headCol[i*4+2] = p.cb; headCol[i*4+3] = 0; // no dots: the reversed cell is drawn as fine lines like the rest of the flow
+      const tv = hv, Lp = Math.max(6, Math.round(L*(0.6 + 0.4*p.s3))), hb = hBase(i), hl = hLen(i);
       let px = p.x, py = p.yy, pz = p.z, pr = p.cr, pg = p.cg, pb = p.cb, pa = p.a*tv*hw, wPrev = 0.25*p.pw;
       for (let n = 0; n < Lp - 1; n++){
         const j = hb + ((p.head - n + hl) % hl), k = histK[j];
         const qx = hist[j*3], qy = hist[j*3+1], qz = hist[j*3+2], qr = histC[j*3], qg = histC[j*3+1], qb = histC[j*3+2];
-        const qa = show[k] && k !== 1 ? histA[j]*(k === 4 ? qcWindow(qx, qy, qz) : 1) : 0;
+        const qa = show[k] ? histA[j]*(k === 4 ? qcWindow(qx, qy, qz) : 1) : 0;
         const fine = 0; let wf = histW[j]*(n < 3 ? 0.5 + 0.17*n : 1); wf = wPrev + (wf - wPrev)*0.5;
         if ((pa > 0 || qa > 0) && !(n === 0 && tv === 0) && v < SEGMAX){
           const a9 = v*9, a8 = v*8, f = base*(1 - n/(Lp-1)), f2 = base*(1 - (n+1)/(Lp-1));
