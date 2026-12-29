@@ -99,11 +99,11 @@ const U={t:{value:0},px:{value:1},a:{value:0}};
 // Many wavelengths at once: long swells with fine ripples riding on them.
 const WAVES=`uniform float t;
 float band(float d,float s){float a=0.;a+=.34*sin(1.0*d-1.5*t+s);a+=.26*sin(2.2*d-3.3*t+s*2.1);a+=.20*sin(4.3*d-6.2*t+s*3.7);a+=.12*sin(8.1*d-11.*t+s*1.3);a+=.08*sin(14.*d-18.*t+s*5.1);return a;}`;
-const RAY=`vec3 ray(float u){vec3 c=mix(vec3(.90,.20,.12),vec3(.95,.45,.10),smoothstep(.31,.49,u));c=mix(c,vec3(1.,.77,.17),smoothstep(.47,.64,u));return mix(c,vec3(.14,.38,1.),smoothstep(.885,.94,u));}`;
+const RAY=`vec3 ray(float u){vec3 c=mix(vec3(.90,.20,.12),vec3(.95,.45,.10),smoothstep(.50,.58,u));c=mix(c,vec3(1.,.77,.17),smoothstep(.54,.66,u));return mix(c,vec3(.14,.38,1.),smoothstep(.885,.94,u));}`;
 const WIND=`float ig(float a,float b,float u){float x=(u-a)/(b-a),c=clamp(x,0.,1.);return (b-a)*(c*c*c-.5*c*c*c*c+max(x-1.,0.));}
-float wind(float u){return u+ig(.31,.64,u)+4.*ig(.885,.94,u);}`;
-const igJ=(a,b,u)=>{const x=(u-a)/(b-a),c=Math.max(0,Math.min(1,x));return(b-a)*(c**3-.5*c**4+Math.max(x-1,0))},windJ=u=>u+igJ(.31,.64,u)+4*igJ(.885,.94,u);
-const LOOP=`float om(float u){return .6*(1.+smoothstep(.31,.64,u)+4.*smoothstep(.885,.94,u));}
+float wind(float u){return u+ig(.50,.66,u)+4.*ig(.885,.94,u);}`;
+const igJ=(a,b,u)=>{const x=(u-a)/(b-a),c=Math.max(0,Math.min(1,x));return(b-a)*(c**3-.5*c**4+Math.max(x-1,0))},windJ=u=>u+igJ(.50,.66,u)+4*igJ(.885,.94,u);
+const LOOP=`float om(float u){return .6*(1.+smoothstep(.50,.66,u)+4.*smoothstep(.885,.94,u));}
 vec2 lp(float lay){float tt=mod(t+lay*7.,14.);return vec2(tt-7.,1.-abs(tt/7.-1.));}`;
 const V=(x,y,z)=>new T.Vector3(x,y,z),gV=new T.Group(),gH=new T.Group(),world=new T.Group();world.add(gV,gH);scene.add(world);
 // Two streams, each one long loop. The red goes up like a great fountain with the wind at the viewer's back: it is blown away
