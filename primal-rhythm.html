@@ -115,7 +115,7 @@ const pathOf=(pts,C)=>{const c=new T.CatmullRomCurve3(pts.map(p=>V(...p)),false,
   const step=(v,i)=>{const t=T0(i);return v.clone().addScaledVector(t,-v.dot(t)).normalize()};for(let i=m+1;i<=NS;i++)sd[i]=step(sd[i-1],i);for(let i=m-1;i>=0;i--)sd[i]=step(sd[i+1],i)}
  const ss=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  return{C,at:u=>c.getPointAt(u),tan:u=>c.getTangentAt(u),side:u=>sd[Math.round(Math.max(0,Math.min(1,u))*NS)].clone(),len:L,
- wid:u=>{const q=c.getPointAt(u).length();return(.15+.85*Math.min(1,Math.pow(q/3.4,.85)))*(1-.35*ss((u-.5)/.4))*(1-.2*ss((u-.9)/.1))}}};
+ wid:u=>{const q=c.getPointAt(u).length();return(.15+.85*Math.min(1,Math.pow(q/3.4,.85)))*(1-.08*ss((u-.5)/.4))*(1-.2*ss((u-.9)/.1))}}};
 // One round, used twice. It always curves the same way, never straightening or lifting, until it is home. (x is across, y is the launch.)
 const SHAPE=(()=>{const N=400,D=352*Math.PI/180,run=b=>{const k=[],P=[];let S=0;for(let i=0;i<N;i++){k.push(1+b*Math.pow(Math.sin(Math.PI*(i+.5)/N),.6));S+=k[i]}
  let th=40*Math.PI/180,x=0,y=0;const mid=th+D/2;let I=0;P.push([0,0]);for(let i=0;i<N;i++){const h=th+D*k[i]/S/2;x+=Math.cos(h);y+=Math.sin(h);I+=Math.cos(h-mid);th+=D*k[i]/S;P.push([x,y])}return{P,I}};
@@ -146,7 +146,7 @@ function ribbon(p,group,dir,phi,w,amp,seed,body,red,lay){const A=560,B=16,pos=[]
  const g=new T.BufferGeometry(),F=T.Float32BufferAttribute;g.setAttribute('position',new F(pos,3));g.setAttribute('n1',new F(n1,3));g.setAttribute('n2',new F(n2,3));g.setAttribute('uv',new F(uv,2));g.setAttribute('wd',new F(wd,1));g.setIndex(id);
  const mk=part=>new T.ShaderMaterial({uniforms:{...U,dir:{value:dir},phi:{value:phi},seed:{value:seed},amp:{value:amp},L:{value:p.len},part:{value:part},hide:HIDE,red:{value:red?1:0},lay:{value:lay||0}},transparent:true,depthWrite:false,blending:part?T.AdditiveBlending:T.NormalBlending,side:T.DoubleSide,
  vertexShader:WAVES+LOOP+`uniform float seed,L,dir,phi,lay;attribute vec3 n1,n2;attribute float wd;varying vec2 q;varying float dp,wg;void main(){q=uv;vec2 lq=lp(lay);wg=2.*lq.y;float k=phi+dir*(.5*sin(uv.x*4.+seed)+om(uv.x)*lq.x);vec3 ac=n1*cos(k)+n2*.36*sin(k);
- vec4 e=modelViewMatrix*vec4(position+ac*(uv.y*wd+.14*band(uv.x*L,seed)*smoothstep(.05,.4,uv.x)),1.);dp=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2)*(1.-.25*smoothstep(.45,.8,uv.x));gl_Position=projectionMatrix*e;}`,
+ vec4 e=modelViewMatrix*vec4(position+ac*(uv.y*wd+.14*band(uv.x*L,seed)*smoothstep(.05,.4,uv.x)),1.);dp=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2)*(1.+.12*smoothstep(.5,.66,uv.x));gl_Position=projectionMatrix*e;}`,
  fragmentShader:WAVES+RAY+PART+`uniform float seed,amp,L,hide,red;varying vec2 q;varying float dp,wg;void main(){if(part<.5){gl_FragColor=vec4(0.,0.,0.,hide*.62*exp(-q.y*q.y*2.6)*(1.-q.y*q.y)*smoothstep(.03,.10,q.x)*(1.-smoothstep(.25,.45,q.x)));return;}
  float w=band(q.x*L+q.y*.8,seed);float b=.35+.85*pow(clamp(.5+.62*w,0.,1.),2.);
  float e=exp(-q.y*q.y*2.2)*(1.-q.y*q.y)*smoothstep(.0,.13,q.x)*(1.-smoothstep(.972,1.,q.x));
@@ -157,27 +157,27 @@ const outs=[];for(const[g,dir,path]of[[gV,1,pV],[gH,-1,pH]]){const go=g.userData
 const TX=512,mapOf=(path,sides)=>{const tex=new Float32Array(TX*4);for(let i=0;i<TX;i++){const p=path.at(i/(TX-1));tex.set(sides?[...path.side(i/(TX-1)).toArray(),0]:[p.x,p.y,p.z,path.wid(i/(TX-1))],i*4)}
 const map=new T.DataTexture(tex,TX,1,T.RGBAFormat,T.FloatType);map.needsUpdate=true;return map};
 const RO=.6,RI=.26,WR=1.2;
-for(const[grp,dir,path]of[[gV,1,pV],[gH,-1,pH]])for(const ou of[0,1]){const n=3000,K=12,h=new Float32Array(n*K*4),q=new Float32Array(n*K),ix=[];
- for(let i=0;i<n;i++){const a=Math.floor(Math.random()*3)*2.0944+(Math.random()+Math.random()-1)*(ou?.16:i%4?.36:1.3),m=ou?RO-.03+Math.random()*.06:i%4?.33+Math.random()*.08:.05+Math.random()*.42,ph=Math.random(),sp=.8+Math.random()*.4;for(let k=0;k<K;k++){const j=i*K+k;h.set([a,m,ph,sp],j*4);q[j]=k/(K-1);if(k)ix.push(j-1,j)}}
+for(const[grp,dir,path]of[[gV,1,pV],[gH,-1,pH]])for(const ou of[0,1]){const n=ou?1300:3400,K=12,h=new Float32Array(n*K*4),q=new Float32Array(n*K),ix=[];
+ for(let i=0;i<n;i++){const a=Math.floor(Math.random()*3)*2.0944+(Math.random()+Math.random()-1)*(ou?.07:i%4?.36:1.3),m=ou?RO-.012+Math.random()*.024:i%4?.33+Math.random()*.08:.05+Math.random()*.42,ph=Math.random(),sp=.8+Math.random()*.4;for(let k=0;k<K;k++){const j=i*K+k;h.set([a,m,ph,sp],j*4);q[j]=k/(K-1);if(k)ix.push(j-1,j)}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*K*3),3));g.setAttribute('h',new T.BufferAttribute(h,4));g.setAttribute('q',new T.BufferAttribute(q,1));g.setIndex(ix);
  const mk=part=>new T.ShaderMaterial({uniforms:{t:U.t,part:{value:part},dir:{value:dir},ou:{value:ou},L:{value:path.len},map:{value:mapOf(path)},smap:{value:mapOf(path,1)}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
  vertexShader:'uniform float t;'+WIND+LOOP+`uniform sampler2D smap;uniform float dir,L,ou;varying float uu;uniform sampler2D map;attribute vec4 h;attribute float q;varying float a;
  vec4 P(float u){float x=clamp(u,0.,1.)*511.;float i=floor(x);return mix(texture2D(map,vec2((i+.5)/512.,.5)),texture2D(map,vec2((min(i+1.,511.)+.5)/512.,.5)),x-i);}
  void main(){float s=fract(h.z+t*.032*h.w);float u=s+.06*sin(6.283*s)-(1.-q)*.011;vec4 p=P(u);vec3 T=normalize(P(u+.004).xyz-P(u-.004).xyz);vec3 B=normalize(texture2D(smap,vec2((clamp(u,0.,1.)*511.+.5)/512.,.5)).xyz);vec3 A=cross(T,B);B*=.8;uu=u;vec2 lq=lp(step(.5,fract(h.z*7.31)));float k=dir*(h.x+${WR}*L*(ou>.5?u:wind(u))+(ou>.5?0.:om(u)*lq.x));
- a=q*smoothstep(.0,.10,u)*(1.-smoothstep(.972,1.,u))*(ou>.5?1.:2.*lq.y);vec3 of=A*cos(k)+B*sin(k);vec4 e=modelViewMatrix*vec4(p.xyz+of*h.y*p.w*1.3,1.);a*=.38+.62*smoothstep(-.55,.45,(modelViewMatrix*vec4(of,0.)).z);a*=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2)*(1.-.25*smoothstep(.45,.8,u));gl_Position=projectionMatrix*e;}`,
- fragmentShader:RAY+PART+'uniform float ou;varying float a,uu;void main(){gl_FragColor=ou>.5?vec4(mix(vec3(.90,.20,.12),vec3(1.,.6,.48),.2),a*.62*cut(uu)):vec4(mix(ray(uu),vec3(1.,.95,.85),.34),a*.76*cut(uu));}'});
+ a=q*smoothstep(.0,.10,u)*(1.-smoothstep(.972,1.,u))*(ou>.5?1.:2.*lq.y);vec3 of=A*cos(k)+B*sin(k);vec4 e=modelViewMatrix*vec4(p.xyz+of*h.y*p.w*1.3,1.);a*=.38+.62*smoothstep(-.55,.45,(modelViewMatrix*vec4(of,0.)).z);a*=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2)*(1.+.12*smoothstep(.5,.66,u));gl_Position=projectionMatrix*e;}`,
+ fragmentShader:RAY+PART+'uniform float ou;varying float a,uu;void main(){gl_FragColor=ou>.5?vec4(mix(vec3(.90,.20,.12),vec3(1.,.6,.48),.2),a*.5*cut(uu)):vec4(mix(ray(uu),vec3(1.,.95,.85),.34),a*.76*cut(uu));}'});
  for(const k of[1,2]){const o=new T.LineSegments(g,mk(k));o.frustumCulled=false;(k<2?tails:arms).push(o);(ou?grp.userData.go:grp).add(o)}}
 // The red without: three ribbons that wind about one another at one steady rate, red from beginning to end.
 for(const[grp,dir,path]of[[gV,1,pV],[gH,-1,pH]])for(const inn of[0])for(let st=0;st<3;st++){const A=1400,B=4,pos=[],uv=[],id=[];
  for(let i=0;i<=A;i++){const u=i/A,c=path.at(u),Tn=path.tan(u),Bv=path.side(u),Av=Tn.clone().cross(Bv),rad=(inn?RI:RO)*path.wid(u)*1.3;
-  for(let j=0;j<=B;j++){const y=j/B*2-1,k=dir*(st*2.0944+WR*path.len*(inn?windJ(u):u))+y*(inn?.55:.46),p=c.clone().addScaledVector(Av,rad*Math.cos(k)).addScaledVector(Bv,rad*.8*Math.sin(k));pos.push(p.x,p.y,p.z);uv.push(u,y);if(i<A&&j<B){const a=i*(B+1)+j;id.push(a,a+1,a+B+1,a+1,a+B+2,a+B+1)}}}
+  for(let j=0;j<=B;j++){const y=j/B*2-1,k=dir*(st*2.0944+WR*path.len*(inn?windJ(u):u))+y*(inn?.55:.2),p=c.clone().addScaledVector(Av,rad*Math.cos(k)).addScaledVector(Bv,rad*.8*Math.sin(k));pos.push(p.x,p.y,p.z);uv.push(u,y);if(i<A&&j<B){const a=i*(B+1)+j;id.push(a,a+1,a+B+1,a+1,a+B+2,a+B+1)}}}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(id);
  const mk=part=>new T.ShaderMaterial({uniforms:{t:U.t,part:{value:part},seed:{value:st*2.3+dir},L:{value:path.len},inn:{value:inn}},transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,
  vertexShader:'varying vec2 q;varying float dp;void main(){q=uv;vec4 e=modelViewMatrix*vec4(position,1.);dp=clamp(exp(.15*(e.z-modelViewMatrix[3].z)),.3,1.2);gl_Position=projectionMatrix*e;}',
  fragmentShader:WAVES+RAY+PART+`uniform float seed,L,inn;varying vec2 q;varying float dp;void main(){float b=.62+.38*band(q.x*L*1.5,seed);float pu=pow(.5+.5*sin(6.2832*64.*(q.x-.032*t)+seed),3.);
  float e=exp(-q.y*q.y*2.4)*(1.-q.y*q.y)*smoothstep(.0,.12,q.x)*(1.-smoothstep(.972,1.,q.x));
  vec3 c=inn>.5?mix(ray(q.x),vec3(1.,.95,.85),.12+.3*pu):mix(vec3(.90,.20,.12),vec3(1.,.55,.4),.16*b+.2*pu);
- gl_FragColor=vec4(c,e*(inn>.5?.62:.36)*b*(.45+.95*pu)*dp*cut(q.x));}`});
+ gl_FragColor=vec4(c,e*(inn>.5?.62:.3)*b*(.45+.95*pu)*dp*cut(q.x));}`});
  for(const k of[1,2]){const o=new T.Mesh(g,mk(k));o.frustumCulled=false;(k<2?tails:arms).push(o);(inn?grp:grp.userData.go).add(o)}}
 // The film: each point of the vertical joined to the same point of the horizontal, bowed a little toward the vortex like a soap film.
 const film=new T.Group();world.add(film);
