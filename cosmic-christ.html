@@ -385,16 +385,13 @@ add(new T.PlaneGeometry(.5,.5),`void main(){float r=length(q-.5)*2.;gl_FragColor
  const N=520,O=resample(sub[0],N),I=resample(sub[1],1600);const M=O.map(o=>{let bd=1e9,bj=0;for(let j=0;j<I.length;j++){const d=(I[j][0]-o[0])**2+(I[j][1]-o[1])**2;if(d<bd){bd=d;bj=j}}return I[bj]});
  for(let pass=0;pass<6;pass++)for(let i=0;i<N;i++){const a=M[(i+N-1)%N],b=M[(i+1)%N];M[i]=[(a[0]+2*M[i][0]+b[0])/4,(a[1]+2*M[i][1]+b[1])/4]}
  const mid=O.map((o,i)=>[(o[0]+M[i][0])/2,(o[1]+M[i][1])/2]);
- {const pos=[],id=[],RG=12;for(let r=0;r<=RG;r++){const f=r/RG*1.04;for(let i=0;i<N;i++){const w=wrap(O[i][0]*f,O[i][1]*f);pos.push(w[0],w[1],w[2])}}
-  for(let r=0;r<RG;r++)for(let i=0;i<N;i++){const a=r*N+i,b=r*N+(i+1)%N,c=a+N,d=b+N;id.push(a,c,b,b,c,d)}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(id);
-  const oc=new T.Mesh(g,new T.MeshBasicMaterial({colorWrite:false,depthWrite:true,depthTest:true,transparent:true,side:T.DoubleSide}));oc.position.z=ZS;oc.frustumCulled=false;oc.renderOrder=32.9;proj.add(oc)}
  let iT=0,iB=0;for(let i=0;i<N;i++){if(Math.abs(O[i][0])<.03*WW){if(O[i][1]>0&&(Math.abs(O[i][0])<Math.abs(O[iT][0])||O[iT][1]<=0))iT=i;if(O[i][1]<0&&(Math.abs(O[i][0])<Math.abs(O[iB][0])||O[iB][1]>=0))iB=i}}
  for(const dir of[1,-1]){const ids=[];for(let i=iT;;i=(i+dir+N)%N){ids.push(i);if(i===iB)break}
   const al=[0];for(let j=1;j<ids.length;j++){const a=mid[ids[j-1]],b=mid[ids[j]];al.push(al[j-1]+Math.hypot(b[0]-a[0],b[1]-a[1]))}const LL=al[al.length-1];
   const pos=[],uv=[],id=[];ids.forEach((k,j)=>{const m=mid[k],o=O[k],n=M[k];for(const e of[-1,1]){const s=e>0?o:n,w=wrap(m[0]+(s[0]-m[0])*1.55,m[1]+(s[1]-m[1])*1.55);pos.push(w[0],w[1],w[2]);uv.push(al[j]/LL,e)}if(j<ids.length-1){const a=j*2;id.push(a,a+1,a+2,a+1,a+3,a+2)}});
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(id);
   {const sh=add(g,`void main(){gl_FragColor=vec4(.05,.03,.0,(1.-smoothstep(.45,.98,abs(q.y)))*.42*smoothstep(0.,.04,q.x)*show);}`,ZS,31.8);sh.material.blending=T.NormalBlending}
+  {const oc=add(g,`void main(){if(abs(q.y)>.80)discard;gl_FragColor=vec4(0.);}`,ZS,32.9);oc.material.depthTest=true;oc.material.depthWrite=true;oc.material.colorWrite=false}
   const o=add(g,`vec3 ray(float u){vec3 c=mix(vec3(.95,.22,.13),vec3(.98,.47,.10),smoothstep(.42,.52,u));c=mix(c,vec3(1.,.80,.20),smoothstep(.48,.62,u));return mix(c,vec3(.20,.46,1.),smoothstep(.80,.93,u));}
   void main(){float s=q.x,u=q.y,d=${dir}.,L=${LL.toFixed(4)},al=s*L;float bs=asin(clamp(u,-1.,1.)),bi=1.-smoothstep(.40,.92,abs(u));
   float quick=1.+smoothstep(.48,.62,s)+2.*smoothstep(.80,.93,s);float tw=d*(6.5*al-t*1.15*quick)/6.28318;float hr=0.,rs=0.;
@@ -412,6 +409,7 @@ add(new T.PlaneGeometry(.5,.5),`void main(){float r=length(q-.5)*2.;gl_FragColor
    C.forEach((c,j)=>{const a=C[Math.max(0,j-1)],b=C[Math.min(N-1,j+1)],tx=b[0]-a[0],ty=b[1]-a[1],tl=Math.hypot(tx,ty)||1,h=hw(j/(N-1))/392*WW*1.75;for(const e of[-1,1]){const w=wrap(c[0]-ty/tl*e*h,c[1]+tx/tl*e*h);pos.push(w[0],w[1],w[2]);uv.push(al[j]/LL,e)}if(j<N-1){const q=j*2;id.push(q,q+1,q+2,q+1,q+3,q+2)}});
    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(id);
    const sh=add(g,`void main(){gl_FragColor=vec4(.05,.03,.0,(1.-smoothstep(.45,.98,abs(q.y)))*.42*(1.-smoothstep(${fade.toFixed(2)},1.,q.x))*show);}`,ZS,31.8);sh.material.blending=T.NormalBlending;
+   {const oc=add(g,`void main(){if(abs(q.y)>.80||q.x>${(fade+(1.-fade)*.55+.001).toFixed(3)})discard;gl_FragColor=vec4(0.);}`,ZS,32.9);oc.material.depthTest=true;oc.material.depthWrite=true;oc.material.colorWrite=false}
    const o=add(g,`void main(){float s=q.x,u=q.y,d=${dir}.,L=${LL.toFixed(4)},al=s*L;float bs=asin(clamp(u,-1.,1.)),bi=1.-smoothstep(.40,.92,abs(u));
    float tw=d*(9.*al-t*1.5)/6.28318;float hr=0.,rs=0.;
    for(int k=0;k<4;k++){float kk=float(k);float sd=kk<1.5?1.:-1.;float ph=(sd>0.?bs:3.14159-bs)/6.28318;float g=(ph-tw)*10.+mod(kk,2.)*.37+mod(kk,2.)*.9*sin(al*2.1+kk);float id=mod(floor(g),10.);float h1=fract(sin(id*12.9898+kk*41.3)*43758.5);
